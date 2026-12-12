@@ -40,7 +40,9 @@ public partial class KA50Uploader
             lat = lat.TrimStart('-');
             lon = lon.TrimStart('-');
 
-            entries.Add($"EnterWaypoint({wpt.Sequence}, \"{lat}\", {latNeg}, \"{lon}\", {lonNeg})");
+            entries.Add(
+                $"EnterWaypoint({Lua.Number(wpt.Sequence)}, \"{lat}\", {Lua.Number(latNeg)}, \"{lon}\", {Lua.Number(lonNeg)})"
+            );
         }
 
         if (entries.Count == 0)

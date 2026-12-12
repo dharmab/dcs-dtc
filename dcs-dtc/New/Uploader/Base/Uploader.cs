@@ -18,8 +18,7 @@ public abstract partial class Uploader
 
         public string ToString(string aircraftModel, decimal baseDelay)
         {
-            var strDelay =
-                this.delay == -1 ? "" : this.delay.ToString(CultureInfo.InvariantCulture);
+            var strDelay = this.delay == -1 ? "" : Lua.Number(this.delay);
             return "DTC_Wait(" + strDelay + ")";
         }
     }
@@ -135,7 +134,7 @@ public abstract partial class Uploader
 
         this.sb.AppendLine(
             @$"
-            for i = 1, {count}, 1 do
+            for i = 1, {Lua.Number(count)}, 1 do
                 if {FormatCondition(breakCondition)} then
                     break
                 end

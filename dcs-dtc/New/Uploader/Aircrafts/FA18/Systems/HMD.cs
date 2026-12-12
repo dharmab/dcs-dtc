@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
@@ -83,13 +82,9 @@ public partial class FA18Uploader
         var device = RMFD.Id;
         var down = RMFD.OSB04.Id;
         var right = RMFD.OSB07.Id;
-        var delay = (Settings.HornetCommandDelayMs * RMFD.OSB04.DelayFactor).ToString(
-            CultureInfo.InvariantCulture
-        );
-        var post = (Settings.HornetCommandDelayMs * RMFD.OSB04.PostDelayFactor).ToString(
-            CultureInfo.InvariantCulture
-        );
-        var act = RMFD.OSB04.Activation;
+        var delay = Lua.Number(Settings.HornetCommandDelayMs * RMFD.OSB04.DelayFactor);
+        var post = Lua.Number(Settings.HornetCommandDelayMs * RMFD.OSB04.PostDelayFactor);
+        var act = Lua.Number(RMFD.OSB04.Activation);
 
         return new CustomCommand(
             $"BoxHMDSetting('{setting}', '{expected}', {device}, {down}, {right}, {delay}, {act}, {post}, {btn.Id})"

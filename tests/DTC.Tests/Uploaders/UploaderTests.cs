@@ -1,3 +1,4 @@
+using System.Globalization;
 using DTC.New.Presets.V2.Aircrafts.AH64D;
 using DTC.New.Presets.V2.Aircrafts.C130;
 using DTC.New.Presets.V2.Aircrafts.CH47F;
@@ -51,6 +52,26 @@ public class UploaderTests
 
         Assert.NotNull(script);
         Snapshot.MatchLua(script, pilot ? preset : preset + ".cpg");
+    }
+
+    // de-DE writes a decimal comma, which Lua reads as an argument separator.
+    [Theory]
+    [MemberData(nameof(Presets))]
+    public void UploadScriptIsTheSameWithADecimalComma(string preset, bool pilot)
+    {
+        var cfg = Fixtures.LoadPreset(preset);
+        var expected = UploadScript.Generate(cfg, pilot);
+
+        var original = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+        try
+        {
+            Assert.Equal(expected, UploadScript.Generate(cfg, pilot));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = original;
+        }
     }
 
     [Fact]

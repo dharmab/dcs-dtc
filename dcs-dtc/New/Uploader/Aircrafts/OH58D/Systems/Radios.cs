@@ -134,7 +134,7 @@ public partial class OH58DUploader
 
             if (modes[i].SelectedMode == RadioMode.Frequency)
             {
-                Cmd(new CustomCommand($"setType(" + id.ToString() + ",1,0)"));
+                Cmd(new CustomCommand("setType(" + Lua.Number(id) + ",1,0)"));
                 Cmd(Radios.ChanSelectSwitchLEFT);
                 strToCmd(modes[i].SelectedFrequency.Replace(".", ""));
                 Cmd(Keyboard.Enter);
@@ -143,7 +143,7 @@ public partial class OH58DUploader
             {
                 Cmd(
                     new CustomCommand(
-                        $"setType(" + id.ToString() + ",0," + modes[i].SelectedPreset + ")"
+                        "setType(" + Lua.Number(id) + ",0," + modes[i].SelectedPreset + ")"
                     )
                 );
             }

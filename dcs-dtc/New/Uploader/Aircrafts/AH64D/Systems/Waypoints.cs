@@ -355,17 +355,17 @@ public partial class AH64DUploader
 
     private CustomCommand QueuePointToDelete(string type, int sequence)
     {
-        return new CustomCommand($"QueuePointToDelete('{type}', {sequence})");
+        return new CustomCommand($"QueuePointToDelete('{type}', {Lua.Number(sequence)})");
     }
 
     private Condition IsPointQueuedToDelete(string type, int sequence)
     {
-        return new Condition($"IsPointQueuedToDelete('{type}', {sequence})");
+        return new Condition($"IsPointQueuedToDelete('{type}', {Lua.Number(sequence)})");
     }
 
     private Condition SequenceInUse(string type, int sequence)
     {
-        return new Condition($"SequenceInUse('{type}', {sequence})");
+        return new Condition($"SequenceInUse('{type}', {Lua.Number(sequence)})");
     }
 
     private Condition IsPointEqual(
@@ -378,7 +378,7 @@ public partial class AH64DUploader
     )
     {
         return new Condition(
-            $"IsPointEqual('{type}', {sequence}, '{ident}', '{free}', '{coord}', {alt})"
+            $"IsPointEqual('{type}', {Lua.Number(sequence)}, '{ident}', '{free}', '{coord}', {Lua.Number(alt)})"
         );
     }
 
@@ -400,8 +400,8 @@ public partial class AH64DUploader
             + $"next = {MFD_PLT_RIGHT.B3.Id}, "
             + $"T1 = {MFD_PLT_RIGHT.T1.Id}, "
             + $"T2 = {MFD_PLT_RIGHT.T2.Id}, "
-            + $"delay = {Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.B3.DelayFactor}, "
-            + $"action = {MFD_PLT_RIGHT.B3.Activation}"
+            + $"delay = {Lua.Number(Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.B3.DelayFactor)}, "
+            + $"action = {Lua.Number(MFD_PLT_RIGHT.B3.Activation)}"
             + "}";
         return new CustomCommand($"StoreCurrentCoords('{mfd.Name}', {s})");
     }
@@ -415,8 +415,8 @@ public partial class AH64DUploader
             + $"R4 = {MFD_PLT_RIGHT.R4.Id}, "
             + $"R3 = {MFD_PLT_RIGHT.R3.Id}, "
             + $"R2 = {MFD_PLT_RIGHT.R2.Id}, "
-            + $"delay = {Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.R2.DelayFactor}, "
-            + $"action = {MFD_PLT_RIGHT.R2.Activation}"
+            + $"delay = {Lua.Number(Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.R2.DelayFactor)}, "
+            + $"action = {Lua.Number(MFD_PLT_RIGHT.R2.Activation)}"
             + "}";
         return new CustomCommand($"ClickEnd('{mfd.Name}', {s})");
     }

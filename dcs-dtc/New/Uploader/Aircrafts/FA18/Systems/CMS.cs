@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
@@ -120,30 +119,22 @@ public partial class FA18Uploader
     private CustomCommand SelectDispenserProgram(int program)
     {
         var btn = LMFD.OSB20;
-        var delay = (Settings.HornetCommandDelayMs * btn.DelayFactor).ToString(
-            CultureInfo.InvariantCulture
-        );
-        var postDelay = (Settings.HornetCommandDelayMs * btn.PostDelayFactor).ToString(
-            CultureInfo.InvariantCulture
-        );
+        var delay = Lua.Number(Settings.HornetCommandDelayMs * btn.DelayFactor);
+        var postDelay = Lua.Number(Settings.HornetCommandDelayMs * btn.PostDelayFactor);
         return new CustomCommand(
-            $"SelectDispenserProgram({program}, {LMFD.Id}, {btn.Id}, {delay}, {btn.Activation}, {postDelay})"
+            $"SelectDispenserProgram({Lua.Number(program)}, {LMFD.Id}, {btn.Id}, {delay}, {Lua.Number(btn.Activation)}, {postDelay})"
         );
     }
 
     private CustomCommand SetDispenser(string type, Command selectBtn, decimal qty)
     {
-        var qtyStr = qty.ToString(CultureInfo.InvariantCulture);
+        var qtyStr = Lua.Number(qty);
         var inc = LMFD.OSB12;
         var dec = LMFD.OSB13;
-        var delay = (Settings.HornetCommandDelayMs * inc.DelayFactor).ToString(
-            CultureInfo.InvariantCulture
-        );
-        var postDelay = (Settings.HornetCommandDelayMs * inc.PostDelayFactor).ToString(
-            CultureInfo.InvariantCulture
-        );
+        var delay = Lua.Number(Settings.HornetCommandDelayMs * inc.DelayFactor);
+        var postDelay = Lua.Number(Settings.HornetCommandDelayMs * inc.PostDelayFactor);
         return new CustomCommand(
-            $"SetDispenser('{type}', {qtyStr}, {LMFD.Id}, {selectBtn.Id}, {inc.Id}, {dec.Id}, {delay}, {inc.Activation}, {postDelay})"
+            $"SetDispenser('{type}', {qtyStr}, {LMFD.Id}, {selectBtn.Id}, {inc.Id}, {dec.Id}, {delay}, {Lua.Number(inc.Activation)}, {postDelay})"
         );
     }
 }

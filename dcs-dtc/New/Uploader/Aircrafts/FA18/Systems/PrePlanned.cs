@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
@@ -254,10 +253,8 @@ public partial class FA18Uploader
         var b3 = LMFD.OSB08.Id;
         var b4 = LMFD.OSB09.Id;
         var b5 = LMFD.OSB10.Id;
-        var delay = (Settings.HornetCommandDelayMs * LMFD.OSB06.DelayFactor).ToString(
-            CultureInfo.InvariantCulture
-        );
-        var act = LMFD.OSB06.Activation;
+        var delay = Lua.Number(Settings.HornetCommandDelayMs * LMFD.OSB06.DelayFactor);
+        var act = Lua.Number(LMFD.OSB06.Activation);
 
         return new CustomCommand(
             $"SelectStore('{store}', {device}, {b1}, {b2}, {b3}, {b4}, {b5}, {delay}, {act})"

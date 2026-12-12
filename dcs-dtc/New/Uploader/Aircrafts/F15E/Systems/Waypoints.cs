@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Aircrafts.F15E.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.F15E.Systems;
 using DTC.New.Uploader.Base;
 
 namespace DTC.New.Uploader.Aircrafts.F15E;
@@ -267,7 +268,10 @@ public partial class F15EUploader : Base.Uploader
             {
                 Cmd(ufc.GetCommand("PB04"));
                 Cmd(ufc.GetCommand("PB04"));
-                InputDecimalDigits(ufc, wpt.RelativeOffsetBearingAndRange.Range.ToString());
+                InputDecimalDigits(
+                    ufc,
+                    wpt.RelativeOffsetBearingAndRange.Range.ToString(CultureInfo.InvariantCulture)
+                );
                 Cmd(ufc.GetCommand("PB02"));
                 Cmd(Digits(ufc, wpt.RelativeOffsetBearingAndRange.Direction.ToString()));
                 Cmd(ufc.GetCommand("PB03"));

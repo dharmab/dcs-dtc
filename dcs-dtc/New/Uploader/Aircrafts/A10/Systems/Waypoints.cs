@@ -68,7 +68,7 @@ public partial class A10Uploader
 
         if (maxW > 0)
         {
-            Cmd(new CustomCommand($"SetReqWptQty({maxW.ToString()})"));
+            Cmd(new CustomCommand($"SetReqWptQty({Lua.Number(maxW)})"));
         }
 
         foreach (var wpt in config.Waypoints.Waypoints)
