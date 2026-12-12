@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -11,292 +9,157 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace DTCCodeGenerator;
 
+/// <summary>
+/// Generates a partial uploader class from each <c>*Uploader.json</c> file in the project's
+/// AdditionalFiles. Each top-level JSON object becomes a <c>Device</c>, and each object inside a
+/// device becomes a <c>Command</c>.
+/// </summary>
 [Generator]
-public class SourceGenerator : ISourceGenerator
+public sealed class SourceGenerator : IIncrementalGenerator
 {
-    public void Execute(GeneratorExecutionContext context)
-    {
-        try
-        {
-            var sourceFiles = new List<SourceFile>();
+    private static readonly HashSet<string> DecimalProperties =
+    [
+        "DelayFactor",
+        "PostDelayFactor",
+        "Activation",
+    ];
 
-            foreach (
-                var configFile in context.AdditionalFiles.Where(file => file.Path.EndsWith(".json"))
-            )
+    public void Initialize(IncrementalGeneratorInitializationContext context)
+    {
+        var rootNamespace = context.AnalyzerConfigOptionsProvider.Select(
+            static (options, _) =>
             {
-                var assembly = "dcs-dtc";
-                var ns = "DTC";
-                var content = configFile.GetText()?.ToString();
-                if (!string.IsNullOrEmpty(content))
-                {
-                    var fileContext = new SourceFile(configFile.Path, assembly, ns, content);
-                    sourceFiles.Add(fileContext);
-                }
+                options.GlobalOptions.TryGetValue(
+                    "build_property.RootNamespace",
+                    out var rootNamespace
+                );
+                options.GlobalOptions.TryGetValue("build_property.ProjectDir", out var projectDir);
+                return (RootNamespace: rootNamespace ?? "", ProjectDir: projectDir ?? "");
             }
-
-            foreach (var configFile in sourceFiles)
-            {
-                context.AddSource(configFile.FileName, Generator.Generate(configFile));
-            }
-        }
-        catch (Exception ex)
-        {
-            throw new Exception(
-                "Compilation error - " + ex.Message + " - " + ex.StackTrace.Replace("\n", ", ")
-            );
-        }
-    }
-
-    public void Initialize(GeneratorInitializationContext context) { }
-}
-
-static class Extensions
-{
-    public static string FormatClassName(this string input)
-    {
-        return ToPascalCase(input).Replace("settings", "Settings");
-    }
-
-    public static string FormatPropertyName(this string input)
-    {
-        var underscore = "_";
-        var tmp = input.Replace(".", underscore).Replace("$", underscore);
-
-        if (tmp[0].Equals(underscore))
-            tmp.Replace(underscore, string.Empty);
-
-        return ToPascalCase(tmp);
-    }
-
-    private static string ToPascalCase(string input)
-    {
-        if (string.IsNullOrWhiteSpace(input))
-            return string.Empty;
-
-        if (input.Length == 1)
-            return input.ToUpper();
-
-        return string.Concat(input[0].ToString().ToUpper(), input.Substring(1));
-    }
-}
-
-static class Generator
-{
-    public static SourceText Generate(SourceFile sourceFile)
-    {
-        var stringBuilder = new StringBuilder(
-            $@"
-                // <mapper-source-generated />
-                // <generated-at '{DateTime.UtcNow}' />
-
-                using System.Diagnostics.CodeAnalysis;
-                using DTC.New.Uploader.Base;
-
-                namespace {sourceFile.Namespace}
-                {{
-                    [ExcludeFromCodeCoverage]
-                    public partial class {sourceFile.ClassName}
-                    {{
-                "
         );
 
-        foreach (var item in sourceFile.SourceClasses)
+        var files = context
+            .AdditionalTextsProvider.Where(static file =>
+                file.Path.EndsWith("Uploader.json", System.StringComparison.Ordinal)
+            )
+            .Select(
+                static (file, cancellationToken) =>
+                    (file.Path, Content: file.GetText(cancellationToken)?.ToString() ?? "")
+            )
+            .Combine(rootNamespace);
+
+        context.RegisterSourceOutput(files, static (output, input) =>
         {
-            var key = item.Key;
-            stringBuilder.Append(
-                $"public {key.FormatPropertyName()}Device {key.FormatPropertyName()}{{ get; set; }} = new {key.FormatPropertyName()}Device();"
+            var ((path, content), project) = input;
+            var className = Path.GetFileNameWithoutExtension(path);
+            var ns = GetNamespace(path, project.RootNamespace, project.ProjectDir);
+            output.AddSource($"{className}.g.cs", Generate(ns, className, content));
+        });
+    }
+
+    /// <summary>
+    /// Returns the namespace that matches the file's folder, following the .NET convention.
+    /// For example, <c>New/Uploader/Aircrafts/A10/A10Uploader.json</c> in the DTC project
+    /// returns <c>DTC.New.Uploader.Aircrafts.A10</c>.
+    /// </summary>
+    private static string GetNamespace(string path, string rootNamespace, string projectDir)
+    {
+        var directory = Path.GetDirectoryName(path) ?? "";
+        var relative = directory.StartsWith(projectDir, System.StringComparison.Ordinal)
+            ? directory.Substring(projectDir.Length)
+            : "";
+        var parts = relative
+            .Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+            .Where(part => part.Length > 0);
+        return string.Join(".", [rootNamespace, .. parts]);
+    }
+
+    private static SourceText Generate(string ns, string className, string json)
+    {
+        using var document = JsonDocument.Parse(
+            json,
+            new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip }
+        );
+
+        var source = new StringBuilder();
+        source.Append(
+            $$"""
+            // <auto-generated />
+            using System.Diagnostics.CodeAnalysis;
+            using DTC.New.Uploader.Base;
+
+            namespace {{ns}}
+            {
+                [ExcludeFromCodeCoverage]
+                public partial class {{className}}
+                {
+            """
+        );
+
+        foreach (var device in document.RootElement.EnumerateObject())
+        {
+            if (device.Value.ValueKind != JsonValueKind.Object)
+            {
+                continue;
+            }
+
+            source.Append(
+                $"public {device.Name}Device {device.Name} {{ get; set; }} = new {device.Name}Device();"
             );
-            BuildConfigClass(item, stringBuilder, 1);
+            AppendClass(source, device, isDevice: true);
         }
 
-        stringBuilder.Append("}");
-        stringBuilder.Append("}");
+        source.Append("}}");
 
-        var tree = CSharpSyntaxTree.ParseText(stringBuilder.ToString());
-
-        Debug.WriteLine($"End generating sources for '{sourceFile.ClassName}' class. Success!");
+        // Formats the source so that generated files are readable in the IDE.
+        var tree = CSharpSyntaxTree.ParseText(source.ToString());
         return SourceText.From(tree.GetRoot().NormalizeWhitespace().ToFullString(), Encoding.UTF8);
     }
 
-    private static void BuildConfigClass(
-        KeyValuePair<string, object> classInfo,
-        StringBuilder stringBuilder,
-        int level
-    )
+    private static void AppendClass(StringBuilder source, JsonProperty json, bool isDevice)
     {
-        var interf = (level == 1 ? "Device" : "Command");
-        var className = classInfo.Key.FormatClassName() + interf;
-        stringBuilder.Append("[ExcludeFromCodeCoverage]");
-        stringBuilder.Append($"public class {className} : {interf}");
-        stringBuilder.Append("{");
+        var baseClass = isDevice ? "Device" : "Command";
+        var className = json.Name + baseClass;
+        var children = json.Value.EnumerateObject().ToList();
+        var commands = children.Where(child => child.Value.ValueKind == JsonValueKind.Object);
 
-        if (level == 1)
+        source.Append($"[ExcludeFromCodeCoverage] public class {className} : {baseClass} {{");
+
+        if (isDevice)
         {
-            stringBuilder.Append($"public {className}()");
-            stringBuilder.Append("{");
-            foreach (var item in (Dictionary<string, object>)classInfo.Value)
+            source.Append($"public {className}() {{");
+            foreach (var command in commands)
             {
-                if (item.Value is Dictionary<string, object>)
-                {
-                    stringBuilder.Append(
-                        $"this.{item.Key.FormatPropertyName()} = new {item.Key}Command(this);"
-                    );
-                }
+                source.Append($"this.{command.Name} = new {command.Name}Command(this);");
             }
-            stringBuilder.Append("}");
-            stringBuilder.Append(
-                "public override string Name { get; } = \""
-                    + classInfo.Key.FormatClassName()
-                    + "\";"
-            );
+            source.Append("}");
+            source.Append($"public override string Name {{ get; }} = \"{json.Name}\";");
         }
         else
         {
-            stringBuilder.Append($"public {className}(Device device) : base(device)");
-            stringBuilder.Append("{");
-            stringBuilder.Append("}");
+            source.Append($"public {className}(Device device) : base(device) {{ }}");
         }
 
-        foreach (var item in (Dictionary<string, object>)classInfo.Value)
+        foreach (var child in children)
         {
-            var propName = item.Key.FormatPropertyName();
-
-            if (item.Value is Dictionary<string, object>)
+            if (child.Value.ValueKind == JsonValueKind.Object)
             {
-                stringBuilder.Append($"public {item.Key}Command {propName} {{ get; }}");
-                BuildConfigClass(item, stringBuilder, level + 1);
+                source.Append($"public {child.Name}Command {child.Name} {{ get; }}");
+                AppendClass(source, child, isDevice: false);
+                continue;
             }
-            else
-            {
-                var propType = "int";
-                var value = item.Value.ToString();
-                if (
-                    propName == "DelayFactor"
-                    || propName == "PostDelayFactor"
-                    || propName == "Activation"
-                )
-                {
-                    propType = "decimal";
-                    value += "M";
-                }
 
-                stringBuilder.Append(
-                    $"public override {propType} {propName} {{ get; }} = {value};"
-                );
-            }
+            // A device ID may be a JSON string, such as "55". GetRawText would keep the quotes.
+            var literal =
+                child.Value.ValueKind == JsonValueKind.String
+                    ? child.Value.GetString()
+                    : child.Value.GetRawText();
+            var isDecimal = DecimalProperties.Contains(child.Name);
+            var type = isDecimal ? "decimal" : "int";
+            var suffix = isDecimal ? "M" : "";
+            source.Append($"public override {type} {child.Name} {{ get; }} = {literal}{suffix};");
         }
 
-        stringBuilder.Append("}");
-    }
-
-    private static string GetPropertyTypeName(JsonElement value)
-    {
-        return value.ValueKind switch
-        {
-            JsonValueKind.Number => "float",
-            JsonValueKind.True or JsonValueKind.False => "bool",
-            _ => "string",
-        };
-    }
-}
-
-class SourceFile
-{
-    private string path;
-    private string assemblyName;
-    private string ns;
-    private Dictionary<string, object> content;
-
-    public IList<KeyValuePair<string, object>> MainProperties =>
-        this.content.Where(dict => !(dict.Value is Dictionary<string, object>)).ToList();
-
-    public IList<KeyValuePair<string, object>> SourceClasses =>
-        this.content.Except(MainProperties).ToList();
-
-    public string ClassName => FormatClassName(Path.GetFileNameWithoutExtension(this.path));
-
-    public string FileName => $"{ClassName}.cs";
-
-    public string Namespace
-    {
-        get
-        {
-            var pathParts = this
-                .path.Split(Path.DirectorySeparatorChar)
-                .Where(item => !string.IsNullOrWhiteSpace(item))
-                .ToArray();
-            var startIndex = -1;
-            var endIndex = -1;
-            for (var i = 0; i < pathParts.Length; i++)
-            {
-                if (pathParts[i] == assemblyName && pathParts[i + 1] != assemblyName)
-                {
-                    startIndex = i + 1;
-                }
-            }
-            for (var i = 0; i < pathParts.Length; i++)
-            {
-                if (pathParts[i] == Path.GetFileName(this.path))
-                {
-                    endIndex = i - 1;
-                }
-            }
-
-            var namespaceName = string.Empty;
-            for (var i = startIndex; i <= endIndex; i++)
-            {
-                namespaceName += $".{pathParts[i].Trim()}";
-            }
-
-            return $"{this.ns}{namespaceName}";
-        }
-    }
-
-    public SourceFile(string path, string assemblyName, string ns, string content)
-    {
-        this.path = path;
-        this.assemblyName = assemblyName;
-        this.ns = ns;
-        this.content = Deserialize(content);
-    }
-
-    private string FormatClassName(string className)
-    {
-        var originName = className
-            .Split('.')
-            .Where(item => !string.IsNullOrWhiteSpace(item))
-            .First();
-        return originName.FormatClassName();
-    }
-
-    private Dictionary<string, object> Deserialize(string content)
-    {
-        var jsonSerializerOptions = new JsonSerializerOptions
-        {
-            ReadCommentHandling = JsonCommentHandling.Skip,
-        };
-
-        var configValues = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(
-            content,
-            jsonSerializerOptions
-        );
-        var result = new Dictionary<string, object>();
-
-        if (configValues is null)
-            return result;
-
-        foreach (var configValue in configValues)
-        {
-            if (configValue.Value.ValueKind is JsonValueKind.Object)
-            {
-                result.Add(configValue.Key, Deserialize(configValue.Value.ToString()));
-            }
-            else
-            {
-                result.Add(configValue.Key, configValue.Value);
-            }
-        }
-
-        return result;
+        source.Append("}");
     }
 }

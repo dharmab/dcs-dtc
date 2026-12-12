@@ -9,7 +9,7 @@ DTC has two parts:
 
 | Tool                                                                         | Purpose                         |
 | ---------------------------------------------------------------------------- | ------------------------------- |
-| [.NET SDK](https://dotnet.microsoft.com/download) 10 or later                | Build, lint, and test C#        |
+| [.NET SDK](https://dotnet.microsoft.com/download) 11 or later                | Build, lint, and test C#        |
 | [CSharpier](https://csharpier.com/)                                          | Format C#                       |
 | [StyLua](https://github.com/JohnnyMorganz/StyLua)                            | Format Lua                      |
 | [lua-language-server](https://luals.github.io/)                              | Lint and type check Lua         |

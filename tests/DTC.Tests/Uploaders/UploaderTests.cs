@@ -7,30 +7,29 @@ namespace DTC.Tests.Uploaders;
 /// </summary>
 public class UploaderTests
 {
-    public static TheoryData<string, bool> Presets =>
-        new()
-        {
-            { "A10", true },
-            { "A10-preset-mode", true },
-            { "AH64D", true },
-            { "AH64D", false },
-            { "AH64D-delete-all", true },
-            { "AH64D-partial-delete", false },
-            { "AV8B", true },
-            { "C130", true },
-            { "C130-route-range", true },
-            { "CH47F", true },
-            { "CH47F-route-specific", true },
-            { "F14BU", true },
-            { "F15E", true },
-            { "F15E-route-c", true },
-            { "F16C", true },
-            { "F16C-wingman", true },
-            { "FA18C", true },
-            { "FA18C-bullseye-only", true },
-            { "KA50", true },
-            { "OH58D", true },
-        };
+    public static readonly TheoryData<string, bool> Presets = new()
+    {
+        { "A10", true },
+        { "A10-preset-mode", true },
+        { "AH64D", true },
+        { "AH64D", false },
+        { "AH64D-delete-all", true },
+        { "AH64D-partial-delete", false },
+        { "AV8B", true },
+        { "C130", true },
+        { "C130-route-range", true },
+        { "CH47F", true },
+        { "CH47F-route-specific", true },
+        { "F14BU", true },
+        { "F15E", true },
+        { "F15E-route-c", true },
+        { "F16C", true },
+        { "F16C-wingman", true },
+        { "FA18C", true },
+        { "FA18C-bullseye-only", true },
+        { "KA50", true },
+        { "OH58D", true },
+    };
 
     [Theory]
     [MemberData(nameof(Presets))]

@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net7.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows</TargetFramework>
     <RootNamespace>DTC</RootNamespace>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
@@ -10,93 +10,33 @@
     <Product>DTC for DCS</Product>
     <Description>$(Product)</Description>
     <ApplicationIcon>Resources\Iconleak-Atrous-Disk.ico</ApplicationIcon>
-    <ProduceReferenceAssembly>True</ProduceReferenceAssembly>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
-    <AssemblyVersion>$(Version)</AssemblyVersion>
-    <FileVersion>$(Version)</FileVersion>
     <Title>$(Product)</Title>
     <Copyright>Copyright © 2023</Copyright>
     <PackageProjectUrl>https://github.com/the-paid-actor/dcs-dtc</PackageProjectUrl>
     <RepositoryUrl>$(PackageProjectUrl)</RepositoryUrl>
-    <RunAnalyzersDuringBuild>True</RunAnalyzersDuringBuild>
     <AnalysisLevel>latest</AnalysisLevel>
     <ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DebugType>embedded</DebugType>
-    <NoWarn>1701;1702;CS8603;CS8602;CS8622;CS8604;CS8625;CS8618;CS8767;CS8765;CS8600;CS8605;CS8601;</NoWarn>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DebugType>embedded</DebugType>
-    <NoWarn>1701;1702;CS8603;CS8602;CS8622;CS8604;CS8625;CS8618;CS8767;CS8765;CS8600;CS8605;CS8601;</NoWarn>
+    <!-- The app was written before nullable reference types were enabled. These suppress the
+         nullable warnings that the existing code raises. -->
+    <NoWarn>$(NoWarn);CS8603;CS8602;CS8622;CS8604;CS8625;CS8618;CS8767;CS8765;CS8600;CS8605;CS8601</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="dtc-airbases.json" />
-    <None Remove="dtc-emitters.json" />
-    <None Remove="dtc-settings.json" />
-    <None Remove="dtc.ini" />
-    <None Remove="New\Uploader\Aircrafts\AH64D\AH64DUploader.json" />
-    <None Remove="New\Uploader\Aircrafts\CH47F\CH47FUploader.json" />
-    <None Remove="New\Uploader\Aircrafts\F15E\F15EUploader.json" />
-    <None Remove="New\Uploader\Aircrafts\F16\F16Uploader.json" />
-    <None Remove="New\Uploader\Aircrafts\FA18\FA18Uploader.json" />
-    <None Remove="New\Uploader\Aircrafts\C130\C130Uploader.json" />
-    <None Remove="New\Uploader\Aircrafts\A10\A10Uploader.json" />
-    <None Remove="New\Uploader\Aircrafts\AV8B\AV8BUploader.json" />
-    <None Remove="New\Uploader\Aircrafts\F14BU\F14BUUploader.json" />
-    <None Remove="New\Uploader\Aircrafts\OH58D\OH58DUploader.json" />
-    <None Remove="New\Uploader\Aircrafts\KA50\KA50Uploader.json" />
-    <None Remove="Resources\Iconleak-Atrous-Disk.ico" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <AdditionalFiles Include="New\Uploader\Aircrafts\AH64D\AH64DUploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\F15E\F15EUploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\F16\F16Uploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\FA18\FA18Uploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\C130\C130Uploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\A10\A10Uploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\CH47F\CH47FUploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\AV8B\AV8BUploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\F14BU\F14BUUploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\OH58D\OH58DUploader.json" />
-    <AdditionalFiles Include="New\Uploader\Aircrafts\KA50\KA50Uploader.json" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="dtc-airbases.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="dtc-emitters.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="dtc-settings.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="dtc.ini">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Iconleak-Atrous-Disk.ico" />
-  </ItemGroup>
-
-  <ItemGroup>
+    <None Remove="dtc-*.json;dtc.ini" />
+    <Content Include="dtc-*.json;dtc.ini" CopyToOutputDirectory="Always" />
+    <None Update="DCS\**\*" CopyToOutputDirectory="Always" />
     <None Include="..\.editorconfig" Link=".editorconfig" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="CoordinateSharp" Version="2.19.1.1" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <InternalsVisibleTo Include="DTC.Tests" />
-  </ItemGroup>
-
-  <ItemGroup>
+    <!-- DTCCodeGenerator generates a class of DCS cockpit commands from each file.
+         https://learn.microsoft.com/dotnet/csharp/roslyn-sdk/source-generators-overview -->
+    <AdditionalFiles Include="New\Uploader\Aircrafts\**\*Uploader.json" />
+    <!-- The generator reads these to name each class's namespace after its folder. -->
+    <CompilerVisibleProperty Include="RootNamespace;ProjectDir" />
     <ProjectReference
       Include="..\DTCCodeGenerator\DTCCodeGenerator.csproj"
       OutputItemType="Analyzer"
@@ -105,109 +45,19 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="CoordinateSharp" Version="3.5.1.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DTC.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Update="DCS\DCSDTC.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\Skins\buttonSkin.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\commonFunctions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\ah64DFunctions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\f15EFunctions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\f16Functions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\f18Functions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\C130Functions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\CH47FFunctions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\A10Functions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\AV8BFunctions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\F14BUFunctions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\OH58DFunctions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\KA50Functions.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\hook.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\kneeboard.dlg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\kneeboard.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\Skins\kneeboardNotesDarkSkin.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\Skins\kneeboardNotesLightSkin.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\Skins\kneeboardInfoDarkSkin.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\Skins\kneeboardInfoLightSkin.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\uploadInProgress.dlg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\uploadInProgress.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\wptCaptureAH64D.dlg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\wptCaptureAH64D.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\wptCaptureF15E.dlg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\wptCaptureF15E.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\wptCapturePP.dlg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\wptCapturePP.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\wptCapture.dlg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\DCSDTC\wptCapture.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="DCS\Hooks\DCSDTCHook.lua">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
 </Project>

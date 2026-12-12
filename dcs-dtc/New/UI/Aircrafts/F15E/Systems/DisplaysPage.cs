@@ -322,11 +322,11 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
         private static void PopulateCombo(
             DTCDropDown cbo,
             List<string> items,
-            object[] removeItems = null
+            object?[]? removeItems = null
         )
         {
             var selectedItem = cbo.SelectedItem;
-            var removeItemsStr = removeItems?.Select(x => x.ToString()).ToArray();
+            var removeItemsStr = removeItems?.Select(x => x?.ToString()).ToArray();
 
             cbo.Items.Clear();
             foreach (var item in items)

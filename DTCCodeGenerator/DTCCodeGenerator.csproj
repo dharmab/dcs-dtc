@@ -1,38 +1,36 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <!-- The compiler loads source generators into Visual Studio and the .NET SDK, so they must
+         target .NET Standard 2.0. LangVersion is set because its default for .NET Standard is C# 7.3.
+         https://learn.microsoft.com/dotnet/csharp/roslyn-sdk/source-generators-overview -->
     <TargetFramework>netstandard2.0</TargetFramework>
-    <LangVersion>10.0</LangVersion>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
-    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
-    <CompilerGeneratedFilesOutputPath>Generated</CompilerGeneratedFilesOutputPath>
     <IsRoslynComponent>true</IsRoslynComponent>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference
-      Include="Microsoft.CodeAnalysis.Analyzers"
-      Version="3.3.4"
+      Include="Microsoft.CodeAnalysis.CSharp"
+      Version="4.14.0"
       PrivateAssets="all"
     />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.7.0" PrivateAssets="all" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference
       Include="System.Text.Json"
-      Version="7.0.3"
+      Version="11.0.1"
       PrivateAssets="all"
       GeneratePathProperty="true"
     />
     <PackageReference
       Include="Microsoft.Bcl.AsyncInterfaces"
-      Version="7.0.0"
+      Version="11.0.1"
       PrivateAssets="all"
       GeneratePathProperty="true"
     />
     <PackageReference
       Include="System.Text.Encodings.Web"
-      Version="7.0.0"
+      Version="11.0.1"
       PrivateAssets="all"
       GeneratePathProperty="true"
     />
@@ -42,6 +40,9 @@
     <GetTargetPathDependsOn>$(GetTargetPathDependsOn);GetDependencyTargetPaths</GetTargetPathDependsOn>
   </PropertyGroup>
 
+  <!-- Passes System.Text.Json and its dependencies to the compiler with the generator, because
+       a .NET Framework host such as Visual Studio doesn't provide them.
+       https://github.com/dotnet/roslyn/blob/main/docs/features/source-generators.cookbook.md#use-functionality-from-nuget-packages -->
   <Target Name="GetDependencyTargetPaths">
     <ItemGroup>
       <TargetPathWithTargetPlatformMoniker
