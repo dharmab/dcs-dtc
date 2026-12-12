@@ -208,7 +208,7 @@ internal class F16V1V2Loader
         var htsUpload = false;
         if (v1.HARM != null)
             harmUpload = v1.HARM.EnableUpload;
-        if (v1.HARM != null)
+        if (v1.HTS != null)
             htsUpload = v1.HTS.EnableUpload;
         v2.Upload.HARMHTS = harmUpload || htsUpload;
     }

@@ -157,6 +157,17 @@ public class PresetFileTests
     }
 
     [Fact]
+    public void V1PresetWithHARMAndNullHTSConverts()
+    {
+        var json = """{ "HARM": { "EnableUpload": true }, "HTS": null }""";
+
+        var cfg = (F16Configuration)Configuration.FromJson(json, typeof(F16Configuration));
+
+        Assert.NotNull(cfg);
+        Assert.NotNull(cfg.HARM);
+    }
+
+    [Fact]
     public void V1PresetForAnAircraftWithoutAV1LoaderReturnsNull()
     {
         Assert.Null(Configuration.FromJson("{}", typeof(A10Configuration)));
