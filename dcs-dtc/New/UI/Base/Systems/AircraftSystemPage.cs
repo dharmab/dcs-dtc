@@ -80,7 +80,7 @@ namespace DTC.New.UI.Base.Systems
             cboFourthDigit.Items.AddRange(new object[] { 1, 2, 3, 4, 5, 6, 7, 8 });
             cboFourthDigit.SelectedItem = int.Parse(initialValue.Substring(3, 1));
 
-            void changed(object sender, EventArgs args)
+            void changed(object? sender, EventArgs args)
             {
                 callback(
                     cboFirstDigit.SelectedItem.ToString()

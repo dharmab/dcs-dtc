@@ -123,7 +123,7 @@ namespace DTC.UI.Base.Controls
             base.OnEnabledChanged(e);
         }
 
-        private void TextBox_Click(object sender, EventArgs e)
+        private void TextBox_Click(object? sender, EventArgs e)
         {
             if (_firstClick)
             {
@@ -132,18 +132,18 @@ namespace DTC.UI.Base.Controls
             }
         }
 
-        private void TextBox_KeyDown(object sender, KeyEventArgs e)
+        private void TextBox_KeyDown(object? sender, KeyEventArgs e)
         {
             OnKeyDown(e);
         }
 
-        private void TextBox_GotFocus(object sender, EventArgs e)
+        private void TextBox_GotFocus(object? sender, EventArgs e)
         {
             this.SelectAll();
             OnGotFocus(e);
         }
 
-        private void TextBox_LostFocus(object sender, EventArgs e)
+        private void TextBox_LostFocus(object? sender, EventArgs e)
         {
             _firstClick = true;
             OnLostFocus(e);

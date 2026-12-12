@@ -127,7 +127,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 return "";
             }
 
-            private void BtnReset_Click(object sender, System.EventArgs e)
+            private void BtnReset_Click(object? sender, System.EventArgs e)
             {
                 var table = (int)((DTCButton)sender).Tag!;
                 _harm.Tables[table] = HARMSystem.DefaultTables[table].Clone();
@@ -138,7 +138,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private EmitterList emitterList;
 
-            private void BtnEdit_Click(object sender, System.EventArgs e)
+            private void BtnEdit_Click(object? sender, System.EventArgs e)
             {
                 this.parent.Shown();
 
@@ -174,7 +174,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 this.parent.SavePreset();
             }
 
-            private void List_SelectedIndexChanged(object sender, System.EventArgs e)
+            private void List_SelectedIndexChanged(object? sender, System.EventArgs e)
             {
                 var item = (EmitterListItem)((DTCDropDown)sender).SelectedItem;
                 _harm.Tables[item.TableIndex].Emitters[item.TableEntryIndex] =
@@ -305,7 +305,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private EmitterList emitterList;
 
-            private void BtnClassesEdit_Click(object sender, System.EventArgs e)
+            private void BtnClassesEdit_Click(object? sender, System.EventArgs e)
             {
                 var emitterList = new List<int>();
 
@@ -366,7 +366,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 this.parent.SavePreset();
             }
 
-            private void BtnManualEmittersEdit_Click(object sender, System.EventArgs e)
+            private void BtnManualEmittersEdit_Click(object? sender, System.EventArgs e)
             {
                 this.emitterList = new EmitterList(
                     _hts.ManualEmitters,
@@ -446,7 +446,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 return chk;
             }
 
-            private void Chk_CheckedChanged(object sender, System.EventArgs e)
+            private void Chk_CheckedChanged(object? sender, System.EventArgs e)
             {
                 var chk = ((DTCCheckBox)sender);
                 if (sender == chkManual)
@@ -461,7 +461,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 this.parent.SavePreset();
             }
 
-            private void List_SelectedIndexChanged(object sender, System.EventArgs e)
+            private void List_SelectedIndexChanged(object? sender, System.EventArgs e)
             {
                 var item = (EmitterListItem)((DTCDropDown)sender).SelectedItem;
                 if (item.Emitter != null)

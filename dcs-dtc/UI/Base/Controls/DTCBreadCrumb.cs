@@ -61,7 +61,7 @@
                 lbl.LinkColor = Color.Black;
                 lbl.ActiveLinkColor = Color.Brown;
                 lbl.LinkBehavior = LinkBehavior.HoverUnderline;
-                lbl.LinkClicked += (object sender, LinkLabelLinkClickedEventArgs e) =>
+                lbl.LinkClicked += (object? sender, LinkLabelLinkClickedEventArgs e) =>
                 {
                     crumb.Callback();
                 };

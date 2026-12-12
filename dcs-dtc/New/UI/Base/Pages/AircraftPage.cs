@@ -183,7 +183,7 @@ public partial class AircraftPage : Page
             pageBtn.Dock = DockStyle.Top;
             pageBtn.TabIndex = tabIndex--;
             pageBtn.BringToFront();
-            pageBtn.Click += (object sender, EventArgs e) =>
+            pageBtn.Click += (object? sender, EventArgs e) =>
             {
                 SetPage(page);
                 foreach (var ctl in pnlLeft.Controls)

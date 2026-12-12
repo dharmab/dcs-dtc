@@ -70,7 +70,7 @@
             }
         }
 
-        private void BorderedGroupBox_Paint(object sender, PaintEventArgs e) =>
+        private void BorderedGroupBox_Paint(object? sender, PaintEventArgs e) =>
             DrawGroupBox(e.Graphics);
 
         private void DrawGroupBox() => this.DrawGroupBox(this.CreateGraphics());

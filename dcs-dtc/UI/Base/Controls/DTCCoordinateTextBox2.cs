@@ -269,7 +269,7 @@ public class DTCCoordinateTextBox2 : UserControl
         this.converter.ShowConverter(this.Coordinate, this);
     }
 
-    private void TextBox_Click(object sender, EventArgs e)
+    private void TextBox_Click(object? sender, EventArgs e)
     {
         if (this.firstClick)
         {
@@ -278,7 +278,7 @@ public class DTCCoordinateTextBox2 : UserControl
         }
     }
 
-    private void TextBox_KeyDown(object sender, KeyEventArgs e)
+    private void TextBox_KeyDown(object? sender, KeyEventArgs e)
     {
         if (e.KeyCode == Keys.Back)
         {
@@ -287,13 +287,13 @@ public class DTCCoordinateTextBox2 : UserControl
         this.OnKeyDown(e);
     }
 
-    private void TextBox_GotFocus(object sender, EventArgs e)
+    private void TextBox_GotFocus(object? sender, EventArgs e)
     {
         this.SelectAll();
         this.OnGotFocus(e);
     }
 
-    private void TextBox_LostFocus(object sender, EventArgs e)
+    private void TextBox_LostFocus(object? sender, EventArgs e)
     {
         this.firstClick = true;
         this.OnLostFocus(e);

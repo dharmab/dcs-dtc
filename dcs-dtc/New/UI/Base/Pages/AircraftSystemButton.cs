@@ -16,11 +16,11 @@ internal class AircraftSystemButton : UserControl
         this.page = page;
 
         this.contextMenuStrip = new ContextMenuStrip();
-        this.contextMenuStrip.Items.Add("Copy", null, (object sender, EventArgs e) =>
+        this.contextMenuStrip.Items.Add("Copy", null, (object? sender, EventArgs e) =>
         {
             this.page.CopyToClipboard();
         });
-        this.contextMenuStrip.Items.Add("Paste", null, (object sender, EventArgs e) =>
+        this.contextMenuStrip.Items.Add("Paste", null, (object? sender, EventArgs e) =>
         {
             this.page.PasteFromClipboard();
         });

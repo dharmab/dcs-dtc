@@ -122,7 +122,7 @@ public partial class EmitterList : UserControl
         RefreshSelectedLabel();
     }
 
-    private void txtSearch_KeyDown(object sender, KeyEventArgs e)
+    private void txtSearch_KeyDown(object? sender, KeyEventArgs e)
     {
         if (!txtSearch.Text.Contains("Search here..."))
             return;
@@ -132,7 +132,7 @@ public partial class EmitterList : UserControl
         txtSearch.ForeColor = Color.Black;
     }
 
-    private void txtSearch_KeyUP(object sender, KeyEventArgs e)
+    private void txtSearch_KeyUP(object? sender, KeyEventArgs e)
     {
         var searchTerm = txtSearch.Text.ToLowerInvariant();
         if (!string.IsNullOrEmpty(searchTerm))
@@ -145,7 +145,7 @@ public partial class EmitterList : UserControl
         return;
     }
 
-    private void txtSearch_TextChanged(object sender, EventArgs e)
+    private void txtSearch_TextChanged(object? sender, EventArgs e)
     {
         var searchTerm = txtSearch.Text.ToLowerInvariant();
         if (string.IsNullOrEmpty(searchTerm))
@@ -166,7 +166,7 @@ public partial class EmitterList : UserControl
         this.datagrid.RefreshList(searchItems);
     }
 
-    private void txtSearch_Leave(object sender, EventArgs e)
+    private void txtSearch_Leave(object? sender, EventArgs e)
     {
         if (!string.IsNullOrEmpty(txtSearch.Text))
             return;
@@ -177,7 +177,7 @@ public partial class EmitterList : UserControl
         this.datagrid.RefreshList(items);
     }
 
-    private void txtSearch_Enter(object sender, EventArgs e)
+    private void txtSearch_Enter(object? sender, EventArgs e)
     {
         txtSearch.Text = String.Empty;
         txtSearch.Font = new Font(txtSearch.Font, FontStyle.Regular);
@@ -189,7 +189,7 @@ public partial class EmitterList : UserControl
         lblSelected.Text = $"{numSelected} of max {maxAllowed} selected";
     }
 
-    private void Datagrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+    private void Datagrid_CellContentClick(object? sender, DataGridViewCellEventArgs e)
     {
         if (e.ColumnIndex == 0)
         {
@@ -230,12 +230,12 @@ public partial class EmitterList : UserControl
         }
     }
 
-    private void btnCancel_Click(object sender, EventArgs e)
+    private void btnCancel_Click(object? sender, EventArgs e)
     {
         cancelCallback(this);
     }
 
-    private void btnOK_Click(object sender, EventArgs e)
+    private void btnOK_Click(object? sender, EventArgs e)
     {
         var list = new List<int>();
         foreach (var emitter in items)

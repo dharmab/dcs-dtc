@@ -108,7 +108,7 @@ namespace DTC.UI.Base.Controls
             InitializeComponent();
         }
 
-        private void TextBox_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        private void TextBox_Validating(object? sender, System.ComponentModel.CancelEventArgs e)
         {
             label.Text = "";
             if (
@@ -176,7 +176,7 @@ namespace DTC.UI.Base.Controls
 
         private char[] allowedChars = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' };
 
-        private void TextBox_KeyPress(object sender, KeyPressEventArgs e)
+        private void TextBox_KeyPress(object? sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == (char)Keys.Back)
                 return;
@@ -202,7 +202,7 @@ namespace DTC.UI.Base.Controls
 
         bool inEvent = false;
 
-        private void TextBox_TextChanged(object sender, EventArgs e)
+        private void TextBox_TextChanged(object? sender, EventArgs e)
         {
             textBox.ForeColor = Color.Black;
 
@@ -252,7 +252,7 @@ namespace DTC.UI.Base.Controls
 
         private bool _firstClick = true;
 
-        private void TextBox_Click(object sender, EventArgs e)
+        private void TextBox_Click(object? sender, EventArgs e)
         {
             if (_firstClick)
             {
@@ -261,18 +261,18 @@ namespace DTC.UI.Base.Controls
             }
         }
 
-        private void TextBox_KeyDown(object sender, KeyEventArgs e)
+        private void TextBox_KeyDown(object? sender, KeyEventArgs e)
         {
             OnKeyDown(e);
         }
 
-        private void TextBox_GotFocus(object sender, EventArgs e)
+        private void TextBox_GotFocus(object? sender, EventArgs e)
         {
             this.SelectAll();
             OnGotFocus(e);
         }
 
-        private void TextBox_LostFocus(object sender, EventArgs e)
+        private void TextBox_LostFocus(object? sender, EventArgs e)
         {
             _firstClick = true;
             OnLostFocus(e);
