@@ -9,6 +9,7 @@ local lfs = require("lfs")
 --local socket = require("socket")
 
 local logFile = io.open(lfs.writedir() .. [[Logs\DCSDTCHook.log]], "w")
+---@type DTCHook?
 local hook = nil
 local inMission = false
 

@@ -26,9 +26,7 @@ local function DTC_A10_parseFreq(needed)
         return nil
     end
 
-    local sk1 = ""
-    local sk2 = ""
-    local sk3 = ""
+    local sk1, sk2, sk3
     if #b == 3 then
         sk1 = tonumber(string.sub(b, 1, 1))
         sk2 = tonumber(string.sub(b, 2, 2))

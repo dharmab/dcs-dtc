@@ -14,13 +14,49 @@ function DTCLoadFile(path)
     return f()
 end
 
+---@type DTCWptCapture
 local DTCCaptureDialog = dofile(lfs.writedir() .. 'Scripts/DCSDTC/wptCapture.lua')
+---@type DTCWptCapturePP
 local DTCCapturePP = dofile(lfs.writedir() .. 'Scripts/DCSDTC/wptCapturePP.lua')
+---@type DTCWptCaptureF15E
 local DTCCaptureF15E = DTCLoadFile('Scripts/DCSDTC/wptCaptureF15E.lua')
+---@type DTCWptCaptureAH64D
 local DTCCaptureAH64D = DTCLoadFile('Scripts/DCSDTC/wptCaptureAH64D.lua')
+---@type DTCUploadInProgress
 local DTCUploadInProgressDlg = DTCLoadFile('Scripts/DCSDTC/uploadInProgress.lua')
+---@type DTCKneeboard
 local DTCKneeboard = DTCLoadFile('Scripts/DCSDTC/kneeboard.lua')
 
+---A coordinate captured from the F10 map or the player's position.
+---@class DTCCoord
+---@field string string Formatted latitude, longitude, and elevation in feet
+---@field latitude number
+---@field longitude number
+---@field elevation string Feet
+---@field target boolean|string
+---@field extra? table
+---@field sequence? integer
+---@field pp? boolean
+---@field ppStation? integer
+---@field ppNumber? integer
+---@field smart? boolean
+---@field smartStation? integer
+
+---@class DTCHook
+---@field logFile file*?
+---@field currentCoord DTCCoord?
+---@field coordList DTCCoord[]
+---@field lastWpt DTCCoord?
+---@field lastNonOffsetWpt DTCCoord?
+---@field udpSocketSend UDPSocket?
+---@field udpSocketReceive UDPSocket?
+---@field captureDialog DTCWptCapture?
+---@field capturePPDialog DTCWptCapturePP?
+---@field captureF15EDialog DTCWptCaptureF15E?
+---@field captureAH64DDialog DTCWptCaptureAH64D?
+---@field uploadInProgressDialog DTCUploadInProgress?
+---@field kneeboardDialog DTCKneeboard?
+---@field reloadPending boolean
 local DTCHook =
 {
     logFile = nil,
@@ -283,7 +319,7 @@ function DTCHook:receiveData()
     end
     local data, err2 = self.udpSocketReceive:receive(8192)
     if err2 ~= nil and err2 ~= "timeout" then
-        self:log("Error 2: " .. err)
+        self:log("Error 2: " .. err2)
     end
     if data ~= nil then
         if data == "showuploadinprogress" then
