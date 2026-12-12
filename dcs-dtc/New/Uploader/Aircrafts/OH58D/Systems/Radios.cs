@@ -137,7 +137,7 @@ public partial class OH58DUploader
                 strToCmd(modes[i].SelectedFrequency.Replace(".", ""));
                 Cmd(Keyboard.Enter);
             }
-            else if (modes[i].SelectedPreset != null || modes[i].SelectedPreset != "")
+            else if (!string.IsNullOrEmpty(modes[i].SelectedPreset))
             {
                 Cmd(
                     new CustomCommand(
