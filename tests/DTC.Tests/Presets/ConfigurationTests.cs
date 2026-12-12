@@ -130,7 +130,7 @@ public class ConfigurationTests
         Assert.Equal(9, cfg.CMS.Programs[4].ChaffBurstQty);
         Assert.Equal(6, cfg.CMS.Programs[5].Number);
         Assert.False(cfg.CMS.Programs[5].ToBeUpdated);
-        // The default is cast from a double, so it is not exactly 0.02.
+        Assert.Equal(0.02M, cfg.CMS.Programs[5].ChaffBurstInterval);
         Assert.Equal("00.020", cfg.CMS.Programs[5].GetChaffBurstInterval());
     }
 

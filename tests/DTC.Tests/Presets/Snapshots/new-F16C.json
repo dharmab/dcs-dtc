@@ -23,11 +23,11 @@
       {
         "Number": 1,
         "FlareBurstQty": 1,
-        "FlareBurstInterval": 0.0200000000000000004163336342,
+        "FlareBurstInterval": 0.02,
         "FlareSalvoQty": 10,
         "FlareSalvoInterval": 1,
         "ChaffBurstQty": 1,
-        "ChaffBurstInterval": 0.0200000000000000004163336342,
+        "ChaffBurstInterval": 0.02,
         "ChaffSalvoQty": 10,
         "ChaffSalvoInterval": 1,
         "ToBeUpdated": false
@@ -35,11 +35,11 @@
       {
         "Number": 2,
         "FlareBurstQty": 1,
-        "FlareBurstInterval": 0.0200000000000000004163336342,
+        "FlareBurstInterval": 0.02,
         "FlareSalvoQty": 10,
         "FlareSalvoInterval": 0.5,
         "ChaffBurstQty": 1,
-        "ChaffBurstInterval": 0.0200000000000000004163336342,
+        "ChaffBurstInterval": 0.02,
         "ChaffSalvoQty": 10,
         "ChaffSalvoInterval": 0.5,
         "ToBeUpdated": false
@@ -47,11 +47,11 @@
       {
         "Number": 3,
         "FlareBurstQty": 2,
-        "FlareBurstInterval": 0.1000000000000000055511151231,
+        "FlareBurstInterval": 0.1,
         "FlareSalvoQty": 5,
         "FlareSalvoInterval": 1,
         "ChaffBurstQty": 2,
-        "ChaffBurstInterval": 0.1000000000000000055511151231,
+        "ChaffBurstInterval": 0.1,
         "ChaffSalvoQty": 5,
         "ChaffSalvoInterval": 1,
         "ToBeUpdated": false
@@ -59,11 +59,11 @@
       {
         "Number": 4,
         "FlareBurstQty": 2,
-        "FlareBurstInterval": 0.1000000000000000055511151231,
+        "FlareBurstInterval": 0.1,
         "FlareSalvoQty": 5,
         "FlareSalvoInterval": 0.5,
         "ChaffBurstQty": 2,
-        "ChaffBurstInterval": 0.1000000000000000055511151231,
+        "ChaffBurstInterval": 0.1,
         "ChaffSalvoQty": 5,
         "ChaffSalvoInterval": 0.5,
         "ToBeUpdated": false
@@ -71,11 +71,11 @@
       {
         "Number": 5,
         "FlareBurstQty": 2,
-        "FlareBurstInterval": 0.0500000000000000027755575616,
+        "FlareBurstInterval": 0.05,
         "FlareSalvoQty": 20,
         "FlareSalvoInterval": 0.75,
         "ChaffBurstQty": 2,
-        "ChaffBurstInterval": 0.0500000000000000027755575616,
+        "ChaffBurstInterval": 0.05,
         "ChaffSalvoQty": 20,
         "ChaffSalvoInterval": 0.75,
         "ToBeUpdated": false
@@ -83,11 +83,11 @@
       {
         "Number": 6,
         "FlareBurstQty": 1,
-        "FlareBurstInterval": 0.0200000000000000004163336342,
+        "FlareBurstInterval": 0.02,
         "FlareSalvoQty": 1,
         "FlareSalvoInterval": 0.5,
         "ChaffBurstQty": 1,
-        "ChaffBurstInterval": 0.0200000000000000004163336342,
+        "ChaffBurstInterval": 0.02,
         "ChaffSalvoQty": 1,
         "ChaffSalvoInterval": 0.5,
         "ToBeUpdated": false
