@@ -67,7 +67,10 @@ public class CombatFliteXML
                                                     .Descendants(XName.Get("Longitude"))
                                                     .First()
                                                     .Value
-                                            ),
+                                            )
+                                                ?? throw new XmlException(
+                                                    "A waypoint has no position."
+                                                ),
                                             Elevation = (int)
                                                 decimal.Parse(
                                                     w.Descendants(XName.Get("Position"))

@@ -21,14 +21,14 @@ public class Waypoint : IWaypoint
 
     public string PointType { get; set; }
     public string Identifier { get; set; }
-    public string Free { get; set; }
+    public string? Free { get; set; }
 
     [JsonIgnore]
     public string ExtraDescription
     {
         get
         {
-            var str = new string[] { Target ? "TGT" : "", Identifier, Free };
+            var str = new string?[] { Target ? "TGT" : "", Identifier, Free };
             return string.Join(", ", str.Where(s => !string.IsNullOrEmpty(s)));
         }
     }

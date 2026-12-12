@@ -1,4 +1,6 @@
-﻿namespace DTC.Utilities.Extensions;
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace DTC.Utilities.Extensions;
 
 public static class ToolStripExtensions
 {
@@ -84,7 +86,11 @@ public static class ToolStripExtensions
 
 public static class Extension
 {
-    public static void Deconstruct<T>(this IList<T> list, out T first, out IList<T> rest)
+    public static void Deconstruct<T>(
+        this IList<T> list,
+        [MaybeNull] out T first,
+        out IList<T> rest
+    )
     {
         first = list.Count > 0 ? list[0] : default(T); // or throw
         rest = list.Skip(1).ToList();
@@ -92,8 +98,8 @@ public static class Extension
 
     public static void Deconstruct<T>(
         this IList<T> list,
-        out T first,
-        out T second,
+        [MaybeNull] out T first,
+        [MaybeNull] out T second,
         out IList<T> rest
     )
     {

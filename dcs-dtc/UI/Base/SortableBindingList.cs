@@ -18,6 +18,7 @@ namespace DTC.UI.Base
             Type comparerForPropertyType = typeof(Comparer<>).MakeGenericType(
                 property.PropertyType
             );
+            // Comparer<T>.Default is never null.
             this.comparer = (IComparer)
                 comparerForPropertyType.InvokeMember(
                     "Default",
@@ -25,7 +26,7 @@ namespace DTC.UI.Base
                     null,
                     null,
                     null
-                );
+                )!;
             this.SetListSortDirection(direction);
         }
 
@@ -67,7 +68,7 @@ namespace DTC.UI.Base
         private readonly Dictionary<Type, PropertyComparer<T>> comparers;
         private bool isSorted;
         private ListSortDirection listSortDirection;
-        private PropertyDescriptor propertyDescriptor;
+        private PropertyDescriptor? propertyDescriptor;
 
         public SortableBindingList()
             : base(new List<T>())
@@ -91,7 +92,7 @@ namespace DTC.UI.Base
             get { return this.isSorted; }
         }
 
-        protected override PropertyDescriptor SortPropertyCore
+        protected override PropertyDescriptor? SortPropertyCore
         {
             get { return this.propertyDescriptor; }
         }
