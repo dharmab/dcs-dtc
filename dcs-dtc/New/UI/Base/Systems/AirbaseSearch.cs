@@ -76,7 +76,8 @@ namespace DTC.New.UI.Base.Systems
 
         private void RefreshGrid()
         {
-            var theater = cboTheater.SelectedItem;
+            // SelectedItem is an object, so == on it compares references, not strings.
+            var theater = cboTheater.SelectedItem as string;
             var search = txtSearch.Text;
 
             var items = new List<AirbaseListItem>();

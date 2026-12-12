@@ -35,7 +35,6 @@ public partial class Radio6Control : UserControl
 
     public event Action PresetChanged;
     public event Action<DTCRadioTextBox> ConfigureFreqTextBox;
-    public event Action<DTCDropDown> ConfigurePresetList;
 
     private void InitPresetList(int numOfPresets)
     {

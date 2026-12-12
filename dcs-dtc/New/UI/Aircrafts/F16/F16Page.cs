@@ -20,7 +20,7 @@ public class F16Page : AircraftPage
         this.capture = new(this, this.Configuration);
     }
 
-    public F16Configuration Configuration
+    public new F16Configuration Configuration
     {
         get { return (F16Configuration)preset.Configuration; }
     }

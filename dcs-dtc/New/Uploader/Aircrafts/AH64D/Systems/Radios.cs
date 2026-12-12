@@ -71,7 +71,7 @@ public partial class AH64DUploader
         var first = true;
         for (int i = 1; i <= 5; i++) //-HF2 
         {
-            if (modes[i] == null || modes[i].SelectedMode == null || modes[i].SelectedMode != RadioMode.Frequency || modes[i].SelectedFrequency == null || modes[i].SelectedFrequency == "")
+            if (modes[i] == null || modes[i].SelectedMode != RadioMode.Frequency || modes[i].SelectedFrequency == null || modes[i].SelectedFrequency == "")
             {
                 continue;
             }

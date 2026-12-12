@@ -20,7 +20,7 @@ public class AH64DPage : AircraftPage
         this.capture = new(this, this.Configuration);
     }
 
-    public AH64DConfiguration Configuration
+    public new AH64DConfiguration Configuration
     {
         get { return (AH64DConfiguration)preset.Configuration;}
     }

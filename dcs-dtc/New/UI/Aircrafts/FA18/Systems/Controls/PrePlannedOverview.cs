@@ -26,7 +26,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
             foreach (var kv in station.PP)
             {
                 var pp = kv.Value;
-                if (pp.Lat == null || pp.Lon == null || pp.Elev == null) continue;
+                if (pp.Lat == null || pp.Lon == null) continue;
                 Controls.Add(DTCLabel.Make(pp.Lat.Replace(" ", ""), left, top, colWidth, rowHeight));
                 top += padding + rowHeight;
                 Controls.Add(DTCLabel.Make(pp.Lon.Replace(" ", ""), left, top, colWidth, rowHeight));

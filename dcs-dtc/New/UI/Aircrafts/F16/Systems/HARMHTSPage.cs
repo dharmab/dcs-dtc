@@ -81,8 +81,6 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
                     left += padding + labelWidth;
 
-                    var emittersHeight = 0;
-
                     for (var j = 0; j < table.Emitters.Length; j++)
                     {
                         this.pnlContent.Controls.Add(DTCLabel.Make(GetEmitterDescription(table.Emitters[j]), left, top, 500, smallRow));
