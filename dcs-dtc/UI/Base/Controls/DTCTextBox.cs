@@ -1,4 +1,6 @@
-﻿namespace DTC.UI.Base.Controls
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace DTC.UI.Base.Controls
 {
     public class DTCTextBox : UserControl
     {
@@ -41,12 +43,14 @@
 
         private MaskedTextBox textBox;
 
+        [AllowNull]
         public override string Text
         {
             get { return textBox.Text; }
             set { textBox.Text = value; }
         }
 
+        [AllowNull]
         public override Font Font
         {
             get { return textBox.Font; }

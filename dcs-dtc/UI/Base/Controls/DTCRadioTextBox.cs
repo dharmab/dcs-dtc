@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Media;
 
 namespace DTC.UI.Base.Controls
@@ -18,6 +19,7 @@ namespace DTC.UI.Base.Controls
         private int fractionDigits = 0;
         private bool showLabel = true;
 
+        [AllowNull]
         public override string Text
         {
             get { return textBox.Text; }

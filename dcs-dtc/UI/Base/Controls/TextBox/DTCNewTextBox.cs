@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Text.RegularExpressions;
 
 namespace DTC.UI.Base.Controls.TextBox;
 
@@ -99,6 +100,7 @@ internal class DTCNewTextBox : Control
         return HorizontalAlignment.Left;
     }
 
+    [AllowNull]
     public override string Text
     {
         get { return textBox.Text; }

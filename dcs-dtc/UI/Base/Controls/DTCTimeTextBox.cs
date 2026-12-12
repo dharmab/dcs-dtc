@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 
 namespace DTC.UI.Base.Controls;
@@ -15,6 +16,7 @@ public class DTCTimeTextBox : UserControl
         get => this.valid;
     }
 
+    [AllowNull]
     public override string Text
     {
         get => GetText();
@@ -30,7 +32,7 @@ public class DTCTimeTextBox : UserControl
         return this.textBox.Text;
     }
 
-    private void SetText(string text)
+    private void SetText(string? text)
     {
         if (string.IsNullOrEmpty(text) || !TimeRegex.IsMatch(text))
         {

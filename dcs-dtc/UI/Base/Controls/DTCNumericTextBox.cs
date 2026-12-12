@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Media;
 
 namespace DTC.UI.Base.Controls
@@ -23,6 +24,7 @@ namespace DTC.UI.Base.Controls
         private UnitEnum unit;
         private decimal? currentValue;
 
+        [AllowNull]
         public override string Text
         {
             get { return textBox.Text; }

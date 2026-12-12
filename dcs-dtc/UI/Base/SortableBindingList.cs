@@ -31,7 +31,7 @@ namespace DTC.UI.Base
 
         #region IComparer<T> Members
 
-        public int Compare(T x, T y)
+        public int Compare(T? x, T? y)
         {
             return this.reverse
                 * this.comparer.Compare(
