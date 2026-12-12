@@ -62,19 +62,19 @@
   Hornet preplanned: N 00°00’00.00” E 000°00’00.00”
   Hornet precise: N 00°00.000’ E 000°00.000’
   Hornet non-precise: N 00°00’00” E 000°00’00”
-69.0500000 -179.9900000
-  DegreesMinutesTenths: N 69°03.0’ W 179°59.4’
-  DegreesMinutesHundredths: N 69°03.000’ W 179°59.400’
-  DegreesMinutesThousandths: N 69°03.000’ W 179°59.400’
-  DegreesMinutesTenThousandths: N 69°03.0000’ W 179°59.4000’
-  DegreesMinutesSeconds: N 69°02’60” W 179°59’24”
-  DegreesMinutesSecondsHundredths: N 69°02’60.00” W 179°59’24.00”
-  MGRSSixDigits: 1W CS 807 628
-  MGRSTenDigits: 1W CS 80729 62844
-  MGRS eight digits: 1W CS 8072 6284
-  PVI-800: 69030 -179594
-  F-16: N 69°03.000’ W 179°59.400’
-  F-15E: N 69°03.000’ W 179°59.400’
-  Hornet preplanned: N 69°02’60.00” W 179°59’24.00”
-  Hornet precise: N 69°03.000’ W 179°59.400’
-  Hornet non-precise: N 69°02’60” W 179°59’24”
+69.0512345 -179.9912345
+  DegreesMinutesTenths: N 69°03.1’ W 179°59.5’
+  DegreesMinutesHundredths: N 69°03.074’ W 179°59.474’
+  DegreesMinutesThousandths: N 69°03.074’ W 179°59.474’
+  DegreesMinutesTenThousandths: N 69°03.0740’ W 179°59.4740’
+  DegreesMinutesSeconds: N 69°03’04” W 179°59’28”
+  DegreesMinutesSecondsHundredths: N 69°03’04.44” W 179°59’28.44”
+  MGRSSixDigits: 1W CS 806 629
+  MGRSTenDigits: 1W CS 80686 62984
+  MGRS eight digits: 1W CS 8068 6298
+  PVI-800: 69031 -179595
+  F-16: N 69°03.074’ W 179°59.474’
+  F-15E: N 69°03.074’ W 179°59.474’
+  Hornet preplanned: N 69°03’04.44” W 179°59’28.44”
+  Hornet precise: N 69°03.074’ W 179°59.474’
+  Hornet non-precise: N 69°03’04” W 179°59’28”
