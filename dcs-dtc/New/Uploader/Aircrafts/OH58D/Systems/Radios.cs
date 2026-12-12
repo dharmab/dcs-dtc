@@ -16,7 +16,7 @@ public partial class OH58DUploader
 {
     private void BuildRadios(bool pilot)
     {
-        if (!config.Upload.Radios || config.Radios == null)
+        if (!upload.Radios || config.Radios == null)
             return;
         BuildRadio(pilot);
     }

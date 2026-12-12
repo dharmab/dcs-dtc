@@ -8,7 +8,7 @@ public partial class FA18Uploader
 {
     private void BuildCMS()
     {
-        if (!config.Upload.CMS || config.CMS == null)
+        if (!upload.CMS || config.CMS == null)
         {
             return;
         }

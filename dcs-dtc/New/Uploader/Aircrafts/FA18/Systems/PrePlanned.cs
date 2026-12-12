@@ -8,11 +8,7 @@ public partial class FA18Uploader
 {
     private void BuildPrePlanned()
     {
-        if (
-            !config.Upload.PrePlanned
-            || config.PrePlanned == null
-            || !config.PrePlanned.HasAnyPPEnabled()
-        )
+        if (!upload.PrePlanned || config.PrePlanned == null || !config.PrePlanned.HasAnyPPEnabled())
         {
             return;
         }

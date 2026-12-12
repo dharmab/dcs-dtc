@@ -8,7 +8,7 @@ public partial class F15EUploader : Base.Uploader
     private void BuildSmartWeapons()
     {
         if (
-            !config.Upload.SmartWeapons
+            !upload.SmartWeapons
             || config.SmartWeapons == null
             || config.SmartWeapons.Stations == null
             || config.SmartWeapons.Stations.Count == 0

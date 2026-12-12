@@ -7,7 +7,7 @@ public partial class FA18Uploader
 {
     private void BuildFCR()
     {
-        if (!config.Upload.FCR || config.FCR == null)
+        if (!upload.FCR || config.FCR == null)
         {
             return;
         }

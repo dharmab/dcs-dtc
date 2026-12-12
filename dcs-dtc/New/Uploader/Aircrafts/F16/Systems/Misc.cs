@@ -7,7 +7,7 @@ public partial class F16Uploader
 {
     public void BuildMisc()
     {
-        if (!config.Upload.Misc || config.Misc == null)
+        if (!upload.Misc || config.Misc == null)
             return;
 
         Cmd(UFC.RTN);

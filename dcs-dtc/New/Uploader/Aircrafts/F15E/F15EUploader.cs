@@ -7,11 +7,18 @@ namespace DTC.New.Uploader.Aircrafts.F15E;
 public partial class F15EUploader : Base.Uploader
 {
     private F15EConfiguration config;
+    private readonly Presets.V2.Aircrafts.F15E.Systems.UploadSystem upload;
 
     public F15EUploader(F15EAircraft ac, F15EConfiguration cfg)
         : base(ac, Settings.StrikeEagleCommandDelayMs)
     {
         this.config = cfg;
+        // Only a partial configuration lacks upload settings, and the app never uploads one.
+        this.upload = cfg.Upload
+            ?? throw new ArgumentException(
+                "The configuration has no upload settings.",
+                nameof(cfg)
+            );
     }
 
     public void Execute()

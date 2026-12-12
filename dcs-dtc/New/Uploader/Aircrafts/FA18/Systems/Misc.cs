@@ -8,7 +8,7 @@ public partial class FA18Uploader
 {
     private void BuildMisc()
     {
-        if (!config.Upload.Misc || config.Misc == null)
+        if (!upload.Misc || config.Misc == null)
         {
             return;
         }

@@ -7,7 +7,7 @@ public partial class AH64DUploader
 {
     private void BuildTSD(bool pilot)
     {
-        if (!config.Upload.TSD)
+        if (!upload.TSD)
         {
             return;
         }

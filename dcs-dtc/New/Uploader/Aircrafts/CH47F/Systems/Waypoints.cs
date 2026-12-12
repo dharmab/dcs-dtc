@@ -12,12 +12,12 @@ public partial class CH47FUploader
         {
             return;
         }
-        if (config.Upload.Waypoints)
+        if (upload.Waypoints)
         {
             UploadPointsAcp(config.Waypoints.Waypoints, true);
         }
 
-        if (config.Upload.Route)
+        if (upload.Route)
         {
             var wptsToUpload = GetRouteWaypoints();
             if (wptsToUpload.Count > 0)
@@ -161,7 +161,7 @@ public partial class CH47FUploader
     {
         var source = config.Waypoints.Waypoints;
 
-        if (!config.Upload.Route || config.Route == null || config.Route.Route == null)
+        if (!upload.Route || config.Route == null || config.Route.Route == null)
         {
             return source.ToList();
         }

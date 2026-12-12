@@ -8,7 +8,7 @@ public partial class FA18Uploader
 {
     private void BuildHMD()
     {
-        if (!config.Upload.HMD || config.HMD == null)
+        if (!upload.HMD || config.HMD == null)
         {
             return;
         }

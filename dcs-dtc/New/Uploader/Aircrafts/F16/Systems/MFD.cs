@@ -7,7 +7,7 @@ public partial class F16Uploader
 {
     public void BuildMFDs()
     {
-        if (!config.Upload.MFDs)
+        if (!upload.MFDs)
             return;
 
         var cfgs = new List<ModeConfiguration>();

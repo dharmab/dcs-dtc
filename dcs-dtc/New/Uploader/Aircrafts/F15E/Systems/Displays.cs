@@ -7,12 +7,12 @@ public partial class F15EUploader : Base.Uploader
 {
     private void BuildDisplays()
     {
-        if (!config.Upload.Displays || config.Displays == null)
+        if (!upload.Displays || config.Displays == null)
         {
             return;
         }
 
-        if (config.Upload.DisplayUploadMode == DisplayUploadMode.PilotAndWSO)
+        if (upload.DisplayUploadMode == DisplayUploadMode.PilotAndWSO)
         {
             Cmd(GoToFrontCockpit());
         }
@@ -28,7 +28,7 @@ public partial class F15EUploader : Base.Uploader
         }
         EndIf();
 
-        if (config.Upload.DisplayUploadMode == DisplayUploadMode.PilotAndWSO)
+        if (upload.DisplayUploadMode == DisplayUploadMode.PilotAndWSO)
         {
             Cmd(GoToRearCockpit());
         }

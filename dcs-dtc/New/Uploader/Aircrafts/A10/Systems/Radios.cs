@@ -39,7 +39,7 @@ public partial class A10Uploader
 
     private void BuildRadios()
     {
-        if (!config.Upload.Radios || config.Radios == null)
+        if (!upload.Radios || config.Radios == null)
             return;
 
         BuildRadio(config.Radios.Radio1, 1);

@@ -9,7 +9,7 @@ public partial class F16Uploader
 {
     public void BuildDatalink()
     {
-        if (!config.Upload.Datalink || config.Datalink == null)
+        if (!upload.Datalink || config.Datalink == null)
             return;
 
         if (config.Datalink.EnableOwnCallsign == true || config.Datalink.EnableMembers == true)

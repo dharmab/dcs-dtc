@@ -8,11 +8,18 @@ namespace DTC.New.Uploader.Aircrafts.FA18;
 public partial class FA18Uploader : Base.Uploader
 {
     private FA18Configuration config;
+    private readonly Presets.V2.Aircrafts.FA18.Systems.UploadSystem upload;
 
     public FA18Uploader(FA18Aircraft ac, FA18Configuration cfg)
         : base(ac, Settings.HornetCommandDelayMs)
     {
         this.config = cfg;
+        // Only a partial configuration lacks upload settings, and the app never uploads one.
+        this.upload = cfg.Upload
+            ?? throw new ArgumentException(
+                "The configuration has no upload settings.",
+                nameof(cfg)
+            );
     }
 
     public void Execute()

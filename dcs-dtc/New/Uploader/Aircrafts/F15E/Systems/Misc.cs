@@ -8,7 +8,7 @@ public partial class F15EUploader : Base.Uploader
 {
     private void BuildMisc()
     {
-        if (!config.Upload.Misc || config.Misc == null)
+        if (!upload.Misc || config.Misc == null)
         {
             return;
         }

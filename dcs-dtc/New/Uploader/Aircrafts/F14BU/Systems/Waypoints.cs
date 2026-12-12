@@ -9,7 +9,7 @@ public partial class F14BUUploader
 {
     private void BuildWaypoints(bool pilot)
     {
-        if (config.Upload.Waypoints && config.Waypoints != null && config.Waypoints.HasWaypoints())
+        if (upload.Waypoints && config.Waypoints != null && config.Waypoints.HasWaypoints())
         {
             UploadPoints(config.Waypoints, true);
         }

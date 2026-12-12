@@ -8,12 +8,9 @@ public partial class F15EUploader : Base.Uploader
 {
     private void BuildWaypoints()
     {
-        var hasRouteA =
-            config.Upload.RouteA && config.RouteA != null && config.RouteA.Waypoints.Count > 0;
-        var hasRouteB =
-            config.Upload.RouteB && config.RouteB != null && config.RouteB.Waypoints.Count > 0;
-        var hasRouteC =
-            config.Upload.RouteC && config.RouteC != null && config.RouteC.Waypoints.Count > 0;
+        var hasRouteA = upload.RouteA && config.RouteA != null && config.RouteA.Waypoints.Count > 0;
+        var hasRouteB = upload.RouteB && config.RouteB != null && config.RouteB.Waypoints.Count > 0;
+        var hasRouteC = upload.RouteC && config.RouteC != null && config.RouteC.Waypoints.Count > 0;
 
         if (!hasRouteA && !hasRouteB && !hasRouteC)
         {

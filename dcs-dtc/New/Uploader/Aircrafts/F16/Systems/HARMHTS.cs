@@ -7,7 +7,7 @@ public partial class F16Uploader
 {
     public void BuildHARMHTS()
     {
-        if (!config.Upload.HARMHTS)
+        if (!upload.HARMHTS)
             return;
 
         ResetToNavMode();

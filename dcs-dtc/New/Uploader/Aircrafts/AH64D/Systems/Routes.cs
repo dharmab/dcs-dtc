@@ -9,7 +9,7 @@ public partial class AH64DUploader
     private void BuildRoutes(bool pilot)
     {
         if (
-            !config.Upload.Routes
+            !upload.Routes
             || config.Routes == null
             || config.Routes.Routes == null
             || config.Routes.Routes.Count == 0

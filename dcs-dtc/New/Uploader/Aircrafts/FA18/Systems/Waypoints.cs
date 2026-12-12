@@ -9,7 +9,7 @@ public partial class FA18Uploader
     private bool CheckWaypoints()
     {
         if (
-            config.Upload.Waypoints == false
+            upload.Waypoints == false
             || config.Waypoints == null
             || config.Waypoints.Waypoints == null
             || config.Waypoints.Waypoints.Count == 0
@@ -24,7 +24,7 @@ public partial class FA18Uploader
     private bool CheckSequences()
     {
         if (
-            !config.Upload.Sequences
+            !upload.Sequences
             || config.Sequences == null
             || !(
                 config.Sequences.EnableUpload1
@@ -48,7 +48,7 @@ public partial class FA18Uploader
         var baroWarn = false;
         var radarWarn = false;
 
-        if (config.Upload.Misc && config.Misc != null)
+        if (upload.Misc && config.Misc != null)
         {
             if (config.Misc.BullseyeToBeUpdated)
                 doBullseye = true;

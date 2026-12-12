@@ -15,27 +15,16 @@ public partial class AH64DUploader
         Device keyboard = pilot ? KU_PILOT : KU_CPG;
 
         var deletesAnyPoints =
-            config.Upload.DeleteWaypoints
-            || config.Upload.DeleteControlMeasures
-            || config.Upload.DeleteTargets;
-        var uploadsAnyPoints =
-            config.Upload.Waypoints || config.Upload.ControlMeasures || config.Upload.Targets;
+            upload.DeleteWaypoints || upload.DeleteControlMeasures || upload.DeleteTargets;
+        var uploadsAnyPoints = upload.Waypoints || upload.ControlMeasures || upload.Targets;
         if (!deletesAnyPoints && !uploadsAnyPoints)
         {
             return;
         }
 
-        if (
-            config.Upload.DeleteWaypoints
-            || config.Upload.DeleteControlMeasures
-            || config.Upload.DeleteTargets
-        )
+        if (upload.DeleteWaypoints || upload.DeleteControlMeasures || upload.DeleteTargets)
         {
-            if (
-                config.Upload.DeleteWaypoints
-                && config.Upload.DeleteControlMeasures
-                && config.Upload.DeleteTargets
-            )
+            if (upload.DeleteWaypoints && upload.DeleteControlMeasures && upload.DeleteTargets)
             {
                 DeletePoints(display);
             }
@@ -45,7 +34,7 @@ public partial class AH64DUploader
                 Cmd(display.GetCommand("T5"));
                 Cmd(StoreCurrentCoords(display));
 
-                if (config.Upload.DeleteWaypoints)
+                if (upload.DeleteWaypoints)
                 {
                     DeletePoints(
                         display,
@@ -55,7 +44,7 @@ public partial class AH64DUploader
                         config.Waypoints.GetLastAllowedSequence()
                     );
                 }
-                if (config.Upload.DeleteControlMeasures)
+                if (upload.DeleteControlMeasures)
                 {
                     DeletePoints(
                         display,
@@ -65,7 +54,7 @@ public partial class AH64DUploader
                         config.ControlMeasures.GetLastAllowedSequence()
                     );
                 }
-                if (config.Upload.DeleteTargets)
+                if (upload.DeleteTargets)
                 {
                     DeletePoints(
                         display,
@@ -80,7 +69,7 @@ public partial class AH64DUploader
 
         Cmd(display.GetCommand("TSD"));
 
-        if (!config.Upload.Waypoints && !config.Upload.ControlMeasures && !config.Upload.Targets)
+        if (!upload.Waypoints && !upload.ControlMeasures && !upload.Targets)
         {
             return;
         }
@@ -88,19 +77,19 @@ public partial class AH64DUploader
         Cmd(display.GetCommand("T5"));
         Cmd(StoreCurrentCoords(display));
 
-        if (config.Upload.Waypoints && config.Waypoints != null && config.Waypoints.HasWaypoints())
+        if (upload.Waypoints && config.Waypoints != null && config.Waypoints.HasWaypoints())
         {
             UploadPoints(config.Waypoints, "W", display, keyboard, true);
         }
         if (
-            config.Upload.ControlMeasures
+            upload.ControlMeasures
             && config.ControlMeasures != null
             && config.ControlMeasures.HasWaypoints()
         )
         {
             UploadPoints(config.ControlMeasures, "C", display, keyboard, false);
         }
-        if (config.Upload.Targets && config.Targets != null && config.Targets.HasWaypoints())
+        if (upload.Targets && config.Targets != null && config.Targets.HasWaypoints())
         {
             UploadPoints(config.Targets, "T", display, keyboard, false);
         }

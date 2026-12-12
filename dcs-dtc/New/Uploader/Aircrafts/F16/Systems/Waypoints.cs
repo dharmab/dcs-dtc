@@ -9,7 +9,7 @@ public partial class F16Uploader
     public void BuildWaypoints()
     {
         if (
-            !config.Upload.Waypoints
+            !upload.Waypoints
             || config.Waypoints == null
             || config.Waypoints.Waypoints == null
             || config.Waypoints.Waypoints.Count == 0

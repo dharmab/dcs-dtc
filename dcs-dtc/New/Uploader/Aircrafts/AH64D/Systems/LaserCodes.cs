@@ -48,7 +48,7 @@ public partial class AH64DUploader
 
     private void BuildLaserCodes(bool pilot)
     {
-        if (!config.Upload.LaserCodes || config.LaserCodes == null)
+        if (!upload.LaserCodes || config.LaserCodes == null)
         {
             return;
         }

@@ -7,11 +7,18 @@ namespace DTC.New.Uploader.Aircrafts.F16;
 public partial class F16Uploader : Base.Uploader
 {
     private F16Configuration config;
+    private readonly Presets.V2.Aircrafts.F16.Systems.UploadSystem upload;
 
     public F16Uploader(F16Aircraft ac, F16Configuration cfg)
         : base(ac, Settings.ViperCommandDelayMs)
     {
         this.config = cfg;
+        // Only a partial configuration lacks upload settings, and the app never uploads one.
+        this.upload = cfg.Upload
+            ?? throw new ArgumentException(
+                "The configuration has no upload settings.",
+                nameof(cfg)
+            );
     }
 
     public void Execute()

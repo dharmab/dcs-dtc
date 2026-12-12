@@ -15,7 +15,7 @@ public partial class AH64DUploader
 {
     private void BuildRadios(bool pilot)
     {
-        if (!config.Upload.Radios || config.Radios == null)
+        if (!upload.Radios || config.Radios == null)
             return;
         BuildRadio(pilot);
     }

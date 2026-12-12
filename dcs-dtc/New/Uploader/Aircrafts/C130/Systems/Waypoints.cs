@@ -14,12 +14,12 @@ public partial class C130Uploader
             return;
         }
 
-        if (config.Upload.Waypoints)
+        if (upload.Waypoints)
         {
             UploadPoints(config.Waypoints, true);
         }
 
-        if (config.Upload.Route)
+        if (upload.Route)
         {
             BuildRoute(config.Waypoints.Waypoints);
         }
