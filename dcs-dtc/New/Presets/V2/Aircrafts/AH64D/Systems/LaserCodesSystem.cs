@@ -45,9 +45,6 @@ public class LaserCodesSystem
     public string H { get; set; } = "";
 
     [DefaultValue("")]
-    public string I { get; set; } = "";
-
-    [DefaultValue("")]
     public string J { get; set; } = "";
 
     [DefaultValue("")]
@@ -93,6 +90,11 @@ public class LaserCodesSystem
 
     public string SetCode(char letter, string code)
     {
+        if (!Letters.Contains(letter))
+        {
+            return string.Empty;
+        }
+
         code = code?.Trim() ?? string.Empty;
 
         if (string.IsNullOrEmpty(code))
@@ -154,9 +156,6 @@ public class LaserCodesSystem
             case 'H':
                 H = code;
                 break;
-            case 'I':
-                I = code;
-                break;
             case 'J':
                 J = code;
                 break;
@@ -200,7 +199,6 @@ public class LaserCodesSystem
             'F' => F,
             'G' => G,
             'H' => H,
-            'I' => I,
             'J' => J,
             'K' => K,
             'L' => L,

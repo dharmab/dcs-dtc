@@ -159,7 +159,8 @@ public class ValidationTests
     [InlineData('A', "16a", "", "")]
     [InlineData('A', " 1688 ", "1688", "1688")]
     [InlineData('O', "1688", "", "")]
-    [InlineData('I', "1688", "1688", "1688")]
+    [InlineData('I', "1688", "", "")]
+    [InlineData('I', "16", "", "")]
     public void AH64DLaserCodeAcceptsOnlyCodesInTheAllowedRanges(
         char letter,
         string input,
