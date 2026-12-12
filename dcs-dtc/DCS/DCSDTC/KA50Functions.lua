@@ -1,4 +1,4 @@
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/commonFunctions.lua')
+dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
 -- Ka-50 III PVI-800 (device 20). Command ids match the cockpit clickable actions:
 -- 3001-3010 digits 0-9, 3011 waypoints, 3018 enter, 3019 cancel, 3026 mode selector.

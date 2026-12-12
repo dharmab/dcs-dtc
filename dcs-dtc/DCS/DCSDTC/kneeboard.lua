@@ -1,4 +1,4 @@
-local dxgui = require('dxgui')
+local dxgui = require("dxgui")
 local DialogLoader = require("DialogLoader")
 local lfs = require("lfs")
 local Input = require("Input")
@@ -58,24 +58,44 @@ function DTCKneeboard:initDialog(eventCallback)
     self.dialog = DialogLoader.spawnDialogFromFile(lfs.writedir() .. "Scripts\\DCSDTC\\kneeboard.dlg")
     self.dialog:setVisible(true)
     self.dialog:setBounds(math.floor(x), math.floor(y), self.width, self.height)
-    self.dialog:addHotKeyCallback("Ctrl+Shift+k", function() self:showHide() end)
+    self.dialog:addHotKeyCallback("Ctrl+Shift+k", function()
+        self:showHide()
+    end)
 
-    self.notesLightSkin = eventCallback:getSkin("kneeboardNotesLightSkin");
-    self.notesDarkSkin = eventCallback:getSkin("kneeboardNotesDarkSkin");
-    self.infoLightSkin = eventCallback:getSkin("kneeboardInfoLightSkin");
-    self.infoDarkSkin = eventCallback:getSkin("kneeboardInfoDarkSkin");
+    self.notesLightSkin = eventCallback:getSkin("kneeboardNotesLightSkin")
+    self.notesDarkSkin = eventCallback:getSkin("kneeboardNotesDarkSkin")
+    self.infoLightSkin = eventCallback:getSkin("kneeboardInfoLightSkin")
+    self.infoDarkSkin = eventCallback:getSkin("kneeboardInfoDarkSkin")
 
-    self.dialog.btnInfo:addMouseUpCallback(function() self:switchToInfo() end)
-    self.dialog.btnNotes:addMouseUpCallback(function() self:switchToNotes() end)
-    self.dialog.btnClose:addMouseUpCallback(function() self:hide() end)
+    self.dialog.btnInfo:addMouseUpCallback(function()
+        self:switchToInfo()
+    end)
+    self.dialog.btnNotes:addMouseUpCallback(function()
+        self:switchToNotes()
+    end)
+    self.dialog.btnClose:addMouseUpCallback(function()
+        self:hide()
+    end)
 
-    self.dialog.btnLight:addMouseUpCallback(function() self:switchToLight() end)
-    self.dialog.btnDark:addMouseUpCallback(function() self:switchToDark() end)
-    self.dialog.btnAuto:addMouseUpCallback(function() self:switchToAuto() end)
+    self.dialog.btnLight:addMouseUpCallback(function()
+        self:switchToLight()
+    end)
+    self.dialog.btnDark:addMouseUpCallback(function()
+        self:switchToDark()
+    end)
+    self.dialog.btnAuto:addMouseUpCallback(function()
+        self:switchToAuto()
+    end)
 
-    self.dialog.textbox:addFocusCallback(function() self:textboxFocused() end)
-    self.dialog.textbox:addKeyDownCallback(function(txt, key) self:textboxKeyPressed(key) end)
-    self.dialog.textbox:addChangeCallback(function() self:updateNotes() end)
+    self.dialog.textbox:addFocusCallback(function()
+        self:textboxFocused()
+    end)
+    self.dialog.textbox:addKeyDownCallback(function(txt, key)
+        self:textboxKeyPressed(key)
+    end)
+    self.dialog.textbox:addChangeCallback(function()
+        self:updateNotes()
+    end)
 
     self:switchToAuto()
     self:switchToInfo()
@@ -119,7 +139,7 @@ function DTCKneeboard:lockKeyboardInput()
                     break
                 end
             end
-        end 
+        end
     end
 
     removeCommandEvents(Input.getUiLayerCommandKeyboardKeys(inputActions.iCommandChat))
@@ -237,7 +257,7 @@ end
 
 function DTCKneeboard:setNotesText(text)
     self.notesText = text
-end 
+end
 
 function DTCKneeboard:showHide()
     if self.visible then
@@ -249,7 +269,7 @@ end
 
 function DTCKneeboard:hide()
     self.dialog:setHasCursor(false)
-    self.dialog:setSize(0,0)
+    self.dialog:setSize(0, 0)
     self.visible = false
 end
 
@@ -267,4 +287,4 @@ function DTCKneeboard:destroy()
     self.dialog:destroy()
 end
 
-return DTCKneeboard;
+return DTCKneeboard

@@ -1,11 +1,10 @@
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/commonFunctions.lua')
+dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
 local function DTC_CH47F_GetCDU()
     return DTC_ParseDisplay(1)
 end
 
 local function DTC_CH47F_TURN(curPosition, NeedPosition, min, max)
-
     local size = max - min + 1
 
     -- starting from 0
@@ -13,12 +12,12 @@ local function DTC_CH47F_TURN(curPosition, NeedPosition, min, max)
     local target = NeedPosition - min
 
     -- diff when rotating to the right
-    local right =(target - current) % size
+    local right = (target - current) % size
 
     -- diff when rotating to the left
     local left = right - size
 
-    -- let’s choose the shorter path
+    -- letâ€™s choose the shorter path
     if math.abs(right) <= math.abs(left) then
         return right
         -- positive = to the right
@@ -29,7 +28,6 @@ local function DTC_CH47F_TURN(curPosition, NeedPosition, min, max)
 end
 
 local function DTC_CH47F_parseFreq(a)
-
     local b, c = string.match(a, "([^%.]+)%.([^%.]+)")
 
     if not b or not c then
@@ -65,7 +63,7 @@ local function DTC_CH47F_parseFreq(a)
 end
 
 function DTC_CH47F_ExecCmd_SetV3(needed)
-    DTC_ExecCommand(51, 3009, -1, 0.1, 500)    -- If there was a preset before, the CDU shows incorrect information — you need to move it for it to refresh
+    DTC_ExecCommand(51, 3009, -1, 0.1, 500) -- If there was a preset before, the CDU shows incorrect information â€” you need to move it for it to refresh
     local table = DTC_CH47F_GetCDU()
 
     local str1 = table["V3_freq"] or ""
@@ -73,7 +71,6 @@ function DTC_CH47F_ExecCmd_SetV3(needed)
     local freqStr = DTC_trim(str1)
 
     local freqCurr = DTC_CH47F_parseFreq(freqStr)
-
 
     local freqNeed = DTC_CH47F_parseFreq(needed)
 
@@ -92,7 +89,6 @@ function DTC_CH47F_ExecCmd_SetV3(needed)
         end
         local toTurn = DTC_CH47F_TURN(freqCurr[i], freqNeed[i], min, max)
 
-
         local mkey = 0.1
         local wait = 250
         if i == 4 then
@@ -100,9 +96,8 @@ function DTC_CH47F_ExecCmd_SetV3(needed)
             wait = 450
         end
 
-
         if toTurn < 0 then
-            mkey = - mkey
+            mkey = -mkey
         end
 
         --  DTC_Log(tostring(i).. "=[" .. tostring(toTurn) .. "] esama="..freqCurr[i]..", reikia="..freqNeed[i])
@@ -117,5 +112,7 @@ end
 function DTC_CH47F_AfterNextFrame(params)
     local mainPanel = GetDevice(0)
     local mfdDataBtn = mainPanel:get_argument_value(423)
-    if mfdDataBtn == 1 then params["uploadCommand"] = "1" end
+    if mfdDataBtn == 1 then
+        params["uploadCommand"] = "1"
+    end
 end

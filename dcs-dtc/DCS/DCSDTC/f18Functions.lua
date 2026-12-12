@@ -1,4 +1,4 @@
-dofile(lfs.writedir()..'Scripts/DCSDTC/commonFunctions.lua')
+dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
 -- # Utility functions #
 
@@ -25,20 +25,20 @@ end
 -- # Shared #
 
 function DTC_FA18C_CheckCondition_RightMFDSUPT()
-    local table = DTC_FA18C_GetRightDDI();
+    local table = DTC_FA18C_GetRightDDI()
     local str = table["SUPT_id:13"] or ""
     if str == "SUPT" then
         return true
-    end 
+    end
     return false
 end
 
 function DTC_FA18C_CheckCondition_LeftMFDTAC()
-    local table = DTC_FA18C_GetLeftDDI();
+    local table = DTC_FA18C_GetLeftDDI()
     local str = table["TAC_id:23"] or ""
     if str == "TAC" then
         return true
-    end 
+    end
     return false
 end
 
@@ -49,7 +49,7 @@ function DTC_FA18C_CheckCondition_DispenserOn()
     local str = table["ALE-47_1__id:3.2"] or ""
     if str == "OFF" then
         return false
-    end 
+    end
     return true
 end
 
@@ -162,14 +162,14 @@ function DTC_FA18C_ExecCmd_SetDispenser(type, desired, dev, select, inc, dec, de
             return
         end
         --if type ~= "interval" then
-            local direction = DTC_FastestWay(current, desired, limit)
-            if direction >= 0 then
-                DTC_ExecCommand(dev, inc, delay, act, postDelay)
-            else
-                DTC_ExecCommand(dev, dec, delay, act, postDelay)
-            end
+        local direction = DTC_FastestWay(current, desired, limit)
+        if direction >= 0 then
+            DTC_ExecCommand(dev, inc, delay, act, postDelay)
+        else
+            DTC_ExecCommand(dev, dec, delay, act, postDelay)
+        end
         --else
-            --DTC_ExecCommand(dev, inc, delay, act, postDelay)
+        --DTC_ExecCommand(dev, inc, delay, act, postDelay)
         --end
 
         DTC_Yield()
@@ -291,9 +291,9 @@ function DTC_FA18C_CheckCondition_HMDMode(mode)
 end
 
 function DTC_FA18C_ExecCmd_BoxHMDSetting(setting, expected, dev, down, right, delay, act, post, btn)
-    local boxedKey = "HMD_item_"..setting..".2.HMD_item_box_"..setting..".1"
-    local nameKey = "HMD_item_"..setting..".2.HMD_item_name_"..setting..".1"
-    local valueKey = "HMD_item_"..setting..".2.HMD_item_status_"..setting..".1"
+    local boxedKey = "HMD_item_" .. setting .. ".2.HMD_item_box_" .. setting .. ".1"
+    local nameKey = "HMD_item_" .. setting .. ".2.HMD_item_name_" .. setting .. ".1"
+    local valueKey = "HMD_item_" .. setting .. ".2.HMD_item_status_" .. setting .. ".1"
     local table = DTC_GetDisplay(3)
     --check if setting exists
     local name = table[nameKey] or ""
@@ -377,8 +377,8 @@ end
 -- # PrePlanned #
 
 function DTC_FA18C_CheckCondition_StationSelected(station)
-    local table = DTC_FA18C_GetLeftDDI();
-    local str = table["STA"..station.."_Selective_Box_Line_02"] or "x"
+    local table = DTC_FA18C_GetLeftDDI()
+    local str = table["STA" .. station .. "_Selective_Box_Line_02"] or "x"
     if str == "" then
         return true
     end
@@ -386,7 +386,7 @@ function DTC_FA18C_CheckCondition_StationSelected(station)
 end
 
 function DTC_FA18C_CheckCondition_IsTargetOfOpportunity()
-    local table = DTC_FA18C_GetLeftDDI();
+    local table = DTC_FA18C_GetLeftDDI()
     local str = table["Miss_Type"] or ""
     if str == "TOO1" then
         return true
@@ -404,9 +404,9 @@ function DTC_FA18C_CheckCondition_InPPStation(station)
 end
 
 function DTC_FA18C_CheckCondition_IsPPNotSelected(number)
-    local table = DTC_FA18C_GetLeftDDI();
+    local table = DTC_FA18C_GetLeftDDI()
     local str = table["MISSION_Type"] or ""
-    if str ~= "PP"..number then
+    if str ~= "PP" .. number then
         return true
     end
     return false
@@ -440,11 +440,11 @@ function DTC_FA18C_ExecCmd_SelectStore(store, device, b1, b2, b3, b4, b5, delay,
     DTC_Wait()
 
     local table = DTC_GetDisplay(2)
-    local sta2 = table["_1__id:137.1"] or "";
-    local sta3 = table["_1__id:140.1"] or "";
-    local sta5 = table["_1__id:143.1"] or "";
-    local sta7 = table["_1__id:146.1"] or "";
-    local sta8 = table["_1__id:149.1"] or "";
+    local sta2 = table["_1__id:137.1"] or ""
+    local sta3 = table["_1__id:140.1"] or ""
+    local sta5 = table["_1__id:143.1"] or ""
+    local sta7 = table["_1__id:146.1"] or ""
+    local sta8 = table["_1__id:149.1"] or ""
 
     if sta2 == store then
         DTC_ExecCommand(device, b1, delay, act)
@@ -462,8 +462,8 @@ end
 -- # Radios #
 
 function DTC_FA18C_CheckCondition_InRadioChannel(radio, channel)
-    local table = DTC_FA18C_GetUFC();
-    local varName = "UFC_Comm"..radio.."Display"
+    local table = DTC_FA18C_GetUFC()
+    local varName = "UFC_Comm" .. radio .. "Display"
     local str = table[varName] or ""
     local currChannel = str:gsub("%s+", ""):gsub("`", "1"):gsub("~", "2")
     if currChannel == tostring(channel) then
@@ -473,7 +473,7 @@ function DTC_FA18C_CheckCondition_InRadioChannel(radio, channel)
 end
 
 function DTC_FA18C_CheckCondition_RadioGuardDisabled()
-    local table = DTC_FA18C_GetUFC();
+    local table = DTC_FA18C_GetUFC()
     local str = table["UFC_OptionCueing1"] or ""
     if str ~= ":" then
         return true
@@ -484,11 +484,11 @@ end
 -- # Waypoints #
 
 function DTC_FA18C_CheckCondition_MapBoxed()
-    local table = DTC_FA18C_GetRightDDI();
+    local table = DTC_FA18C_GetRightDDI()
     local str = table["MAP_1_box__id:30"] or "x"
     if str == "" then
         return true
-    end 
+    end
     return false
 end
 
@@ -502,16 +502,16 @@ function DTC_FA18C_CheckCondition_SequencesDeselected()
 end
 
 function DTC_FA18C_CheckCondition_IsBankLimitOnNav()
-    local table = DTC_FA18C_GetRightDDI();
+    local table = DTC_FA18C_GetRightDDI()
     local str = table["_1__id:13"] or ""
     if str == "N" then
         return true
-    end 
+    end
     return false
 end
 
 function DTC_FA18C_CheckCondition_IsPreciseNotSelected()
-    local table = DTC_FA18C_GetRightDDI();
+    local table = DTC_FA18C_GetRightDDI()
     local str = table["PRECISE_1_box__id:26"] or "x"
     if str == "x" then
         return true
@@ -520,20 +520,20 @@ function DTC_FA18C_CheckCondition_IsPreciseNotSelected()
 end
 
 function DTC_FA18C_CheckCondition_IsLatLongNotDecimal()
-    local table = DTC_FA18C_GetRightDDI();
+    local table = DTC_FA18C_GetRightDDI()
     local str = table["_1__id:17"] or ""
     if str == "S" then
         return true
-    end 
+    end
     return false
 end
 
 function DTC_FA18C_CheckCondition_NotBullseye()
-    local table = DTC_FA18C_GetRightDDI();
+    local table = DTC_FA18C_GetRightDDI()
     local str = table["A/A WP_1_box__id:12"] or "x"
     if str == "x" then
         return true
-    end 
+    end
     return false
 end
 
@@ -549,11 +549,11 @@ function DTC_FA18C_CheckCondition_SequenceSelected(seq)
 end
 
 function DTC_FA18C_CheckCondition_InSequence(i)
-    local table =DTC_FA18C_GetRightDDI();
+    local table = DTC_FA18C_GetRightDDI()
     local str = table["WYPT_SequenceData"]
     local noSpaces = str:gsub("%s+", "")
     for token in string.gmatch(noSpaces, "[^-]+") do
-        if token == i then 
+        if token == i then
             return true
         end
     end
@@ -563,7 +563,7 @@ end
 function DTC_FA18C_GetCurrentWaypoint()
     local table = DTC_FA18C_GetRightDDI()
     local str = table["WYPT_Page_Number"]
-    return str;
+    return str
 end
 
 function DTC_FastestWay(start, target, limit)
@@ -581,7 +581,7 @@ end
 
 function DTC_FA18C_ExecCmd_GoToWaypoint(desired, dev, cmdInc, cmdDec, delay, act)
     for i = 1, 70, 1 do
-        local wpt = DTC_FA18C_GetCurrentWaypoint();
+        local wpt = DTC_FA18C_GetCurrentWaypoint()
         ---@type number?
         local current
 
@@ -589,7 +589,7 @@ function DTC_FA18C_ExecCmd_GoToWaypoint(desired, dev, cmdInc, cmdDec, delay, act
             local id = tonumber(string.sub(wpt, 2, 2))
             current = 59 + id
         else
-            current = tonumber(wpt);
+            current = tonumber(wpt)
         end
 
         if current == desired then
@@ -607,11 +607,17 @@ function DTC_FA18C_ExecCmd_GoToWaypoint(desired, dev, cmdInc, cmdDec, delay, act
 end
 
 function DTC_FA18C_AfterNextFrame(params)
-    local mainPanel = GetDevice(0);
-    local ipButton = mainPanel:get_argument_value(99);
-    local hudVideoSwitch = mainPanel:get_argument_value(144);
+    local mainPanel = GetDevice(0)
+    local ipButton = mainPanel:get_argument_value(99)
+    local hudVideoSwitch = mainPanel:get_argument_value(144)
 
-    if ipButton == 1 then params["uploadCommand"] = "1" end
-    if hudVideoSwitch >= 0.2 then params["showDTCCommand"] = "1" end
-    if hudVideoSwitch > 0 and hudVideoSwitch < 0.2 then params["hideDTCCommand"] = "1" end
+    if ipButton == 1 then
+        params["uploadCommand"] = "1"
+    end
+    if hudVideoSwitch >= 0.2 then
+        params["showDTCCommand"] = "1"
+    end
+    if hudVideoSwitch > 0 and hudVideoSwitch < 0.2 then
+        params["hideDTCCommand"] = "1"
+    end
 end

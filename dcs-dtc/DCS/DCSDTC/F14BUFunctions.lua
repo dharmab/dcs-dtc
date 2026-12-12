@@ -1,11 +1,11 @@
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/commonFunctions.lua')
+dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
 DTC_F14BU_LSKCodes = {
     LSK1 = nil,
     LSK15 = nil,
     LSK2 = nil,
     LSK3 = nil,
-    LSK4 = nil
+    LSK4 = nil,
 }
 
 local F14_DEVICE_ID = 81
@@ -22,7 +22,7 @@ local F14_COMMANDS = {
     LSK1 = 3060,
     LSK2 = 3061,
     LSK3 = 3062,
-    LSK4 = 3063
+    LSK4 = 3063,
 }
 
 local function F14_Exec(command, postDelay)
@@ -276,5 +276,7 @@ end
 function DTC_F14BU_AfterNextFrame(params)
     local mainPanel = GetDevice(0)
     local hsdTest = mainPanel:get_argument_value(1041)
-    if hsdTest > 0.5 then params["uploadCommand"] = "1" end
+    if hsdTest > 0.5 then
+        params["uploadCommand"] = "1"
+    end
 end

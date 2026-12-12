@@ -71,8 +71,7 @@ local buttonSkin = {
                         ["right_center"] = "0xffffffff",
                         ["right_top"] = "0xffffffff",
                         ["bkg"] = {
-                            ["rect"] = {
-                            },
+                            ["rect"] = {},
                         },
                     },
                     ["picture"] = {
@@ -171,8 +170,7 @@ local buttonSkin = {
                         ["right_bottom"] = "0xffffffff",
                         ["right_center"] = "0xffffffff",
                         ["right_top"] = "0xffffffff",
-                        ["rect"] = {
-                        },
+                        ["rect"] = {},
                     },
                     ["picture"] = {
                         ["color"] = "0xffffffcc",

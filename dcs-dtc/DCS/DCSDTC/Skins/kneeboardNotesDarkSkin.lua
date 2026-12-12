@@ -13,15 +13,14 @@ local skin = {
             ["selectionFontColor"] = "0xe0dedaff",
             ["textLineHeight"] = 0,
             ["textOffset"] = {
-                ["left"	] = 5,
-                ["top"	] = 2,
+                ["left"] = 5,
+                ["top"] = 2,
             },
             ["vertScrollBarWidth"] = 30,
         },
         ["skins"] = {
             ["caret"] = {
-                ["disabled"] = {
-                },
+                ["disabled"] = {},
                 ["enabled"] = {
                     ["bkg2"] = {
                         ["center_center"] = "0xcdffd2ff",
@@ -32,8 +31,7 @@ local skin = {
                         ["name"] = "editBoxCaretSkin",
                     },
                     ["states"] = {
-                        ["disabled"] = {
-                        },
+                        ["disabled"] = {},
                         ["released"] = {
                             [1] = {
                                 ["bkg"] = {
@@ -201,8 +199,7 @@ local skin = {
                                     ["textWrapping"] = false,
                                 },
                                 ["states"] = {
-                                    ["disabled"] = {
-                                    },
+                                    ["disabled"] = {},
                                     ["hover"] = {
                                         [1] = {
                                             ["picture"] = {
@@ -418,8 +415,7 @@ local skin = {
                                     ["textWrapping"] = false,
                                 },
                                 ["states"] = {
-                                    ["disabled"] = {
-                                    },
+                                    ["disabled"] = {},
                                     ["hover"] = {
                                         [1] = {
                                             ["picture"] = {
@@ -849,8 +845,7 @@ local skin = {
                                     ["textWrapping"] = false,
                                 },
                                 ["states"] = {
-                                    ["disabled"] = {
-                                    },
+                                    ["disabled"] = {},
                                     ["hover"] = {
                                         [1] = {
                                             ["picture"] = {
@@ -1058,8 +1053,7 @@ local skin = {
                                     ["textWrapping"] = false,
                                 },
                                 ["states"] = {
-                                    ["disabled"] = {
-                                    },
+                                    ["disabled"] = {},
                                     ["hover"] = {
                                         [1] = {
                                             ["picture"] = {
@@ -1284,8 +1278,7 @@ local skin = {
                         },
                     },
                     ["states"] = {
-                        ["disabled"] = {
-                        },
+                        ["disabled"] = {},
                         ["released"] = {
                             [1] = {
                                 ["bkg"] = {
@@ -1402,10 +1395,8 @@ local skin = {
                     },
                 },
             },
-            ["focused"] = {
-            },
-            ["hover"] = {
-            },
+            ["focused"] = {},
+            ["hover"] = {},
             ["released"] = {
                 [1] = {
                     ["bkg"] = {
