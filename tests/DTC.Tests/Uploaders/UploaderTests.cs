@@ -1,6 +1,7 @@
 using DTC.New.Presets.V2.Aircrafts.AH64D;
 using DTC.New.Presets.V2.Aircrafts.C130;
 using DTC.New.Presets.V2.Aircrafts.CH47F;
+using DTC.New.Presets.V2.Aircrafts.F16;
 using DTC.New.Presets.V2.Aircrafts.FA18;
 using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Presets.V2.Aircrafts.OH58D;
@@ -132,6 +133,21 @@ public class UploaderTests
         var script = UploadScript.Generate(withoutRange);
 
         Assert.Equal(UploadScript.Generate(withEmptyRange), script);
+    }
+
+    [Theory]
+    [InlineData("VP1")]
+    [InlineData("VP123")]
+    public void F16DatalinkSkipsACallsignThatIsNotFourCharacters(string callsign)
+    {
+        var withInvalid = (F16Configuration)Fixtures.LoadPreset("F16C");
+        withInvalid.Datalink.OwnCallsign = callsign;
+        var withoutCallsign = (F16Configuration)Fixtures.LoadPreset("F16C");
+        withoutCallsign.Datalink.EnableOwnCallsign = false;
+
+        var script = UploadScript.Generate(withInvalid);
+
+        Assert.Equal(UploadScript.Generate(withoutCallsign), script);
     }
 
     public static TheoryData<string> Aircraft => Fixtures.AircraftTheoryData();
