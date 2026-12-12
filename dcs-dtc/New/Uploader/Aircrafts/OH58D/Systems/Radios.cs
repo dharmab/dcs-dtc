@@ -101,7 +101,6 @@ public partial class OH58DUploader
         for (int i = 0; i <= 3; i++)
         {
             if (modes[i] == null
-                 || modes[i].SelectedMode == null
                  || (modes[i].SelectedMode == RadioMode.Frequency && (modes[i].SelectedFrequency == null || modes[i].SelectedFrequency == ""))
                  || (modes[i].SelectedMode != RadioMode.Frequency && (modes[i].SelectedPreset == null || modes[i].SelectedPreset == "")))
             {

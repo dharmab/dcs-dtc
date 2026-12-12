@@ -22,7 +22,7 @@ public class FA18Page : AircraftPage
         this.capture = new(this, this.Configuration);
     }
 
-    public FA18Configuration Configuration
+    public new FA18Configuration Configuration
     {
         get { return (FA18Configuration)preset.Configuration; }
     }
