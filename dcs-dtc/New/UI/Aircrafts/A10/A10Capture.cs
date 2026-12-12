@@ -39,7 +39,7 @@ internal class A10Capture : WaypointCapture<Waypoint, WaypointSystem>
                 Latitude = coord.Lat,
                 Longitude = coord.Lon,
                 Elevation = int.Parse(d.elevation),
-                Target = d.target
+                Target = d.target,
             };
 
             CommonAddWaypoint(wpt, cfg.WaypointsCapture, cfg.Waypoints);
@@ -52,7 +52,7 @@ internal class A10Capture : WaypointCapture<Waypoint, WaypointSystem>
     }
 
     private void UploadCapture(A10Configuration cfgBefore, A10Configuration cfgAfter)
-    {  
+    {
         var cfgUpload = (A10Configuration)cfgAfter.Clone();
         cfgUpload.Upload = new UploadSystem();
 
@@ -66,7 +66,11 @@ internal class A10Capture : WaypointCapture<Waypoint, WaypointSystem>
         page.UploadToJet(cfgUpload, true);
     }
 
-    private static void RemoveIdenticalSteerpoints(A10Configuration cfgBefore, A10Configuration cfgAfter, A10Configuration cfgUpload)
+    private static void RemoveIdenticalSteerpoints(
+        A10Configuration cfgBefore,
+        A10Configuration cfgAfter,
+        A10Configuration cfgUpload
+    )
     {
         var wptsToRemove = new List<Waypoint>();
 

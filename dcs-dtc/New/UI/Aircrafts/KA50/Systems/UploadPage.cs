@@ -4,7 +4,8 @@ namespace DTC.New.UI.Aircrafts.KA50.Systems;
 
 public partial class UploadPage : AircraftSystemPage
 {
-    public UploadPage(KA50Page parent) : base(parent, nameof(parent.Configuration.Upload))
+    public UploadPage(KA50Page parent)
+        : base(parent, nameof(parent.Configuration.Upload))
     {
         InitializeComponent();
 
@@ -17,12 +18,14 @@ public partial class UploadPage : AircraftSystemPage
             this.SavePreset();
         };
 
-        toolTip1.SetToolTip(chkWaypoints,
-            "Types steerpoints 1-6 into the PVI-800 as ППМ waypoints. " +
-            "The navigation system must already be powered. " +
-            "Upload selects ВВОД, enters latitude as DD°MM.M' and longitude as DDD°MM.M' (one decimal minute), then returns the PVI to РАБОТА. " +
-            "The PVI does not store names or elevation. South and west coordinates are entered with a minus sign. " +
-            "Hold the accelerometer reset button for 1 second to upload from the cockpit.");
+        toolTip1.SetToolTip(
+            chkWaypoints,
+            "Types steerpoints 1-6 into the PVI-800 as ППМ waypoints. "
+                + "The navigation system must already be powered. "
+                + "Upload selects ВВОД, enters latitude as DD°MM.M' and longitude as DDD°MM.M' (one decimal minute), then returns the PVI to РАБОТА. "
+                + "The PVI does not store names or elevation. South and west coordinates are entered with a minus sign. "
+                + "Hold the accelerometer reset button for 1 second to upload from the cockpit."
+        );
     }
 
     public override string GetPageTitle()

@@ -7,7 +7,8 @@ public partial class KA50Uploader : Base.Uploader
 {
     private KA50Configuration config;
 
-    public KA50Uploader(KA50Aircraft ac, KA50Configuration cfg) : base(ac, Settings.C130CommandDelayMs)
+    public KA50Uploader(KA50Aircraft ac, KA50Configuration cfg)
+        : base(ac, Settings.C130CommandDelayMs)
     {
         this.config = cfg;
     }

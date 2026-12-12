@@ -14,7 +14,8 @@ namespace DTC.New.UI.Base.Systems
 
         public delegate void RefreshCallback();
 
-        public LoadSavePage(AircraftPage parent) : base(parent)
+        public LoadSavePage(AircraftPage parent)
+            : base(parent)
         {
             InitializeComponent();
 
@@ -42,7 +43,8 @@ namespace DTC.New.UI.Base.Systems
             var top = 0;
             foreach (var system in systems)
             {
-                if (system.IgnoreForLoadSave) continue;
+                if (system.IgnoreForLoadSave)
+                    continue;
 
                 var cbLoad = new DTCCheckBox();
                 cbLoad.Text = system.SystemName;
@@ -154,7 +156,8 @@ namespace DTC.New.UI.Base.Systems
 
         private void btnLoadApply_Click(object sender, EventArgs e)
         {
-            if (configToLoad is null) return;
+            if (configToLoad is null)
+                return;
 
             var systemsToLoad = new List<ConfigurationSystem>();
 
@@ -170,7 +173,8 @@ namespace DTC.New.UI.Base.Systems
                 }
             }
 
-            if (systemsToLoad.Count == 0) return;
+            if (systemsToLoad.Count == 0)
+                return;
 
             mainConfig.CopySystemsFrom(systemsToLoad, configToLoad);
 
@@ -194,7 +198,8 @@ namespace DTC.New.UI.Base.Systems
                 }
             }
 
-            if (systemsToSave.Count == 0) return;
+            if (systemsToSave.Count == 0)
+                return;
 
             if (optClipboard.Checked)
             {

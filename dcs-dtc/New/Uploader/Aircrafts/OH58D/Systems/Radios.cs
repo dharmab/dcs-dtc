@@ -1,13 +1,13 @@
-using DTC.New.Presets.V2.Base;
-using DTC.New.Presets.V2.Base.Systems;
-using DTC.New.Uploader.Base;
-using DTC.Utilities;
-using Microsoft.VisualBasic.Devices;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Net;
 using System.Security.Cryptography;
 using System.Windows.Forms;
+using DTC.New.Presets.V2.Base;
+using DTC.New.Presets.V2.Base.Systems;
+using DTC.New.Uploader.Base;
+using DTC.Utilities;
+using Microsoft.VisualBasic.Devices;
 
 namespace DTC.New.Uploader.Aircrafts.OH58D;
 
@@ -15,11 +15,10 @@ public partial class OH58DUploader
 {
     private void BuildRadios(bool pilot)
     {
-        if (!config.Upload.Radios || config.Radios == null) return;
+        if (!config.Upload.Radios || config.Radios == null)
+            return;
         BuildRadio(pilot);
     }
-
-    
 
     private void add1(Device display, Device keyboard, string? Freq, string Btn1, string Btn2)
     {
@@ -35,7 +34,6 @@ public partial class OH58DUploader
 
     private void BuildRadio(bool pilot)
     {
-
         var radio1 = config.Radios.Radio;
         var modes = radio1.SelectedModes;
 
@@ -62,24 +60,24 @@ public partial class OH58DUploader
                 Cmd(LineAddress.L5);
             }
 
-
             foreach (var preset in radio1.Presets)
             {
-                if (preset.Number > 19) continue;
+                if (preset.Number > 19)
+                    continue;
                 var freq = preset.Frequencies[i - 1];
-                if (freq == "") 
+                if (freq == "")
                 {
                     continue;
                 }
                 Cmd(LineAddress.R1);
                 strToCmd(preset.Number.ToString());
                 Cmd(Keyboard.Enter);
-                strToCmd(freq.Replace(".",""));
+                strToCmd(freq.Replace(".", ""));
                 Cmd(Keyboard.Enter);
                 var name = preset.Name;
-                if (name!= null && name !=  "")
+                if (name != null && name != "")
                 {
-                    if ( name.Length>7)
+                    if (name.Length > 7)
                     {
                         name = name.Substring(0, 7);
                     }
@@ -87,12 +85,7 @@ public partial class OH58DUploader
                 }
                 Cmd(Keyboard.Enter);
             }
-
         }
-
-
-
-
 
         //==============================
         //======= MODES
@@ -100,9 +93,17 @@ public partial class OH58DUploader
 
         for (int i = 0; i <= 3; i++)
         {
-            if (modes[i] == null
-                 || (modes[i].SelectedMode == RadioMode.Frequency && (modes[i].SelectedFrequency == null || modes[i].SelectedFrequency == ""))
-                 || (modes[i].SelectedMode != RadioMode.Frequency && (modes[i].SelectedPreset == null || modes[i].SelectedPreset == "")))
+            if (
+                modes[i] == null
+                || (
+                    modes[i].SelectedMode == RadioMode.Frequency
+                    && (modes[i].SelectedFrequency == null || modes[i].SelectedFrequency == "")
+                )
+                || (
+                    modes[i].SelectedMode != RadioMode.Frequency
+                    && (modes[i].SelectedPreset == null || modes[i].SelectedPreset == "")
+                )
+            )
             {
                 continue;
             }
@@ -138,12 +139,12 @@ public partial class OH58DUploader
             }
             else if (modes[i].SelectedPreset != null || modes[i].SelectedPreset != "")
             {
-                Cmd(new CustomCommand($"setType(" + id.ToString() + ",0," + modes[i].SelectedPreset + ")"));
+                Cmd(
+                    new CustomCommand(
+                        $"setType(" + id.ToString() + ",0," + modes[i].SelectedPreset + ")"
+                    )
+                );
             }
-
-
         }
-
     }
-        
 }

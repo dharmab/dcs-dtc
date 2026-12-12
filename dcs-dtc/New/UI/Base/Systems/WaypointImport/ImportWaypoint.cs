@@ -16,10 +16,7 @@ public class ImportWaypoint
     public Coordinate Coordinate { get; set; }
     public string CoordinateString
     {
-        get
-        {
-            return Coordinate.ToString(CoordinateFormat.DegreesMinutesThousandths);
-        }
+        get { return Coordinate.ToString(CoordinateFormat.DegreesMinutesThousandths); }
     }
     public int Elevation { get; set; }
     public string TimeOverSteerpoint { get; set; }

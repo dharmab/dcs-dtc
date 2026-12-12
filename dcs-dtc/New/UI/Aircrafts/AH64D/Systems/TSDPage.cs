@@ -5,7 +5,8 @@ namespace DTC.New.UI.Aircrafts.AH64D.Systems;
 
 public partial class TSDPage : AircraftSystemPage
 {
-    public TSDPage(AH64DPage parent) : base(parent, nameof(parent.Configuration.TSD))
+    public TSDPage(AH64DPage parent)
+        : base(parent, nameof(parent.Configuration.TSD))
     {
         InitializeComponent();
 
@@ -18,14 +19,18 @@ public partial class TSDPage : AircraftSystemPage
             tsd.MapType = (MapType)cboMapType.SelectedItem;
         };
 
-        cboMapOrientation.Items.AddRange(Enum.GetValues(typeof(MapOrientation)).Cast<object>().ToArray());
+        cboMapOrientation.Items.AddRange(
+            Enum.GetValues(typeof(MapOrientation)).Cast<object>().ToArray()
+        );
         cboMapOrientation.SelectedItem = tsd.MapOrientation;
         cboMapOrientation.SelectedIndexChanged += (s, e) =>
         {
             tsd.MapOrientation = (MapOrientation)cboMapOrientation.SelectedItem;
         };
 
-        cboMapElevationColorBand.Items.AddRange(Enum.GetValues(typeof(ColorBand)).Cast<object>().ToArray());
+        cboMapElevationColorBand.Items.AddRange(
+            Enum.GetValues(typeof(ColorBand)).Cast<object>().ToArray()
+        );
         cboMapElevationColorBand.SelectedItem = tsd.MapElevationColorBand;
         cboMapElevationColorBand.SelectedIndexChanged += (s, e) =>
         {

@@ -10,7 +10,7 @@ namespace DTC.New.Presets.V2.Aircrafts.F16.Systems
     {
         OFF,
         TNDL,
-        SMDL
+        SMDL,
     }
 
     public class DatalinkSystem

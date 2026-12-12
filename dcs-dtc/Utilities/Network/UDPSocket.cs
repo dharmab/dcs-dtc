@@ -36,7 +36,9 @@ public class UDPSocket
     public void Send(string text, string address, int port)
     {
         text = text.Replace("\r\n", "\n");
-        using (var sock = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp))
+        using (
+            var sock = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp)
+        )
         {
             var serverAddr = IPAddress.Parse(address);
             var endPoint = new IPEndPoint(serverAddr, port);
@@ -52,24 +54,40 @@ public class UDPSocket
 
     private void Receive(ReceiveCallback callback)
     {
-        socket.BeginReceiveFrom(state.buffer, 0, bufSize, SocketFlags.None, ref epFrom, recv = (ar) =>
-        {
-            var so = (State)ar.AsyncState;
-            var bytes = socket.EndReceiveFrom(ar, ref epFrom);
-            var str = Encoding.ASCII.GetString(so.buffer, 0, bytes);
-            callback(str);
+        socket.BeginReceiveFrom(
+            state.buffer,
+            0,
+            bufSize,
+            SocketFlags.None,
+            ref epFrom,
+            recv = (ar) =>
+            {
+                var so = (State)ar.AsyncState;
+                var bytes = socket.EndReceiveFrom(ar, ref epFrom);
+                var str = Encoding.ASCII.GetString(so.buffer, 0, bytes);
+                callback(str);
 
-            if (!stop)
-            {
-                socket.BeginReceiveFrom(so.buffer, 0, bufSize, SocketFlags.None, ref epFrom, recv, so);
-            }
-            else
-            {
-                socket.Close();
-                socket.Dispose();
-                stop = false;
-                running = false;
-            }
-        }, state);
+                if (!stop)
+                {
+                    socket.BeginReceiveFrom(
+                        so.buffer,
+                        0,
+                        bufSize,
+                        SocketFlags.None,
+                        ref epFrom,
+                        recv,
+                        so
+                    );
+                }
+                else
+                {
+                    socket.Close();
+                    socket.Dispose();
+                    stop = false;
+                    running = false;
+                }
+            },
+            state
+        );
     }
 }

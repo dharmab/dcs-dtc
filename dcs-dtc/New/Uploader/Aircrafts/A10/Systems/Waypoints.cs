@@ -13,6 +13,7 @@ public partial class A10Uploader
             UploadPoints(config.Waypoints, true);
         }
     }
+
     private void strToCmd(string str, int max)
     {
         strToCmd(str.Substring(0, Math.Min(max, str.Length)));
@@ -22,9 +23,7 @@ public partial class A10Uploader
     {
         foreach (var c in str.ToUpper())
         {
-
             if (c == '.' || c == ',')
-
             {
                 Cmd(SYS.CDU_BTN_DOT);
             }
@@ -34,7 +33,7 @@ public partial class A10Uploader
             }
             else if (c == ' ')
             {
-                Cmd(SYS.CDU_BTN_SPACE); 
+                Cmd(SYS.CDU_BTN_SPACE);
             }
             else
             {
@@ -74,7 +73,6 @@ public partial class A10Uploader
 
         foreach (var wpt in config.Waypoints.Waypoints)
         {
-
             strToCmd(wpt.Sequence.ToString());
             Cmd(SYS.CDU_LSK_L3);
 
@@ -84,8 +82,20 @@ public partial class A10Uploader
                 Cmd(SYS.CDU_LSK_R3);
             }
 
-            var x = wpt.Latitude.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "");
-            var y = wpt.Longitude.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "");
+            var x = wpt
+                .Latitude.Replace(".", "")
+                .Replace("'", "")
+                .Replace("\"", "")
+                .Replace("°", "")
+                .Replace(" ", "")
+                .Replace("’", "");
+            var y = wpt
+                .Longitude.Replace(".", "")
+                .Replace("'", "")
+                .Replace("\"", "")
+                .Replace("°", "")
+                .Replace(" ", "")
+                .Replace("’", "");
             strToCmd(x);
             Cmd(SYS.CDU_LSK_L7);
             strToCmd(y);

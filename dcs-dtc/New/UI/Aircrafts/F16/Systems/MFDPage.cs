@@ -26,22 +26,29 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             public void SetupPageDropDown(DTCDropDown cboPage, int pageNumber)
             {
-                this.pagesDropDown[pageNumber-1] = cboPage;
+                this.pagesDropDown[pageNumber - 1] = cboPage;
                 PopulatePageDropDown(cboPage, pageNumber);
             }
 
             private void PopulatePageDropDown(DTCDropDown cboPage, int pageNumber)
             {
-                var page = (pageNumber == 1 ? this.mfd.Page1 : (pageNumber == 2 ? this.mfd.Page2 : this.mfd.Page3));
+                var page = (
+                    pageNumber == 1
+                        ? this.mfd.Page1
+                        : (pageNumber == 2 ? this.mfd.Page2 : this.mfd.Page3)
+                );
 
                 cboPage.Items.Clear();
                 foreach (Page p in Enum.GetValues(typeof(Page)))
                 {
                     if (p != Page.BLANK)
                     {
-                        if (pageNumber == 1 && (p == this.mfd.Page2 || p == this.mfd.Page3)) continue;
-                        if (pageNumber == 2 && (p == this.mfd.Page1 || p == this.mfd.Page3)) continue;
-                        if (pageNumber == 3 && (p == this.mfd.Page1 || p == this.mfd.Page2)) continue;
+                        if (pageNumber == 1 && (p == this.mfd.Page2 || p == this.mfd.Page3))
+                            continue;
+                        if (pageNumber == 2 && (p == this.mfd.Page1 || p == this.mfd.Page3))
+                            continue;
+                        if (pageNumber == 3 && (p == this.mfd.Page1 || p == this.mfd.Page2))
+                            continue;
                     }
 
                     cboPage.Items.Add(p);
@@ -89,18 +96,27 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             private void CheckSelectedPageAvailability()
             {
                 this.selectedPageDropDown.Items.Clear();
-                if (this.mfd.Page1 != Page.BLANK) this.selectedPageDropDown.Items.Add(1);
-                if (this.mfd.Page2 != Page.BLANK) this.selectedPageDropDown.Items.Add(2);
-                if (this.mfd.Page3 != Page.BLANK) this.selectedPageDropDown.Items.Add(3);
+                if (this.mfd.Page1 != Page.BLANK)
+                    this.selectedPageDropDown.Items.Add(1);
+                if (this.mfd.Page2 != Page.BLANK)
+                    this.selectedPageDropDown.Items.Add(2);
+                if (this.mfd.Page3 != Page.BLANK)
+                    this.selectedPageDropDown.Items.Add(3);
 
                 this.selectedPageDropDown.Visible = this.selectedPageDropDown.Items.Count != 0;
 
-                if (this.selectedPageDropDown.SelectedItem == null || (int)this.selectedPageDropDown.SelectedItem != mfd.SelectedPage)
+                if (
+                    this.selectedPageDropDown.SelectedItem == null
+                    || (int)this.selectedPageDropDown.SelectedItem != mfd.SelectedPage
+                )
                 {
                     this.selectedPageDropDown.SelectedItem = mfd.SelectedPage;
                 }
 
-                if (this.selectedPageDropDown.Visible && !this.selectedPageDropDown.Items.Contains(this.mfd.SelectedPage))
+                if (
+                    this.selectedPageDropDown.Visible
+                    && !this.selectedPageDropDown.Items.Contains(this.mfd.SelectedPage)
+                )
                 {
                     this.selectedPageDropDown.SelectedIndex = 0;
                     this.mfd.SelectedPage = (int)this.selectedPageDropDown.SelectedItem;
@@ -121,8 +137,16 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 cboFCRMode.Items.Clear();
                 foreach (FCRMode m in Enum.GetValues(typeof(FCRMode)))
                 {
-                    if ((mode == Mode.AG) && (m == FCRMode.RWS || m == FCRMode.TWS || m == FCRMode.VSR)) continue;
-                    if ((mode == Mode.AA || mode == Mode.MSL) && (m == FCRMode.GM || m == FCRMode.GMT || m == FCRMode.SEA)) continue;
+                    if (
+                        (mode == Mode.AG)
+                        && (m == FCRMode.RWS || m == FCRMode.TWS || m == FCRMode.VSR)
+                    )
+                        continue;
+                    if (
+                        (mode == Mode.AA || mode == Mode.MSL)
+                        && (m == FCRMode.GM || m == FCRMode.GMT || m == FCRMode.SEA)
+                    )
+                        continue;
 
                     cboFCRMode.Items.Add(m);
                 }
@@ -149,7 +173,11 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             {
                 cboFCRAzBars.Items.Clear();
 
-                if (this.mfd.FCRMode == FCRMode.GM || this.mfd.FCRMode == FCRMode.GMT || this.mfd.FCRMode == FCRMode.SEA)
+                if (
+                    this.mfd.FCRMode == FCRMode.GM
+                    || this.mfd.FCRMode == FCRMode.GMT
+                    || this.mfd.FCRMode == FCRMode.SEA
+                )
                 {
                     cboFCRAzBars.Items.Add(6);
                     cboFCRAzBars.Items.Add(3);
@@ -167,7 +195,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     cboFCRAzBars.Items.Add("1/4");
                     cboFCRAzBars.Items.Add("1/2");
                     cboFCRAzBars.Items.Add("1/1");
-                    cboFCRAzBars.SelectedItem = this.mfd.FCRAzimuth.ToString() + "/" + this.mfd.FCRBars.ToString();
+                    cboFCRAzBars.SelectedItem =
+                        this.mfd.FCRAzimuth.ToString() + "/" + this.mfd.FCRBars.ToString();
                 }
 
                 if (!cboFCRAzBars.Items.Contains(cboFCRAzBars.SelectedItem))
@@ -179,7 +208,11 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             public void FCRAzBarsChanged(DTCDropDown cboFCRAzBars)
             {
-                if (this.mfd.FCRMode == FCRMode.GM || this.mfd.FCRMode == FCRMode.GMT || this.mfd.FCRMode == FCRMode.SEA)
+                if (
+                    this.mfd.FCRMode == FCRMode.GM
+                    || this.mfd.FCRMode == FCRMode.GMT
+                    || this.mfd.FCRMode == FCRMode.SEA
+                )
                 {
                     this.mfd.FCRAzimuth = (int)cboFCRAzBars.SelectedItem;
                 }
@@ -203,7 +236,11 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             {
                 cboFCRRange.Items.Clear();
 
-                if (this.mfd.FCRMode == FCRMode.RWS || this.mfd.FCRMode == FCRMode.TWS || this.mfd.FCRMode == FCRMode.VSR)
+                if (
+                    this.mfd.FCRMode == FCRMode.RWS
+                    || this.mfd.FCRMode == FCRMode.TWS
+                    || this.mfd.FCRMode == FCRMode.VSR
+                )
                 {
                     cboFCRRange.Items.Add("5");
                 }
@@ -217,13 +254,18 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 cboFCRRange.Items.Add("40");
                 cboFCRRange.Items.Add("80");
 
-                if (this.mfd.FCRMode == FCRMode.RWS || this.mfd.FCRMode == FCRMode.TWS || this.mfd.FCRMode == FCRMode.VSR)
+                if (
+                    this.mfd.FCRMode == FCRMode.RWS
+                    || this.mfd.FCRMode == FCRMode.TWS
+                    || this.mfd.FCRMode == FCRMode.VSR
+                )
                 {
                     cboFCRRange.Items.Add("160");
                 }
 
                 var range = this.mfd.FCRRange.ToString();
-                if (range == "-1") range = "AUTO";
+                if (range == "-1")
+                    range = "AUTO";
 
                 cboFCRRange.SelectedItem = range;
 
@@ -258,8 +300,14 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             {
                 var fcrVisible = false;
 
-                if ((this.mode != Mode.DGFT) &&
-                    (this.mfd.Page1 == Page.FCR || this.mfd.Page2 == Page.FCR || this.mfd.Page3 == Page.FCR))
+                if (
+                    (this.mode != Mode.DGFT)
+                    && (
+                        this.mfd.Page1 == Page.FCR
+                        || this.mfd.Page2 == Page.FCR
+                        || this.mfd.Page3 == Page.FCR
+                    )
+                )
                 {
                     fcrVisible = true;
                 }
@@ -274,7 +322,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
         private List<Row> rows = new();
 
-        public MFDPage(F16Page parent) : base(parent, nameof(parent.Configuration.MFD))
+        public MFDPage(F16Page parent)
+            : base(parent, nameof(parent.Configuration.MFD))
         {
             _mfdSystem = parent.Configuration.MFD;
             InitializeComponent();
@@ -293,34 +342,53 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             this.Controls.Add(DTCLabel.Make("Mode", left, top, labelWidth, rowHeight));
             left += padding + labelWidth + 20;
 
-            this.Controls.Add(DTCLabel.MakeVerticalCentered("Page 1", left, top, cboPageWidth, rowHeight));
+            this.Controls.Add(
+                DTCLabel.MakeVerticalCentered("Page 1", left, top, cboPageWidth, rowHeight)
+            );
             left += padding + cboPageWidth;
 
-            this.Controls.Add(DTCLabel.MakeVerticalCentered("Page 2", left, top, cboPageWidth, rowHeight));
+            this.Controls.Add(
+                DTCLabel.MakeVerticalCentered("Page 2", left, top, cboPageWidth, rowHeight)
+            );
             left += padding + cboPageWidth;
 
-            this.Controls.Add(DTCLabel.MakeVerticalCentered("Page 3", left, top, cboPageWidth, rowHeight));
+            this.Controls.Add(
+                DTCLabel.MakeVerticalCentered("Page 3", left, top, cboPageWidth, rowHeight)
+            );
             left += padding + cboPageWidth;
 
             this.Controls.Add(DTCLabel.MakeVerticalCentered("Sel.", left, top, 40, rowHeight));
             left += padding + 40;
 
-            this.Controls.Add(DTCLabel.MakeVerticalCentered("FCR Mode/Az/Bars/Rng", left, top, 180, rowHeight));
+            this.Controls.Add(
+                DTCLabel.MakeVerticalCentered("FCR Mode/Az/Bars/Rng", left, top, 180, rowHeight)
+            );
 
             top += padding + rowHeight;
 
             foreach (var cfg in _mfdSystem.Configurations)
             {
                 left = margin;
-                this.Controls.Add(DTCCheckBox.Make(left, top + ((rowHeight + padding) / 2), chkWidth, rowHeight, cfg.ToBeUpdated, (chk) =>
-                {
-                    cfg.ToBeUpdated = chk.Checked;
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCCheckBox.Make(
+                        left,
+                        top + ((rowHeight + padding) / 2),
+                        chkWidth,
+                        rowHeight,
+                        cfg.ToBeUpdated,
+                        (chk) =>
+                        {
+                            cfg.ToBeUpdated = chk.Checked;
+                            this.SavePreset();
+                        }
+                    )
+                );
 
                 left += padding + chkWidth;
                 var modeName = Enum.GetName(typeof(Mode), cfg.Mode);
-                this.Controls.Add(DTCLabel.Make(modeName, left, top, labelWidth, padding + rowHeight * 2));
+                this.Controls.Add(
+                    DTCLabel.Make(modeName, left, top, labelWidth, padding + rowHeight * 2)
+                );
 
                 for (var i = 0; i < 2; i++)
                 {
@@ -338,7 +406,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     {
                         var cboPage = DTCDropDown.Make(left, top);
                         cboPage.Width = cboPageWidth;
-                        row.SetupPageDropDown(cboPage, j+1);
+                        row.SetupPageDropDown(cboPage, j + 1);
                         cboPage.SelectedIndexChanged += (s, e) => row.PageChanged(cboPage);
                         this.Controls.Add(cboPage);
                         left += padding + cboPageWidth;
@@ -347,7 +415,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     var cboSelectedPage = DTCDropDown.Make(left, top);
                     cboSelectedPage.Width = 40;
                     row.SetupSelectedPageDropDown(cboSelectedPage);
-                    cboSelectedPage.SelectedIndexChanged += (s, e) => row.SelectedPageChanged(cboSelectedPage);
+                    cboSelectedPage.SelectedIndexChanged += (s, e) =>
+                        row.SelectedPageChanged(cboSelectedPage);
                     this.Controls.Add(cboSelectedPage);
                     left += padding + 40;
 
@@ -361,7 +430,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     var cboFCRAzBars = DTCDropDown.Make(left, top);
                     cboFCRAzBars.Width = 50;
                     row.SetupFCRAzBarsDropDown(cboFCRAzBars);
-                    cboFCRAzBars.SelectedIndexChanged += (s, e) => row.FCRAzBarsChanged(cboFCRAzBars);
+                    cboFCRAzBars.SelectedIndexChanged += (s, e) =>
+                        row.FCRAzBarsChanged(cboFCRAzBars);
                     this.Controls.Add(cboFCRAzBars);
                     left += padding + 50;
 

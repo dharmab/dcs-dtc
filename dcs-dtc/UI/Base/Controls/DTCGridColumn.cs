@@ -20,7 +20,8 @@ public class DTCGridColumn
 
     public string DataBindName { get; set; }
 
-    public DataGridViewAutoSizeColumnMode AutoSizeMode { get; set; } = DataGridViewAutoSizeColumnMode.Fill;
+    public DataGridViewAutoSizeColumnMode AutoSizeMode { get; set; } =
+        DataGridViewAutoSizeColumnMode.Fill;
 
     public DataGridViewContentAlignment Alignment { get; set; }
 

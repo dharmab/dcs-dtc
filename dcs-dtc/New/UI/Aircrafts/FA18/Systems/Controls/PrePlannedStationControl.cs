@@ -24,7 +24,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
                 { 3, cbPP3 },
                 { 4, cbPP4 },
                 { 5, cbPP5 },
-                { 6, cbPP6 }
+                { 6, cbPP6 },
             };
 
             buttonPP = new()
@@ -34,7 +34,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
                 { 3, staPP3 },
                 { 4, staPP4 },
                 { 5, staPP5 },
-                { 6, staPP6 }
+                { 6, staPP6 },
             };
 
             for (int i = 1; i <= 6; i++)
@@ -52,7 +52,12 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
                 ddType.Items.Add(PrePlannedSystem.StoreTypeToString(type));
         }
 
-        public void Connect(PrePlannedStation station, AircraftPage _parent, PrePlannedEdit _edit, SteerPointEdit _stpEdit)
+        public void Connect(
+            PrePlannedStation station,
+            AircraftPage _parent,
+            PrePlannedEdit _edit,
+            SteerPointEdit _stpEdit
+        )
         {
             this.station = station;
             this.label1.Text = "Station " + station.Number;
@@ -71,7 +76,10 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 
                 if (pp.CanBeEnabled())
                 {
-                    toolTip.SetToolTip(buttonPP[i], $"{pp.Lat}\n{pp.Lon}\n{pp.Elev} ft\n{pp.Notes}");
+                    toolTip.SetToolTip(
+                        buttonPP[i],
+                        $"{pp.Lat}\n{pp.Lon}\n{pp.Elev} ft\n{pp.Notes}"
+                    );
                     buttonPP[i].Font = new Font(buttonPP[i].Font, FontStyle.Bold);
                 }
             }
@@ -81,7 +89,8 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
         {
             int pp_number = (int)(((CheckBox)sender).Tag);
 
-            if (station.PP[pp_number].CanBeEnabled()) station.PP[pp_number].Enabled = checkBoxPP[pp_number].Checked;
+            if (station.PP[pp_number].CanBeEnabled())
+                station.PP[pp_number].Enabled = checkBoxPP[pp_number].Checked;
             checkBoxPP[pp_number].Checked = station.PP[pp_number].Enabled;
             _parent.SavePreset();
         }
@@ -94,7 +103,10 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 
         private void ddType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ddType.SelectedItem.ToString() == PrePlannedSystem.StoreTypeToString(StationType.EMPTY))
+            if (
+                ddType.SelectedItem.ToString()
+                == PrePlannedSystem.StoreTypeToString(StationType.EMPTY)
+            )
             {
                 foreach (var cb in checkBoxPP.Values)
                 {
@@ -112,7 +124,10 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 
             station.Type = PrePlannedSystem.StoreTypeFromString(ddType.SelectedItem.ToString());
 
-            btnSTP.Visible = (ddType.SelectedItem.ToString() == PrePlannedSystem.StoreTypeToString(StationType.SLAMER));
+            btnSTP.Visible = (
+                ddType.SelectedItem.ToString()
+                == PrePlannedSystem.StoreTypeToString(StationType.SLAMER)
+            );
 
             _parent.SavePreset();
         }

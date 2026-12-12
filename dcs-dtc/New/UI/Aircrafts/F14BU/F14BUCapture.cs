@@ -39,7 +39,7 @@ internal class F14BUCapture : WaypointCapture<Waypoint, WaypointSystem>
                 Latitude = coord.Lat,
                 Longitude = coord.Lon,
                 Elevation = int.Parse(d.elevation),
-                Target = d.target
+                Target = d.target,
             };
 
             WaypointSystem wptSystem = cfg.Waypoints;
@@ -68,7 +68,11 @@ internal class F14BUCapture : WaypointCapture<Waypoint, WaypointSystem>
         page.UploadToJet(cfgUpload, true);
     }
 
-    private static void RemoveIdenticalSteerpoints(F14BUConfiguration cfgBefore, F14BUConfiguration cfgAfter, F14BUConfiguration cfgUpload)
+    private static void RemoveIdenticalSteerpoints(
+        F14BUConfiguration cfgBefore,
+        F14BUConfiguration cfgAfter,
+        F14BUConfiguration cfgUpload
+    )
     {
         var wptsToRemove = new List<Waypoint>();
 

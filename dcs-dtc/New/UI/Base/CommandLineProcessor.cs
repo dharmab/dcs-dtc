@@ -1,5 +1,4 @@
-﻿
-namespace DTC.New.UI.Base;
+﻿namespace DTC.New.UI.Base;
 
 internal class CommandLineProcessor
 {
@@ -35,7 +34,9 @@ internal class CommandLineProcessor
                 var page = mainForm.NavigateTo(aircraft);
                 if (parts.Length > 1)
                 {
-                    loadedPreset = page.ShowPreset(parts[1].Replace(".json", "", StringComparison.OrdinalIgnoreCase));
+                    loadedPreset = page.ShowPreset(
+                        parts[1].Replace(".json", "", StringComparison.OrdinalIgnoreCase)
+                    );
                 }
 
                 args.Pop();

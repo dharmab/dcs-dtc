@@ -31,7 +31,9 @@ namespace DTC.New.UI.Aircrafts.AH64D.Systems
             var w = (Waypoint)wpt;
             if (!string.IsNullOrEmpty(w.PointType))
             {
-                cboPointTypes.SelectedItem = allowedPointTypes.Where(x => x.Code == w.PointType).First();
+                cboPointTypes.SelectedItem = allowedPointTypes
+                    .Where(x => x.Code == w.PointType)
+                    .First();
                 if (!string.IsNullOrEmpty(w.Identifier))
                 {
                     cboIdentifier.SelectedItem = idents.Where(x => x.Code == w.Identifier).First();

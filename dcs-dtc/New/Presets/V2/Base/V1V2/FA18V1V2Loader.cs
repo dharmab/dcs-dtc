@@ -1,9 +1,9 @@
-﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using System.Dynamic;
+using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.Utilities;
 using Newtonsoft.Json;
-using System.Dynamic;
-using System.Globalization;
 using FA18ConfigurationV1 = DTC.New.Presets.V1.Aircrafts.FA18.FA18Configuration;
 using FA18ConfigurationV2 = DTC.New.Presets.V2.Aircrafts.FA18.FA18Configuration;
 
@@ -34,12 +34,36 @@ internal class FA18V1V2Loader
         var originalCfg = JsonConvert.DeserializeObject<ExpandoObject>(json);
         var anyNull = false;
 
-        if (!Util.HasProperty(originalCfg, "Waypoints")) { v2.Waypoints = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "Sequences")) { v2.Sequences = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "PrePlanned")) { v2.PrePlanned = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "Radios")) { v2.Radios = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "CMS")) { v2.CMS = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "Misc")) { v2.Misc = null; anyNull = true; }
+        if (!Util.HasProperty(originalCfg, "Waypoints"))
+        {
+            v2.Waypoints = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "Sequences"))
+        {
+            v2.Sequences = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "PrePlanned"))
+        {
+            v2.PrePlanned = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "Radios"))
+        {
+            v2.Radios = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "CMS"))
+        {
+            v2.CMS = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "Misc"))
+        {
+            v2.Misc = null;
+            anyNull = true;
+        }
 
         if (anyNull)
         {
@@ -52,7 +76,8 @@ internal class FA18V1V2Loader
 
     private static void CopyMisc(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
     {
-        if (v1.Misc == null) return;
+        if (v1.Misc == null)
+            return;
 
         v2.Misc.Bingo = v1.Misc.Bingo;
         v2.Misc.BingoToBeUpdated = v1.Misc.BingoToBeUpdated;
@@ -73,7 +98,8 @@ internal class FA18V1V2Loader
 
     private static void CopyCMS(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
     {
-        if (v1.CMS == null) return;
+        if (v1.CMS == null)
+            return;
 
         for (var i = 0; i < v1.CMS.Programs.Length; i++)
         {
@@ -92,7 +118,8 @@ internal class FA18V1V2Loader
 
     private static void CopyRadios(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
     {
-        if (v1.Radios == null) return;
+        if (v1.Radios == null)
+            return;
 
         CopyRadio(v1.Radios.COM1, v2.Radios.Radio1);
         CopyRadio(v1.Radios.COM2, v2.Radios.Radio2);
@@ -105,7 +132,15 @@ internal class FA18V1V2Loader
             var channel = radioV1.Channels[i];
             if (channel.ToBeUpdated)
             {
-                radioV2.AddPreset(new RadioPreset(channel.Channel) { Frequency = channel.Frequency.ToString("#.000", CultureInfo.InvariantCulture) });
+                radioV2.AddPreset(
+                    new RadioPreset(channel.Channel)
+                    {
+                        Frequency = channel.Frequency.ToString(
+                            "#.000",
+                            CultureInfo.InvariantCulture
+                        ),
+                    }
+                );
             }
         }
 
@@ -118,7 +153,8 @@ internal class FA18V1V2Loader
 
     private static void CopyPreplanned(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
     {
-        if (v1.PrePlanned == null) return;
+        if (v1.PrePlanned == null)
+            return;
 
         foreach (var kv in v1.PrePlanned.Stations)
         {
@@ -129,23 +165,32 @@ internal class FA18V1V2Loader
             switch (kv.Value.stationType)
             {
                 case V1.Aircrafts.FA18.StationType.GBU38:
-                    type = StationType.GBU38; break;
+                    type = StationType.GBU38;
+                    break;
                 case V1.Aircrafts.FA18.StationType.GBU32:
-                    type = StationType.GBU32; break;
+                    type = StationType.GBU32;
+                    break;
                 case V1.Aircrafts.FA18.StationType.GBU31NP:
-                    type = StationType.GBU31NP; break;
+                    type = StationType.GBU31NP;
+                    break;
                 case V1.Aircrafts.FA18.StationType.GBU31PP:
-                    type = StationType.GBU31PP; break;
+                    type = StationType.GBU31PP;
+                    break;
                 case V1.Aircrafts.FA18.StationType.JSOWA:
-                    type = StationType.JSOWA; break;
+                    type = StationType.JSOWA;
+                    break;
                 case V1.Aircrafts.FA18.StationType.JSOWC:
-                    type = StationType.JSOWC; break;
+                    type = StationType.JSOWC;
+                    break;
                 case V1.Aircrafts.FA18.StationType.SLAM:
-                    type = StationType.SLAM; break;
+                    type = StationType.SLAM;
+                    break;
                 case V1.Aircrafts.FA18.StationType.SLAMER:
-                    type = StationType.SLAMER; break;
+                    type = StationType.SLAMER;
+                    break;
                 default:
-                    type = StationType.EMPTY; break;
+                    type = StationType.EMPTY;
+                    break;
             }
             v2Station.Type = type;
 
@@ -175,7 +220,8 @@ internal class FA18V1V2Loader
 
     private static void CopySequences(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
     {
-        if (v1.Sequences == null) return;
+        if (v1.Sequences == null)
+            return;
         v2.Sequences.EnableUpload1 = v1.Sequences.EnableUpload1;
         v2.Sequences.EnableUpload2 = v1.Sequences.EnableUpload2;
         v2.Sequences.EnableUpload3 = v1.Sequences.EnableUpload3;
@@ -189,7 +235,8 @@ internal class FA18V1V2Loader
 
     private static void CopyWaypoints(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
     {
-        if (v1.Waypoints == null) return;
+        if (v1.Waypoints == null)
+            return;
         v2.Waypoints.Waypoints.AddRange(v1.Waypoints.Waypoints.Select(CopyWaypoint));
     }
 
@@ -203,7 +250,7 @@ internal class FA18V1V2Loader
             Name = w.Name,
             Latitude = latlon.Lat,
             Longitude = latlon.Lon,
-            Elevation = w.Elevation
+            Elevation = w.Elevation,
         };
 
         return wpt;
@@ -211,11 +258,17 @@ internal class FA18V1V2Loader
 
     private static void CopyUpload(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
     {
-        if (v1.Waypoints != null) v2.Upload.Waypoints = v1.Waypoints.EnableUpload;
-        if (v1.Sequences != null) v2.Upload.Sequences = v1.Sequences.EnableUpload;
-        if (v1.PrePlanned != null) v2.Upload.PrePlanned = v1.PrePlanned.EnableUpload;
-        if (v1.Radios != null) v2.Upload.Radios = v1.Radios.EnableUpload;
-        if (v1.CMS != null) v2.Upload.CMS = v1.CMS.EnableUpload;
-        if (v1.Misc != null) v2.Upload.Misc = v1.Misc.EnableUpload;
+        if (v1.Waypoints != null)
+            v2.Upload.Waypoints = v1.Waypoints.EnableUpload;
+        if (v1.Sequences != null)
+            v2.Upload.Sequences = v1.Sequences.EnableUpload;
+        if (v1.PrePlanned != null)
+            v2.Upload.PrePlanned = v1.PrePlanned.EnableUpload;
+        if (v1.Radios != null)
+            v2.Upload.Radios = v1.Radios.EnableUpload;
+        if (v1.CMS != null)
+            v2.Upload.CMS = v1.CMS.EnableUpload;
+        if (v1.Misc != null)
+            v2.Upload.Misc = v1.Misc.EnableUpload;
     }
 }

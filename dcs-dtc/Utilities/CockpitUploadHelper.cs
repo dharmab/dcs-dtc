@@ -1,5 +1,4 @@
-﻿
-using DTC.Utilities.Network;
+﻿using DTC.Utilities.Network;
 
 namespace DTC.Utilities;
 

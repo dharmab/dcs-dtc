@@ -7,7 +7,7 @@ public class PrePlannedSystem
         { 2, new PrePlannedStation(2) },
         { 3, new PrePlannedStation(3) },
         { 7, new PrePlannedStation(7) },
-        { 8, new PrePlannedStation(8) }
+        { 8, new PrePlannedStation(8) },
     };
 
     public bool HasAnyPPEnabled()
@@ -20,7 +20,10 @@ public class PrePlannedSystem
         return false;
     }
 
-    private static Dictionary<string, StationType> StationTypes = new Dictionary<string, StationType>
+    private static Dictionary<string, StationType> StationTypes = new Dictionary<
+        string,
+        StationType
+    >
     {
         { "Empty/Other", StationType.EMPTY },
         { "GBU-38", StationType.GBU38 },
@@ -85,7 +88,8 @@ public class PrePlannedStation
     {
         foreach (var stp in Steerpoints)
         {
-            if (stp.Enabled) return true;
+            if (stp.Enabled)
+                return true;
         }
         return false;
     }
@@ -94,7 +98,8 @@ public class PrePlannedStation
     {
         foreach (var p in PP.Values)
         {
-            if (p.Enabled) return true;
+            if (p.Enabled)
+                return true;
         }
         return false;
     }
@@ -108,12 +113,14 @@ public class PrePlannedCoordinate
     public bool Enabled { get; set; }
     public string Notes { get; set; }
 
-
     public bool IsEqual(PrePlannedCoordinate other)
     {
-        if (Lat != other.Lat) return false;
-        if (Lon != other.Lon) return false;
-        if (Elev != other.Elev) return false;
+        if (Lat != other.Lat)
+            return false;
+        if (Lon != other.Lon)
+            return false;
+        if (Elev != other.Elev)
+            return false;
         return true;
     }
 
@@ -127,7 +134,8 @@ public class PrePlannedCoordinate
 
     public bool CanBeEnabled()
     {
-        if (!string.IsNullOrEmpty(Lat) && !string.IsNullOrEmpty(Lon) && Elev >= 0) return true;
+        if (!string.IsNullOrEmpty(Lat) && !string.IsNullOrEmpty(Lon) && Elev >= 0)
+            return true;
         return false;
     }
 }
@@ -148,5 +156,5 @@ public enum StationType
     JSOWA,
     JSOWC,
     SLAM,
-    SLAMER
+    SLAMER,
 }

@@ -8,7 +8,8 @@ public partial class F16Uploader : Base.Uploader
 {
     private F16Configuration config;
 
-    public F16Uploader(F16Aircraft ac, F16Configuration cfg) : base(ac, Settings.ViperCommandDelayMs)
+    public F16Uploader(F16Aircraft ac, F16Configuration cfg)
+        : base(ac, Settings.ViperCommandDelayMs)
     {
         this.config = cfg;
     }

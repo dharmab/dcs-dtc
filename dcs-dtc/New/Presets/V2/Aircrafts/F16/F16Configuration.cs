@@ -57,7 +57,8 @@ public class F16Configuration : Configuration
 
     private void FixWaypointCoordinateFormat()
     {
-        if (Waypoints == null) return;
+        if (Waypoints == null)
+            return;
 
         foreach (var wpt in Waypoints.Waypoints)
         {

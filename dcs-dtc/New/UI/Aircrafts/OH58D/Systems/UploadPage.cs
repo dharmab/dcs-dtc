@@ -4,7 +4,8 @@ namespace DTC.New.UI.Aircrafts.OH58D.Systems;
 
 public partial class UploadPage : AircraftSystemPage
 {
-    public UploadPage(OH58DPage parent) : base(parent, nameof(parent.Configuration.Upload))
+    public UploadPage(OH58DPage parent)
+        : base(parent, nameof(parent.Configuration.Upload))
     {
         InitializeComponent();
 
@@ -30,4 +31,3 @@ public partial class UploadPage : AircraftSystemPage
         return "Upload Settings";
     }
 }
-

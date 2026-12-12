@@ -7,7 +7,14 @@ namespace DTC.UI.Base.Controls
     {
         public delegate void CheckBoxChangedCallback(DTCCheckBox chk);
 
-        public static DTCCheckBox Make(int x, int y, int chkWidth, int height, bool initialValue, CheckBoxChangedCallback callback)
+        public static DTCCheckBox Make(
+            int x,
+            int y,
+            int chkWidth,
+            int height,
+            bool initialValue,
+            CheckBoxChangedCallback callback
+        )
         {
             var chk = new DTCCheckBox();
             chk.Location = new Point(x, y);

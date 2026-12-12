@@ -1,7 +1,7 @@
-﻿using DTC.Utilities;
+﻿using DTC.New.UI.Base.Pages;
 using DTC.UI.Base;
 using DTC.UI.Base.Controls;
-using DTC.New.UI.Base.Pages;
+using DTC.Utilities;
 using DTC.Utilities.Network;
 
 namespace DTC.New.UI.Base;
@@ -40,7 +40,10 @@ public partial class MainForm : Form
         var position = new Point(Settings.MainWindowX, Settings.MainWindowY);
         if (!IsVisibleOnAnyScreen(new Rectangle(position, this.Size)))
         {
-            position = new Point(Math.Max(Settings.MainWindowX, 0), Math.Max(Settings.MainWindowY, 0));
+            position = new Point(
+                Math.Max(Settings.MainWindowX, 0),
+                Math.Max(Settings.MainWindowY, 0)
+            );
         }
 
         this.Location = position;
@@ -76,10 +79,12 @@ public partial class MainForm : Form
         if (d.toggleDTC == "1" && !toggleDTCPressed)
         {
             toggleDTCPressed = true;
-            Invoke(new Action(() =>
-            {
-                ShowHideDTC(!showHideDTCState);
-            }));
+            Invoke(
+                new Action(() =>
+                {
+                    ShowHideDTC(!showHideDTCState);
+                })
+            );
         }
 
         if (d.toggleDTC == "0" && toggleDTCPressed)
@@ -90,10 +95,12 @@ public partial class MainForm : Form
         if (d.showDTC == "1" && !showDTCPressed)
         {
             showDTCPressed = true;
-            Invoke(new Action(() =>
-            {
-                ShowHideDTC(true);
-            }));
+            Invoke(
+                new Action(() =>
+                {
+                    ShowHideDTC(true);
+                })
+            );
         }
 
         if (d.showDTC == "0" && showDTCPressed)
@@ -104,10 +111,12 @@ public partial class MainForm : Form
         if (d.hideDTC == "1" && !hideDTCPressed)
         {
             hideDTCPressed = true;
-            Invoke(new Action(() =>
-            {
-                ShowHideDTC(false);
-            }));
+            Invoke(
+                new Action(() =>
+                {
+                    ShowHideDTC(false);
+                })
+            );
         }
 
         if (d.hideDTC == "0" && hideDTCPressed)
@@ -172,7 +181,10 @@ public partial class MainForm : Form
         _pages.Clear();
         _pages.Push(page);
 
-        breadCrumbs.SetCrumbs(new DTCBreadCrumb.Crumb(page.PageTitle, () => { ResetToPage(page); }));
+        breadCrumbs.SetCrumbs(new DTCBreadCrumb.Crumb(page.PageTitle, () =>
+            {
+                ResetToPage(page);
+            }));
     }
 
     public void AddPage(Page page)
@@ -187,7 +199,10 @@ public partial class MainForm : Form
 
         _pages.Push(page);
 
-        breadCrumbs.AddCrumb(new DTCBreadCrumb.Crumb(page.PageTitle, () => { PopUntilPage(page); }));
+        breadCrumbs.AddCrumb(new DTCBreadCrumb.Crumb(page.PageTitle, () =>
+            {
+                PopUntilPage(page);
+            }));
     }
 
     private void PopUntilPage(Page page)

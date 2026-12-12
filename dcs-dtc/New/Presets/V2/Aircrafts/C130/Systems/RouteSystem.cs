@@ -9,7 +9,7 @@ public enum RouteMode
 {
     UseAll = 1,
     UseRange = 2,
-    UseSpecific = 3
+    UseSpecific = 3,
 }
 
 public class Route

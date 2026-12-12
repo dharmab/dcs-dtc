@@ -1,9 +1,10 @@
 ﻿namespace DTC.New.Presets.V2.Base.Systems;
+
 public enum SteerpointCaptureMode
 {
     AddToEndOfList,
     AddToEndOfFirstGap,
-    AddToRange
+    AddToRange,
 }
 
 public class WaypointCaptureSystem

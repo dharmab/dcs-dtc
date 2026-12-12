@@ -7,14 +7,15 @@ public partial class CH47FUploader : Base.Uploader
 {
     private CH47FConfiguration config;
 
-    public CH47FUploader(CH47FAircraft ac, CH47FConfiguration cfg) : base(ac, Settings.C130CommandDelayMs)
+    public CH47FUploader(CH47FAircraft ac, CH47FConfiguration cfg)
+        : base(ac, Settings.C130CommandDelayMs)
     {
         this.config = cfg;
     }
 
     public void Execute(bool pilot)
     {
-        BuildWaypoints(pilot); 
+        BuildWaypoints(pilot);
         BuildRadios();
         Send();
     }

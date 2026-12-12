@@ -8,7 +8,13 @@ public class AirbaseListItem
     public string Longitude;
     public int Elevation;
 
-    public AirbaseListItem(string theatre, string airbase, string latitude, string longitude, int elevation)
+    public AirbaseListItem(
+        string theatre,
+        string airbase,
+        string latitude,
+        string longitude,
+        int elevation
+    )
     {
         Theatre = theatre;
         Airbase = airbase;

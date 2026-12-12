@@ -65,7 +65,6 @@ public abstract class Aircraft : IAircraft
         FileStorage.PersistPreset(this, preset);
     }
 
-
     internal void DeletePreset(IPreset preset)
     {
         Presets.Remove(preset);

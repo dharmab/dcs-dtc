@@ -7,7 +7,8 @@ public partial class A10Uploader : Base.Uploader
 {
     private A10Configuration config;
 
-    public A10Uploader(A10Aircraft ac, A10Configuration cfg) : base(ac, Settings.A10CommandDelayMs)
+    public A10Uploader(A10Aircraft ac, A10Configuration cfg)
+        : base(ac, Settings.A10CommandDelayMs)
     {
         this.config = cfg;
     }

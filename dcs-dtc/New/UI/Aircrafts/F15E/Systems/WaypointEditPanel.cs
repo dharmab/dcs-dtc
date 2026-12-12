@@ -22,7 +22,8 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             return this;
         }
 
-        public bool GenericCoordinateInputEnabled => !chkOffset.Checked || radioButtonDirectCoordinates.Checked;
+        public bool GenericCoordinateInputEnabled =>
+            !chkOffset.Checked || radioButtonDirectCoordinates.Checked;
 
         public void SetCoordinateInputEnabledCallback(Action<bool> callback)
         {
@@ -39,7 +40,9 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             this.waypoint = (Waypoint)wpt;
             txtMEA.Value = this.waypoint.MEA;
             chkOffset.Checked = this.waypoint.Offset;
-            radioButtonDirectCoordinates.Checked = !this.waypoint.UseRelativeOffsetBearingAndRange && !this.waypoint.UseRelativeOffsetLatLong;
+            radioButtonDirectCoordinates.Checked =
+                !this.waypoint.UseRelativeOffsetBearingAndRange
+                && !this.waypoint.UseRelativeOffsetLatLong;
             radioButtonRelativeDirRng.Checked = this.waypoint.UseRelativeOffsetBearingAndRange;
             radioButtonRelativeLatLong.Checked = this.waypoint.UseRelativeOffsetLatLong;
             txtDirection.Value = this.waypoint.RelativeOffsetBearingAndRange?.Direction;
@@ -58,28 +61,44 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             ((Waypoint)wpt).UseRelativeOffsetBearingAndRange = radioButtonRelativeDirRng.Checked;
             ((Waypoint)wpt).UseRelativeOffsetLatLong = radioButtonRelativeLatLong.Checked;
             ((Waypoint)wpt).RelativeOffsetBearingAndRange ??= new RelativeOffsetBearingAndRange();
-            ((Waypoint)wpt).RelativeOffsetBearingAndRange.Direction = (int)(txtDirection.Value ?? 0);
+            ((Waypoint)wpt).RelativeOffsetBearingAndRange.Direction = (int)(
+                txtDirection.Value ?? 0
+            );
             ((Waypoint)wpt).RelativeOffsetBearingAndRange.Range = txtRange.Value ?? 0;
             ((Waypoint)wpt).RelativeOffsetLatLong ??= new RelativeOffsetLatLong();
             ((Waypoint)wpt).RelativeOffsetLatLong.LatitudeDirection = cmbLatitudeDirection.Text;
-            ((Waypoint)wpt).RelativeOffsetLatLong.RelativeLatitude = (long)(txtRelativeLatitude.Value ?? 0);
+            ((Waypoint)wpt).RelativeOffsetLatLong.RelativeLatitude = (long)(
+                txtRelativeLatitude.Value ?? 0
+            );
             ((Waypoint)wpt).RelativeOffsetLatLong.LongitudeDirection = cmbLongitudeDirection.Text;
-            ((Waypoint)wpt).RelativeOffsetLatLong.RelativeLongitude = (long)(txtRelativeLongitude.Value ?? 0);
+            ((Waypoint)wpt).RelativeOffsetLatLong.RelativeLongitude = (long)(
+                txtRelativeLongitude.Value ?? 0
+            );
         }
 
         public bool Validate(out string? message)
         {
-            if (radioButtonRelativeDirRng.Checked && (txtDirection.Value == null || txtRange.Value == null))
+            if (
+                radioButtonRelativeDirRng.Checked
+                && (txtDirection.Value == null || txtRange.Value == null)
+            )
             {
                 message = "Direction and range are required for relative direction/range mode";
                 return false;
             }
 
-            if (radioButtonRelativeLatLong.Checked &&
-                (string.IsNullOrEmpty(cmbLatitudeDirection.Text) || txtRelativeLatitude.Value == null ||
-                 string.IsNullOrEmpty(cmbLongitudeDirection.Text) || txtRelativeLongitude.Value == null))
+            if (
+                radioButtonRelativeLatLong.Checked
+                && (
+                    string.IsNullOrEmpty(cmbLatitudeDirection.Text)
+                    || txtRelativeLatitude.Value == null
+                    || string.IsNullOrEmpty(cmbLongitudeDirection.Text)
+                    || txtRelativeLongitude.Value == null
+                )
+            )
             {
-                message = "Latitude and longitude offsets are required for relative latitude/longitude mode";
+                message =
+                    "Latitude and longitude offsets are required for relative latitude/longitude mode";
                 return false;
             }
 
@@ -93,14 +112,17 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             // Offset -> regular: only allow this when the next waypoint is regular or absent.
             if (this.waypoint.Offset && !chkOffset.Checked)
             {
-                var followingWaypoint = this.waypointSystem.Waypoints
-                    .Where(existingWaypoint => existingWaypoint.Sequence > this.waypoint.Sequence)
+                var followingWaypoint = this
+                    .waypointSystem.Waypoints.Where(existingWaypoint =>
+                        existingWaypoint.Sequence > this.waypoint.Sequence
+                    )
                     .OrderBy(existingWaypoint => existingWaypoint.Sequence)
                     .FirstOrDefault();
 
                 if (followingWaypoint != null && followingWaypoint.Offset)
                 {
-                    message = "An offset waypoint cannot be changed to a regular waypoint while followed by an offset waypoint";
+                    message =
+                        "An offset waypoint cannot be changed to a regular waypoint while followed by an offset waypoint";
                     return false;
                 }
 
@@ -112,8 +134,10 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             // Regular -> offset: apply the route-position restrictions for this conversion.
             if (!this.waypoint.Offset && chkOffset.Checked)
             {
-                var waypoints = this.waypointSystem.Waypoints
-                    .Where(existingWaypoint => existingWaypoint != this.waypoint)
+                var waypoints = this
+                    .waypointSystem.Waypoints.Where(existingWaypoint =>
+                        existingWaypoint != this.waypoint
+                    )
                     .Append(this.waypoint)
                     .OrderBy(existingWaypoint => existingWaypoint.Sequence)
                     .ToList();
@@ -129,13 +153,17 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 // Regular -> offset: reject a waypoint that is immediately followed by an offset.
                 if (waypointIndex < waypoints.Count - 1 && waypoints[waypointIndex + 1].Offset)
                 {
-                    message = "A waypoint followed by an offset waypoint cannot be changed to an offset waypoint";
+                    message =
+                        "A waypoint followed by an offset waypoint cannot be changed to an offset waypoint";
                     return false;
                 }
 
                 // Regular -> offset: reject conversion after offset waypoint number 7.
                 var previousWaypoint = waypoints[waypointIndex - 1];
-                if (previousWaypoint.Offset && previousWaypoint.Identifier.WaypointOffsetNumber == 7)
+                if (
+                    previousWaypoint.Offset
+                    && previousWaypoint.Identifier.WaypointOffsetNumber == 7
+                )
                 {
                     message = "A waypoint cannot be changed to an offset waypoint after offset 7";
                     return false;
@@ -163,7 +191,9 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             txtRelativeLatitude.Enabled = relativeLatLong;
             cmbLongitudeDirection.Enabled = relativeLatLong;
             txtRelativeLongitude.Enabled = relativeLatLong;
-            this.coordinateInputEnabledCallback?.Invoke(!chkOffset.Checked || radioButtonDirectCoordinates.Checked);
+            this.coordinateInputEnabledCallback?.Invoke(
+                !chkOffset.Checked || radioButtonDirectCoordinates.Checked
+            );
             this.timeOverSteerpointEnabledCallback?.Invoke(!chkOffset.Checked);
         }
     }

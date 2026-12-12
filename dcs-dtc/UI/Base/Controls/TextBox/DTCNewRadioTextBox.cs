@@ -1,5 +1,4 @@
-﻿
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace DTC.UI.Base.Controls.TextBox;
 
@@ -7,10 +6,7 @@ internal class DTCNewRadioTextBox : DTCNewTextBox
 {
     private Label freqLabel;
 
-
-    public DTCNewRadioTextBox()
-    {
-    }
+    public DTCNewRadioTextBox() { }
 
     protected override HorizontalAlignment GetTextAlignment()
     {

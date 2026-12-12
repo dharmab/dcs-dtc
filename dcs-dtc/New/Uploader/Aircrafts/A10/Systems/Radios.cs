@@ -184,8 +184,6 @@ public partial class A10Uploader
         {
             Cmd(ARC210.PRESET);
             Cmd(new CustomCommand($"SetPreset({radio.SelectedPreset})"));
-
         }
     }
 }
-

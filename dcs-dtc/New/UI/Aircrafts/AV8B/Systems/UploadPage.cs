@@ -4,7 +4,8 @@ namespace DTC.New.UI.Aircrafts.AV8B.Systems;
 
 public partial class UploadPage : AircraftSystemPage
 {
-    public UploadPage(AV8BPage parent) : base(parent, nameof(parent.Configuration.Upload))
+    public UploadPage(AV8BPage parent)
+        : base(parent, nameof(parent.Configuration.Upload))
     {
         InitializeComponent();
 
@@ -23,4 +24,3 @@ public partial class UploadPage : AircraftSystemPage
         return "Upload Settings";
     }
 }
-

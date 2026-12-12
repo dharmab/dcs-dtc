@@ -5,47 +5,47 @@ using System.Text;
 
 namespace DTC.Utilities
 {
-  public static class StringCompressor
-  {
-    public static string CompressString(string text)
+    public static class StringCompressor
     {
-      byte[] buffer = Encoding.UTF8.GetBytes(text);
-      var memoryStream = new MemoryStream();
-      using (var gZipStream = new GZipStream(memoryStream, CompressionMode.Compress, true))
-      {
-        gZipStream.Write(buffer, 0, buffer.Length);
-      }
-
-      memoryStream.Position = 0;
-
-      var compressedData = new byte[memoryStream.Length];
-      memoryStream.Read(compressedData, 0, compressedData.Length);
-
-      var gZipBuffer = new byte[compressedData.Length + 4];
-      Buffer.BlockCopy(compressedData, 0, gZipBuffer, 4, compressedData.Length);
-      Buffer.BlockCopy(BitConverter.GetBytes(buffer.Length), 0, gZipBuffer, 0, 4);
-      return Convert.ToBase64String(gZipBuffer);
-    }
-
-    public static string DecompressString(string compressedText)
-    {
-      byte[] gZipBuffer = Convert.FromBase64String(compressedText);
-      using (var memoryStream = new MemoryStream())
-      {
-        int dataLength = BitConverter.ToInt32(gZipBuffer, 0);
-        memoryStream.Write(gZipBuffer, 4, gZipBuffer.Length - 4);
-
-        var buffer = new byte[dataLength];
-
-        memoryStream.Position = 0;
-        using (var gZipStream = new GZipStream(memoryStream, CompressionMode.Decompress))
+        public static string CompressString(string text)
         {
-          // Read can return fewer bytes than requested, which would truncate the string.
-          gZipStream.ReadExactly(buffer, 0, buffer.Length);
+            byte[] buffer = Encoding.UTF8.GetBytes(text);
+            var memoryStream = new MemoryStream();
+            using (var gZipStream = new GZipStream(memoryStream, CompressionMode.Compress, true))
+            {
+                gZipStream.Write(buffer, 0, buffer.Length);
+            }
+
+            memoryStream.Position = 0;
+
+            var compressedData = new byte[memoryStream.Length];
+            memoryStream.Read(compressedData, 0, compressedData.Length);
+
+            var gZipBuffer = new byte[compressedData.Length + 4];
+            Buffer.BlockCopy(compressedData, 0, gZipBuffer, 4, compressedData.Length);
+            Buffer.BlockCopy(BitConverter.GetBytes(buffer.Length), 0, gZipBuffer, 0, 4);
+            return Convert.ToBase64String(gZipBuffer);
         }
 
-        return Encoding.UTF8.GetString(buffer);
-      }
+        public static string DecompressString(string compressedText)
+        {
+            byte[] gZipBuffer = Convert.FromBase64String(compressedText);
+            using (var memoryStream = new MemoryStream())
+            {
+                int dataLength = BitConverter.ToInt32(gZipBuffer, 0);
+                memoryStream.Write(gZipBuffer, 4, gZipBuffer.Length - 4);
+
+                var buffer = new byte[dataLength];
+
+                memoryStream.Position = 0;
+                using (var gZipStream = new GZipStream(memoryStream, CompressionMode.Decompress))
+                {
+                    // Read can return fewer bytes than requested, which would truncate the string.
+                    gZipStream.ReadExactly(buffer, 0, buffer.Length);
+                }
+
+                return Encoding.UTF8.GetString(buffer);
+            }
+        }
     }
-  }
 }

@@ -1,7 +1,7 @@
-﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
-using System.Globalization;
 
 namespace DTC.New.Uploader.Aircrafts.FA18;
 
@@ -9,10 +9,12 @@ public partial class FA18Uploader
 {
     private bool CheckWaypoints()
     {
-        if (config.Upload.Waypoints == false ||
-            config.Waypoints == null ||
-            config.Waypoints.Waypoints == null ||
-            config.Waypoints.Waypoints.Count == 0)
+        if (
+            config.Upload.Waypoints == false
+            || config.Waypoints == null
+            || config.Waypoints.Waypoints == null
+            || config.Waypoints.Waypoints.Count == 0
+        )
         {
             return false;
         }
@@ -22,11 +24,15 @@ public partial class FA18Uploader
 
     private bool CheckSequences()
     {
-        if (!config.Upload.Sequences ||
-            config.Sequences == null ||
-            !(config.Sequences.EnableUpload1 ||
-            config.Sequences.EnableUpload2 ||
-            config.Sequences.EnableUpload3))
+        if (
+            !config.Upload.Sequences
+            || config.Sequences == null
+            || !(
+                config.Sequences.EnableUpload1
+                || config.Sequences.EnableUpload2
+                || config.Sequences.EnableUpload3
+            )
+        )
         {
             return false;
         }
@@ -45,14 +51,27 @@ public partial class FA18Uploader
 
         if (config.Upload.Misc && config.Misc != null)
         {
-            if (config.Misc.BullseyeToBeUpdated) doBullseye = true;
-            if (config.Misc.HideMapOnHSI) hideMapHSI = true;
-            if (config.Misc.BlimTac) blimTac = true;
-            if (config.Misc.BaroToBeUpdated) baroWarn = true;
-            if (config.Misc.RadarToBeUpdated) radarWarn = true;
+            if (config.Misc.BullseyeToBeUpdated)
+                doBullseye = true;
+            if (config.Misc.HideMapOnHSI)
+                hideMapHSI = true;
+            if (config.Misc.BlimTac)
+                blimTac = true;
+            if (config.Misc.BaroToBeUpdated)
+                baroWarn = true;
+            if (config.Misc.RadarToBeUpdated)
+                radarWarn = true;
         }
 
-        if (!doWaypoints && !doSequences && !doBullseye && !hideMapHSI && !blimTac && !baroWarn && !radarWarn)
+        if (
+            !doWaypoints
+            && !doSequences
+            && !doBullseye
+            && !hideMapHSI
+            && !blimTac
+            && !baroWarn
+            && !radarWarn
+        )
         {
             return;
         }
@@ -68,7 +87,7 @@ public partial class FA18Uploader
 
         Cmd(RMFD.OSB10); //Data
         Cmd(RMFD.OSB06); //A/C
-        
+
         if (blimTac)
         {
             If(IsBankLimitOnNav(), RMFD.OSB04); //BLIM
@@ -234,7 +253,6 @@ public partial class FA18Uploader
         }
     }
 
-
     private Condition MapBoxed()
     {
         return new Condition($"MapBoxed()");
@@ -278,6 +296,8 @@ public partial class FA18Uploader
     private CustomCommand GoToWaypoint(int sequence)
     {
         var delay = (Settings.HornetCommandDelayMs * 2).ToString(CultureInfo.InvariantCulture);
-        return new CustomCommand($"GoToWaypoint({sequence}, '{this.RMFD.Id}', '{this.RMFD.OSB12.Id}', '{this.RMFD.OSB13.Id}', {delay}, {this.RMFD.OSB12.Activation})");
+        return new CustomCommand(
+            $"GoToWaypoint({sequence}, '{this.RMFD.Id}', '{this.RMFD.OSB12.Id}', '{this.RMFD.OSB13.Id}', {delay}, {this.RMFD.OSB12.Activation})"
+        );
     }
 }

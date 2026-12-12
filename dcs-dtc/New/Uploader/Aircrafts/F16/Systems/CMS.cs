@@ -1,5 +1,4 @@
-﻿
-using System.Globalization;
+﻿using System.Globalization;
 
 namespace DTC.New.Uploader.Aircrafts.F16;
 
@@ -7,7 +6,8 @@ public partial class F16Uploader
 {
     public void BuildCMS()
     {
-        if (!config.Upload.CMS || config.CMS == null) return;
+        if (!config.Upload.CMS || config.CMS == null)
+            return;
 
         Cmd(UFC.RTN);
         Cmd(UFC.RTN);

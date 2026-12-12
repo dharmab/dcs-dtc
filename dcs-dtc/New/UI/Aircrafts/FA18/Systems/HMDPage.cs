@@ -12,7 +12,8 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
             return "HMD";
         }
 
-        public HMDPage(FA18Page parent) : base(parent, nameof(parent.Configuration.HMD))
+        public HMDPage(FA18Page parent)
+            : base(parent, nameof(parent.Configuration.HMD))
         {
             InitializeComponent();
 
@@ -135,7 +136,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
                 Width = 200,
                 Height = 20,
                 TextAlign = ContentAlignment.MiddleLeft,
-                Font = new Font("Microsoft Sans Serif", 10)
+                Font = new Font("Microsoft Sans Serif", 10),
             };
             return label;
         }

@@ -12,9 +12,17 @@ public partial class AH64DUploader
         Device display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
         Device keyboard = pilot ? KU_PILOT : KU_CPG;
 
-        if (config.Upload.DeleteWaypoints || config.Upload.DeleteControlMeasures || config.Upload.DeleteTargets)
+        if (
+            config.Upload.DeleteWaypoints
+            || config.Upload.DeleteControlMeasures
+            || config.Upload.DeleteTargets
+        )
         {
-            if (config.Upload.DeleteWaypoints && config.Upload.DeleteControlMeasures && config.Upload.DeleteTargets)
+            if (
+                config.Upload.DeleteWaypoints
+                && config.Upload.DeleteControlMeasures
+                && config.Upload.DeleteTargets
+            )
             {
                 DeletePoints(display);
             }
@@ -26,24 +34,40 @@ public partial class AH64DUploader
 
                 if (config.Upload.DeleteWaypoints)
                 {
-                    DeletePoints(display, keyboard, "W", config.Waypoints.GetFirstAllowedSequence(), config.Waypoints.GetLastAllowedSequence());
+                    DeletePoints(
+                        display,
+                        keyboard,
+                        "W",
+                        config.Waypoints.GetFirstAllowedSequence(),
+                        config.Waypoints.GetLastAllowedSequence()
+                    );
                 }
                 if (config.Upload.DeleteControlMeasures)
                 {
-                    DeletePoints(display, keyboard, "C", config.ControlMeasures.GetFirstAllowedSequence(), config.ControlMeasures.GetLastAllowedSequence());
+                    DeletePoints(
+                        display,
+                        keyboard,
+                        "C",
+                        config.ControlMeasures.GetFirstAllowedSequence(),
+                        config.ControlMeasures.GetLastAllowedSequence()
+                    );
                 }
                 if (config.Upload.DeleteTargets)
                 {
-                    DeletePoints(display, keyboard, "T", config.Targets.GetFirstAllowedSequence(), config.Targets.GetLastAllowedSequence());
+                    DeletePoints(
+                        display,
+                        keyboard,
+                        "T",
+                        config.Targets.GetFirstAllowedSequence(),
+                        config.Targets.GetLastAllowedSequence()
+                    );
                 }
             }
         }
 
         Cmd(display.GetCommand("TSD"));
 
-        if (!config.Upload.Waypoints &&
-            !config.Upload.ControlMeasures &&
-            !config.Upload.Targets)
+        if (!config.Upload.Waypoints && !config.Upload.ControlMeasures && !config.Upload.Targets)
         {
             return;
         }
@@ -55,7 +79,11 @@ public partial class AH64DUploader
         {
             UploadPoints(config.Waypoints, "W", display, keyboard, true);
         }
-        if (config.Upload.ControlMeasures && config.ControlMeasures != null && config.ControlMeasures.HasWaypoints())
+        if (
+            config.Upload.ControlMeasures
+            && config.ControlMeasures != null
+            && config.ControlMeasures.HasWaypoints()
+        )
         {
             UploadPoints(config.ControlMeasures, "C", display, keyboard, false);
         }
@@ -65,7 +93,13 @@ public partial class AH64DUploader
         }
     }
 
-    private void DeletePoints(Device display, Device keyboard, string genericPointType, int first, int last)
+    private void DeletePoints(
+        Device display,
+        Device keyboard,
+        string genericPointType,
+        int first,
+        int last
+    )
     {
         Cmd(display.GetCommand("TSD"));
         Cmd(display.GetCommand("B6"));
@@ -80,7 +114,13 @@ public partial class AH64DUploader
         }
     }
 
-    private void UploadPoints(WaypointSystem<Waypoint> wptList, string genericPointType, Device display, Device keyboard, bool fullSync)
+    private void UploadPoints(
+        WaypointSystem<Waypoint> wptList,
+        string genericPointType,
+        Device display,
+        Device keyboard,
+        bool fullSync
+    )
     {
         Cmd(display.GetCommand("TSD"));
         Cmd(display.GetCommand("B6"));
@@ -140,7 +180,9 @@ public partial class AH64DUploader
 
         StartIf(SequenceInUse(type, wpt.Sequence));
         {
-            StartIf(IsPointEqual(type, wpt.Sequence, wpt.Identifier, wpt.Free, mgrs, wpt.Elevation));
+            StartIf(
+                IsPointEqual(type, wpt.Sequence, wpt.Identifier, wpt.Free, mgrs, wpt.Elevation)
+            );
             Else();
             {
                 DeletePoint(display, keyboard, type, wpt.Sequence);
@@ -165,7 +207,15 @@ public partial class AH64DUploader
         Cmd(display.GetCommand("L3"));
     }
 
-    private void AddPoint(string type, Device display, Device keyboard, string identifier, string free, int elev, string mgrs)
+    private void AddPoint(
+        string type,
+        Device display,
+        Device keyboard,
+        string identifier,
+        string free,
+        int elev,
+        string mgrs
+    )
     {
         Cmd(display.GetCommand("L2"));
 
@@ -209,14 +259,19 @@ public partial class AH64DUploader
         Cmd(keyboard.GetCommand("ENTER"));
     }
 
-
-
     private void DeletePoints(Device display)
     {
         Cmd(display.GetCommand("TSD"));
         Cmd(display.GetCommand("B6"));
         Cmd(display.GetCommand("L4"));
-        Loop(100, CannotDeletePoint(display), display.GetCommand("L3"), display.GetCommand("B6"), display.GetCommand("B6"), display.GetCommand("L4"));
+        Loop(
+            100,
+            CannotDeletePoint(display),
+            display.GetCommand("L3"),
+            display.GetCommand("B6"),
+            display.GetCommand("B6"),
+            display.GetCommand("L4")
+        );
         Cmd(display.GetCommand("B6"));
     }
 
@@ -228,6 +283,7 @@ public partial class AH64DUploader
         }
         return Keyboard(d, text.Substring(0, Math.Min(max, text.Length)));
     }
+
     private ICommand[] Keyboard(Device d, string text)
     {
         var list = new List<ICommand>();
@@ -272,10 +328,7 @@ public partial class AH64DUploader
             {
                 list.Add(d.GetCommand(name));
             }
-            catch
-            {
-
-            }
+            catch { }
         }
         return list.ToArray();
     }
@@ -295,9 +348,18 @@ public partial class AH64DUploader
         return new Condition($"SequenceInUse('{type}', {sequence})");
     }
 
-    private Condition IsPointEqual(string type, int sequence, string ident, string free, string coord, int alt)
+    private Condition IsPointEqual(
+        string type,
+        int sequence,
+        string ident,
+        string free,
+        string coord,
+        int alt
+    )
     {
-        return new Condition($"IsPointEqual('{type}', {sequence}, '{ident}', '{free}', '{coord}', {alt})");
+        return new Condition(
+            $"IsPointEqual('{type}', {sequence}, '{ident}', '{free}', '{coord}', {alt})"
+        );
     }
 
     private Condition CannotDeletePoint(Device mfd)
@@ -312,27 +374,30 @@ public partial class AH64DUploader
 
     private CustomCommand StoreCurrentCoords(Device mfd)
     {
-        var s = "{" +
-            $"deviceID = {mfd.Id}, " +
-            $"next = {MFD_PLT_RIGHT.B3.Id}, " +
-            $"T1 = {MFD_PLT_RIGHT.T1.Id}, " +
-            $"T2 = {MFD_PLT_RIGHT.T2.Id}, " +
-            $"delay = {Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.B3.DelayFactor}, " +
-            $"action = {MFD_PLT_RIGHT.B3.Activation}" +
-            "}";
+        var s =
+            "{"
+            + $"deviceID = {mfd.Id}, "
+            + $"next = {MFD_PLT_RIGHT.B3.Id}, "
+            + $"T1 = {MFD_PLT_RIGHT.T1.Id}, "
+            + $"T2 = {MFD_PLT_RIGHT.T2.Id}, "
+            + $"delay = {Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.B3.DelayFactor}, "
+            + $"action = {MFD_PLT_RIGHT.B3.Activation}"
+            + "}";
         return new CustomCommand($"StoreCurrentCoords('{mfd.Name}', {s})");
     }
+
     private CustomCommand ClickEnd(Device mfd)
     {
-        var s = "{" +
-            $"deviceID = {mfd.Id}, " +
-            $"R5 = {MFD_PLT_RIGHT.R5.Id}, " +
-            $"R4 = {MFD_PLT_RIGHT.R4.Id}, " +
-            $"R3 = {MFD_PLT_RIGHT.R3.Id}, " +
-            $"R2 = {MFD_PLT_RIGHT.R2.Id}, " +
-            $"delay = {Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.R2.DelayFactor}, " +
-            $"action = {MFD_PLT_RIGHT.R2.Activation}" +
-            "}";
+        var s =
+            "{"
+            + $"deviceID = {mfd.Id}, "
+            + $"R5 = {MFD_PLT_RIGHT.R5.Id}, "
+            + $"R4 = {MFD_PLT_RIGHT.R4.Id}, "
+            + $"R3 = {MFD_PLT_RIGHT.R3.Id}, "
+            + $"R2 = {MFD_PLT_RIGHT.R2.Id}, "
+            + $"delay = {Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.R2.DelayFactor}, "
+            + $"action = {MFD_PLT_RIGHT.R2.Activation}"
+            + "}";
         return new CustomCommand($"ClickEnd('{mfd.Name}', {s})");
     }
 }

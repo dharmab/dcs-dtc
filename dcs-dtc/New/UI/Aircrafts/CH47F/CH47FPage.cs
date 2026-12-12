@@ -14,7 +14,8 @@ public class CH47FPage : AircraftPage
 {
     private readonly CH47FCapture capture;
 
-    public CH47FPage(Aircraft aircraft, Preset preset) : base(aircraft, preset)
+    public CH47FPage(Aircraft aircraft, Preset preset)
+        : base(aircraft, preset)
     {
         capture = new(this, this.Configuration);
     }
@@ -28,11 +29,16 @@ public class CH47FPage : AircraftPage
     {
         var cfg = Configuration;
 
-        if (cfg.Upload == null) cfg.Upload = new();
-        if (cfg.Waypoints == null) cfg.Waypoints = new();
-        if (cfg.Route == null) cfg.Route = new();
-        if (cfg.Radios == null) cfg.Radios = new();
-        if (cfg.WaypointsCapture == null) cfg.WaypointsCapture = new();
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.Waypoints == null)
+            cfg.Waypoints = new();
+        if (cfg.Route == null)
+            cfg.Route = new();
+        if (cfg.Radios == null)
+            cfg.Radios = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
 
         return new AircraftSystemPage[]
         {
@@ -41,10 +47,15 @@ public class CH47FPage : AircraftPage
             new UploadPage(this),
             new WaypointCapturePage(this, cfg.WaypointsCapture),
             new AircraftSystemPage.Divider(),
-            new WaypointsPage<Waypoint>(this, cfg.Waypoints, null, nameof(cfg.Waypoints), "Waypoints"),
+            new WaypointsPage<Waypoint>(
+                this,
+                cfg.Waypoints,
+                null,
+                nameof(cfg.Waypoints),
+                "Waypoints"
+            ),
             new RoutePage(this),
-            new RadiosPage(this)
-
+            new RadiosPage(this),
         };
     }
 

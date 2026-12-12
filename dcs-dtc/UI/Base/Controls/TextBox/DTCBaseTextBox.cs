@@ -67,7 +67,6 @@ internal class DTCBaseTextBox : System.Windows.Forms.TextBox
         base.WndProc(ref m);
     }
 
-
     protected virtual PastingEventArgs OnPasting(string value)
     {
         var handler = Pasting;

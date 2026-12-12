@@ -5,9 +5,8 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
 {
     internal class RadiosPage : RadiosPageControl
     {
-        public RadiosPage(F15EPage parent) : base(parent, parent.Configuration.Radios, nameof(parent.Configuration.Radios))
-        {
-        }
+        public RadiosPage(F15EPage parent)
+            : base(parent, parent.Configuration.Radios, nameof(parent.Configuration.Radios)) { }
 
         protected override void ConfigurePresetList(DTCDropDown cbo, int radio)
         {
@@ -27,10 +26,31 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
         {
             if (radio == 2)
             {
-                textBox.AllowedRanges.Add(new DTCRadioTextBox.FrequencyBand { Min = 30.000M, Max = 87.975M, Name = "FM" });
-                textBox.AllowedRanges.Add(new DTCRadioTextBox.FrequencyBand { Min = 108.000M, Max = 173.975M, Name = "VHF" });
+                textBox.AllowedRanges.Add(
+                    new DTCRadioTextBox.FrequencyBand
+                    {
+                        Min = 30.000M,
+                        Max = 87.975M,
+                        Name = "FM",
+                    }
+                );
+                textBox.AllowedRanges.Add(
+                    new DTCRadioTextBox.FrequencyBand
+                    {
+                        Min = 108.000M,
+                        Max = 173.975M,
+                        Name = "VHF",
+                    }
+                );
             }
-            textBox.AllowedRanges.Add(new DTCRadioTextBox.FrequencyBand { Min = 225.000M, Max = 399.975M, Name = "UHF" });
+            textBox.AllowedRanges.Add(
+                new DTCRadioTextBox.FrequencyBand
+                {
+                    Min = 225.000M,
+                    Max = 399.975M,
+                    Name = "UHF",
+                }
+            );
             textBox.IntegerDigits = 3;
             textBox.FractionDigits = 3;
             textBox.FractionInterval = 0.005M;

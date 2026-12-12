@@ -17,7 +17,9 @@ public class RadioSystem
 
         for (int i = 0; i < 20; i++)
         {
-            uhfChannels.Add(new RadioChannel(RadioType.UHF, i + 1, new decimal(251.00f + i), false));
+            uhfChannels.Add(
+                new RadioChannel(RadioType.UHF, i + 1, new decimal(251.00f + i), false)
+            );
         }
 
         COM1 = new Radio("COM1", RadioType.UHF, uhfChannels.ToArray());
@@ -26,7 +28,9 @@ public class RadioSystem
 
         for (int i = 0; i < 20; i++)
         {
-            vhfChannels.Add(new RadioChannel(RadioType.VHF, i + 1, new decimal(121.00f + i), false));
+            vhfChannels.Add(
+                new RadioChannel(RadioType.VHF, i + 1, new decimal(121.00f + i), false)
+            );
         }
 
         COM2 = new Radio("COM2", RadioType.VHF, vhfChannels.ToArray());

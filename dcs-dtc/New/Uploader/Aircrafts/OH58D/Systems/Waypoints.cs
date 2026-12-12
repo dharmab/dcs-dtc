@@ -25,7 +25,7 @@ public partial class OH58DUploader
                 {
                     Cmd(Keyboard.GetCommand("Num" + c));
                 }
-                else if (c=='.')
+                else if (c == '.')
                 {
                     Cmd(Keyboard.NumDecimal);
                 }
@@ -52,18 +52,19 @@ public partial class OH58DUploader
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
     {
         Cmd(new CustomCommand($"ToWpPage()"));
-       // return ;
+        // return ;
         foreach (var wpt in config.Waypoints.Waypoints)
         {
-
             Cmd(LineAddress.L1);
             Cmd(Keyboard.LineClear);
-            strToCmd(wpt.Sequence.ToString()+"W");
+            strToCmd(wpt.Sequence.ToString() + "W");
             Cmd(Keyboard.Enter);
 
             Cmd(LineAddress.L2);
             Cmd(Keyboard.LineClear);
-            var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude).ToDegreesMinutesSeconds();
+            var coord = Coordinate
+                .FromString(wpt.Latitude, wpt.Longitude)
+                .ToDegreesMinutesSeconds();
             strToCmd(new string(coord.Lat.Where(char.IsLetterOrDigit).ToArray()));
             Cmd(Keyboard.Enter);
 
@@ -80,8 +81,6 @@ public partial class OH58DUploader
             Cmd(LineAddress.R5);
 
             Cmd(Wait(500));
-
-
         }
         //    strToCmd(kuris.ToString());
         //    Cmd(UFC.ENTER);
@@ -89,8 +88,8 @@ public partial class OH58DUploader
 
         //    var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
         //    var k = coord.ToDegreesMinutesSeconds();
-        //    var X = k.Lat.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "").Replace("”","");
-        //    var Y = k.Lon.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "").Replace("”", ""); ;
+        //    var X = k.Lat.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("ï¿½", "").Replace(" ", "").Replace("ï¿½", "").Replace("ï¿½","");
+        //    var Y = k.Lon.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("ï¿½", "").Replace(" ", "").Replace("ï¿½", "").Replace("ï¿½", ""); ;
 
         //    strToCmd(X);
         //    Cmd(UFC.ENTER);

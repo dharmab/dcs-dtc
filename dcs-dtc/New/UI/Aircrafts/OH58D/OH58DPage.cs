@@ -14,7 +14,8 @@ public class OH58DPage : AircraftPage
 {
     private readonly OH58DCapture capture;
 
-    public OH58DPage(Aircraft aircraft, Preset preset) : base(aircraft, preset)
+    public OH58DPage(Aircraft aircraft, Preset preset)
+        : base(aircraft, preset)
     {
         capture = new(this, this.Configuration);
     }
@@ -28,10 +29,14 @@ public class OH58DPage : AircraftPage
     {
         var cfg = Configuration;
 
-        if (cfg.Upload == null) cfg.Upload = new();
-        if (cfg.WaypointsCapture == null) cfg.WaypointsCapture = new();
-        if (cfg.Waypoints == null) cfg.Waypoints = new();
-        if (cfg.Radios == null) cfg.Radios = new();
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
+        if (cfg.Waypoints == null)
+            cfg.Waypoints = new();
+        if (cfg.Radios == null)
+            cfg.Radios = new();
 
         return new AircraftSystemPage[]
         {
@@ -40,8 +45,14 @@ public class OH58DPage : AircraftPage
             new UploadPage(this),
             new WaypointCapturePage(this, cfg.WaypointsCapture),
             new AircraftSystemPage.Divider(),
-            new WaypointsPage<Waypoint>(this, Configuration.Waypoints, null, nameof(Configuration.Waypoints), "Waypoints"),
-            new Radios6Page(this)
+            new WaypointsPage<Waypoint>(
+                this,
+                Configuration.Waypoints,
+                null,
+                nameof(Configuration.Waypoints),
+                "Waypoints"
+            ),
+            new Radios6Page(this),
         };
     }
 

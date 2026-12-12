@@ -18,7 +18,7 @@ public class C130Configuration : Configuration
     public RouteSystem Route { get; set; } = new();
 
     [System("Radios")]
-     public RadioSystem Radios { get; set; } = new();
+    public RadioSystem Radios { get; set; } = new();
 
     [System("Capture Settings")]
     public WaypointCaptureSystem WaypointsCapture { get; set; } = new();

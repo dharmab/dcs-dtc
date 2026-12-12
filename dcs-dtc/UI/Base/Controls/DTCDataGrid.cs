@@ -55,7 +55,9 @@ namespace DTC.UI.Base.Controls
                 {
                     Size dragSize = SystemInformation.DragSize;
                     _dragRectangle = new Rectangle(
-                      new Point(e.X - (dragSize.Width / 2), e.Y - (dragSize.Height / 2)), dragSize);
+                        new Point(e.X - (dragSize.Width / 2), e.Y - (dragSize.Height / 2)),
+                        dragSize
+                    );
                 }
                 else
                 {
@@ -80,7 +82,6 @@ namespace DTC.UI.Base.Controls
 
             if (ReorderCallback != null)
             {
-
                 var clientPoint = this.PointToClient(new Point(e.X, e.Y));
                 _dragIndexTo = this.HitTest(clientPoint.X, clientPoint.Y).RowIndex;
 

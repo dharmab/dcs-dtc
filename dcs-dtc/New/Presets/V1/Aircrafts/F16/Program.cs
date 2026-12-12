@@ -17,7 +17,18 @@ public class Program
     public decimal ChaffSalvoInterval { get; set; }
     public bool ToBeUpdated { get; set; }
 
-    public Program(int number, int chaffBurstQty, decimal chaffBurstInterval, int chaffSalvoQty, decimal chaffSalvoInterval, int flareBurstQty, decimal flareBurstInterval, int flareSalvoQty, decimal flareSalvoInterval, bool toBeUpdated)
+    public Program(
+        int number,
+        int chaffBurstQty,
+        decimal chaffBurstInterval,
+        int chaffSalvoQty,
+        decimal chaffSalvoInterval,
+        int flareBurstQty,
+        decimal flareBurstInterval,
+        int flareSalvoQty,
+        decimal flareSalvoInterval,
+        bool toBeUpdated
+    )
     {
         Number = number;
         FlareBurstQty = flareBurstQty;

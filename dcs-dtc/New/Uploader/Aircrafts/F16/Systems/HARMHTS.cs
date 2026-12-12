@@ -1,5 +1,4 @@
-﻿
-using DTC.New.Uploader.Base;
+﻿using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
 namespace DTC.New.Uploader.Aircrafts.F16;
@@ -8,7 +7,8 @@ public partial class F16Uploader
 {
     public void BuildHARMHTS()
     {
-        if (!config.Upload.HARMHTS) return;
+        if (!config.Upload.HARMHTS)
+            return;
 
         ResetToNavMode();
 
@@ -25,29 +25,30 @@ public partial class F16Uploader
 
     private void BuildHTSMFD()
     {
-        var s = "{" +
-            $"firstPageId = {LMFD.OSB14.Id}, " +
-            $"secondPageId = {LMFD.OSB13.Id}, " +
-            $"thirdPageId = {LMFD.OSB12.Id}, " +
-            $"leftMFDDeviceID = {LMFD.Id}, " +
-            $"rightMFDDeviceID = {RMFD.Id}, " +
-            $"threatButtonId = {LMFD.OSB04.Id}, " +
-            $"allButtonId = {LMFD.OSB05.Id}, " +
-            $"delay = {Settings.ViperCommandDelayMs * LMFD.OSB20.DelayFactor}, " +
-            $"activation = {LMFD.OSB20.Activation}, " +
-            $"class1 = {(config.HTS.EnabledClasses[0] ? LMFD.OSB20.Id : false)}, " +
-            $"class2 = {(config.HTS.EnabledClasses[1] ? LMFD.OSB19.Id : false)}, " +
-            $"class3 = {(config.HTS.EnabledClasses[2] ? LMFD.OSB18.Id : false)}, " +
-            $"class4 = {(config.HTS.EnabledClasses[3] ? LMFD.OSB17.Id : false)}, " +
-            $"class5 = {(config.HTS.EnabledClasses[4] ? LMFD.OSB16.Id : false)}, " +
-            $"class6 = {(config.HTS.EnabledClasses[5] ? LMFD.OSB06.Id : false)}, " +
-            $"class7 = {(config.HTS.EnabledClasses[6] ? LMFD.OSB07.Id : false)}, " +
-            $"class8 = {(config.HTS.EnabledClasses[7] ? LMFD.OSB08.Id : false)}, " +
-            $"class9 = {(config.HTS.EnabledClasses[8] ? LMFD.OSB09.Id : false)}, " +
-            $"class10 = {(config.HTS.EnabledClasses[9] ? LMFD.OSB10.Id : false)}, " +
-            $"class11 = {(config.HTS.EnabledClasses[10] ? LMFD.OSB01.Id : false)}, " +
-            $"manual = {(!config.HTS.ManualTableEnabled ? LMFD.OSB02.Id : false)}, " +
-        "}";
+        var s =
+            "{"
+            + $"firstPageId = {LMFD.OSB14.Id}, "
+            + $"secondPageId = {LMFD.OSB13.Id}, "
+            + $"thirdPageId = {LMFD.OSB12.Id}, "
+            + $"leftMFDDeviceID = {LMFD.Id}, "
+            + $"rightMFDDeviceID = {RMFD.Id}, "
+            + $"threatButtonId = {LMFD.OSB04.Id}, "
+            + $"allButtonId = {LMFD.OSB05.Id}, "
+            + $"delay = {Settings.ViperCommandDelayMs * LMFD.OSB20.DelayFactor}, "
+            + $"activation = {LMFD.OSB20.Activation}, "
+            + $"class1 = {(config.HTS.EnabledClasses[0] ? LMFD.OSB20.Id : false)}, "
+            + $"class2 = {(config.HTS.EnabledClasses[1] ? LMFD.OSB19.Id : false)}, "
+            + $"class3 = {(config.HTS.EnabledClasses[2] ? LMFD.OSB18.Id : false)}, "
+            + $"class4 = {(config.HTS.EnabledClasses[3] ? LMFD.OSB17.Id : false)}, "
+            + $"class5 = {(config.HTS.EnabledClasses[4] ? LMFD.OSB16.Id : false)}, "
+            + $"class6 = {(config.HTS.EnabledClasses[5] ? LMFD.OSB06.Id : false)}, "
+            + $"class7 = {(config.HTS.EnabledClasses[6] ? LMFD.OSB07.Id : false)}, "
+            + $"class8 = {(config.HTS.EnabledClasses[7] ? LMFD.OSB08.Id : false)}, "
+            + $"class9 = {(config.HTS.EnabledClasses[8] ? LMFD.OSB09.Id : false)}, "
+            + $"class10 = {(config.HTS.EnabledClasses[9] ? LMFD.OSB10.Id : false)}, "
+            + $"class11 = {(config.HTS.EnabledClasses[10] ? LMFD.OSB01.Id : false)}, "
+            + $"manual = {(!config.HTS.ManualTableEnabled ? LMFD.OSB02.Id : false)}, "
+            + "}";
         Cmd(BuildHTSMFD(s));
     }
 
@@ -125,16 +126,17 @@ public partial class F16Uploader
 
     private CustomCommand SelectHARM()
     {
-        var data = "{" +
-            $"firstPageId = {LMFD.OSB14.Id}, " +
-            $"secondPageId = {LMFD.OSB13.Id}, " +
-            $"thirdPageId = {LMFD.OSB12.Id}, " +
-            $"leftMFDDeviceID = {LMFD.Id}, " +
-            $"rightMFDDeviceID = {RMFD.Id}, " +
-            $"weaponStep = {LMFD.OSB06.Id}, " +
-            $"delay = {Settings.ViperCommandDelayMs * LMFD.OSB06.DelayFactor}, " +
-            $"activation = {LMFD.OSB06.Activation}" +
-            "}";
+        var data =
+            "{"
+            + $"firstPageId = {LMFD.OSB14.Id}, "
+            + $"secondPageId = {LMFD.OSB13.Id}, "
+            + $"thirdPageId = {LMFD.OSB12.Id}, "
+            + $"leftMFDDeviceID = {LMFD.Id}, "
+            + $"rightMFDDeviceID = {RMFD.Id}, "
+            + $"weaponStep = {LMFD.OSB06.Id}, "
+            + $"delay = {Settings.ViperCommandDelayMs * LMFD.OSB06.DelayFactor}, "
+            + $"activation = {LMFD.OSB06.Activation}"
+            + "}";
 
         return new CustomCommand("SelectHARM(" + data + ")");
     }

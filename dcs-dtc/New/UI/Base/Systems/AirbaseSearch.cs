@@ -15,7 +15,14 @@ namespace DTC.New.UI.Base.Systems
             public string Latitude { get; }
             public string Longitude { get; }
             public int Elevation { get; }
-            public AirbaseListItem(string theater, string name, string latitude, string longitude, int elevation)
+
+            public AirbaseListItem(
+                string theater,
+                string name,
+                string latitude,
+                string longitude,
+                int elevation
+            )
             {
                 Theater = theater;
                 Name = name;
@@ -37,7 +44,14 @@ namespace DTC.New.UI.Base.Systems
                 new DTCGridColumn { Name = "Name" },
                 new DTCGridColumn { Name = "Latitude", Width = 90 },
                 new DTCGridColumn { Name = "Longitude", Width = 90 },
-                new DTCGridColumn { Name = "Elev", DataBindName = "Elevation", Width = 40, Alignment = DataGridViewContentAlignment.MiddleRight });
+                new DTCGridColumn
+                {
+                    Name = "Elev",
+                    DataBindName = "Elevation",
+                    Width = 40,
+                    Alignment = DataGridViewContentAlignment.MiddleRight,
+                }
+            );
 
             cboTheater.Items.Add("Any");
 
@@ -55,7 +69,10 @@ namespace DTC.New.UI.Base.Systems
 
         private void Grid_DoubleClick(object? sender, EventArgs e)
         {
-            if (grid.SelectedRows.Count > 0 && grid.SelectedRows[0].DataBoundItem is AirbaseListItem item)
+            if (
+                grid.SelectedRows.Count > 0
+                && grid.SelectedRows[0].DataBoundItem is AirbaseListItem item
+            )
             {
                 AirbaseSelected?.Invoke(item);
                 this.Visible = false;
@@ -84,9 +101,23 @@ namespace DTC.New.UI.Base.Systems
 
             foreach (var ab in Theater.GetAirbaseListItems())
             {
-                if ((theater == "Any" || ab.Theatre == theater) && (string.IsNullOrEmpty(search) || ab.Airbase.Contains(search, StringComparison.OrdinalIgnoreCase)))
+                if (
+                    (theater == "Any" || ab.Theatre == theater)
+                    && (
+                        string.IsNullOrEmpty(search)
+                        || ab.Airbase.Contains(search, StringComparison.OrdinalIgnoreCase)
+                    )
+                )
                 {
-                    items.Add(new AirbaseListItem(ab.Theatre, ab.Airbase, ab.Latitude, ab.Longitude, ab.Elevation));
+                    items.Add(
+                        new AirbaseListItem(
+                            ab.Theatre,
+                            ab.Airbase,
+                            ab.Latitude,
+                            ab.Longitude,
+                            ab.Elevation
+                        )
+                    );
                 }
             }
 

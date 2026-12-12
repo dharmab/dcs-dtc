@@ -39,7 +39,7 @@ internal class AV8BCapture : WaypointCapture<Waypoint, WaypointSystem>
                 Latitude = coord.Lat,
                 Longitude = coord.Lon,
                 Elevation = int.Parse(d.elevation),
-                Target = d.target
+                Target = d.target,
             };
 
             WaypointSystem wptSystem = cfg.Waypoints;
@@ -68,7 +68,11 @@ internal class AV8BCapture : WaypointCapture<Waypoint, WaypointSystem>
         page.UploadToJet(cfgUpload, true);
     }
 
-    private static void RemoveIdenticalSteerpoints(AV8BConfiguration cfgBefore, AV8BConfiguration cfgAfter, AV8BConfiguration cfgUpload)
+    private static void RemoveIdenticalSteerpoints(
+        AV8BConfiguration cfgBefore,
+        AV8BConfiguration cfgAfter,
+        AV8BConfiguration cfgUpload
+    )
     {
         var wptsToRemove = new List<Waypoint>();
 

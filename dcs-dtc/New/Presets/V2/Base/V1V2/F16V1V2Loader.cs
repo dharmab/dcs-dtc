@@ -1,9 +1,9 @@
-﻿using DTC.New.Presets.V2.Aircrafts.F16.Systems;
+﻿using System.Dynamic;
+using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.F16.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.Utilities;
 using Newtonsoft.Json;
-using System.Dynamic;
-using System.Globalization;
 using F16ConfigurationV1 = DTC.New.Presets.V1.Aircrafts.F16.F16Configuration;
 using F16ConfigurationV2 = DTC.New.Presets.V2.Aircrafts.F16.F16Configuration;
 
@@ -35,13 +35,41 @@ internal class F16V1V2Loader
         var originalCfg = JsonConvert.DeserializeObject<ExpandoObject>(json);
         var anyNull = false;
 
-        if (!Util.HasProperty(originalCfg, "Waypoints")) { v2.Waypoints = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "Radios")) { v2.Radios = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "CMS")) { v2.CMS = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "MFD")) { v2.MFD = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "HARM")) { v2.HARM = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "HTS")) { v2.HTS = null; anyNull = true; }
-        if (!Util.HasProperty(originalCfg, "Misc")) { v2.Misc = null; anyNull = true; }
+        if (!Util.HasProperty(originalCfg, "Waypoints"))
+        {
+            v2.Waypoints = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "Radios"))
+        {
+            v2.Radios = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "CMS"))
+        {
+            v2.CMS = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "MFD"))
+        {
+            v2.MFD = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "HARM"))
+        {
+            v2.HARM = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "HTS"))
+        {
+            v2.HTS = null;
+            anyNull = true;
+        }
+        if (!Util.HasProperty(originalCfg, "Misc"))
+        {
+            v2.Misc = null;
+            anyNull = true;
+        }
 
         if (anyNull)
         {
@@ -53,7 +81,8 @@ internal class F16V1V2Loader
 
     private static void CopyMisc(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
     {
-        if (v1.Misc == null) return;
+        if (v1.Misc == null)
+            return;
 
         v2.Misc.Bingo = v1.Misc.Bingo;
         v2.Misc.BingoToBeUpdated = v1.Misc.BingoToBeUpdated;
@@ -77,7 +106,8 @@ internal class F16V1V2Loader
 
     private static void CopyHTS(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
     {
-        if (v1.HTS == null) return;
+        if (v1.HTS == null)
+            return;
 
         v2.HTS.ManualEmitters = v1.HTS.ManualEmitters;
         v2.HTS.ManualEmittersToBeUpdated = v1.HTS.ManualEmittersToBeUpdated;
@@ -88,7 +118,8 @@ internal class F16V1V2Loader
 
     private static void CopyHARM(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
     {
-        if (v1.HARM == null) return;
+        if (v1.HARM == null)
+            return;
 
         for (var i = 0; i < v1.HARM.Tables.Length; i++)
         {
@@ -102,7 +133,8 @@ internal class F16V1V2Loader
 
     private static void CopyMFDs(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
     {
-        if (v1.MFD == null) return;
+        if (v1.MFD == null)
+            return;
 
         for (var i = 0; i < v1.MFD.Configurations.Length; i++)
         {
@@ -119,7 +151,8 @@ internal class F16V1V2Loader
 
     private static void CopyRadios(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
     {
-        if (v1.Radios == null) return;
+        if (v1.Radios == null)
+            return;
 
         CopyRadio(v1.Radios.COM1, v2.Radios.Radio1);
         CopyRadio(v1.Radios.COM2, v2.Radios.Radio2);
@@ -127,7 +160,8 @@ internal class F16V1V2Loader
 
     private static void CopyCMS(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
     {
-        if (v1.CMS == null) return;
+        if (v1.CMS == null)
+            return;
 
         v2.CMS.ChaffBingo = v1.CMS.ChaffBingo;
         v2.CMS.FlareBingo = v1.CMS.FlareBingo;
@@ -153,23 +187,31 @@ internal class F16V1V2Loader
 
     private static void CopyWaypoints(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
     {
-        if (v1.Waypoints == null) return;
+        if (v1.Waypoints == null)
+            return;
 
         v2.Waypoints.Waypoints.AddRange(v1.Waypoints.Waypoints.Select(CopyWaypoint));
     }
 
     private static void CopyUpload(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
     {
-        if (v1.Waypoints != null) v2.Upload.Waypoints = v1.Waypoints.EnableUpload;
-        if (v1.CMS != null) v2.Upload.CMS = v1.CMS.EnableUpload;
-        if (v1.Radios != null) v2.Upload.Radios = v1.Radios.EnableUpload;
-        if (v1.MFD != null) v2.Upload.MFDs = v1.MFD.EnableUpload;
-        if (v1.Misc != null) v2.Upload.Misc = v1.Misc.EnableUpload;
+        if (v1.Waypoints != null)
+            v2.Upload.Waypoints = v1.Waypoints.EnableUpload;
+        if (v1.CMS != null)
+            v2.Upload.CMS = v1.CMS.EnableUpload;
+        if (v1.Radios != null)
+            v2.Upload.Radios = v1.Radios.EnableUpload;
+        if (v1.MFD != null)
+            v2.Upload.MFDs = v1.MFD.EnableUpload;
+        if (v1.Misc != null)
+            v2.Upload.Misc = v1.Misc.EnableUpload;
 
         var harmUpload = false;
         var htsUpload = false;
-        if (v1.HARM != null) harmUpload = v1.HARM.EnableUpload;
-        if (v1.HARM != null) htsUpload = v1.HTS.EnableUpload;
+        if (v1.HARM != null)
+            harmUpload = v1.HARM.EnableUpload;
+        if (v1.HARM != null)
+            htsUpload = v1.HTS.EnableUpload;
         v2.Upload.HARMHTS = harmUpload || htsUpload;
     }
 
@@ -178,7 +220,12 @@ internal class F16V1V2Loader
         for (var i = 0; i < radioV1.Channels.Length; i++)
         {
             var channel = radioV1.Channels[i];
-            radioV2.AddPreset(new RadioPreset(channel.Channel) { Frequency = channel.Frequency.ToString("#.00", CultureInfo.InvariantCulture) });
+            radioV2.AddPreset(
+                new RadioPreset(channel.Channel)
+                {
+                    Frequency = channel.Frequency.ToString("#.00", CultureInfo.InvariantCulture),
+                }
+            );
         }
 
         if (radioV1.SelectedChannel != null)
@@ -200,7 +247,7 @@ internal class F16V1V2Loader
             TimeOverSteerpoint = w.TimeOverSteerpoint == "00:00:00" ? null : w.TimeOverSteerpoint,
             UseOA = w.UseOA,
             UseVIP = w.UseVIP,
-            UseVRP = w.UseVRP
+            UseVRP = w.UseVRP,
         };
 
         wpt.OffsetAimpoint1 = CopyOffset(w.OffsetAimpoint1);
@@ -221,7 +268,7 @@ internal class F16V1V2Loader
             {
                 Bearing = offset.Bearing,
                 Elevation = offset.Elevation,
-                Range = offset.Range
+                Range = offset.Range,
             };
         }
         return null;

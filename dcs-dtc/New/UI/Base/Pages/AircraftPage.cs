@@ -1,7 +1,7 @@
-﻿using DTC.Utilities;
-using DTC.UI.Base.Controls;
+﻿using DTC.New.Presets.V2.Base;
 using DTC.New.UI.Base.Systems;
-using DTC.New.Presets.V2.Base;
+using DTC.UI.Base.Controls;
+using DTC.Utilities;
 using DTC.Utilities.Network;
 
 namespace DTC.New.UI.Base.Pages;
@@ -85,9 +85,7 @@ public partial class AircraftPage : Page
         this.Invoke(new Action<WaypointCaptureData>(WaypointCaptureReceived), new[] { obj });
     }
 
-    protected virtual void WaypointCaptureReceived(WaypointCaptureData data)
-    {
-    }
+    protected virtual void WaypointCaptureReceived(WaypointCaptureData data) { }
 
     protected virtual AircraftSystemPage[] GetPages(IConfiguration configuration)
     {
@@ -124,7 +122,8 @@ public partial class AircraftPage : Page
     {
         foreach (AircraftSystemPage ctl in pnlMain.Controls)
         {
-            if (ctl is T) return ctl;
+            if (ctl is T)
+                return ctl;
         }
         return null;
     }
@@ -133,7 +132,8 @@ public partial class AircraftPage : Page
     {
         foreach (AircraftSystemPage ctl in pnlMain.Controls)
         {
-            if (ctl.GetPageTitle() == title) return ctl;
+            if (ctl.GetPageTitle() == title)
+                return ctl;
         }
         return null;
     }
@@ -171,7 +171,8 @@ public partial class AircraftPage : Page
                 SetPage(page);
                 foreach (var ctl in pnlLeft.Controls)
                 {
-                    if (!(ctl is AircraftSystemButton)) continue;
+                    if (!(ctl is AircraftSystemButton))
+                        continue;
                     ((AircraftSystemButton)ctl).ResetAppearance();
                 }
             };
@@ -195,12 +196,18 @@ public partial class AircraftPage : Page
         throw new NotImplementedException();
     }
 
-    internal virtual bool AllowCopyFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal virtual bool AllowCopyFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
         return false;
     }
 
-    internal virtual Configuration ConvertConfigFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal virtual Configuration ConvertConfigFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
         return cfg;
     }

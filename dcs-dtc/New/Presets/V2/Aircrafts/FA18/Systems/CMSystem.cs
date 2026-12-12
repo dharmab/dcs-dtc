@@ -12,7 +12,14 @@ public class Program
     public int Repeat { get; set; }
     public bool ToBeUpdated { get; set; }
 
-    public Program(int number, int chaffQty, int flareQty, decimal interval, int repeat, bool toBeUpdated)
+    public Program(
+        int number,
+        int chaffQty,
+        int flareQty,
+        decimal interval,
+        int repeat,
+        bool toBeUpdated
+    )
     {
         Number = number;
         FlareQty = flareQty;
@@ -40,7 +47,9 @@ public class Program
     private bool ValidateInterval(string txt)
     {
         var regex = new Regex("^([012345][,.][0257][05])$");
-        if (!decimal.TryParse(txt, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal f))
+        if (
+            !decimal.TryParse(txt, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal f)
+        )
         {
             return false;
         }
@@ -120,7 +129,7 @@ public enum CMSMode
     Standby = 2,
     Manual = 3,
     SemiAuto = 4,
-    Auto = 5
+    Auto = 5,
 }
 
 public class CMSystem

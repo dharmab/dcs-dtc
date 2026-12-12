@@ -19,13 +19,34 @@ public partial class EmitterList : UserControl
         }
 
         public bool Checked { get; set; }
-        public string Country { get => Emitter.Country; }
-        public string F16RWR { get => Emitter.F16RWR; }
-        public string Type { get => Emitter.Type; }
-        public string Name { get => Emitter.Name; }
-        public string NATO { get => Emitter.NATO; }
-        public int HARMCode { get => Emitter.HARMCode; }
-        public int HTSTable { get => Emitter.HTSTable; }
+        public string Country
+        {
+            get => Emitter.Country;
+        }
+        public string F16RWR
+        {
+            get => Emitter.F16RWR;
+        }
+        public string Type
+        {
+            get => Emitter.Type;
+        }
+        public string Name
+        {
+            get => Emitter.Name;
+        }
+        public string NATO
+        {
+            get => Emitter.NATO;
+        }
+        public int HARMCode
+        {
+            get => Emitter.HARMCode;
+        }
+        public int HTSTable
+        {
+            get => Emitter.HTSTable;
+        }
     }
 
     private readonly int maxAllowed;
@@ -35,7 +56,15 @@ public partial class EmitterList : UserControl
     private readonly Cancel cancelCallback;
     private SortableBindingList<GridItem> items = new SortableBindingList<GridItem>();
 
-    public EmitterList(int[] selected, int maxAllowed, bool showHTSColumn, OK okCallback, Cancel cancelCallback, bool showSearch, bool showOnlyHTSTables)
+    public EmitterList(
+        int[] selected,
+        int maxAllowed,
+        bool showHTSColumn,
+        OK okCallback,
+        Cancel cancelCallback,
+        bool showSearch,
+        bool showOnlyHTSTables
+    )
     {
         InitializeComponent();
         this.txtSearch.Enter += txtSearch_Enter;
@@ -71,7 +100,7 @@ public partial class EmitterList : UserControl
         else
         {
             txtSearch.Visible = true;
-            //datagrid.Size = new Size(547, 417); 
+            //datagrid.Size = new Size(547, 417);
         }
 
         datagrid.RefreshList(items);
@@ -122,11 +151,15 @@ public partial class EmitterList : UserControl
         if (string.IsNullOrEmpty(searchTerm))
             return;
 
-        var searchItems = items.Where(i => i.NATO != null && i.NATO.ToLowerInvariant().Contains(searchTerm)
-                                        || i.Country != null && i.Country.ToLowerInvariant().Contains(searchTerm)
-                                        || i.F16RWR != null && i.F16RWR.ToLowerInvariant().Contains(searchTerm)
-                                        || i.Type != null && i.Type.ToLowerInvariant().Contains(searchTerm)
-                                        || i.HARMCode.ToString().Contains(searchTerm)).ToList();
+        var searchItems = items
+            .Where(i =>
+                i.NATO != null && i.NATO.ToLowerInvariant().Contains(searchTerm)
+                || i.Country != null && i.Country.ToLowerInvariant().Contains(searchTerm)
+                || i.F16RWR != null && i.F16RWR.ToLowerInvariant().Contains(searchTerm)
+                || i.Type != null && i.Type.ToLowerInvariant().Contains(searchTerm)
+                || i.HARMCode.ToString().Contains(searchTerm)
+            )
+            .ToList();
 
         //var searchItems = items.Where(i => htsTables.Contains(i.HTSTable)).ToList();
 

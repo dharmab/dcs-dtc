@@ -1,6 +1,6 @@
-﻿using DTC.New.Presets.V2.Base.Systems;
+﻿using System.ComponentModel.DataAnnotations;
+using DTC.New.Presets.V2.Base.Systems;
 using DTC.UI.Base.Controls;
-using System.ComponentModel.DataAnnotations;
 
 namespace DTC.New.UI.Base.Systems;
 
@@ -15,13 +15,21 @@ public partial class Radio6Control : UserControl
     private Radio6Conf? R6;
     private const int MaxRadios = 6;
 
-
     public Radio6Control()
     {
         InitializeComponent();
     }
 
-    public void Initialize(Radio6 radio, int numOfPresets, Radio6Conf? R1, Radio6Conf? R2, Radio6Conf? R3, Radio6Conf? R4, Radio6Conf? R5, Radio6Conf? R6)
+    public void Initialize(
+        Radio6 radio,
+        int numOfPresets,
+        Radio6Conf? R1,
+        Radio6Conf? R2,
+        Radio6Conf? R3,
+        Radio6Conf? R4,
+        Radio6Conf? R5,
+        Radio6Conf? R6
+    )
     {
         this.radio = radio;
         this.R1 = R1;
@@ -41,24 +49,26 @@ public partial class Radio6Control : UserControl
         MakeRadio6Controls(numOfPresets);
     }
 
-    private Radio6Conf? GetRadio(int a) => a switch
-    {
-        1 => R1,
-        2 => R2,
-        3 => R3,
-        4 => R4,
-        5 => R5,
-        6 => R6,
-        _ => null
-    };
+    private Radio6Conf? GetRadio(int a) =>
+        a switch
+        {
+            1 => R1,
+            2 => R2,
+            3 => R3,
+            4 => R4,
+            5 => R5,
+            6 => R6,
+            _ => null,
+        };
 
     private void MakeRadio6Controls(int numOfPresets)
     {
-        var configuredRadios = Enumerable.Range(1, MaxRadios)
-           .Select(index => new { Index = index, Config = GetRadio(index) })
-           .Where(x => x.Config is { Visible: true })
-           .Select(x => new { x.Index, Config = x.Config! })
-           .ToList();
+        var configuredRadios = Enumerable
+            .Range(1, MaxRadios)
+            .Select(index => new { Index = index, Config = GetRadio(index) })
+            .Where(x => x.Config is { Visible: true })
+            .Select(x => new { x.Index, Config = x.Config! })
+            .ToList();
 
         var padding = 5;
         var top = padding;
@@ -68,21 +78,26 @@ public partial class Radio6Control : UserControl
 
         var left = padding;
 
-
         //---------------
         var lblMode = DTCLabel.Make("Mode", left + padding, top + rowHeight + padding);
         pnlPresets.Controls.Add(lblMode);
-        var lblMode2 = DTCLabel.Make("Selected Freq", left + padding, top + (rowHeight + padding) * 2);
+        var lblMode2 = DTCLabel.Make(
+            "Selected Freq",
+            left + padding,
+            top + (rowHeight + padding) * 2
+        );
         pnlPresets.Controls.Add(lblMode2);
-        var lblMode3 = DTCLabel.Make("Selected Preset", left + padding, top + (rowHeight + padding) * 3 + 4);
+        var lblMode3 = DTCLabel.Make(
+            "Selected Preset",
+            left + padding,
+            top + (rowHeight + padding) * 3 + 4
+        );
         pnlPresets.Controls.Add(lblMode3);
         //---------------
-
 
         left = 140;
         foreach (var configuredRadio in configuredRadios)
         {
-
             var radioIndex = configuredRadio.Index;
             var r = configuredRadio.Config;
             if (r.VisibleMode == false)
@@ -111,7 +126,6 @@ public partial class Radio6Control : UserControl
 
             pnlPresets.Controls.Add(txtF);
 
-
             var txtC = new DTCDropDown();
             txtC.Width = 60;
             txtC.Items.Add("");
@@ -131,7 +145,10 @@ public partial class Radio6Control : UserControl
                 txtC.SelectedIndex = 0;
             }
 
-            txtC.Location = new Point(left + padding, top + (rowHeight + padding) * 3 + padding - 1);
+            txtC.Location = new Point(
+                left + padding,
+                top + (rowHeight + padding) * 3 + padding - 1
+            );
             txtC.TabIndex = tabIndex++;
             pnlPresets.Controls.Add(txtC);
 
@@ -157,16 +174,12 @@ public partial class Radio6Control : UserControl
             left += 65;
         }
 
-
         left = 140;
-
 
         top += (rowHeight + padding) * 4;
 
-
         foreach (var configuredRadio in configuredRadios)
         {
-
             var r = configuredRadio.Config;
 
             var lbl = DTCLabel.Make(r.Name, left + padding, top);
@@ -201,15 +214,18 @@ public partial class Radio6Control : UserControl
 
             foreach (var configuredRadio in configuredRadios)
             {
-
                 var r = configuredRadio.Config;
 
                 var txt = new DTCRadioTextBox(false);
                 ConfigureFreqTextBox?.Invoke(txt);
-                txt.Location = new Point(left + padding + 25 + padding + 65 * configuredRadio.Index + padding, top);
+                txt.Location = new Point(
+                    left + padding + 25 + padding + 65 * configuredRadio.Index + padding,
+                    top
+                );
                 ConfigureFrequencyInput(txt, r);
                 //txt.Text = radio.SelectedFrequencies?.ElementAtOrDefault(configuredRadio.Index - 1) ?? string.Empty;
-                txt.Text = radioPreset?.Frequencies?.ElementAtOrDefault(configuredRadio.Index - 1) ?? string.Empty;
+                txt.Text = radioPreset?.Frequencies?.ElementAtOrDefault(configuredRadio.Index - 1)
+                    ?? string.Empty;
                 txt.TabIndex = tabIndex++;
 
                 pnlPresets.Controls.Add(txt);
@@ -248,37 +264,68 @@ public partial class Radio6Control : UserControl
         }
     }
 
-
-    private static void ConfigureFrequencyInput(DTCRadioTextBox textBox, Radio6Conf radioConfiguration)
+    private static void ConfigureFrequencyInput(
+        DTCRadioTextBox textBox,
+        Radio6Conf radioConfiguration
+    )
     {
         textBox.IntegerDigits = radioConfiguration.IntegerDigits;
         textBox.FractionDigits = radioConfiguration.FractionDigits;
         textBox.FractionInterval = radioConfiguration.FractionInterval;
 
-
         if (radioConfiguration.IsUHF())
         {
-            textBox.AllowedRanges.Add(new DTCRadioTextBox.FrequencyBand { Min = 225.000M, Max = 399.975M, Name = "UHF" });
+            textBox.AllowedRanges.Add(
+                new DTCRadioTextBox.FrequencyBand
+                {
+                    Min = 225.000M,
+                    Max = 399.975M,
+                    Name = "UHF",
+                }
+            );
         }
         else if (radioConfiguration.IsVHF())
         {
-            textBox.AllowedRanges.Add(new DTCRadioTextBox.FrequencyBand { Min = 118.000M, Max = 151.975M, Name = "VHF" });
+            textBox.AllowedRanges.Add(
+                new DTCRadioTextBox.FrequencyBand
+                {
+                    Min = 118.000M,
+                    Max = 151.975M,
+                    Name = "VHF",
+                }
+            );
         }
         else if (radioConfiguration.IsFM())
         {
-            textBox.AllowedRanges.Add(new DTCRadioTextBox.FrequencyBand { Min = 30.000M, Max = 87.975M, Name = "FM" });
+            textBox.AllowedRanges.Add(
+                new DTCRadioTextBox.FrequencyBand
+                {
+                    Min = 30.000M,
+                    Max = 87.975M,
+                    Name = "FM",
+                }
+            );
         }
         else if (radioConfiguration.IsHF())
         {
-            textBox.AllowedRanges.Add(new DTCRadioTextBox.FrequencyBand { Min = 3.000M, Max = 29.999M, Name = "HM" });
+            textBox.AllowedRanges.Add(
+                new DTCRadioTextBox.FrequencyBand
+                {
+                    Min = 3.000M,
+                    Max = 29.999M,
+                    Name = "HM",
+                }
+            );
         }
     }
 
-    private void SaveRadio6Preset(int presetNumber, DTCTextBox txtLabel, List<DTCRadioTextBox> txtFrequencies)
+    private void SaveRadio6Preset(
+        int presetNumber,
+        DTCTextBox txtLabel,
+        List<DTCRadioTextBox> txtFrequencies
+    )
     {
-        var values = txtFrequencies
-            .Select(f => f.Text?.Trim() ?? string.Empty)
-            .ToList();
+        var values = txtFrequencies.Select(f => f.Text?.Trim() ?? string.Empty).ToList();
 
         var hasAny = values.Any(v => !string.IsNullOrEmpty(v));
         var p = radio.GetPreset(presetNumber);
@@ -308,6 +355,4 @@ public partial class Radio6Control : UserControl
 
         PresetChanged?.Invoke();
     }
-
-
 }

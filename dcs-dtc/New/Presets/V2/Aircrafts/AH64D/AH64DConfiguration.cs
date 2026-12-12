@@ -35,9 +35,7 @@ public class AH64DConfiguration : Configuration
     [System("Radios")]
     public Radio6System Radios { get; set; } = new();
 
-    public override void AfterLoadFromJson()
-    {
-    }
+    public override void AfterLoadFromJson() { }
 
     protected override Type GetConfigurationType()
     {

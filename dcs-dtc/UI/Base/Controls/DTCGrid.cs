@@ -46,7 +46,12 @@ public class DTCGrid : UserControl
         var headerStyle = new DataGridViewCellStyle();
         headerStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
         headerStyle.BackColor = Color.DarkKhaki;
-        headerStyle.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point);
+        headerStyle.Font = new Font(
+            "Microsoft Sans Serif",
+            10F,
+            FontStyle.Regular,
+            GraphicsUnit.Point
+        );
         headerStyle.ForeColor = Color.Black;
         headerStyle.SelectionBackColor = Color.DarkKhaki;
         headerStyle.SelectionForeColor = Color.Black;
@@ -55,7 +60,12 @@ public class DTCGrid : UserControl
         var cellStyle = new DataGridViewCellStyle();
         cellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
         cellStyle.BackColor = Color.Beige;
-        cellStyle.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point);
+        cellStyle.Font = new Font(
+            "Microsoft Sans Serif",
+            10F,
+            FontStyle.Regular,
+            GraphicsUnit.Point
+        );
         cellStyle.ForeColor = SystemColors.ControlText;
         cellStyle.SelectionBackColor = SystemColors.Highlight;
         cellStyle.SelectionForeColor = SystemColors.HighlightText;
@@ -99,15 +109,28 @@ public class DTCGrid : UserControl
 
     public void SetFontSize(float size)
     {
-        grid.DefaultCellStyle.Font = new Font("Microsoft Sans Serif", size, FontStyle.Regular, GraphicsUnit.Point);
+        grid.DefaultCellStyle.Font = new Font(
+            "Microsoft Sans Serif",
+            size,
+            FontStyle.Regular,
+            GraphicsUnit.Point
+        );
     }
 
     private void GridMouseClick(object? sender, MouseEventArgs e)
     {
         var ht = grid.HitTest(e.X, e.Y);
-        if (e.Button != MouseButtons.Right) return;
+        if (e.Button != MouseButtons.Right)
+            return;
 
-        ShowContextMenu?.Invoke(new DTCGridShowContextMenuArgs { Location = e.Location, RowIndex = ht.RowIndex, HitTestType = ht.Type});
+        ShowContextMenu?.Invoke(
+            new DTCGridShowContextMenuArgs
+            {
+                Location = e.Location,
+                RowIndex = ht.RowIndex,
+                HitTestType = ht.Type,
+            }
+        );
     }
 
     private void GridSelectionChanged(object? sender, EventArgs e)
@@ -128,10 +151,7 @@ public class DTCGrid : UserControl
 
     public DataGridViewSelectedRowCollection SelectedRows
     {
-        get
-        {
-            return grid.SelectedRows;
-        }
+        get { return grid.SelectedRows; }
     }
 
     public void RefreshList(object dataSource)

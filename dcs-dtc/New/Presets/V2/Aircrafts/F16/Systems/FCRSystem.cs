@@ -6,7 +6,5 @@ using System.Threading.Tasks;
 
 namespace DTC.New.Presets.V2.Aircrafts.F16.Systems
 {
-    internal class FCRSystem
-    {
-    }
+    internal class FCRSystem { }
 }

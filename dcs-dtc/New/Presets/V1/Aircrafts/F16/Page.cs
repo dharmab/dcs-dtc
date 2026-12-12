@@ -14,5 +14,5 @@ public enum Page
     TEST = 10,
     FLIR = 11,
     TFR = 12,
-    RCCE = 13
+    RCCE = 13,
 }

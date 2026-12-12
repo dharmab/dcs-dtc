@@ -14,7 +14,8 @@ public class A10Page : AircraftPage
 {
     private readonly A10Capture capture;
 
-    public A10Page(Aircraft aircraft, Preset preset) : base(aircraft, preset)
+    public A10Page(Aircraft aircraft, Preset preset)
+        : base(aircraft, preset)
     {
         capture = new(this, this.Configuration);
     }
@@ -27,10 +28,14 @@ public class A10Page : AircraftPage
     protected override AircraftSystemPage[] GetPages(IConfiguration configuration)
     {
         var cfg = Configuration;
-        if (cfg.Upload == null) cfg.Upload = new();
-        if (cfg.WaypointsCapture == null) cfg.WaypointsCapture = new();
-        if (cfg.Waypoints == null) cfg.Waypoints = new();
-        if (cfg.Radios == null) cfg.Radios = new();
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
+        if (cfg.Waypoints == null)
+            cfg.Waypoints = new();
+        if (cfg.Radios == null)
+            cfg.Radios = new();
 
         return new AircraftSystemPage[]
         {
@@ -39,8 +44,14 @@ public class A10Page : AircraftPage
             new UploadPage(this),
             new WaypointCapturePage(this, cfg.WaypointsCapture),
             new AircraftSystemPage.Divider(),
-            new WaypointsPage<Waypoint>(this, cfg.Waypoints, null, nameof(cfg.Waypoints), "Waypoints"),
-            new RadiosPage(this)
+            new WaypointsPage<Waypoint>(
+                this,
+                cfg.Waypoints,
+                null,
+                nameof(cfg.Waypoints),
+                "Waypoints"
+            ),
+            new RadiosPage(this),
         };
     }
 

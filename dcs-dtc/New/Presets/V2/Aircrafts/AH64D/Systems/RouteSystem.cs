@@ -1,11 +1,10 @@
-﻿
-namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
+﻿namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 
 public enum RouteMode
 {
     UseAll = 1,
     UseRange = 2,
-    UseSpecific = 3
+    UseSpecific = 3,
 }
 
 public enum RouteCode
@@ -19,7 +18,7 @@ public enum RouteCode
     Lima,
     Oscar,
     Romeo,
-    Tango
+    Tango,
 }
 
 public class RouteSystem

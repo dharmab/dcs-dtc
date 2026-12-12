@@ -49,8 +49,23 @@ public partial class AV8BUploader
 
             var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
             var k = coord.ToDegreesMinutesSeconds();
-            var X = k.Lat.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "").Replace("”","");
-            var Y = k.Lon.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "").Replace("”", ""); ;
+            var X = k
+                .Lat.Replace(".", "")
+                .Replace("'", "")
+                .Replace("\"", "")
+                .Replace("°", "")
+                .Replace(" ", "")
+                .Replace("’", "")
+                .Replace("”", "");
+            var Y = k
+                .Lon.Replace(".", "")
+                .Replace("'", "")
+                .Replace("\"", "")
+                .Replace("°", "")
+                .Replace(" ", "")
+                .Replace("’", "")
+                .Replace("”", "");
+            ;
 
             strToCmd(X);
             Cmd(UFC.ENTER);

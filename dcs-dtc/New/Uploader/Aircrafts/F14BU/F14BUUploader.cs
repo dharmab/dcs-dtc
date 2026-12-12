@@ -7,7 +7,8 @@ public partial class F14BUUploader : Base.Uploader
 {
     private F14BUConfiguration config;
 
-    public F14BUUploader(F14BUAircraft ac, F14BUConfiguration cfg) : base(ac, Settings.C130CommandDelayMs)
+    public F14BUUploader(F14BUAircraft ac, F14BUConfiguration cfg)
+        : base(ac, Settings.C130CommandDelayMs)
     {
         this.config = cfg;
     }

@@ -7,7 +7,8 @@ public partial class SequencePage : AircraftSystemPage
 {
     private SequenceSystem system;
 
-    public SequencePage(FA18Page parent) : base(parent, nameof(parent.Configuration.Sequences))
+    public SequencePage(FA18Page parent)
+        : base(parent, nameof(parent.Configuration.Sequences))
     {
         InitializeComponent();
 

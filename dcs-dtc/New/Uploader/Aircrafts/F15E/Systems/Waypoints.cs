@@ -7,9 +7,12 @@ public partial class F15EUploader : Base.Uploader
 {
     private void BuildWaypoints()
     {
-        var hasRouteA = config.Upload.RouteA && config.RouteA != null && config.RouteA.Waypoints.Count > 0;
-        var hasRouteB = config.Upload.RouteB && config.RouteB != null && config.RouteB.Waypoints.Count > 0;
-        var hasRouteC = config.Upload.RouteC && config.RouteC != null && config.RouteC.Waypoints.Count > 0;
+        var hasRouteA =
+            config.Upload.RouteA && config.RouteA != null && config.RouteA.Waypoints.Count > 0;
+        var hasRouteB =
+            config.Upload.RouteB && config.RouteB != null && config.RouteB.Waypoints.Count > 0;
+        var hasRouteC =
+            config.Upload.RouteC && config.RouteC != null && config.RouteC.Waypoints.Count > 0;
 
         if (!hasRouteA && !hasRouteB && !hasRouteC)
         {
@@ -79,9 +82,9 @@ public partial class F15EUploader : Base.Uploader
         {
             Cmd(ufc.GetCommand("DOT"));
         }
-        if(wpt.Offset)
+        if (wpt.Offset)
         {
-            if(wpt.Target)
+            if (wpt.Target)
             {
                 Cmd(Digits(ufc, 0.ToString()));
             }
@@ -102,6 +105,7 @@ public partial class F15EUploader : Base.Uploader
         }
         Cmd(ufc.GetCommand("PB10"));
     }
+
     private void InputDecimalDigits(Device ufc, string decimalString)
     {
         foreach (char c in decimalString)
@@ -116,6 +120,7 @@ public partial class F15EUploader : Base.Uploader
             }
         }
     }
+
     private void InputRelativeLatOrLong(Device ufc, string direction, int value)
     {
         Cmd(ufc.GetCommand("SHF"));
@@ -128,8 +133,8 @@ public partial class F15EUploader : Base.Uploader
             Cmd(ufc.GetCommand("D3"));
         }
         InputDecimalDigits(ufc, value.ToString());
-
     }
+
     private void BuildWaypoints(Device ufc, List<Waypoint> waypoints, string route)
     {
         Cmd(ufc.GetCommand("CLR"));
@@ -141,7 +146,7 @@ public partial class F15EUploader : Base.Uploader
         Cmd(ufc.GetCommand("PB10"));
         foreach (var wpt in waypoints)
         {
-            string ufcString = ""; 
+            string ufcString = "";
 
             if (!wpt.Offset)
             {
@@ -168,12 +173,14 @@ public partial class F15EUploader : Base.Uploader
                 {
                     Cmd(Digits(ufc, 0.ToString()));
                     Cmd(Digits(ufc, wpt.Identifier.WaypointOffsetNumber.ToString()));
-                    ufcString = $"STR {wpt.Identifier.WaypointNumber}.0{wpt.Identifier.WaypointOffsetNumber}{route}";
+                    ufcString =
+                        $"STR {wpt.Identifier.WaypointNumber}.0{wpt.Identifier.WaypointOffsetNumber}{route}";
                 }
                 else
                 {
                     Cmd(Digits(ufc, wpt.Identifier.WaypointOffsetNumber.ToString()));
-                    ufcString = $"STR {wpt.Identifier.WaypointNumber}.{wpt.Identifier.WaypointOffsetNumber}{route}";
+                    ufcString =
+                        $"STR {wpt.Identifier.WaypointNumber}.{wpt.Identifier.WaypointOffsetNumber}{route}";
                 }
             }
 
@@ -192,7 +199,7 @@ public partial class F15EUploader : Base.Uploader
             }
             Cmd(ufc.GetCommand("PB01"));
             Cmd(Wait(500));
-            
+
             StartIf(UFCScratchPadDifferent(ufc, ufcString));
             {
                 Cmd(ufc.GetCommand("CLR"));
@@ -264,17 +271,34 @@ public partial class F15EUploader : Base.Uploader
                 Cmd(ufc.GetCommand("PB02"));
                 Cmd(Digits(ufc, wpt.RelativeOffsetBearingAndRange.Direction.ToString()));
                 Cmd(ufc.GetCommand("PB03"));
-
-            } else if (wpt.Offset && wpt.UseRelativeOffsetLatLong){
-
+            }
+            else if (wpt.Offset && wpt.UseRelativeOffsetLatLong)
+            {
                 Cmd(ufc.GetCommand("PB04"));
                 Cmd(ufc.GetCommand("PB04"));
                 Cmd(ufc.GetCommand("PB04"));
-                InputCoordinate(ufc, wpt.RelativeOffsetLatLong.LatitudeDirection + (wpt.RelativeOffsetLatLong.RelativeLatitude!=0? wpt.RelativeOffsetLatLong.RelativeLatitude:1));
+                InputCoordinate(
+                    ufc,
+                    wpt.RelativeOffsetLatLong.LatitudeDirection
+                        + (
+                            wpt.RelativeOffsetLatLong.RelativeLatitude != 0
+                                ? wpt.RelativeOffsetLatLong.RelativeLatitude
+                                : 1
+                        )
+                );
                 Cmd(ufc.GetCommand("PB02"));
-                InputCoordinate(ufc, wpt.RelativeOffsetLatLong.LongitudeDirection + (wpt.RelativeOffsetLatLong.RelativeLongitude!=0? wpt.RelativeOffsetLatLong.RelativeLongitude:1));
+                InputCoordinate(
+                    ufc,
+                    wpt.RelativeOffsetLatLong.LongitudeDirection
+                        + (
+                            wpt.RelativeOffsetLatLong.RelativeLongitude != 0
+                                ? wpt.RelativeOffsetLatLong.RelativeLongitude
+                                : 1
+                        )
+                );
                 Cmd(ufc.GetCommand("PB03"));
-            } else
+            }
+            else
             {
                 InputCoordinate(ufc, wpt.Latitude);
                 Cmd(ufc.GetCommand("PB02"));
@@ -288,7 +312,6 @@ public partial class F15EUploader : Base.Uploader
 
             Cmd(Digits(ufc, wpt.Elevation.ToString()));
             Cmd(ufc.GetCommand("PB07"));
-
         }
     }
 

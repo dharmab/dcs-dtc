@@ -11,7 +11,8 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
         private PrePlannedOverview _overview;
         private SteerPointEdit _stpEdit;
 
-        public PrePlannedPage(FA18Page parent) : base(parent, nameof(parent.Configuration.PrePlanned))
+        public PrePlannedPage(FA18Page parent)
+            : base(parent, nameof(parent.Configuration.PrePlanned))
         {
             InitializeComponent();
             prePlanned = parent.Configuration.PrePlanned;

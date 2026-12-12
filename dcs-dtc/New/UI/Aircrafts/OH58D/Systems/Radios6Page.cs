@@ -7,18 +7,18 @@ namespace DTC.New.UI.Aircrafts.OH58D.Systems;
 
 internal class Radios6Page : Radios6PageControl
 {
-    public Radios6Page(OH58DPage parent) : base(parent,
-        parent.Configuration.Radios,
-        nameof(parent.Configuration.Radios),
-        new Radio6Conf { Type = RadioType.UHF, Name = "UHF" },
-        new Radio6Conf { Type = RadioType.VHF, Name = "VHF" },
-        new Radio6Conf { Type = RadioType.FM, Name = "FM1" },
-        new Radio6Conf { Type = RadioType.FM, Name = "FM2" },
-        null,
-        null
-        )
-    {
-    }
+    public Radios6Page(OH58DPage parent)
+        : base(
+            parent,
+            parent.Configuration.Radios,
+            nameof(parent.Configuration.Radios),
+            new Radio6Conf { Type = RadioType.UHF, Name = "UHF" },
+            new Radio6Conf { Type = RadioType.VHF, Name = "VHF" },
+            new Radio6Conf { Type = RadioType.FM, Name = "FM1" },
+            new Radio6Conf { Type = RadioType.FM, Name = "FM2" },
+            null,
+            null
+        ) { }
 
     protected override void ConfigurePresetList(DTCDropDown cbo, int radio)
     {
@@ -28,9 +28,7 @@ internal class Radios6Page : Radios6PageControl
         }
     }
 
-    protected override void ConfigureFreqTextBox(DTCRadioTextBox textBox, int radio)
-    {
-    }
+    protected override void ConfigureFreqTextBox(DTCRadioTextBox textBox, int radio) { }
 
     protected override string GetRadioName(int radio)
     {
@@ -42,10 +40,7 @@ internal class Radios6Page : Radios6PageControl
         return 10;
     }
 
-    private void InitializeComponent()
-    {
-
-    }
+    private void InitializeComponent() { }
 
     protected override bool IsRadioGuardAvailable(int radio)
     {

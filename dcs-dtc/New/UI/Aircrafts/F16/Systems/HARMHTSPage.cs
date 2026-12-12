@@ -1,9 +1,9 @@
-﻿using DTC.New.Presets.V2.Aircrafts.F16.Systems;
+﻿using System;
+using DTC.New.Presets.V2.Aircrafts.F16.Systems;
 using DTC.New.UI.Base.Pages;
 using DTC.New.UI.Base.Systems;
 using DTC.UI.Base.Controls;
 using DTC.Utilities;
-using System;
 
 namespace DTC.New.UI.Aircrafts.F16.Systems
 {
@@ -60,21 +60,37 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
                     var table = _harm.Tables[i];
                     left = margin;
-                    this.pnlContent.Controls.Add(DTCCheckBox.Make(left, top, chkWidth, bigRow, table.ToBeUpdated, (chk) =>
-                    {
-                        table.ToBeUpdated = chk.Checked;
-                        this.parent.SavePreset();
-                    }));
+                    this.pnlContent.Controls.Add(
+                        DTCCheckBox.Make(left, top, chkWidth, bigRow, table.ToBeUpdated, (chk) =>
+                        {
+                            table.ToBeUpdated = chk.Checked;
+                            this.parent.SavePreset();
+                        })
+                    );
 
                     left += padding + chkWidth;
-                    this.pnlContent.Controls.Add(DTCLabel.Make($"Threat Table {i + 1}", left, top, labelWidth, bigRow));
+                    this.pnlContent.Controls.Add(
+                        DTCLabel.Make($"Threat Table {i + 1}", left, top, labelWidth, bigRow)
+                    );
 
-                    var btnEdit = DTCButton.Make("Edit", left, top + bigRow + padding, labelWidth, bigRow);
+                    var btnEdit = DTCButton.Make(
+                        "Edit",
+                        left,
+                        top + bigRow + padding,
+                        labelWidth,
+                        bigRow
+                    );
                     btnEdit.Click += BtnEdit_Click;
                     btnEdit.Tag = i;
                     this.pnlContent.Controls.Add(btnEdit);
 
-                    var btnReset = DTCButton.Make("Reset", left, top + bigRow + padding + bigRow + padding, labelWidth, bigRow);
+                    var btnReset = DTCButton.Make(
+                        "Reset",
+                        left,
+                        top + bigRow + padding + bigRow + padding,
+                        labelWidth,
+                        bigRow
+                    );
                     btnReset.Click += BtnReset_Click;
                     btnReset.Tag = i;
                     this.pnlContent.Controls.Add(btnReset);
@@ -83,7 +99,15 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
                     for (var j = 0; j < table.Emitters.Length; j++)
                     {
-                        this.pnlContent.Controls.Add(DTCLabel.Make(GetEmitterDescription(table.Emitters[j]), left, top, 500, smallRow));
+                        this.pnlContent.Controls.Add(
+                            DTCLabel.Make(
+                                GetEmitterDescription(table.Emitters[j]),
+                                left,
+                                top,
+                                500,
+                                smallRow
+                            )
+                        );
                         top += 3 + smallRow;
                     }
 
@@ -119,7 +143,15 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 this.parent.Shown();
 
                 var table = (int)((DTCButton)sender).Tag;
-                this.emitterList = new EmitterList(_harm.Tables[table].Emitters, 5, false, EmitterListOk, EmitterListCancel, true, false);
+                this.emitterList = new EmitterList(
+                    _harm.Tables[table].Emitters,
+                    5,
+                    false,
+                    EmitterListOk,
+                    EmitterListCancel,
+                    true,
+                    false
+                );
                 this.emitterList.Tag = table;
 
                 this.parent.ShowEmitterList(this.emitterList);
@@ -145,7 +177,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             private void List_SelectedIndexChanged(object sender, System.EventArgs e)
             {
                 var item = (EmitterListItem)((DTCDropDown)sender).SelectedItem;
-                _harm.Tables[item.TableIndex].Emitters[item.TableEntryIndex] = item.Emitter.HARMCode;
+                _harm.Tables[item.TableIndex].Emitters[item.TableEntryIndex] =
+                    item.Emitter.HARMCode;
                 this.parent.SavePreset();
             }
         }
@@ -199,7 +232,9 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 var top = margin;
                 var left = margin;
 
-                this.pnlContent.Controls.Add(DTCLabel.Make("Enabled Classes", left, top, labelWidth, rowHeight));
+                this.pnlContent.Controls.Add(
+                    DTCLabel.Make("Enabled Classes", left, top, labelWidth, rowHeight)
+                );
                 left += padding + labelWidth;
 
                 var btnClassesEdit = DTCButton.Make("Edit", left, top, labelWidth, 25);
@@ -213,7 +248,9 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
                 for (var i = 0; i < _hts.EnabledClasses.Length; i++)
                 {
-                    this.pnlContent.Controls.Add(CreateCheckBox(left, top, $"Class {i + 1}", i, _hts.EnabledClasses[i]));
+                    this.pnlContent.Controls.Add(
+                        CreateCheckBox(left, top, $"Class {i + 1}", i, _hts.EnabledClasses[i])
+                    );
                     top += padding + 15;
                     if (i == 5)
                     {
@@ -222,14 +259,22 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     }
                 }
 
-                chkManual = CreateCheckBox(left, top, "Manual Table", _hts.EnabledClasses.Length, _hts.ManualTableEnabled);
+                chkManual = CreateCheckBox(
+                    left,
+                    top,
+                    "Manual Table",
+                    _hts.EnabledClasses.Length,
+                    _hts.ManualTableEnabled
+                );
                 this.pnlContent.Controls.Add(chkManual);
                 EnableDisableManualCheckbox();
 
                 left = margin;
                 top += padding + rowHeight + padding;
 
-                this.pnlContent.Controls.Add(DTCLabel.Make("Manual Emitters", left, top, labelWidth, 25));
+                this.pnlContent.Controls.Add(
+                    DTCLabel.Make("Manual Emitters", left, top, labelWidth, 25)
+                );
                 left += padding + labelWidth;
 
                 var btnManualEmittersEdit = DTCButton.Make("Edit", left, top, labelWidth, 25);
@@ -250,7 +295,9 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     {
                         left = margin + 10;
                         var emitter = _hts.ManualEmitters[i];
-                        this.pnlContent.Controls.Add(DTCLabel.Make(GetEmitterDescription(emitter), left, top, 500, 15));
+                        this.pnlContent.Controls.Add(
+                            DTCLabel.Make(GetEmitterDescription(emitter), left, top, 500, 15)
+                        );
                         top += padding + 15;
                     }
                 }
@@ -277,7 +324,15 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     }
                 }
 
-                this.emitterList = new EmitterList(emitterList.ToArray(), 8, true, HTSClassesOk, HTSClassesCancel, false, true);
+                this.emitterList = new EmitterList(
+                    emitterList.ToArray(),
+                    8,
+                    true,
+                    HTSClassesOk,
+                    HTSClassesCancel,
+                    false,
+                    true
+                );
                 this.parent.ShowEmitterList(this.emitterList);
             }
 
@@ -313,7 +368,15 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void BtnManualEmittersEdit_Click(object sender, System.EventArgs e)
             {
-                this.emitterList = new EmitterList(_hts.ManualEmitters, 8, false, ManualEmitterListOk, ManualEmitterListCancel, true, false);
+                this.emitterList = new EmitterList(
+                    _hts.ManualEmitters,
+                    8,
+                    false,
+                    ManualEmitterListOk,
+                    ManualEmitterListCancel,
+                    true,
+                    false
+                );
                 this.parent.ShowEmitterList(this.emitterList);
             }
 
@@ -419,7 +482,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         private HTSControl htsControl;
         private Control emitterList;
 
-        public HARMHTSPage(F16Page parent) : base(parent, nameof(parent.Configuration.HARM), nameof(parent.Configuration.HTS))
+        public HARMHTSPage(F16Page parent)
+            : base(parent, nameof(parent.Configuration.HARM), nameof(parent.Configuration.HTS))
         {
             InitializeComponent();
 

@@ -7,8 +7,7 @@ public partial class FA18Uploader
 {
     private void BuildFCR()
     {
-        if (!config.Upload.FCR ||
-            config.FCR == null)
+        if (!config.Upload.FCR || config.FCR == null)
         {
             return;
         }
@@ -16,7 +15,10 @@ public partial class FA18Uploader
         Cmd(HOTAS.AMRAAM);
 
         Cmd(RMFD.OSB16); //DATA
-        Loop(FCRDeclutter(Enum.GetName(typeof(FCRDeclutterMode), config.FCR.DeclutterMode)), RMFD.OSB17);
+        Loop(
+            FCRDeclutter(Enum.GetName(typeof(FCRDeclutterMode), config.FCR.DeclutterMode)),
+            RMFD.OSB17
+        );
         If(FCRRWRBoxed(config.FCR.EnableRWR), RMFD.OSB05);
         If(FCRBRABoxed(config.FCR.EnableBRA), RMFD.OSB19);
         Cmd(RMFD.OSB16); //DATA

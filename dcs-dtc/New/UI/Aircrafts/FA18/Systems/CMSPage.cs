@@ -10,7 +10,8 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
 
         private int _lastTabIndex = 0;
 
-        public CMSPage(FA18Page parent) : base(parent, nameof(parent.Configuration.CMS))
+        public CMSPage(FA18Page parent)
+            : base(parent, nameof(parent.Configuration.CMS))
         {
             cms = parent.Configuration.CMS;
             InitializeComponent();
@@ -91,44 +92,71 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
                 var program = cms.Programs[i];
 
                 left = 0;
-                panel1.Controls.Add(DTCCheckBox.Make(left, top, chkWidth, rowHeight, program.ToBeUpdated, (chk) =>
-                {
-                    program.ToBeUpdated = chk.Checked;
-                    this.SavePreset();
-                }));
+                panel1.Controls.Add(
+                    DTCCheckBox.Make(left, top, chkWidth, rowHeight, program.ToBeUpdated, (chk) =>
+                    {
+                        program.ToBeUpdated = chk.Checked;
+                        this.SavePreset();
+                    })
+                );
 
-                panel1.Controls.Add(DTCLabel.Make("Program " + (i + 1).ToString(), left + 20, top, columnWidth, rowHeight));
+                panel1.Controls.Add(
+                    DTCLabel.Make(
+                        "Program " + (i + 1).ToString(),
+                        left + 20,
+                        top,
+                        columnWidth,
+                        rowHeight
+                    )
+                );
                 left += columnWidth + padding;
 
-                panel1.Controls.Add(DTCLabel.Make("Chaff", left + chkWidth, top, columnWidth - chkWidth, rowHeight));
+                panel1.Controls.Add(
+                    DTCLabel.Make("Chaff", left + chkWidth, top, columnWidth - chkWidth, rowHeight)
+                );
                 left += columnWidth + padding;
 
-                panel1.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetChaffQty(), qtyMask, (txt) =>
-                {
-                    txt.Text = program.SetChaffQty(txt.Text);
-                    this.SavePreset();
-                }));
+                panel1.Controls.Add(
+                    CreateTextBox(left, top, columnWidth, program.GetChaffQty(), qtyMask, (txt) =>
+                    {
+                        txt.Text = program.SetChaffQty(txt.Text);
+                        this.SavePreset();
+                    })
+                );
                 left += columnWidth + padding;
 
-                panel1.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetFlareQty(), qtyMask, (txt) =>
-                {
-                    txt.Text = program.SetFlareQty(txt.Text);
-                    this.SavePreset();
-                }));
+                panel1.Controls.Add(
+                    CreateTextBox(left, top, columnWidth, program.GetFlareQty(), qtyMask, (txt) =>
+                    {
+                        txt.Text = program.SetFlareQty(txt.Text);
+                        this.SavePreset();
+                    })
+                );
                 left += columnWidth + padding;
 
-                panel1.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetRepeat(), qtyMask, (txt) =>
-                {
-                    txt.Text = program.SetRepeat(txt.Text);
-                    this.SavePreset();
-                }));
+                panel1.Controls.Add(
+                    CreateTextBox(left, top, columnWidth, program.GetRepeat(), qtyMask, (txt) =>
+                    {
+                        txt.Text = program.SetRepeat(txt.Text);
+                        this.SavePreset();
+                    })
+                );
                 left += columnWidth + padding;
 
-                panel1.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetInterval(), IntervalMask, (txt) =>
-                {
-                    txt.Text = program.SetInterval(txt.Text);
-                    this.SavePreset();
-                }));
+                panel1.Controls.Add(
+                    CreateTextBox(
+                        left,
+                        top,
+                        columnWidth,
+                        program.GetInterval(),
+                        IntervalMask,
+                        (txt) =>
+                        {
+                            txt.Text = program.SetInterval(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
                 top += rowHeight + padding;
             }
 
@@ -143,7 +171,14 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
 
         private delegate void TextBoxChangedCallback(DTCTextBox txt);
 
-        private Control CreateTextBox(int left, int top, int width, string value, string mask, TextBoxChangedCallback callback)
+        private Control CreateTextBox(
+            int left,
+            int top,
+            int width,
+            string value,
+            string mask,
+            TextBoxChangedCallback callback
+        )
         {
             var txt = new DTCTextBox();
             txt.Font = new System.Drawing.Font("Microsoft Sans Serif", 10);

@@ -13,63 +13,99 @@ public partial class WaypointsPageControl : AircraftSystemPage
         this.InitializeComponent();
     }
 
-    public WaypointsPageControl(AircraftPage parent, string systemName, string nameDataBindName = "Name", string latitudeDataBindName = "Latitude", string longitudeDataBindName = "Longitude") : base(parent, systemName)
+    public WaypointsPageControl(
+        AircraftPage parent,
+        string systemName,
+        string nameDataBindName = "Name",
+        string latitudeDataBindName = "Latitude",
+        string longitudeDataBindName = "Longitude"
+    )
+        : base(parent, systemName)
     {
         this.InitializeComponent();
 
         this.dgWaypoints.EnableReorder = true;
 
         this.dgWaypoints.SetColumns(
-            new DTCGridColumn { Name = "Seq", DataBindName = "Sequence", Width = 40 },
+            new DTCGridColumn
+            {
+                Name = "Seq",
+                DataBindName = "Sequence",
+                Width = 40,
+            },
             new DTCGridColumn { Name = "Name", DataBindName = nameDataBindName },
-            new DTCGridColumn { Name = "Latitude", DataBindName = latitudeDataBindName, Width = 100 },
-            new DTCGridColumn { Name = "Longitude", DataBindName = longitudeDataBindName, Width = 110 },
-            new DTCGridColumn { Name = "Elev", DataBindName = "Elevation", Width = 55, Alignment = DataGridViewContentAlignment.MiddleRight },
-            new DTCGridColumn { Name = "", DataBindName = "ExtraDescription", Width = 100 });
+            new DTCGridColumn
+            {
+                Name = "Latitude",
+                DataBindName = latitudeDataBindName,
+                Width = 100,
+            },
+            new DTCGridColumn
+            {
+                Name = "Longitude",
+                DataBindName = longitudeDataBindName,
+                Width = 110,
+            },
+            new DTCGridColumn
+            {
+                Name = "Elev",
+                DataBindName = "Elevation",
+                Width = 55,
+                Alignment = DataGridViewContentAlignment.MiddleRight,
+            },
+            new DTCGridColumn
+            {
+                Name = "",
+                DataBindName = "ExtraDescription",
+                Width = 100,
+            }
+        );
 
         //this.btnImport.Items.Add(new DTCDropDownButton.MenuItem("From DTC file...", () =>
         //{
         //}));
 
         this.btnImport.Items.Add(new DTCDropDownButton.MenuItem("From CombatFlite...", () =>
-        {
-            var routes = CombatFlite.Import();
-            if (routes != null)
             {
-                var dialog = new ImportDialog();
-                this.Controls.Add(dialog);
-                this.pnlContents.Enabled = false;
-                dialog.Show(routes, (bool success) =>
+                var routes = CombatFlite.Import();
+                if (routes != null)
                 {
-                    if (success)
+                    var dialog = new ImportDialog();
+                    this.Controls.Add(dialog);
+                    this.pnlContents.Enabled = false;
+                    dialog.Show(routes, (bool success) =>
                     {
-                        this.ProcessCfImport(dialog);
-                    }
-                    this.Controls.Remove(dialog);
-                    this.pnlContents.Enabled = true;
-                });
-            }
-        }));
+                        if (success)
+                        {
+                            this.ProcessCfImport(dialog);
+                        }
+                        this.Controls.Remove(dialog);
+                        this.pnlContents.Enabled = true;
+                    });
+                }
+            }));
 
-        this.btnImport.Items.Add(new DTCDropDownButton.MenuItem("From CombatFlite XML Export...", () =>
-        {
-            var routes = CombatFliteXML.Import();
-            if (routes != null)
+        this.btnImport.Items.Add(
+            new DTCDropDownButton.MenuItem("From CombatFlite XML Export...", () =>
             {
-                var dialog = new ImportDialog();
-                this.Controls.Add(dialog);
-                this.pnlContents.Enabled = false;
-                dialog.Show(routes, (bool success) =>
+                var routes = CombatFliteXML.Import();
+                if (routes != null)
                 {
-                    if (success)
+                    var dialog = new ImportDialog();
+                    this.Controls.Add(dialog);
+                    this.pnlContents.Enabled = false;
+                    dialog.Show(routes, (bool success) =>
                     {
-                        this.ProcessCfImport(dialog);
-                    }
-                    this.Controls.Remove(dialog);
-                    this.pnlContents.Enabled = true;
-                });
-            }
-        }));
+                        if (success)
+                        {
+                            this.ProcessCfImport(dialog);
+                        }
+                        this.Controls.Remove(dialog);
+                        this.pnlContents.Enabled = true;
+                    });
+                }
+            })
+        );
 
         shiftUpMenu.Click += (s, e) => this.ShiftUp(GetSelectedRows());
         shiftDownMenu.Click += (s, e) => this.ShiftDown(GetSelectedRows());
@@ -129,7 +165,8 @@ public partial class WaypointsPageControl : AircraftSystemPage
 
     private void DataGridSelectionChanged(object sender, EventArgs e)
     {
-        this.btnDelete.Enabled = this.dgWaypoints.Enabled && this.dgWaypoints.SelectedRows.Count > 0;
+        this.btnDelete.Enabled =
+            this.dgWaypoints.Enabled && this.dgWaypoints.SelectedRows.Count > 0;
     }
 
     private bool IsRowSelected(int rowIndex)
@@ -139,7 +176,11 @@ public partial class WaypointsPageControl : AircraftSystemPage
 
     private int[] GetSelectedRows()
     {
-        return dgWaypoints.SelectedRows.Cast<DataGridViewRow>().Select(r => r.Index).Order().ToArray();
+        return dgWaypoints
+            .SelectedRows.Cast<DataGridViewRow>()
+            .Select(r => r.Index)
+            .Order()
+            .ToArray();
     }
 
     private void DataGridShowContextMenu(DTCGridShowContextMenuArgs args)

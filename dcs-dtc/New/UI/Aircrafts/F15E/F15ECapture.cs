@@ -36,26 +36,49 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
         }
     }
 
-    private void CaptureSmartWeapons(WaypointCaptureWptData[] data, F15EConfiguration cfg, F15EConfiguration cfgBefore)
+    private void CaptureSmartWeapons(
+        WaypointCaptureWptData[] data,
+        F15EConfiguration cfg,
+        F15EConfiguration cfgBefore
+    )
     {
         foreach (var d in data)
         {
-            if (!d.smart) continue;
+            if (!d.smart)
+                continue;
             var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToF15EFormat();
             var elevation = int.Parse(d.elevation);
             string station;
 
             switch (d.smartStation)
             {
-                case "LCFT F": station = StationNames.LCFTFRONT; break;
-                case "LCFT M": station = StationNames.LCFTMID; break;
-                case "LCFT R": station = StationNames.LCFTREAR; break;
-                case "RCFT F": station = StationNames.RCFTFRONT; break;
-                case "RCFT M": station = StationNames.RCFTMID; break;
-                case "RCFT R": station = StationNames.RCFTREAR; break;
-                case "L WING": station = StationNames.LWING; break;
-                case "R WING": station = StationNames.RWING; break;
-                case "CENTER": station = StationNames.CENTERLINE; break;
+                case "LCFT F":
+                    station = StationNames.LCFTFRONT;
+                    break;
+                case "LCFT M":
+                    station = StationNames.LCFTMID;
+                    break;
+                case "LCFT R":
+                    station = StationNames.LCFTREAR;
+                    break;
+                case "RCFT F":
+                    station = StationNames.RCFTFRONT;
+                    break;
+                case "RCFT M":
+                    station = StationNames.RCFTMID;
+                    break;
+                case "RCFT R":
+                    station = StationNames.RCFTREAR;
+                    break;
+                case "L WING":
+                    station = StationNames.LWING;
+                    break;
+                case "R WING":
+                    station = StationNames.RWING;
+                    break;
+                case "CENTER":
+                    station = StationNames.CENTERLINE;
+                    break;
                 default:
                     continue;
             }
@@ -64,7 +87,7 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
             {
                 Latitude = coord.Lat,
                 Longitude = coord.Lon,
-                Elevation = elevation
+                Elevation = elevation,
             };
 
             cfg.SmartWeapons.Set(station, c);
@@ -79,7 +102,8 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
     {
         foreach (var d in data.data)
         {
-            if (d.smart) continue;
+            if (d.smart)
+                continue;
             var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToF15EFormat();
             var wpt = new Waypoint();
             wpt.Latitude = coord.Lat;
@@ -89,10 +113,14 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
             wpt.Offset = d.isOffset;
 
             WaypointSystem wptSystem;
-            if (d.route == "A") wptSystem = cfg.RouteA;
-            else if (d.route == "B") wptSystem = cfg.RouteB;
-            else if (d.route == "C") wptSystem = cfg.RouteC;
-            else continue;
+            if (d.route == "A")
+                wptSystem = cfg.RouteA;
+            else if (d.route == "B")
+                wptSystem = cfg.RouteB;
+            else if (d.route == "C")
+                wptSystem = cfg.RouteC;
+            else
+                continue;
 
             CommonAddWaypoint(wpt, cfg.WaypointsCapture, wptSystem);
         }
@@ -127,7 +155,11 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
         page.UploadToJet(cfgUpload);
     }
 
-    private static void RemoveIdenticalSmartWeapons(F15EConfiguration cfgBefore, F15EConfiguration cfgAfter, F15EConfiguration cfgUpload)
+    private static void RemoveIdenticalSmartWeapons(
+        F15EConfiguration cfgBefore,
+        F15EConfiguration cfgAfter,
+        F15EConfiguration cfgUpload
+    )
     {
         foreach (var kv in cfgAfter.SmartWeapons.Stations)
         {
@@ -137,17 +169,22 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
                 var stationAfter = kv.Value;
                 var diff = false;
 
-                if (stationBefore.Settings != null && stationAfter.Settings != null &&
-                    stationBefore.Settings.Length == stationAfter.Settings.Length)
+                if (
+                    stationBefore.Settings != null
+                    && stationAfter.Settings != null
+                    && stationBefore.Settings.Length == stationAfter.Settings.Length
+                )
                 {
                     for (var i = 0; i < stationBefore.Settings.Length; i++)
                     {
                         var settingBefore = stationBefore.Settings[i];
                         var settingAfter = stationAfter.Settings[i];
 
-                        if (settingBefore.Latitude != settingAfter.Latitude ||
-                            settingBefore.Longitude != settingAfter.Longitude ||
-                            settingBefore.Elevation != settingAfter.Elevation)
+                        if (
+                            settingBefore.Latitude != settingAfter.Latitude
+                            || settingBefore.Longitude != settingAfter.Longitude
+                            || settingBefore.Elevation != settingAfter.Elevation
+                        )
                         {
                             diff = true;
                             break;
@@ -167,13 +204,17 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
         }
     }
 
-    private static void RemoveIdenticalWpts(WaypointSystem cfgBefore, WaypointSystem cfgAfter, WaypointSystem cfgUpload)
+    private static void RemoveIdenticalWpts(
+        WaypointSystem cfgBefore,
+        WaypointSystem cfgAfter,
+        WaypointSystem cfgUpload
+    )
     {
         var wptsToRemove = new List<Waypoint>();
         int newFirstWaypointNumber;
         if (cfgBefore.Waypoints.Count > 0)
         {
-            newFirstWaypointNumber = cfgBefore.Waypoints.Last().Identifier.WaypointNumber+1;
+            newFirstWaypointNumber = cfgBefore.Waypoints.Last().Identifier.WaypointNumber + 1;
         }
         else
         {

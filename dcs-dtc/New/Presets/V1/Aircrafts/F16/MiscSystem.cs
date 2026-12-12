@@ -6,7 +6,7 @@ namespace DTC.New.Presets.V1.Aircrafts.F16;
 public enum TACANBands
 {
     X = 0,
-    Y = 1
+    Y = 1,
 }
 
 public class MiscSystem

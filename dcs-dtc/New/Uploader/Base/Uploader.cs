@@ -1,7 +1,7 @@
-﻿using DTC.New.Presets.V2.Base;
-using DTC.Utilities.Network;
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text;
+using DTC.New.Presets.V2.Base;
+using DTC.Utilities.Network;
 
 namespace DTC.New.Uploader.Base;
 
@@ -18,7 +18,8 @@ public abstract partial class Uploader
 
         public string ToString(string aircraftModel, decimal baseDelay)
         {
-            var strDelay = this.delay == -1 ? "" : this.delay.ToString(CultureInfo.InvariantCulture);
+            var strDelay =
+                this.delay == -1 ? "" : this.delay.ToString(CultureInfo.InvariantCulture);
             return "DTC_Wait(" + strDelay + ")";
         }
     }
@@ -56,44 +57,59 @@ public abstract partial class Uploader
         IfElse(condition, ifs, null, true);
     }
 
-    protected void IfElse(Condition condition, ICommand[]? ifs, ICommand[]? elses = null, bool invertIf = false)
+    protected void IfElse(
+        Condition condition,
+        ICommand[]? ifs,
+        ICommand[]? elses = null,
+        bool invertIf = false
+    )
     {
         var ifsStr = new string[] { };
-        if (ifs != null) ifsStr = ifs.Select(FormatCommand).ToArray();
+        if (ifs != null)
+            ifsStr = ifs.Select(FormatCommand).ToArray();
 
         var elsesStr = new string[] { };
-        if (elses != null) elsesStr = elses.Select(FormatCommand).ToArray();
+        if (elses != null)
+            elsesStr = elses.Select(FormatCommand).ToArray();
 
         var ifnot = invertIf ? "not " : "";
 
-        this.sb.AppendLine(@$"
+        this.sb.AppendLine(
+            @$"
             if {ifnot}{FormatCondition(condition)} then
                 {string.Join('\n', ifsStr)}
             else
                 {string.Join('\n', elsesStr)}
             end
-        ");
+        "
+        );
     }
 
     protected void StartIf(Condition condition)
     {
-        this.sb.AppendLine(@$"
+        this.sb.AppendLine(
+            @$"
             if {FormatCondition(condition)} then
-        ");
+        "
+        );
     }
 
     protected void Else()
     {
-        this.sb.AppendLine(@"
+        this.sb.AppendLine(
+            @"
             else
-        ");
+        "
+        );
     }
 
     protected void EndIf()
     {
-        this.sb.AppendLine(@$"
+        this.sb.AppendLine(
+            @$"
             end
-        ");
+        "
+        );
     }
 
     protected void Loop(Condition breakCondition, params ICommand[] cmds)
@@ -104,9 +120,11 @@ public abstract partial class Uploader
     protected void Loop(int count, Condition breakCondition, params ICommand[] cmds)
     {
         var cmdStr = new string[] { };
-        if (cmds != null) cmdStr = cmds.Select(FormatCommand).ToArray();
+        if (cmds != null)
+            cmdStr = cmds.Select(FormatCommand).ToArray();
 
-        this.sb.AppendLine(@$"
+        this.sb.AppendLine(
+            @$"
             for i = 1, {count}, 1 do
                 if {FormatCondition(breakCondition)} then
                     break
@@ -114,7 +132,8 @@ public abstract partial class Uploader
                 {String.Join('\n', cmdStr)}
                 coroutine.yield()
             end
-        ");
+        "
+        );
     }
 
     protected ICommand[] Digits(Device d, string digits)
@@ -125,7 +144,8 @@ public abstract partial class Uploader
 
         foreach (var c in digits.ToCharArray())
         {
-            if (c == '-') continue;
+            if (c == '-')
+                continue;
             var first = props.First(p => p.Name == "D" + c);
             if (first != null)
             {
@@ -174,12 +194,19 @@ public abstract partial class Uploader
     public void Send()
     {
         var cmds = this.sb.ToString();
-        if (string.IsNullOrEmpty(cmds)) return;
+        if (string.IsNullOrEmpty(cmds))
+            return;
         PresetDataSender.Send(cmds);
     }
 
     protected string RemoveSeparators(string s)
     {
-        return s.Replace(",", "").Replace(".", "").Replace("°", "").Replace("’", "").Replace("”", "").Replace("\"", "").Replace("'", "");
+        return s.Replace(",", "")
+            .Replace(".", "")
+            .Replace("°", "")
+            .Replace("’", "")
+            .Replace("”", "")
+            .Replace("\"", "")
+            .Replace("'", "");
     }
 }

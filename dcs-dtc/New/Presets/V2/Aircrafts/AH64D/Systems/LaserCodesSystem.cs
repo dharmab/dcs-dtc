@@ -1,5 +1,5 @@
-﻿using Newtonsoft.Json;
-using System.ComponentModel;
+﻿using System.ComponentModel;
+using Newtonsoft.Json;
 
 namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 
@@ -87,8 +87,25 @@ public class LaserCodesSystem
     [DefaultValue("")]
     public string R { get; set; } = "";
 
-
-    public static readonly char[] Letters = new[] { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R' };
+    public static readonly char[] Letters = new[]
+    {
+        'A',
+        'B',
+        'C',
+        'D',
+        'E',
+        'F',
+        'G',
+        'H',
+        'J',
+        'K',
+        'L',
+        'M',
+        'N',
+        'P',
+        'Q',
+        'R',
+    };
 
     public string SetCode(char letter, string code)
     {
@@ -108,7 +125,11 @@ public class LaserCodesSystem
         {
             return code;
         }
-        if (code.Length != 4 || !int.TryParse(code, out var parsedCode) || !IsAllowedCode(parsedCode))
+        if (
+            code.Length != 4
+            || !int.TryParse(code, out var parsedCode)
+            || !IsAllowedCode(parsedCode)
+        )
         {
             return string.Empty;
         }
@@ -125,24 +146,59 @@ public class LaserCodesSystem
     {
         switch (letter)
         {
-            case 'A': A = code; break;
-            case 'B': B = code; break;
-            case 'C': C = code; break;
-            case 'D': D = code; break;
-            case 'E': E = code; break;
-            case 'F': F = code; break;
-            case 'G': G = code; break;
-            case 'H': H = code; break;
-            case 'I': I = code; break;
-            case 'J': J = code; break;
-            case 'K': K = code; break;
-            case 'L': L = code; break;
-            case 'M': M = code; break;
-            case 'N': N = code; break;
-            case 'P': P = code; break;
-            case 'Q': Q = code; break;
-            case 'R': R = code; break;
-            default: return string.Empty;
+            case 'A':
+                A = code;
+                break;
+            case 'B':
+                B = code;
+                break;
+            case 'C':
+                C = code;
+                break;
+            case 'D':
+                D = code;
+                break;
+            case 'E':
+                E = code;
+                break;
+            case 'F':
+                F = code;
+                break;
+            case 'G':
+                G = code;
+                break;
+            case 'H':
+                H = code;
+                break;
+            case 'I':
+                I = code;
+                break;
+            case 'J':
+                J = code;
+                break;
+            case 'K':
+                K = code;
+                break;
+            case 'L':
+                L = code;
+                break;
+            case 'M':
+                M = code;
+                break;
+            case 'N':
+                N = code;
+                break;
+            case 'P':
+                P = code;
+                break;
+            case 'Q':
+                Q = code;
+                break;
+            case 'R':
+                R = code;
+                break;
+            default:
+                return string.Empty;
         }
 
         return code;

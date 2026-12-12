@@ -12,7 +12,10 @@ public class SmartWeaponsSystem
         }
         else
         {
-            Stations.Add(stationName, new SmartWeaponsStation() { Name = stationName, Settings = new[] { coordinate } });
+            Stations.Add(
+                stationName,
+                new SmartWeaponsStation() { Name = stationName, Settings = new[] { coordinate } }
+            );
         }
     }
 
@@ -46,7 +49,18 @@ public class StationNames
     public const string RCFTMID = "RCFTMID";
     public const string RCFTREAR = "RCFTREAR";
 
-    public static string[] Ordered = new[] { LWING, LCFTREAR, LCFTMID, LCFTFRONT, CENTERLINE, RCFTREAR, RCFTMID, RCFTFRONT, RWING };
+    public static string[] Ordered = new[]
+    {
+        LWING,
+        LCFTREAR,
+        LCFTMID,
+        LCFTFRONT,
+        CENTERLINE,
+        RCFTREAR,
+        RCFTMID,
+        RCFTFRONT,
+        RWING,
+    };
 }
 
 public class SmartWeaponsStation

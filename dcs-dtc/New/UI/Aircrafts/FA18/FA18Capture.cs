@@ -36,14 +36,25 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
         }
     }
 
-    private void CapturePP(WaypointCaptureWptData[] data, FA18Configuration cfg, FA18Configuration cfgBefore)
+    private void CapturePP(
+        WaypointCaptureWptData[] data,
+        FA18Configuration cfg,
+        FA18Configuration cfgBefore
+    )
     {
         foreach (var d in data)
         {
-            if (!d.pp) continue;
+            if (!d.pp)
+                continue;
             var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToHornetPreplannedFormat();
             var elevation = int.Parse(d.elevation);
-            cfg.PrePlanned.Stations[d.ppStation].PP[d.ppNumber] = new PrePlannedCoordinate() { Lat = coord.Lat, Lon = coord.Lon, Elev = elevation, Enabled = true };
+            cfg.PrePlanned.Stations[d.ppStation].PP[d.ppNumber] = new PrePlannedCoordinate()
+            {
+                Lat = coord.Lat,
+                Lon = coord.Lon,
+                Elev = elevation,
+                Enabled = true,
+            };
             cfgBefore.PrePlanned.Stations[d.ppStation].PP[d.ppNumber] = new PrePlannedCoordinate();
         }
 
@@ -55,14 +66,15 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
     {
         foreach (var d in data.data)
         {
-            if (d.pp) continue;
+            if (d.pp)
+                continue;
             var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToF15EFormat();
             var wpt = new Waypoint
             {
                 Latitude = coord.Lat,
                 Longitude = coord.Lon,
                 Elevation = int.Parse(d.elevation),
-                Target = d.target
+                Target = d.target,
             };
 
             CommonAddWaypoint(wpt, cfg.WaypointsCapture, cfg.Waypoints);
@@ -95,7 +107,11 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
         page.UploadToJet(cfgUpload);
     }
 
-    private static void RemoveIdenticalPrePlanned(FA18Configuration cfgBefore, FA18Configuration cfgAfter, FA18Configuration cfgUpload)
+    private static void RemoveIdenticalPrePlanned(
+        FA18Configuration cfgBefore,
+        FA18Configuration cfgAfter,
+        FA18Configuration cfgUpload
+    )
     {
         foreach (var stationKV in cfgAfter.PrePlanned.Stations)
         {
@@ -115,7 +131,11 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
         }
     }
 
-    private static void RemoveIdenticalSteerpoints(FA18Configuration cfgBefore, FA18Configuration cfgAfter, FA18Configuration cfgUpload)
+    private static void RemoveIdenticalSteerpoints(
+        FA18Configuration cfgBefore,
+        FA18Configuration cfgAfter,
+        FA18Configuration cfgUpload
+    )
     {
         var wptsToRemove = new List<Waypoint>();
 

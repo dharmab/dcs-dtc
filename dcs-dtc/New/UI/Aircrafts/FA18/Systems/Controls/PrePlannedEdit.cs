@@ -5,7 +5,11 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 {
     public partial class PrePlannedEdit : UserControl
     {
-        public delegate void PrePlannedEditCallback(PrePlannedCoordinate coord, int station, int pos);
+        public delegate void PrePlannedEditCallback(
+            PrePlannedCoordinate coord,
+            int station,
+            int pos
+        );
 
         private readonly PrePlannedEditCallback _callback;
         private PrePlannedCoordinate ppCoordinate;

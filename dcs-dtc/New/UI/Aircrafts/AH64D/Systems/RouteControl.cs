@@ -1,5 +1,4 @@
-﻿
-using DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
+﻿using DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 
 namespace DTC.New.UI.Aircrafts.AH64D.Systems;
 
@@ -34,7 +33,8 @@ public partial class RouteControl : UserControl
 
     private void Save(Route route)
     {
-        if (this.loading) return;
+        if (this.loading)
+            return;
 
         route.Waypoints = null;
 
@@ -72,7 +72,8 @@ public partial class RouteControl : UserControl
                     {
                         if (int.TryParse(item.Trim(), out int n))
                         {
-                            if (!list.Contains(n)) list.Add(n);
+                            if (!list.Contains(n))
+                                list.Add(n);
                         }
                     }
                     if (list.Count > 0)

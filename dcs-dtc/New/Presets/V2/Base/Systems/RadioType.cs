@@ -5,5 +5,5 @@ public enum RadioType
     UHF,
     VHF,
     FM,
-    HF
+    HF,
 }

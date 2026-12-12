@@ -1,7 +1,7 @@
-﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
-using System.Globalization;
 
 namespace DTC.New.Uploader.Aircrafts.FA18;
 
@@ -37,7 +37,10 @@ public partial class FA18Uploader
             {
                 string setting = HMDSystem.RejectSettingsNames[i];
                 var rejectMode = HMDSystem.DefaultRejectSettings[i];
-                if (config.HMD.RejectSettings != null && config.HMD.RejectSettings.ContainsKey(setting))
+                if (
+                    config.HMD.RejectSettings != null
+                    && config.HMD.RejectSettings.ContainsKey(setting)
+                )
                 {
                     rejectMode = config.HMD.RejectSettings[setting];
                 }
@@ -80,10 +83,16 @@ public partial class FA18Uploader
         var device = RMFD.Id;
         var down = RMFD.OSB04.Id;
         var right = RMFD.OSB07.Id;
-        var delay = (Settings.HornetCommandDelayMs * RMFD.OSB04.DelayFactor).ToString(CultureInfo.InvariantCulture);
-        var post = (Settings.HornetCommandDelayMs * RMFD.OSB04.PostDelayFactor).ToString(CultureInfo.InvariantCulture);
+        var delay = (Settings.HornetCommandDelayMs * RMFD.OSB04.DelayFactor).ToString(
+            CultureInfo.InvariantCulture
+        );
+        var post = (Settings.HornetCommandDelayMs * RMFD.OSB04.PostDelayFactor).ToString(
+            CultureInfo.InvariantCulture
+        );
         var act = RMFD.OSB04.Activation;
 
-        return new CustomCommand($"BoxHMDSetting('{setting}', '{expected}', {device}, {down}, {right}, {delay}, {act}, {post}, {btn.Id})");
+        return new CustomCommand(
+            $"BoxHMDSetting('{setting}', '{expected}', {device}, {down}, {right}, {delay}, {act}, {post}, {btn.Id})"
+        );
     }
 }

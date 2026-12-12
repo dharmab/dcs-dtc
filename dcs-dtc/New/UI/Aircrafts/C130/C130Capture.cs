@@ -39,7 +39,7 @@ internal class C130Capture : WaypointCapture<Waypoint, WaypointSystem>
                 Latitude = coord.Lat,
                 Longitude = coord.Lon,
                 Elevation = int.Parse(d.elevation),
-                Target = d.target
+                Target = d.target,
             };
 
             CommonAddWaypoint(wpt, cfg.WaypointsCapture, cfg.Waypoints);
@@ -67,7 +67,11 @@ internal class C130Capture : WaypointCapture<Waypoint, WaypointSystem>
         page.UploadToJet(cfgUpload, true);
     }
 
-    private static void RemoveIdenticalSteerpoints(C130Configuration cfgBefore, C130Configuration cfgAfter, C130Configuration cfgUpload)
+    private static void RemoveIdenticalSteerpoints(
+        C130Configuration cfgBefore,
+        C130Configuration cfgAfter,
+        C130Configuration cfgUpload
+    )
     {
         var wptsToRemove = new List<Waypoint>();
 

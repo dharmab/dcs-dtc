@@ -1,13 +1,13 @@
-﻿using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.Text;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Text;
 
 namespace DTCCodeGenerator;
 
@@ -20,7 +20,9 @@ public class SourceGenerator : ISourceGenerator
         {
             var sourceFiles = new List<SourceFile>();
 
-            foreach (var configFile in context.AdditionalFiles.Where(file => file.Path.EndsWith(".json")))
+            foreach (
+                var configFile in context.AdditionalFiles.Where(file => file.Path.EndsWith(".json"))
+            )
             {
                 var assembly = "dcs-dtc";
                 var ns = "DTC";
@@ -39,13 +41,13 @@ public class SourceGenerator : ISourceGenerator
         }
         catch (Exception ex)
         {
-            throw new Exception("Compilation error - " + ex.Message + " - " + ex.StackTrace.Replace("\n", ", "));
+            throw new Exception(
+                "Compilation error - " + ex.Message + " - " + ex.StackTrace.Replace("\n", ", ")
+            );
         }
     }
 
-    public void Initialize(GeneratorInitializationContext context)
-    {
-    }
+    public void Initialize(GeneratorInitializationContext context) { }
 }
 
 static class Extensions
@@ -58,9 +60,7 @@ static class Extensions
     public static string FormatPropertyName(this string input)
     {
         var underscore = "_";
-        var tmp = input
-            .Replace(".", underscore)
-            .Replace("$", underscore);
+        var tmp = input.Replace(".", underscore).Replace("$", underscore);
 
         if (tmp[0].Equals(underscore))
             tmp.Replace(underscore, string.Empty);
@@ -84,7 +84,8 @@ static class Generator
 {
     public static SourceText Generate(SourceFile sourceFile)
     {
-        var stringBuilder = new StringBuilder($@"
+        var stringBuilder = new StringBuilder(
+            $@"
                 // <mapper-source-generated />
                 // <generated-at '{DateTime.UtcNow}' />
 
@@ -96,12 +97,15 @@ static class Generator
                     [ExcludeFromCodeCoverage]
                     public partial class {sourceFile.ClassName}
                     {{
-                ");
+                "
+        );
 
         foreach (var item in sourceFile.SourceClasses)
         {
             var key = item.Key;
-            stringBuilder.Append($"public {key.FormatPropertyName()}Device {key.FormatPropertyName()}{{ get; set; }} = new {key.FormatPropertyName()}Device();");
+            stringBuilder.Append(
+                $"public {key.FormatPropertyName()}Device {key.FormatPropertyName()}{{ get; set; }} = new {key.FormatPropertyName()}Device();"
+            );
             BuildConfigClass(item, stringBuilder, 1);
         }
 
@@ -114,7 +118,11 @@ static class Generator
         return SourceText.From(tree.GetRoot().NormalizeWhitespace().ToFullString(), Encoding.UTF8);
     }
 
-    private static void BuildConfigClass(KeyValuePair<string, object> classInfo, StringBuilder stringBuilder, int level)
+    private static void BuildConfigClass(
+        KeyValuePair<string, object> classInfo,
+        StringBuilder stringBuilder,
+        int level
+    )
     {
         var interf = (level == 1 ? "Device" : "Command");
         var className = classInfo.Key.FormatClassName() + interf;
@@ -130,11 +138,17 @@ static class Generator
             {
                 if (item.Value is Dictionary<string, object>)
                 {
-                    stringBuilder.Append($"this.{item.Key.FormatPropertyName()} = new {item.Key}Command(this);");
+                    stringBuilder.Append(
+                        $"this.{item.Key.FormatPropertyName()} = new {item.Key}Command(this);"
+                    );
                 }
             }
             stringBuilder.Append("}");
-            stringBuilder.Append("public override string Name { get; } = \"" + classInfo.Key.FormatClassName() + "\";");
+            stringBuilder.Append(
+                "public override string Name { get; } = \""
+                    + classInfo.Key.FormatClassName()
+                    + "\";"
+            );
         }
         else
         {
@@ -156,13 +170,19 @@ static class Generator
             {
                 var propType = "int";
                 var value = item.Value.ToString();
-                if (propName == "DelayFactor" || propName == "PostDelayFactor" || propName == "Activation")
+                if (
+                    propName == "DelayFactor"
+                    || propName == "PostDelayFactor"
+                    || propName == "Activation"
+                )
                 {
                     propType = "decimal";
                     value += "M";
                 }
 
-                stringBuilder.Append($"public override {propType} {propName} {{ get; }} = {value};");
+                stringBuilder.Append(
+                    $"public override {propType} {propName} {{ get; }} = {value};"
+                );
             }
         }
 
@@ -187,12 +207,11 @@ class SourceFile
     private string ns;
     private Dictionary<string, object> content;
 
-    public IList<KeyValuePair<string, object>> MainProperties => this.content
-        .Where(dict => !(dict.Value is Dictionary<string, object>))
-        .ToList();
+    public IList<KeyValuePair<string, object>> MainProperties =>
+        this.content.Where(dict => !(dict.Value is Dictionary<string, object>)).ToList();
 
-    public IList<KeyValuePair<string, object>> SourceClasses => this.content.Except(MainProperties)
-        .ToList();
+    public IList<KeyValuePair<string, object>> SourceClasses =>
+        this.content.Except(MainProperties).ToList();
 
     public string ClassName => FormatClassName(Path.GetFileNameWithoutExtension(this.path));
 
@@ -202,12 +221,15 @@ class SourceFile
     {
         get
         {
-            var pathParts = this.path.Split(Path.DirectorySeparatorChar).Where(item => !string.IsNullOrWhiteSpace(item)).ToArray();
+            var pathParts = this
+                .path.Split(Path.DirectorySeparatorChar)
+                .Where(item => !string.IsNullOrWhiteSpace(item))
+                .ToArray();
             var startIndex = -1;
             var endIndex = -1;
             for (var i = 0; i < pathParts.Length; i++)
             {
-                if (pathParts[i] == assemblyName && pathParts[i+1] != assemblyName)
+                if (pathParts[i] == assemblyName && pathParts[i + 1] != assemblyName)
                 {
                     startIndex = i + 1;
                 }
@@ -240,7 +262,10 @@ class SourceFile
 
     private string FormatClassName(string className)
     {
-        var originName = className.Split('.').Where(item => !string.IsNullOrWhiteSpace(item)).First();
+        var originName = className
+            .Split('.')
+            .Where(item => !string.IsNullOrWhiteSpace(item))
+            .First();
         return originName.FormatClassName();
     }
 
@@ -248,10 +273,13 @@ class SourceFile
     {
         var jsonSerializerOptions = new JsonSerializerOptions
         {
-            ReadCommentHandling = JsonCommentHandling.Skip
+            ReadCommentHandling = JsonCommentHandling.Skip,
         };
 
-        var configValues = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(content, jsonSerializerOptions);
+        var configValues = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(
+            content,
+            jsonSerializerOptions
+        );
         var result = new Dictionary<string, object>();
 
         if (configValues is null)

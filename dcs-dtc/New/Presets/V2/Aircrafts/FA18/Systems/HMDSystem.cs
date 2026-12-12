@@ -10,7 +10,7 @@ namespace DTC.New.Presets.V2.Aircrafts.FA18.Systems
     {
         Normal = 1,
         Reject1 = 2,
-        Reject2 = 3
+        Reject2 = 3,
     }
 
     public class HMDSystem
@@ -52,7 +52,7 @@ namespace DTC.New.Presets.V2.Aircrafts.FA18.Systems
             "MAX G",
             "DONORS",
             "OTHERS",
-            "MIDS INFO"
+            "MIDS INFO",
         };
 
         public static HMDRejectMode[] DefaultRejectSettings = new HMDRejectMode[]
@@ -92,7 +92,7 @@ namespace DTC.New.Presets.V2.Aircrafts.FA18.Systems
             HMDRejectMode.Reject1, // "MAX G",
             HMDRejectMode.Reject2, // "DONORS",
             HMDRejectMode.Reject2, // "OTHERS",
-            HMDRejectMode.Reject1 // "MIDS INFO"
+            HMDRejectMode.Reject1, // "MIDS INFO"
         };
 
         public HMDRejectMode RejectMode { get; set; }

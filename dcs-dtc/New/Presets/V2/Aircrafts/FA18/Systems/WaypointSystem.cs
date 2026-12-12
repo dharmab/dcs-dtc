@@ -15,10 +15,7 @@ public class Waypoint : IWaypoint
     [Newtonsoft.Json.JsonIgnore]
     public string ExtraDescription
     {
-        get
-        {
-            return Target ? "TGT" : "";
-        }
+        get { return Target ? "TGT" : ""; }
     }
 }
 

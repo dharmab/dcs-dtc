@@ -14,7 +14,8 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             return "Misc";
         }
 
-        public MiscPage(F15EPage parent) : base(parent, nameof(parent.Configuration.Misc))
+        public MiscPage(F15EPage parent)
+            : base(parent, nameof(parent.Configuration.Misc))
         {
             InitializeComponent();
 
@@ -30,32 +31,60 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
 
             //Bingo
             {
-                this.Controls.Add(DTCCheckBox.Make(left, top, chkWidth, rowHeight, this.misc.BingoToBeUpdated, (chk) =>
-                {
-                    this.misc.BingoToBeUpdated = chk.Checked;
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCCheckBox.Make(
+                        left,
+                        top,
+                        chkWidth,
+                        rowHeight,
+                        this.misc.BingoToBeUpdated,
+                        (chk) =>
+                        {
+                            this.misc.BingoToBeUpdated = chk.Checked;
+                            this.SavePreset();
+                        }
+                    )
+                );
 
                 left += padding + chkWidth;
                 this.Controls.Add(DTCLabel.Make("Bingo", left, top, colWidth, rowHeight));
 
                 left += padding + colWidth;
-                this.Controls.Add(DTCTextBox.Make(left, top, colWidth, rowHeight, "99990", this.misc.Bingo.ToString(), (txt) =>
-                {
-                    txt.Text = this.misc.SetBingo(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCTextBox.Make(
+                        left,
+                        top,
+                        colWidth,
+                        rowHeight,
+                        "99990",
+                        this.misc.Bingo.ToString(),
+                        (txt) =>
+                        {
+                            txt.Text = this.misc.SetBingo(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
             }
 
             //Bullseye
             {
                 left = padding;
                 top += padding + rowHeight;
-                this.Controls.Add(DTCCheckBox.Make(left, top, chkWidth, rowHeight, this.misc.BullseyeToBeUpdated, (chk) =>
-                {
-                    this.misc.BullseyeToBeUpdated = chk.Checked;
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCCheckBox.Make(
+                        left,
+                        top,
+                        chkWidth,
+                        rowHeight,
+                        this.misc.BullseyeToBeUpdated,
+                        (chk) =>
+                        {
+                            this.misc.BullseyeToBeUpdated = chk.Checked;
+                            this.SavePreset();
+                        }
+                    )
+                );
 
                 left += padding + chkWidth;
                 this.Controls.Add(DTCLabel.Make("Bullseye", left, top, colWidth, rowHeight));
@@ -85,57 +114,95 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             {
                 left = padding;
                 top += padding + rowHeight;
-                this.Controls.Add(DTCCheckBox.Make(left, top, chkWidth, rowHeight, this.misc.CARAALOWToBeUpdated, (chk) =>
-                {
-                    this.misc.CARAALOWToBeUpdated = chk.Checked;
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCCheckBox.Make(
+                        left,
+                        top,
+                        chkWidth,
+                        rowHeight,
+                        this.misc.CARAALOWToBeUpdated,
+                        (chk) =>
+                        {
+                            this.misc.CARAALOWToBeUpdated = chk.Checked;
+                            this.SavePreset();
+                        }
+                    )
+                );
 
                 left += padding + chkWidth;
                 this.Controls.Add(DTCLabel.Make("Low Alt Warning", left, top, colWidth, rowHeight));
 
                 left += padding + colWidth;
-                this.Controls.Add(DTCTextBox.Make(left, top, colWidth, rowHeight, "99990", this.misc.CARAALOW.ToString(), (txt) =>
-                {
-                    txt.Text = this.misc.SetCARAALOW(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCTextBox.Make(
+                        left,
+                        top,
+                        colWidth,
+                        rowHeight,
+                        "99990",
+                        this.misc.CARAALOW.ToString(),
+                        (txt) =>
+                        {
+                            txt.Text = this.misc.SetCARAALOW(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
             }
 
             //Laser settings
             {
                 left = padding;
                 top += padding + rowHeight;
-                this.Controls.Add(DTCCheckBox.Make(left, top, chkWidth, rowHeight, this.misc.LaserSettingsToBeUpdated, (chk) =>
-                {
-                    this.misc.LaserSettingsToBeUpdated = chk.Checked;
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCCheckBox.Make(
+                        left,
+                        top,
+                        chkWidth,
+                        rowHeight,
+                        this.misc.LaserSettingsToBeUpdated,
+                        (chk) =>
+                        {
+                            this.misc.LaserSettingsToBeUpdated = chk.Checked;
+                            this.SavePreset();
+                        }
+                    )
+                );
 
                 left += padding + chkWidth;
                 this.Controls.Add(DTCLabel.Make("TGP Code", left, top, colWidth, rowHeight));
 
                 left += padding + colWidth;
-                this.Controls.AddRange(MakeTGPCodeControls(left, top, rowHeight, this.misc.TGPCode.ToString(), (txt) =>
-                {
-                    this.misc.SetTGPCode(txt);
-                    this.SavePreset();
-                }));
+                this.Controls.AddRange(
+                    MakeTGPCodeControls(left, top, rowHeight, this.misc.TGPCode.ToString(), (txt) =>
+                    {
+                        this.misc.SetTGPCode(txt);
+                        this.SavePreset();
+                    })
+                );
             }
 
             //TACAN
             {
                 left = padding;
                 top += padding + rowHeight;
-                this.Controls.Add(DTCCheckBox.Make(left, top, chkWidth, rowHeight, this.misc.TACANToBeUpdated, (chk) =>
-                {
-                    this.misc.TACANToBeUpdated = chk.Checked;
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCCheckBox.Make(
+                        left,
+                        top,
+                        chkWidth,
+                        rowHeight,
+                        this.misc.TACANToBeUpdated,
+                        (chk) =>
+                        {
+                            this.misc.TACANToBeUpdated = chk.Checked;
+                            this.SavePreset();
+                        }
+                    )
+                );
 
                 left += padding + chkWidth;
                 this.Controls.Add(DTCLabel.Make("TACAN", left, top, colWidth, rowHeight));
-
 
                 top += padding + rowHeight;
                 left = padding + padding + chkWidth;
@@ -149,7 +216,9 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                     cboTacanState.SelectedIndex = (this.misc.TACANState == TACANStates.OFF ? 0 : 1);
                     cboTacanState.SelectedIndexChanged += (sender, args) =>
                     {
-                        this.misc.TACANState = (cboTacanState.SelectedIndex == 0 ? TACANStates.OFF : TACANStates.ON);
+                        this.misc.TACANState = (
+                            cboTacanState.SelectedIndex == 0 ? TACANStates.OFF : TACANStates.ON
+                        );
                         this.SavePreset();
                     };
                     this.Controls.Add(cboTacanState);
@@ -162,11 +231,21 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 //Channel
                 {
                     left += padding + colWidth;
-                    this.Controls.Add(DTCTextBox.Make(left, top, 50, rowHeight, "990", this.misc.TACANChannel.ToString(), (txt) =>
-                    {
-                        txt.Text = this.misc.SetTacanChannel(txt.Text);
-                        this.SavePreset();
-                    }));
+                    this.Controls.Add(
+                        DTCTextBox.Make(
+                            left,
+                            top,
+                            50,
+                            rowHeight,
+                            "990",
+                            this.misc.TACANChannel.ToString(),
+                            (txt) =>
+                            {
+                                txt.Text = this.misc.SetTacanChannel(txt.Text);
+                                this.SavePreset();
+                            }
+                        )
+                    );
                 }
 
                 //Band
@@ -177,7 +256,9 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                     cboTacanBand.SelectedIndex = (this.misc.TACANBand == TACANBands.X ? 0 : 1);
                     cboTacanBand.SelectedIndexChanged += (sender, args) =>
                     {
-                        this.misc.TACANBand = (cboTacanBand.SelectedIndex == 0 ? TACANBands.X : TACANBands.Y);
+                        this.misc.TACANBand = (
+                            cboTacanBand.SelectedIndex == 0 ? TACANBands.X : TACANBands.Y
+                        );
                         this.SavePreset();
                     };
                     this.Controls.Add(cboTacanBand);
@@ -195,32 +276,53 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                     cboTacanMode.SelectedIndex = (this.misc.TACANMode == TACANModes.TR ? 0 : 1);
                     cboTacanMode.SelectedIndexChanged += (sender, args) =>
                     {
-                        this.misc.TACANMode = (cboTacanMode.SelectedIndex == 0 ? TACANModes.TR : TACANModes.AA);
+                        this.misc.TACANMode = (
+                            cboTacanMode.SelectedIndex == 0 ? TACANModes.TR : TACANModes.AA
+                        );
                         this.SavePreset();
                     };
                     this.Controls.Add(cboTacanMode);
-                } 
+                }
             }
 
             //ILS
             {
                 left = padding;
                 top += padding + rowHeight;
-                this.Controls.Add(DTCCheckBox.Make(left, top, chkWidth, rowHeight, this.misc.ILSToBeUpdated, (chk) =>
-                {
-                    this.misc.ILSToBeUpdated = chk.Checked;
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCCheckBox.Make(
+                        left,
+                        top,
+                        chkWidth,
+                        rowHeight,
+                        this.misc.ILSToBeUpdated,
+                        (chk) =>
+                        {
+                            this.misc.ILSToBeUpdated = chk.Checked;
+                            this.SavePreset();
+                        }
+                    )
+                );
 
                 left += padding + chkWidth;
                 this.Controls.Add(DTCLabel.Make("ILS Frequency", left, top, colWidth, rowHeight));
 
                 left += padding + colWidth;
-                this.Controls.Add(DTCTextBox.Make(left, top, colWidth, rowHeight, @"000\.00", this.misc.GetILSFrequency(), (txt) =>
-                {
-                    txt.Text = this.misc.SetILSFrequency(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCTextBox.Make(
+                        left,
+                        top,
+                        colWidth,
+                        rowHeight,
+                        @"000\.00",
+                        this.misc.GetILSFrequency(),
+                        (txt) =>
+                        {
+                            txt.Text = this.misc.SetILSFrequency(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
             }
         }
     }

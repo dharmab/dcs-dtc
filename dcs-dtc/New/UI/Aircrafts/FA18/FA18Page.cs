@@ -30,23 +30,28 @@ public class FA18Page : AircraftPage
     protected override AircraftSystemPage[] GetPages(IConfiguration configuration)
     {
         var cfg = Configuration;
-        if (cfg.Upload == null) cfg.Upload = new();
-        if (cfg.WaypointsCapture == null) cfg.WaypointsCapture = new();
-        if (cfg.CMS == null) cfg.CMS = new();
-        if (cfg.FCR == null) cfg.FCR = new();
-        if (cfg.PrePlanned == null) cfg.PrePlanned = new();
-        if (cfg.HMD == null) cfg.HMD = new();
-        if (cfg.Misc == null) cfg.Misc = new();
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
+        if (cfg.CMS == null)
+            cfg.CMS = new();
+        if (cfg.FCR == null)
+            cfg.FCR = new();
+        if (cfg.PrePlanned == null)
+            cfg.PrePlanned = new();
+        if (cfg.HMD == null)
+            cfg.HMD = new();
+        if (cfg.Misc == null)
+            cfg.Misc = new();
 
         return new AircraftSystemPage[]
         {
             new LoadSavePage(this),
             new AircraftSystemPage.Divider(),
-
             new UploadPage(this),
             new WaypointCapturePage(this, cfg.WaypointsCapture),
             new AircraftSystemPage.Divider(),
-
             new WaypointsPage<Waypoint>(this, cfg.Waypoints, null, nameof(cfg.Waypoints)),
             new SequencePage(this),
             new CMSPage(this),
@@ -90,9 +95,13 @@ public class FA18Page : AircraftPage
         return (WaypointsPage<Waypoint>)this.GetPageOfType<WaypointsPage<Waypoint>>();
     }
 
-    internal override bool AllowCopyFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal override bool AllowCopyFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
-        var isToWpts = systems.Count == 1 && systems[0].PropertyName == nameof(FA18Configuration.Waypoints);
+        var isToWpts =
+            systems.Count == 1 && systems[0].PropertyName == nameof(FA18Configuration.Waypoints);
 
         var cfgF18 = cfg as Presets.V2.Aircrafts.FA18.FA18Configuration;
         if (cfgF18 != null && isToWpts && cfgF18.Waypoints != null)
@@ -106,7 +115,11 @@ public class FA18Page : AircraftPage
         }
 
         var cfgF15 = cfg as Presets.V2.Aircrafts.F15E.F15EConfiguration;
-        if (cfgF15 != null && isToWpts && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null))
+        if (
+            cfgF15 != null
+            && isToWpts
+            && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null)
+        )
         {
             return true;
         }
@@ -114,15 +127,20 @@ public class FA18Page : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal override Configuration ConvertConfigFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
-        var isToWpts = systems.Count == 1 && systems[0].PropertyName == nameof(FA18Configuration.Waypoints);
+        var isToWpts =
+            systems.Count == 1 && systems[0].PropertyName == nameof(FA18Configuration.Waypoints);
 
         var cfgResult = new FA18Configuration();
         cfgResult.ClearAllSystems();
         WaypointSystem wptSystem = null;
 
-        if (isToWpts) wptSystem = cfgResult.Waypoints = new WaypointSystem();
+        if (isToWpts)
+            wptSystem = cfgResult.Waypoints = new WaypointSystem();
         if (wptSystem == null)
         {
             return null;
@@ -139,7 +157,10 @@ public class FA18Page : AircraftPage
             wptSystem.ImportWptsFromJson(cfgF16.Waypoints.ExportWptsToJson());
         }
         var cfgF15 = cfg as Presets.V2.Aircrafts.F15E.F15EConfiguration;
-        if (cfgF15 != null && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null))
+        if (
+            cfgF15 != null
+            && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null)
+        )
         {
             if (cfgF15.RouteA != null)
             {

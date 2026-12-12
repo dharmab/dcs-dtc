@@ -1,6 +1,6 @@
-﻿using DTC.Utilities;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Media;
+using DTC.Utilities;
 
 namespace DTC.UI.Base.Controls;
 
@@ -34,17 +34,23 @@ public class DTCCoordinateTextBox2 : UserControl
             switch (this.format)
             {
                 case CoordinateFormat.DegreesMinutesTenths:
-                    this.textBox.Mask = Coordinate.DegreesMinutesTenthsMask; break;
+                    this.textBox.Mask = Coordinate.DegreesMinutesTenthsMask;
+                    break;
                 case CoordinateFormat.DegreesMinutesHundredths:
-                    this.textBox.Mask = Coordinate.DegreesMinutesHundredthsMask; break;
+                    this.textBox.Mask = Coordinate.DegreesMinutesHundredthsMask;
+                    break;
                 case CoordinateFormat.DegreesMinutesThousandths:
-                    this.textBox.Mask = Coordinate.DegreesMinutesThousandthsMask; break;
+                    this.textBox.Mask = Coordinate.DegreesMinutesThousandthsMask;
+                    break;
                 case CoordinateFormat.DegreesMinutesSeconds:
-                    this.textBox.Mask = Coordinate.DegreesMinutesSecondsMask; break;
+                    this.textBox.Mask = Coordinate.DegreesMinutesSecondsMask;
+                    break;
                 case CoordinateFormat.DegreesMinutesSecondsHundredths:
-                    this.textBox.Mask = Coordinate.DegreesMinutesSecondsHundredthsMask; break;
+                    this.textBox.Mask = Coordinate.DegreesMinutesSecondsHundredthsMask;
+                    break;
                 case CoordinateFormat.MGRSTenDigits:
-                    this.textBox.Mask = Coordinate.MGRSTenDigitsMask; break;
+                    this.textBox.Mask = Coordinate.MGRSTenDigitsMask;
+                    break;
                 default:
                     throw new NotImplementedException();
             }
@@ -108,7 +114,13 @@ public class DTCCoordinateTextBox2 : UserControl
         this.label.Location = new Point(120, 4);
         this.label.Size = new Size(30, 19);
         this.label.TextAlign = ContentAlignment.MiddleLeft;
-        this.label.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold, GraphicsUnit.Point, ((byte)(0)));
+        this.label.Font = new Font(
+            "Microsoft Sans Serif",
+            10F,
+            FontStyle.Bold,
+            GraphicsUnit.Point,
+            ((byte)(0))
+        );
         this.label.Click += Label_Click;
 
         this.BackColor = SystemColors.Window;
@@ -210,7 +222,12 @@ public class DTCCoordinateTextBox2 : UserControl
 
         if (lines.Length == 1)
         {
-            if (s.StartsWith("Lat Long Standard") || s.StartsWith("Lat Long Precise") || s.StartsWith("Lat Long Decimal Minutes") || s.StartsWith("MGRS GRID"))
+            if (
+                s.StartsWith("Lat Long Standard")
+                || s.StartsWith("Lat Long Precise")
+                || s.StartsWith("Lat Long Decimal Minutes")
+                || s.StartsWith("MGRS GRID")
+            )
             {
                 var coord = lines[0].Split(":", StringSplitOptions.RemoveEmptyEntries)[1];
                 return (coord, -1);

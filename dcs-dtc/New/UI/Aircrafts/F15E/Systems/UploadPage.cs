@@ -7,7 +7,8 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
     {
         private UploadSystem upload;
 
-        public UploadPage(F15EPage parent) : base(parent, nameof(parent.Configuration.Upload))
+        public UploadPage(F15EPage parent)
+            : base(parent, nameof(parent.Configuration.Upload))
         {
             InitializeComponent();
 
@@ -21,7 +22,8 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             chkMisc.Checked = this.upload.Misc;
 
             radDisplaysAuto.Checked = this.upload.DisplayUploadMode == DisplayUploadMode.AutoSelect;
-            radDisplaysPilotAndWSO.Checked = this.upload.DisplayUploadMode == DisplayUploadMode.PilotAndWSO;
+            radDisplaysPilotAndWSO.Checked =
+                this.upload.DisplayUploadMode == DisplayUploadMode.PilotAndWSO;
             chkSmartWeapons.Checked = this.upload.SmartWeapons;
 
             chkRouteA.CheckedChanged += (s, e) =>

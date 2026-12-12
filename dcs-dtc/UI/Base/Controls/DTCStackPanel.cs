@@ -7,10 +7,8 @@ using System.Windows.Forms;
 
 namespace DTC.UI.Base.Controls
 {
-	class DTCStackPanel : Panel
-	{
-		private Queue<Control> _controls = new Queue<Control>();
-
-
-	}
+    class DTCStackPanel : Panel
+    {
+        private Queue<Control> _controls = new Queue<Control>();
+    }
 }

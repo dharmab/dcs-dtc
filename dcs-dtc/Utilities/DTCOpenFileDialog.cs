@@ -1,5 +1,4 @@
-﻿
-namespace DTC.Utilities;
+﻿namespace DTC.Utilities;
 
 public class DTCOpenFileDialog
 {

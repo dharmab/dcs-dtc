@@ -5,7 +5,10 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
 {
     public partial class SmartWeaponsPageEdit : UserControl
     {
-        public delegate void PrePlannedEditCallback(SmartWeaponsStation station, SmartWeaponSetting coord);
+        public delegate void PrePlannedEditCallback(
+            SmartWeaponsStation station,
+            SmartWeaponSetting coord
+        );
 
         private readonly PrePlannedEditCallback _callback;
         private SmartWeaponSetting coord;

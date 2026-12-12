@@ -39,7 +39,7 @@ internal class OH58DCapture : WaypointCapture<Waypoint, WaypointSystem>
                 Latitude = coord.Lat,
                 Longitude = coord.Lon,
                 Elevation = int.Parse(d.elevation),
-                Target = d.target
+                Target = d.target,
             };
 
             WaypointSystem wptSystem = cfg.Waypoints;
@@ -68,7 +68,11 @@ internal class OH58DCapture : WaypointCapture<Waypoint, WaypointSystem>
         page.UploadToJet(cfgUpload, true);
     }
 
-    private static void RemoveIdenticalSteerpoints(OH58DConfiguration cfgBefore, OH58DConfiguration cfgAfter, OH58DConfiguration cfgUpload)
+    private static void RemoveIdenticalSteerpoints(
+        OH58DConfiguration cfgBefore,
+        OH58DConfiguration cfgAfter,
+        OH58DConfiguration cfgUpload
+    )
     {
         var wptsToRemove = new List<Waypoint>();
 

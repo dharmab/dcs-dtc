@@ -1,10 +1,11 @@
-﻿﻿using DTC.New.UI.Base.Systems;
+﻿using DTC.New.UI.Base.Systems;
 
 namespace DTC.New.UI.Aircrafts.A10.Systems;
 
 public partial class UploadPage : AircraftSystemPage
 {
-    public UploadPage(A10Page parent) : base(parent, nameof(parent.Configuration.Upload))
+    public UploadPage(A10Page parent)
+        : base(parent, nameof(parent.Configuration.Upload))
     {
         InitializeComponent();
 

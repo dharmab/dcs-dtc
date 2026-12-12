@@ -4,7 +4,8 @@ namespace DTC.New.UI.Aircrafts.C130.Systems;
 
 public partial class UploadPage : AircraftSystemPage
 {
-    public UploadPage(C130Page parent) : base(parent, nameof(parent.Configuration.Upload))
+    public UploadPage(C130Page parent)
+        : base(parent, nameof(parent.Configuration.Upload))
     {
         InitializeComponent();
 

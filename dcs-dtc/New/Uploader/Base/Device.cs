@@ -1,14 +1,11 @@
-﻿
-namespace DTC.New.Uploader.Base;
+﻿namespace DTC.New.Uploader.Base;
 
 public abstract class Device
 {
     public abstract int Id { get; }
     public abstract string Name { get; }
 
-    public Device()
-    {
-    }
+    public Device() { }
 
     public Command GetCommand(string name)
     {

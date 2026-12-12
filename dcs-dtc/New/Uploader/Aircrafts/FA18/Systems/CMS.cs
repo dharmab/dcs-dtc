@@ -1,7 +1,7 @@
-﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
-using System.Globalization;
 
 namespace DTC.New.Uploader.Aircrafts.FA18;
 
@@ -9,8 +9,7 @@ public partial class FA18Uploader
 {
     private void BuildCMS()
     {
-        if (!config.Upload.CMS ||
-            config.CMS == null)
+        if (!config.Upload.CMS || config.CMS == null)
         {
             return;
         }
@@ -59,7 +58,8 @@ public partial class FA18Uploader
                     for (var i = 0; i < config.CMS.Programs.Length; i++)
                     {
                         var program = config.CMS.Programs[i];
-                        if (!program.ToBeUpdated) continue;
+                        if (!program.ToBeUpdated)
+                            continue;
 
                         Cmd(SelectDispenserProgram(program.Number));
                         Cmd(SetDispenser("chaff", LMFD.OSB05, program.ChaffQty));
@@ -120,9 +120,15 @@ public partial class FA18Uploader
     private CustomCommand SelectDispenserProgram(int program)
     {
         var btn = LMFD.OSB20;
-        var delay = (Settings.HornetCommandDelayMs * btn.DelayFactor).ToString(CultureInfo.InvariantCulture);
-        var postDelay = (Settings.HornetCommandDelayMs * btn.PostDelayFactor).ToString(CultureInfo.InvariantCulture);
-        return new CustomCommand($"SelectDispenserProgram({program}, {LMFD.Id}, {btn.Id}, {delay}, {btn.Activation}, {postDelay})");
+        var delay = (Settings.HornetCommandDelayMs * btn.DelayFactor).ToString(
+            CultureInfo.InvariantCulture
+        );
+        var postDelay = (Settings.HornetCommandDelayMs * btn.PostDelayFactor).ToString(
+            CultureInfo.InvariantCulture
+        );
+        return new CustomCommand(
+            $"SelectDispenserProgram({program}, {LMFD.Id}, {btn.Id}, {delay}, {btn.Activation}, {postDelay})"
+        );
     }
 
     private CustomCommand SetDispenser(string type, Command selectBtn, decimal qty)
@@ -130,8 +136,14 @@ public partial class FA18Uploader
         var qtyStr = qty.ToString(CultureInfo.InvariantCulture);
         var inc = LMFD.OSB12;
         var dec = LMFD.OSB13;
-        var delay = (Settings.HornetCommandDelayMs * inc.DelayFactor).ToString(CultureInfo.InvariantCulture);
-        var postDelay = (Settings.HornetCommandDelayMs * inc.PostDelayFactor).ToString(CultureInfo.InvariantCulture);
-        return new CustomCommand($"SetDispenser('{type}', {qtyStr}, {LMFD.Id}, {selectBtn.Id}, {inc.Id}, {dec.Id}, {delay}, {inc.Activation}, {postDelay})");
+        var delay = (Settings.HornetCommandDelayMs * inc.DelayFactor).ToString(
+            CultureInfo.InvariantCulture
+        );
+        var postDelay = (Settings.HornetCommandDelayMs * inc.PostDelayFactor).ToString(
+            CultureInfo.InvariantCulture
+        );
+        return new CustomCommand(
+            $"SetDispenser('{type}', {qtyStr}, {LMFD.Id}, {selectBtn.Id}, {inc.Id}, {dec.Id}, {delay}, {inc.Activation}, {postDelay})"
+        );
     }
 }

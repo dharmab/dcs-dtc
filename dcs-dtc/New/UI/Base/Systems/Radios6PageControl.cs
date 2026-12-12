@@ -11,12 +11,22 @@ namespace DTC.New.UI.Base.Systems
             this.InitializeComponent();
         }
 
-        public Radios6PageControl(AircraftPage parent, Radio6System radioSystem, string systemName, Radio6Conf? R1, Radio6Conf? R2, Radio6Conf? R3, Radio6Conf? R4, Radio6Conf? R5, Radio6Conf? R6) : base(parent, systemName)
+        public Radios6PageControl(
+            AircraftPage parent,
+            Radio6System radioSystem,
+            string systemName,
+            Radio6Conf? R1,
+            Radio6Conf? R2,
+            Radio6Conf? R3,
+            Radio6Conf? R4,
+            Radio6Conf? R5,
+            Radio6Conf? R6
+        )
+            : base(parent, systemName)
         {
             InitializeComponent();
             radio1.Initialize(radioSystem.Radio, 10, R1, R2, R3, R4, R5, R6);
             radio1.PresetChanged += this.SavePreset;
-
         }
 
         protected virtual void ConfigurePresetList(DTCDropDown cbo, int radio)
@@ -49,9 +59,6 @@ namespace DTC.New.UI.Base.Systems
             return "Radios";
         }
 
-        private void radio2_Load(object sender, EventArgs e)
-        {
-
-        }
+        private void radio2_Load(object sender, EventArgs e) { }
     }
 }

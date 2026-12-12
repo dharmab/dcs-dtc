@@ -14,7 +14,8 @@ public class KA50Page : AircraftPage
 {
     private readonly KA50Capture capture;
 
-    public KA50Page(Aircraft aircraft, Preset preset) : base(aircraft, preset)
+    public KA50Page(Aircraft aircraft, Preset preset)
+        : base(aircraft, preset)
     {
         capture = new(this, this.Configuration);
     }
@@ -28,9 +29,12 @@ public class KA50Page : AircraftPage
     {
         var cfg = Configuration;
 
-        if (cfg.Upload == null) cfg.Upload = new();
-        if (cfg.WaypointsCapture == null) cfg.WaypointsCapture = new();
-        if (cfg.Waypoints == null) cfg.Waypoints = new();
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
+        if (cfg.Waypoints == null)
+            cfg.Waypoints = new();
         if (RoundWaypointsToTenths(cfg.Waypoints))
         {
             SavePreset();
@@ -43,7 +47,13 @@ public class KA50Page : AircraftPage
             new UploadPage(this),
             new WaypointCapturePage(this, cfg.WaypointsCapture),
             new AircraftSystemPage.Divider(),
-            new WaypointsPage<Waypoint>(this, Configuration.Waypoints, null, nameof(Configuration.Waypoints), "Waypoints (PVI 1-6)")
+            new WaypointsPage<Waypoint>(
+                this,
+                Configuration.Waypoints,
+                null,
+                nameof(Configuration.Waypoints),
+                "Waypoints (PVI 1-6)"
+            ),
         };
     }
 

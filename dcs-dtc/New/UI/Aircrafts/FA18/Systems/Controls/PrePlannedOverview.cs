@@ -5,7 +5,6 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 {
     public partial class PrePlannedOverview : UserControl
     {
-
         private PrePlannedSystem _prePlanned;
         private int padding = 5;
         private int rowHeight = 15;
@@ -20,18 +19,27 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
         public void DisplayStation(int top, PrePlannedStation station)
         {
             var left = padding;
-            Controls.Add(DTCLabel.Make("Station " + station.Number, left, top, colWidth, rowHeight));
+            Controls.Add(
+                DTCLabel.Make("Station " + station.Number, left, top, colWidth, rowHeight)
+            );
             top += padding + rowHeight;
 
             foreach (var kv in station.PP)
             {
                 var pp = kv.Value;
-                if (pp.Lat == null || pp.Lon == null) continue;
-                Controls.Add(DTCLabel.Make(pp.Lat.Replace(" ", ""), left, top, colWidth, rowHeight));
+                if (pp.Lat == null || pp.Lon == null)
+                    continue;
+                Controls.Add(
+                    DTCLabel.Make(pp.Lat.Replace(" ", ""), left, top, colWidth, rowHeight)
+                );
                 top += padding + rowHeight;
-                Controls.Add(DTCLabel.Make(pp.Lon.Replace(" ", ""), left, top, colWidth, rowHeight));
+                Controls.Add(
+                    DTCLabel.Make(pp.Lon.Replace(" ", ""), left, top, colWidth, rowHeight)
+                );
                 top += padding + rowHeight;
-                Controls.Add(DTCLabel.Make(pp.Elev.ToString() + " ft", left, top, colWidth, rowHeight));
+                Controls.Add(
+                    DTCLabel.Make(pp.Elev.ToString() + " ft", left, top, colWidth, rowHeight)
+                );
                 left += padding + colWidth;
                 top -= 2 * (padding + rowHeight);
             }

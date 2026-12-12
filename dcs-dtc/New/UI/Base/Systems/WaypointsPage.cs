@@ -1,12 +1,13 @@
-﻿using DTC.New.UI.Base.Pages;
-using DTC.Utilities;
+﻿using DTC.New.Presets.V2.Base.Systems;
+using DTC.New.UI.Base.Pages;
 using DTC.New.UI.Base.Systems.WaypointImport;
-using DTC.New.Presets.V2.Base.Systems;
 using DTC.UI.Base.Controls;
+using DTC.Utilities;
 
 namespace DTC.New.UI.Base.Systems;
 
-public partial class WaypointsPage<T> : WaypointsPageControl where T : class, IWaypoint, new()
+public partial class WaypointsPage<T> : WaypointsPageControl
+    where T : class, IWaypoint, new()
 {
     private readonly WaypointSystem<T> waypoints;
     private readonly IWaypointEditCustomPanel? customPanel;
@@ -14,7 +15,19 @@ public partial class WaypointsPage<T> : WaypointsPageControl where T : class, IW
     private readonly Func<T, bool>? deleteWarning;
     private WaypointEdit<T>? editDialog;
 
-    public WaypointsPage(AircraftPage parent, WaypointSystem<T> waypoints, IWaypointEditCustomPanel? customPanel, string systemName, string title = "Waypoints", Action<DataGridViewRow>? rowFormatting = null, string nameDataBindName = "Name", Func<T, bool>? deleteWarning = null, string latitudeDataBindName = "Latitude", string longitudeDataBindName = "Longitude") : base(parent, systemName, nameDataBindName, latitudeDataBindName, longitudeDataBindName)
+    public WaypointsPage(
+        AircraftPage parent,
+        WaypointSystem<T> waypoints,
+        IWaypointEditCustomPanel? customPanel,
+        string systemName,
+        string title = "Waypoints",
+        Action<DataGridViewRow>? rowFormatting = null,
+        string nameDataBindName = "Name",
+        Func<T, bool>? deleteWarning = null,
+        string latitudeDataBindName = "Latitude",
+        string longitudeDataBindName = "Longitude"
+    )
+        : base(parent, systemName, nameDataBindName, latitudeDataBindName, longitudeDataBindName)
     {
         this.waypoints = waypoints;
         this.customPanel = customPanel;
@@ -57,10 +70,18 @@ public partial class WaypointsPage<T> : WaypointsPageControl where T : class, IW
     {
         this.RemoveEditDialog();
 
-        this.editDialog = new WaypointEdit<T>(this.AfterEdit, this.waypoints, wpt, this.customPanel, this.parent.Aircraft.GetMaxWaypointElevation(), this.parent.Aircraft.GetMinWaypointElevation(), this.parent.Aircraft.GetWaypointCoordinateFormat())
+        this.editDialog = new WaypointEdit<T>(
+            this.AfterEdit,
+            this.waypoints,
+            wpt,
+            this.customPanel,
+            this.parent.Aircraft.GetMaxWaypointElevation(),
+            this.parent.Aircraft.GetMinWaypointElevation(),
+            this.parent.Aircraft.GetWaypointCoordinateFormat()
+        )
         {
             Location = new Point(0, 0),
-            Size = this.Size
+            Size = this.Size,
         };
         this.Controls.Add(this.editDialog);
         this.editDialog.BringToFront();
@@ -104,7 +125,11 @@ public partial class WaypointsPage<T> : WaypointsPageControl where T : class, IW
 
     private void DeleteSelection()
     {
-        if (!DTCMessageBox.ShowQuestion("Are you sure you want to delete the selected(s) waypoint(s)?"))
+        if (
+            !DTCMessageBox.ShowQuestion(
+                "Are you sure you want to delete the selected(s) waypoint(s)?"
+            )
+        )
         {
             return;
         }
@@ -142,9 +167,11 @@ public partial class WaypointsPage<T> : WaypointsPageControl where T : class, IW
         {
             var wpt = this.waypoints.NewWaypoint();
             wpt.Name = cfWpt.Name;
-            var coords = this.parent.Aircraft.GetWaypointCoordinateFormat() == CoordinateFormat.DegreesMinutesTenths
-                ? cfWpt.Coordinate.ToDegreesMinutesTenths()
-                : cfWpt.Coordinate.ToDegreesMinutesThousandths();
+            var coords =
+                this.parent.Aircraft.GetWaypointCoordinateFormat()
+                == CoordinateFormat.DegreesMinutesTenths
+                    ? cfWpt.Coordinate.ToDegreesMinutesTenths()
+                    : cfWpt.Coordinate.ToDegreesMinutesThousandths();
             wpt.Latitude = coords.Lat;
             wpt.Longitude = coords.Lon;
             wpt.Elevation = cfWpt.Elevation;
@@ -152,10 +179,26 @@ public partial class WaypointsPage<T> : WaypointsPageControl where T : class, IW
             wpts.Add(wpt);
         }
 
-        ProcessImport(wpts, dialog.AppendToList, dialog.ReplaceList, dialog.Insert, dialog.InsertAt, dialog.Overwrite, dialog.Shift);
+        ProcessImport(
+            wpts,
+            dialog.AppendToList,
+            dialog.ReplaceList,
+            dialog.Insert,
+            dialog.InsertAt,
+            dialog.Overwrite,
+            dialog.Shift
+        );
     }
 
-    private void ProcessImport(List<T> wpts, bool append, bool replace, bool insert, int insertAt, bool overwrite, bool shift)
+    private void ProcessImport(
+        List<T> wpts,
+        bool append,
+        bool replace,
+        bool insert,
+        int insertAt,
+        bool overwrite,
+        bool shift
+    )
     {
         if (append || replace)
         {
@@ -176,7 +219,9 @@ public partial class WaypointsPage<T> : WaypointsPageControl where T : class, IW
         {
             var seq = insertAt;
             var seqEnd = seq + wpts.Count;
-            var overlap = this.waypoints.Waypoints.Any(w => w.Sequence >= seq && w.Sequence <= seqEnd);
+            var overlap = this.waypoints.Waypoints.Any(w =>
+                w.Sequence >= seq && w.Sequence <= seqEnd
+            );
 
             var indexToInsert = this.waypoints.Waypoints.FindLastIndex(w => w.Sequence < seq) + 1;
             foreach (var wpt in wpts)

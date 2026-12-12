@@ -91,7 +91,8 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
                 return true;
             }
 
-            if (dtcDropDown1.SelectedIndex == 0) return ValidateLatLong(out error) && ValidateElevation(out error);
+            if (dtcDropDown1.SelectedIndex == 0)
+                return ValidateLatLong(out error) && ValidateElevation(out error);
             else
             {
                 error = "";
