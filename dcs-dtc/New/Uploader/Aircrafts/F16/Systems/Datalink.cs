@@ -20,10 +20,11 @@ public partial class F16Uploader
             Cmd(UFC.ENTR);
             Cmd(UFC.SEQ);
 
-            if (
-                config.Datalink.EnableOwnCallsign == true
-                && string.IsNullOrEmpty(config.Datalink.OwnCallsign) == false
-            )
+            // A callsign is two letters and two digits. The datalink page ignores a callsign
+            // of any other length, which only an edited preset file can contain.
+            var ownCallsignIsEnabled = config.Datalink.EnableOwnCallsign == true;
+            var ownCallsignIsValid = config.Datalink.OwnCallsign?.Length == 4;
+            if (ownCallsignIsEnabled && ownCallsignIsValid)
             {
                 Cmd(UFC.DOWN);
                 Cmd(UFC.DOWN);
