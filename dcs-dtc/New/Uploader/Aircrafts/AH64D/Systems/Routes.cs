@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 using DTC.New.Uploader.Base;
 
 namespace DTC.New.Uploader.Aircrafts.AH64D;
@@ -98,7 +99,8 @@ public partial class AH64DUploader
                 Cmd(
                     Keyboard(
                         keyboard,
-                        wpt.GetDCSPointType() + wpt.Sequence.ToString().PadLeft(2, '0')
+                        wpt.GetDCSPointType()
+                            + wpt.Sequence.ToString(CultureInfo.InvariantCulture).PadLeft(2, '0')
                     )
                 );
                 Cmd(keyboard.GetCommand("ENTER"));

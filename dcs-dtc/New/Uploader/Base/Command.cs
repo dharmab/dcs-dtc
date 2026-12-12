@@ -31,7 +31,7 @@ public abstract class Command : ICommand
         {
             postDelay = Lua.Number(baseDelay * PostDelayFactor);
         }
-        return $"DTC_ExecCommand({Device.Id}, {Id}, {delay}, {Lua.Number(Activation)}, {postDelay})";
+        return $"DTC_ExecCommand({Lua.Number(Device.Id)}, {Lua.Number(Id)}, {delay}, {Lua.Number(Activation)}, {postDelay})";
     }
 }
 

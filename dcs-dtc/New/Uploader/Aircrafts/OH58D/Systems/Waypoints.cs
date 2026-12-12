@@ -1,3 +1,4 @@
+using System.Globalization;
 using DTC.New.Presets.V2.Aircrafts.OH58D.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
@@ -17,7 +18,7 @@ public partial class OH58DUploader
 
     private void strToCmd(string str)
     {
-        foreach (var c in str.ToUpper())
+        foreach (var c in str.ToUpperInvariant())
         {
             try
             {
@@ -57,7 +58,7 @@ public partial class OH58DUploader
         {
             Cmd(LineAddress.L1);
             Cmd(Keyboard.LineClear);
-            strToCmd(wpt.Sequence.ToString() + "W");
+            strToCmd(wpt.Sequence.ToString(CultureInfo.InvariantCulture) + "W");
             Cmd(Keyboard.Enter);
 
             Cmd(LineAddress.L2);
@@ -75,7 +76,7 @@ public partial class OH58DUploader
 
             Cmd(LineAddress.L4);
             Cmd(Keyboard.LineClear);
-            strToCmd(wpt.Elevation.ToString());
+            strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
             Cmd(Keyboard.Enter);
 
             Cmd(LineAddress.R5);
@@ -96,7 +97,7 @@ public partial class OH58DUploader
         //    strToCmd(Y);
         //    Cmd(UFC.ENTER);
         //    Cmd(ODU.OPT3);
-        //    strToCmd(wpt.Elevation.ToString());
+        //    strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
         //    Cmd(UFC.ENTER);
         //    Cmd(ODU.OPT1);
         //    kuris++;

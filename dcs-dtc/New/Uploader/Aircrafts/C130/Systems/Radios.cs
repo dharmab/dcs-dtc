@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Base.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
 
 namespace DTC.New.Uploader.Aircrafts.C130;
@@ -74,7 +75,7 @@ public partial class C130Uploader
 
                 var btn = presetNo - (int)Math.Round((pageNo - 1) * 4, 0);
 
-                Cmd(CNI.GetCommand("LSK_L" + (btn + 1).ToString()));
+                Cmd(CNI.GetCommand("LSK_L" + (btn + 1).ToString(CultureInfo.InvariantCulture)));
             }
 
             if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)

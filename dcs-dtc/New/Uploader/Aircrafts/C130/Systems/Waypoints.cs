@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Aircrafts.C130.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.C130.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.Utilities;
 
@@ -31,7 +32,7 @@ public partial class C130Uploader
 
     private void strToCmd(string str)
     {
-        foreach (var c in str.ToUpper())
+        foreach (var c in str.ToUpperInvariant())
         {
             if (c == ' ')
             {
@@ -78,7 +79,7 @@ public partial class C130Uploader
 
             Cmd(CNI.LSK_L2);
 
-            strToCmd(wpt.Elevation.ToString());
+            strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
 
             Cmd(CNI.LSK_L3);
             Cmd(CNI.LSK_R6);
@@ -130,7 +131,9 @@ public partial class C130Uploader
 
     private string GetRouteIdentifier(Waypoint wpt)
     {
-        var name = string.IsNullOrWhiteSpace(wpt.Name) ? wpt.Sequence.ToString() : wpt.Name;
+        var name = string.IsNullOrWhiteSpace(wpt.Name)
+            ? wpt.Sequence.ToString(CultureInfo.InvariantCulture)
+            : wpt.Name;
         if (name.Length > 6)
         {
             name = name.Substring(0, 6);

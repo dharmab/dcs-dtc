@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
@@ -214,7 +215,12 @@ public partial class AH64DUploader
     {
         Cmd(display.GetCommand("L1"));
         Cmd(keyboard.GetCommand("CLR"));
-        Cmd(Keyboard(keyboard, type + sequence.ToString().PadLeft(2, '0')));
+        Cmd(
+            Keyboard(
+                keyboard,
+                type + sequence.ToString(CultureInfo.InvariantCulture).PadLeft(2, '0')
+            )
+        );
         Cmd(keyboard.GetCommand("ENTER"));
         Cmd(display.GetCommand("L4"));
         Cmd(display.GetCommand("L3"));
@@ -267,7 +273,7 @@ public partial class AH64DUploader
         if (elev >= 0)
         {
             Cmd(keyboard.GetCommand("CLR"));
-            Cmd(Keyboard(keyboard, elev.ToString()));
+            Cmd(Keyboard(keyboard, elev.ToString(CultureInfo.InvariantCulture)));
         }
         Cmd(keyboard.GetCommand("ENTER"));
     }

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Windows.Forms;
 using DTC.New.Presets.V2.Base;
@@ -161,7 +162,7 @@ public partial class AH64DUploader
 
             if (!string.IsNullOrEmpty(preset.Name))
             {
-                var name = preset.Name.ToUpper().Trim();
+                var name = preset.Name.ToUpperInvariant().Trim();
                 var name1 = name;
                 var name2 = string.Empty;
 
@@ -218,7 +219,9 @@ public partial class AH64DUploader
                 continue;
             }
 
-            var btn = mapPresetNoToBtn(int.Parse(modes[i].SelectedPreset));
+            var btn = mapPresetNoToBtn(
+                int.Parse(modes[i].SelectedPreset, CultureInfo.InvariantCulture)
+            );
             if (btn == "")
             {
                 continue;
