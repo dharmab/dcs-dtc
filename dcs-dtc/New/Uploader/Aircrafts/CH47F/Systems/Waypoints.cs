@@ -147,7 +147,7 @@ public partial class CH47FUploader
             strToCmd(wpt.Elevation.ToString());
             Cmd(CDU.LSK_L3);
 
-            if (wpt.Name != "")
+            if (!string.IsNullOrEmpty(wpt.Name))
             {
                 Cmd(CDU.SLASH);
                 strToCmd(wpt.Name);

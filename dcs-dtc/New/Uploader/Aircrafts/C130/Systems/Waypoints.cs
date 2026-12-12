@@ -64,7 +64,7 @@ public partial class C130Uploader
 
         foreach (var wpt in wptList.Waypoints)
         {
-            var nm = wpt.Name.Replace(" ", "");
+            var nm = (wpt.Name ?? "").Replace(" ", "");
             if (nm.Length > 6)
             {
                 nm = nm.Substring(0, 6);
