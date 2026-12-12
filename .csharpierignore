@@ -1,0 +1,2 @@
+# The Visual Studio Windows Forms designer rewrites these files on every save.
+**/*.Designer.cs

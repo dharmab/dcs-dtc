@@ -1,0 +1,47 @@
+name: Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: JohnnyMorganz/stylua-action@v5.0.0
+        with:
+          token: ${{ github.token }}
+          version: 2.6.0
+          # Install only. make check runs stylua.
+          args: false
+
+      - name: Install lua-language-server
+        env:
+          LUALS_VERSION: 3.19.2
+          LUALS_SHA256: 93ad326b10f6c00911dd8c450fa098332dbd8f9f45d1052f5636a2d54479b947
+        run: |
+          curl -sSfL -o /tmp/luals.tar.gz "https://github.com/LuaLS/lua-language-server/releases/download/${LUALS_VERSION}/lua-language-server-${LUALS_VERSION}-linux-x64.tar.gz"
+          echo "${LUALS_SHA256}  /tmp/luals.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/luals" "$HOME/.local/bin"
+          tar -xzf /tmp/luals.tar.gz -C "$HOME/.local/luals"
+          ln -s "$HOME/.local/luals/bin/lua-language-server" "$HOME/.local/bin/lua-language-server"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+
+      - run: make check
+        env:
+          # Run the Lua tests on stock Lua 5.1, which DCS uses, instead of LuaJIT
+          LUA: lua5.1

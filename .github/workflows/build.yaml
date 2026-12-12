@@ -31,6 +31,16 @@ jobs:
       - name: Setup NuGet
         uses: NuGet/setup-nuget@v4.0
 
+      # The test project targets .NET 10.
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      # The tests need the Windows Desktop runtime, so they run here instead of in the Check workflow.
+      - name: Run Tests
+        run: dotnet test tests/DTC.Tests/DTC.Tests.csproj
+
       - name: Restore Packages
         run: dotnet restore dcs-dtc/DTC.csproj
 
