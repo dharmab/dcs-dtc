@@ -12,6 +12,17 @@ public partial class AH64DUploader
         Device display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
         Device keyboard = pilot ? KU_PILOT : KU_CPG;
 
+        var deletesAnyPoints =
+            config.Upload.DeleteWaypoints
+            || config.Upload.DeleteControlMeasures
+            || config.Upload.DeleteTargets;
+        var uploadsAnyPoints =
+            config.Upload.Waypoints || config.Upload.ControlMeasures || config.Upload.Targets;
+        if (!deletesAnyPoints && !uploadsAnyPoints)
+        {
+            return;
+        }
+
         if (
             config.Upload.DeleteWaypoints
             || config.Upload.DeleteControlMeasures

@@ -39,6 +39,16 @@ public abstract partial class Uploader
         this.sb.AppendLine(FormatCommand(cmd));
     }
 
+    /// <summary>
+    /// Inserts a command at the start of the script.
+    /// </summary>
+    protected void CmdFirst(ICommand cmd)
+    {
+        this.sb.Insert(0, FormatCommand(cmd) + Environment.NewLine);
+    }
+
+    protected bool HasCommands => this.sb.Length > 0;
+
     protected void Cmd(params ICommand[] cmds)
     {
         foreach (var cmd in cmds)
