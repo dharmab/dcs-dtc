@@ -1,5 +1,4 @@
 {
-  "Aircraft": "C130",
   "Upload": {
     "Waypoints": false,
     "Route": false,
@@ -36,6 +35,7 @@
     "NavPointsRangeFrom": 1,
     "TgtPointsRangeFrom": 1
   },
+  "Aircraft": "C130",
   "Version": 2,
   "KneeboardNotes": null
 }

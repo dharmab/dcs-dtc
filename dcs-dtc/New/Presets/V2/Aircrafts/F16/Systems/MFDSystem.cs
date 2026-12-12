@@ -44,7 +44,7 @@ public class MFDConfiguration
         Page page3,
         int selectedPage,
         FCRMode? fcrMode = null,
-        int? fcrAz = null,
+        int? fcrAzimuth = null,
         int? fcrBars = null,
         int? fcrRange = null
     )
@@ -54,7 +54,7 @@ public class MFDConfiguration
         Page3 = page3;
         SelectedPage = selectedPage;
         FCRMode = fcrMode;
-        FCRAzimuth = fcrAz;
+        FCRAzimuth = fcrAzimuth;
         FCRBars = fcrBars;
         FCRRange = fcrRange;
     }

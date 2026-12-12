@@ -1,9 +1,7 @@
-﻿using System.Dynamic;
-using System.Globalization;
+﻿using System.Globalization;
 using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.Utilities;
-using Newtonsoft.Json;
 using FA18ConfigurationV1 = DTC.New.Presets.V1.Aircrafts.FA18.FA18Configuration;
 using FA18ConfigurationV2 = DTC.New.Presets.V2.Aircrafts.FA18.FA18Configuration;
 
@@ -13,7 +11,7 @@ internal class FA18V1V2Loader
 {
     public static FA18ConfigurationV2 GetV2(string json)
     {
-        var v1 = JsonConvert.DeserializeObject<FA18ConfigurationV1>(json);
+        var v1 = Json.Deserialize<FA18ConfigurationV1>(json);
         var v2 = new FA18ConfigurationV2();
 
         CopyUpload(v1, v2);
@@ -31,35 +29,35 @@ internal class FA18V1V2Loader
 
     private static void Cleanup(FA18ConfigurationV2 v2, string json)
     {
-        var originalCfg = JsonConvert.DeserializeObject<ExpandoObject>(json);
+        var originalCfg = Json.ParseObject(json);
         var anyNull = false;
 
-        if (!Util.HasProperty(originalCfg, "Waypoints"))
+        if (!originalCfg.ContainsKey("Waypoints"))
         {
             v2.Waypoints = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "Sequences"))
+        if (!originalCfg.ContainsKey("Sequences"))
         {
             v2.Sequences = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "PrePlanned"))
+        if (!originalCfg.ContainsKey("PrePlanned"))
         {
             v2.PrePlanned = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "Radios"))
+        if (!originalCfg.ContainsKey("Radios"))
         {
             v2.Radios = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "CMS"))
+        if (!originalCfg.ContainsKey("CMS"))
         {
             v2.CMS = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "Misc"))
+        if (!originalCfg.ContainsKey("Misc"))
         {
             v2.Misc = null;
             anyNull = true;

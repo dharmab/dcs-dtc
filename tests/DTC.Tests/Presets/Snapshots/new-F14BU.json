@@ -1,5 +1,4 @@
 {
-  "Aircraft": "F14BU",
   "Upload": {
     "Waypoints": false
   },
@@ -12,6 +11,7 @@
     "NavPointsRangeFrom": 1,
     "TgtPointsRangeFrom": 1
   },
+  "Aircraft": "F14BU",
   "Version": 2,
   "KneeboardNotes": null
 }

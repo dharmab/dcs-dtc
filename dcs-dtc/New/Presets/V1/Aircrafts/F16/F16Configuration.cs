@@ -1,5 +1,4 @@
 ﻿using DTC.Utilities;
-using Newtonsoft.Json;
 
 namespace DTC.New.Presets.V1.Aircrafts.F16;
 
@@ -17,7 +16,7 @@ public class F16Configuration : IConfiguration
 
     public string ToJson()
     {
-        var json = JsonConvert.SerializeObject(this);
+        var json = Json.Serialize(this);
         return json;
     }
 
@@ -31,7 +30,7 @@ public class F16Configuration : IConfiguration
     {
         try
         {
-            var cfg = JsonConvert.DeserializeObject<F16Configuration>(s);
+            var cfg = Json.Deserialize<F16Configuration>(s);
             cfg.AfterLoadFromJson();
             return cfg;
         }

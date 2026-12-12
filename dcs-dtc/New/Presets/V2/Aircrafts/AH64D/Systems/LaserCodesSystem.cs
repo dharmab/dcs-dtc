@@ -1,8 +1,9 @@
 ﻿using System.ComponentModel;
-using Newtonsoft.Json;
 
 namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 
+// Json.Options omits a property that equals its [DefaultValue], so presets don't store
+// empty laser codes.
 public class LaserCodesSystem
 {
     private static readonly (int Min, int Max)[] AllowedCodeRanges =
@@ -19,71 +20,54 @@ public class LaserCodesSystem
         (5711, 5888),
     };
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string A { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string B { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string C { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string D { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string E { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string F { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string G { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string H { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string I { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string J { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string K { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string L { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string M { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string N { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string P { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string Q { get; set; } = "";
 
-    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
     [DefaultValue("")]
     public string R { get; set; } = "";
 

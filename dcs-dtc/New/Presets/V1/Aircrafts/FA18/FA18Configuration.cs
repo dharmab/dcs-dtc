@@ -1,5 +1,4 @@
 ﻿using DTC.Utilities;
-using Newtonsoft.Json;
 
 namespace DTC.New.Presets.V1.Aircrafts.FA18;
 
@@ -16,7 +15,7 @@ public class FA18Configuration : IConfiguration
 
     public string ToJson()
     {
-        var json = JsonConvert.SerializeObject(this);
+        var json = Json.Serialize(this);
         return json;
     }
 
@@ -30,7 +29,7 @@ public class FA18Configuration : IConfiguration
     {
         try
         {
-            var cfg = JsonConvert.DeserializeObject<FA18Configuration>(s);
+            var cfg = Json.Deserialize<FA18Configuration>(s);
             cfg.AfterLoadFromJson();
             return cfg;
         }

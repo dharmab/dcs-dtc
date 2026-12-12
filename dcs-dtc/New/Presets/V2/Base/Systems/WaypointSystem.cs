@@ -1,5 +1,5 @@
-﻿using DTC.Utilities.Extensions;
-using Newtonsoft.Json;
+﻿using DTC.Utilities;
+using DTC.Utilities.Extensions;
 
 namespace DTC.New.Presets.V2.Base.Systems;
 
@@ -347,14 +347,14 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T>
         }
         var clip = new WaypointsOnClipboard<T>();
         clip.WaypointsOnClipboardList.AddRange(wpts);
-        return JsonConvert.SerializeObject(clip);
+        return Json.Serialize(clip);
     }
 
     public string ExportWptsToJson()
     {
         var clip = new WaypointsOnClipboard<T>();
         clip.WaypointsOnClipboardList.AddRange(this.Waypoints);
-        return JsonConvert.SerializeObject(clip);
+        return Json.Serialize(clip);
     }
 
     public WaypointsOnClipboard<T> LoadWptsFromJson(string json)
@@ -362,7 +362,7 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T>
         WaypointsOnClipboard<T> wpts = null;
         try
         {
-            wpts = JsonConvert.DeserializeObject<WaypointsOnClipboard<T>>(json);
+            wpts = Json.Deserialize<WaypointsOnClipboard<T>>(json);
         }
         catch { }
 

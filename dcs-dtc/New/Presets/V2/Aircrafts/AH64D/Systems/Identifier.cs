@@ -1,6 +1,4 @@
-﻿using Newtonsoft.Json;
-
-namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
+﻿namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 
 public class Identifiers
 {

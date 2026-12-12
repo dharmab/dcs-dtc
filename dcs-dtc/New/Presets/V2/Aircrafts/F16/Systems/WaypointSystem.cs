@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Base.Systems;
+﻿using System.Text.Json.Serialization;
+using DTC.New.Presets.V2.Base.Systems;
 
 namespace DTC.New.Presets.V2.Aircrafts.F16.Systems;
 
@@ -31,7 +32,7 @@ public class Waypoint : IWaypoint
     public Offset? TGTtoVRP { get; set; }
     public Offset? TGTtoPUP { get; set; }
 
-    [Newtonsoft.Json.JsonIgnore]
+    [JsonIgnore]
     public string ExtraDescription
     {
         get

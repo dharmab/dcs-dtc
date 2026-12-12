@@ -9,8 +9,8 @@ public class Waypoint
     public int Elevation { get; set; }
     public bool Target { get; set; }
 
-    public Waypoint(int seq)
+    public Waypoint(int sequence)
     {
-        Sequence = seq;
+        Sequence = sequence;
     }
 }

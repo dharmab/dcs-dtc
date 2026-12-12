@@ -1,5 +1,5 @@
-﻿using DTC.Utilities;
-using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Base.Systems;
 
@@ -109,7 +109,7 @@ public class Radio6Preset
     public string? Name { get; set; }
     public List<string> Frequencies { get; set; } = new();
 
-    [JsonProperty("Frequency")]
+    [JsonPropertyName("Frequency")]
     public string? LegacyFrequency
     {
         set

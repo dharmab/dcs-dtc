@@ -1,5 +1,4 @@
 ﻿using DTC.Utilities;
-using Newtonsoft.Json;
 
 namespace DTC.New.Presets.V1.Aircrafts.F15E;
 
@@ -14,7 +13,7 @@ public class F15EConfiguration : IConfiguration
 
     public string ToJson()
     {
-        var json = JsonConvert.SerializeObject(this);
+        var json = Json.Serialize(this);
         return json;
     }
 
@@ -28,7 +27,7 @@ public class F15EConfiguration : IConfiguration
     {
         try
         {
-            var cfg = JsonConvert.DeserializeObject<F15EConfiguration>(s);
+            var cfg = Json.Deserialize<F15EConfiguration>(s);
             cfg.AfterLoadFromJson();
             return cfg;
         }

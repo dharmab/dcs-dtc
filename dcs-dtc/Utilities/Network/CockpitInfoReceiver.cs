@@ -1,6 +1,4 @@
-﻿using Newtonsoft.Json;
-
-namespace DTC.Utilities.Network;
+﻿namespace DTC.Utilities.Network;
 
 public class CockpitInfoReceiver
 {
@@ -26,7 +24,7 @@ public class CockpitInfoReceiver
     {
         socket.StartReceiving("127.0.0.1", Settings.UDPReceivePort, (string s) =>
         {
-            var d = JsonConvert.DeserializeObject<Data>(s);
+            var d = Json.Deserialize<Data>(s);
             DataReceived?.Invoke(d);
         });
     }

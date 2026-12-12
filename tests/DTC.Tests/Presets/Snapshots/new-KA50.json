@@ -1,5 +1,4 @@
 {
-  "Aircraft": "KA50",
   "Upload": {
     "Waypoints": false
   },
@@ -12,6 +11,7 @@
     "NavPointsRangeFrom": 1,
     "TgtPointsRangeFrom": 1
   },
+  "Aircraft": "KA50",
   "Version": 2,
   "KneeboardNotes": null
 }

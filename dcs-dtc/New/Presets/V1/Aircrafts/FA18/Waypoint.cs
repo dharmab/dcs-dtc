@@ -8,8 +8,8 @@ public class Waypoint
     public string Longitude { get; set; }
     public int Elevation { get; set; }
 
-    public Waypoint(int seq)
+    public Waypoint(int sequence)
     {
-        Sequence = seq;
+        Sequence = sequence;
     }
 }

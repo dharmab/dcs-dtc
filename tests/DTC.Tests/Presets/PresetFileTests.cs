@@ -1,9 +1,11 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using DTC.New.Presets.V2.Aircrafts.A10;
 using DTC.New.Presets.V2.Aircrafts.F15E;
 using DTC.New.Presets.V2.Aircrafts.F16;
 using DTC.New.Presets.V2.Aircrafts.FA18;
 using DTC.New.Presets.V2.Base;
-using Newtonsoft.Json.Linq;
+using DTC.Utilities;
 
 namespace DTC.Tests.Presets;
 
@@ -49,13 +51,18 @@ public class PresetFileTests
 
     [Theory]
     [MemberData(nameof(V2PresetsUnchangedByLoading))]
-    public void SavingALoadedPresetWritesTheSameFile(string preset)
+    public void SavingALoadedPresetWritesTheSameValues(string preset)
     {
         var cfg = Fixtures.LoadPreset(preset);
 
         var saved = Fixtures.SaveAndRead(cfg);
 
-        Assert.Equal(Normalize(Fixtures.ReadPreset(preset)), Normalize(saved));
+        // The fixtures were written by Newtonsoft.Json, which orders properties and formats
+        // numbers differently. Compare values, not text. JsonNode.DeepEquals compares numbers
+        // by value and ignores property order.
+        var expected = JsonNode.Parse(Fixtures.ReadPreset(preset));
+        var actual = JsonNode.Parse(saved);
+        Assert.True(JsonNode.DeepEquals(expected, actual), saved);
     }
 
     [Theory]
@@ -83,7 +90,7 @@ public class PresetFileTests
     [MemberData(nameof(V2Presets))]
     public void LoaderReadsTheAircraftFromTheFile(string preset)
     {
-        var aircraft = JObject.Parse(Fixtures.ReadPreset(preset))["Aircraft"]!.ToString();
+        var aircraft = Json.ParseObject(Fixtures.ReadPreset(preset))["Aircraft"]!.ToString();
 
         // The type argument is ignored for V2 presets.
         var cfg = Fixtures.LoadPreset(preset, typeof(A10Configuration));
@@ -194,7 +201,9 @@ public class PresetFileTests
     {
         var cfg = Fixtures.NewAircraft(aircraft).NewConfiguration();
 
-        var json = JToken.Parse(cfg.ToJson()).ToString();
+        // Indents the JSON so that snapshot diffs are readable.
+        var indented = new JsonSerializerOptions(Json.Options) { WriteIndented = true };
+        var json = JsonSerializer.Serialize(Json.ParseObject(cfg.ToJson()), indented);
 
         Snapshot.MatchText(json, "new-" + aircraft + ".json");
     }

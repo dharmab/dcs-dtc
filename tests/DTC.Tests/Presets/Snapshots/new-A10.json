@@ -1,5 +1,4 @@
 {
-  "Aircraft": "A10",
   "Upload": {
     "Waypoints": false,
     "Radios": false
@@ -29,6 +28,7 @@
       "Mode": 0
     }
   },
+  "Aircraft": "A10",
   "Version": 2,
   "KneeboardNotes": null
 }

@@ -1,5 +1,4 @@
 {
-  "Aircraft": "CH47F",
   "Upload": {
     "Waypoints": false,
     "Route": false,
@@ -36,6 +35,7 @@
     "NavPointsRangeFrom": 1,
     "TgtPointsRangeFrom": 1
   },
+  "Aircraft": "CH47F",
   "Version": 2,
   "KneeboardNotes": null
 }

@@ -1,8 +1,6 @@
-﻿using System.Dynamic;
-using DTC.New.Presets.V2.Aircrafts.F15E.Systems;
+﻿using DTC.New.Presets.V2.Aircrafts.F15E.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.Utilities;
-using Newtonsoft.Json;
 using F15EConfigurationV1 = DTC.New.Presets.V1.Aircrafts.F15E.F15EConfiguration;
 using F15EConfigurationV2 = DTC.New.Presets.V2.Aircrafts.F15E.F15EConfiguration;
 
@@ -12,7 +10,7 @@ internal class F15EV1V2Loader
 {
     public static F15EConfigurationV2 GetV2(string json)
     {
-        var v1 = JsonConvert.DeserializeObject<F15EConfigurationV1>(json);
+        var v1 = Json.Deserialize<F15EConfigurationV1>(json);
         var v2 = new F15EConfigurationV2();
 
         CopyUpload(v1, v2);
@@ -28,10 +26,10 @@ internal class F15EV1V2Loader
 
     private static void Cleanup(F15EConfigurationV2 v2, string json)
     {
-        var originalCfg = JsonConvert.DeserializeObject<ExpandoObject>(json);
+        var originalCfg = Json.ParseObject(json);
         var anyNull = false;
 
-        if (!Util.HasProperty(originalCfg, "Waypoints"))
+        if (!originalCfg.ContainsKey("Waypoints"))
         {
             v2.RouteA = null;
             v2.RouteB = null;
@@ -39,17 +37,17 @@ internal class F15EV1V2Loader
             anyNull = true;
         }
 
-        if (!Util.HasProperty(originalCfg, "Radios"))
+        if (!originalCfg.ContainsKey("Radios"))
         {
             v2.Radios = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "Displays"))
+        if (!originalCfg.ContainsKey("Displays"))
         {
             v2.Displays = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "Misc"))
+        if (!originalCfg.ContainsKey("Misc"))
         {
             v2.Misc = null;
             anyNull = true;

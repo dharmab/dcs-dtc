@@ -1,5 +1,4 @@
 {
-  "Aircraft": "FA18C",
   "Upload": {
     "Waypoints": false,
     "Sequences": false,
@@ -129,6 +128,8 @@
   "PrePlanned": {
     "Stations": {
       "2": {
+        "Type": 0,
+        "Number": 2,
         "PP": {
           "1": {
             "Lat": null,
@@ -219,11 +220,11 @@
             "Enabled": false,
             "Notes": null
           }
-        ],
-        "Type": 0,
-        "Number": 2
+        ]
       },
       "3": {
+        "Type": 0,
+        "Number": 3,
         "PP": {
           "1": {
             "Lat": null,
@@ -314,11 +315,11 @@
             "Enabled": false,
             "Notes": null
           }
-        ],
-        "Type": 0,
-        "Number": 3
+        ]
       },
       "7": {
+        "Type": 0,
+        "Number": 7,
         "PP": {
           "1": {
             "Lat": null,
@@ -409,11 +410,11 @@
             "Enabled": false,
             "Notes": null
           }
-        ],
-        "Type": 0,
-        "Number": 7
+        ]
       },
       "8": {
+        "Type": 0,
+        "Number": 8,
         "PP": {
           "1": {
             "Lat": null,
@@ -504,15 +505,13 @@
             "Enabled": false,
             "Notes": null
           }
-        ],
-        "Type": 0,
-        "Number": 8
+        ]
       }
     }
   },
   "HMD": {
-    "RejectSettings": {},
-    "RejectMode": 0
+    "RejectMode": 0,
+    "RejectSettings": {}
   },
   "Misc": {
     "Bingo": 2000,
@@ -534,6 +533,7 @@
     "TGPCode": 1688,
     "LSTCode": 1688
   },
+  "Aircraft": "FA18C",
   "Version": 2,
   "KneeboardNotes": null
 }

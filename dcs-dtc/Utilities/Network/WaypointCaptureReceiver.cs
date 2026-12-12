@@ -1,6 +1,4 @@
-﻿using Newtonsoft.Json;
-
-namespace DTC.Utilities.Network;
+﻿namespace DTC.Utilities.Network;
 
 public class WaypointCaptureData
 {
@@ -55,7 +53,7 @@ public class WaypointCaptureReceiver
             }
             else
             {
-                var d = JsonConvert.DeserializeObject<WaypointCaptureData>(s);
+                var d = Json.Deserialize<WaypointCaptureData>(s);
                 DataReceived?.Invoke(d);
             }
         });

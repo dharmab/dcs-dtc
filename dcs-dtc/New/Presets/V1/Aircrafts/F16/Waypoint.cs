@@ -30,9 +30,9 @@ public class Waypoint
     public Offset TGTtoVRP { get; set; }
     public Offset TGTtoPUP { get; set; }
 
-    public Waypoint(int seq)
+    public Waypoint(int sequence)
     {
-        Sequence = seq;
+        Sequence = sequence;
         TimeOverSteerpoint = "00:00:00";
     }
 }

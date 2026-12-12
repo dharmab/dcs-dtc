@@ -1,5 +1,4 @@
 {
-  "Aircraft": "F15E",
   "Upload": {
     "DisplayUploadMode": 1,
     "RouteA": false,
@@ -122,11 +121,12 @@
     "TACANToBeUpdated": false,
     "TACANMode": 0,
     "TACANState": 0,
-    "ILSFrequency": 108.1,
+    "ILSFrequency": 108.10,
     "ILSToBeUpdated": false,
     "LaserSettingsToBeUpdated": false,
     "TGPCode": 1688
   },
+  "Aircraft": "F15E",
   "Version": 2,
   "KneeboardNotes": null
 }

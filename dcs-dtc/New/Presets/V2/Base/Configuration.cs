@@ -1,5 +1,4 @@
 ﻿using DTC.Utilities;
-using Newtonsoft.Json;
 
 namespace DTC.New.Presets.V2.Base;
 
@@ -41,8 +40,7 @@ public abstract class Configuration : IConfiguration
 
     public string ToJson()
     {
-        var json = JsonConvert.SerializeObject(this);
-        return json;
+        return Json.Serialize(this);
     }
 
     public string ToCompressedString()

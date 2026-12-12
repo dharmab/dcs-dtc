@@ -1,5 +1,4 @@
 {
-  "Aircraft": "F16C",
   "Upload": {
     "Waypoints": false,
     "CMS": false,
@@ -24,23 +23,23 @@
       {
         "Number": 1,
         "FlareBurstQty": 1,
-        "FlareBurstInterval": 0.02,
+        "FlareBurstInterval": 0.0200000000000000004163336342,
         "FlareSalvoQty": 10,
-        "FlareSalvoInterval": 1.0,
+        "FlareSalvoInterval": 1,
         "ChaffBurstQty": 1,
-        "ChaffBurstInterval": 0.02,
+        "ChaffBurstInterval": 0.0200000000000000004163336342,
         "ChaffSalvoQty": 10,
-        "ChaffSalvoInterval": 1.0,
+        "ChaffSalvoInterval": 1,
         "ToBeUpdated": false
       },
       {
         "Number": 2,
         "FlareBurstQty": 1,
-        "FlareBurstInterval": 0.02,
+        "FlareBurstInterval": 0.0200000000000000004163336342,
         "FlareSalvoQty": 10,
         "FlareSalvoInterval": 0.5,
         "ChaffBurstQty": 1,
-        "ChaffBurstInterval": 0.02,
+        "ChaffBurstInterval": 0.0200000000000000004163336342,
         "ChaffSalvoQty": 10,
         "ChaffSalvoInterval": 0.5,
         "ToBeUpdated": false
@@ -48,23 +47,23 @@
       {
         "Number": 3,
         "FlareBurstQty": 2,
-        "FlareBurstInterval": 0.1,
+        "FlareBurstInterval": 0.1000000000000000055511151231,
         "FlareSalvoQty": 5,
-        "FlareSalvoInterval": 1.0,
+        "FlareSalvoInterval": 1,
         "ChaffBurstQty": 2,
-        "ChaffBurstInterval": 0.1,
+        "ChaffBurstInterval": 0.1000000000000000055511151231,
         "ChaffSalvoQty": 5,
-        "ChaffSalvoInterval": 1.0,
+        "ChaffSalvoInterval": 1,
         "ToBeUpdated": false
       },
       {
         "Number": 4,
         "FlareBurstQty": 2,
-        "FlareBurstInterval": 0.1,
+        "FlareBurstInterval": 0.1000000000000000055511151231,
         "FlareSalvoQty": 5,
         "FlareSalvoInterval": 0.5,
         "ChaffBurstQty": 2,
-        "ChaffBurstInterval": 0.1,
+        "ChaffBurstInterval": 0.1000000000000000055511151231,
         "ChaffSalvoQty": 5,
         "ChaffSalvoInterval": 0.5,
         "ToBeUpdated": false
@@ -72,11 +71,11 @@
       {
         "Number": 5,
         "FlareBurstQty": 2,
-        "FlareBurstInterval": 0.05,
+        "FlareBurstInterval": 0.0500000000000000027755575616,
         "FlareSalvoQty": 20,
         "FlareSalvoInterval": 0.75,
         "ChaffBurstQty": 2,
-        "ChaffBurstInterval": 0.05,
+        "ChaffBurstInterval": 0.0500000000000000027755575616,
         "ChaffSalvoQty": 20,
         "ChaffSalvoInterval": 0.75,
         "ToBeUpdated": false
@@ -84,11 +83,11 @@
       {
         "Number": 6,
         "FlareBurstQty": 1,
-        "FlareBurstInterval": 0.02,
+        "FlareBurstInterval": 0.0200000000000000004163336342,
         "FlareSalvoQty": 1,
         "FlareSalvoInterval": 0.5,
         "ChaffBurstQty": 1,
-        "ChaffBurstInterval": 0.02,
+        "ChaffBurstInterval": 0.0200000000000000004163336342,
         "ChaffSalvoQty": 1,
         "ChaffSalvoInterval": 0.5,
         "ToBeUpdated": false
@@ -240,7 +239,6 @@
   "HARM": {
     "Tables": [
       {
-        "TableNumber": 1,
         "ToBeUpdated": false,
         "Emitters": [
           110,
@@ -248,10 +246,10 @@
           103,
           115,
           107
-        ]
+        ],
+        "TableNumber": 1
       },
       {
-        "TableNumber": 2,
         "ToBeUpdated": false,
         "Emitters": [
           120,
@@ -259,10 +257,10 @@
           117,
           121,
           109
-        ]
+        ],
+        "TableNumber": 2
       },
       {
-        "TableNumber": 3,
         "ToBeUpdated": false,
         "Emitters": [
           123,
@@ -270,12 +268,12 @@
           108,
           126,
           118
-        ]
+        ],
+        "TableNumber": 3
       }
     ]
   },
   "HTS": {
-    "ManualTableEnabled": false,
     "ManualEmitters": [],
     "ManualEmittersToBeUpdated": false,
     "EnabledClasses": [
@@ -291,7 +289,8 @@
       true,
       true
     ],
-    "ManualTableEnabledToBeUpdated": false
+    "ManualTableEnabledToBeUpdated": false,
+    "ManualTableEnabled": false
   },
   "Datalink": {
     "EnableOwnCallsign": null,
@@ -319,10 +318,11 @@
     "TACANChannel": 1,
     "TACANBand": 0,
     "TACANToBeUpdated": false,
-    "ILSFrequency": 108.1,
+    "ILSFrequency": 108.10,
     "ILSCourse": 0,
     "ILSToBeUpdated": false
   },
+  "Aircraft": "F16C",
   "Version": 2,
   "KneeboardNotes": null
 }

@@ -1,5 +1,4 @@
 {
-  "Aircraft": "AH64D",
   "Upload": {
     "Waypoints": false,
     "ControlMeasures": false,
@@ -74,6 +73,7 @@
       "SelectedModes": null
     }
   },
+  "Aircraft": "AH64D",
   "Version": 2,
   "KneeboardNotes": null
 }

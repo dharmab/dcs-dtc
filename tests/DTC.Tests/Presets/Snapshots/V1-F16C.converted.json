@@ -1,5 +1,4 @@
 {
-  "Aircraft": "F16C",
   "Upload": {
     "Waypoints": true,
     "CMS": true,
@@ -44,11 +43,11 @@
         "FlareBurstQty": 1,
         "FlareBurstInterval": 0.0200000000000000004163336342,
         "FlareSalvoQty": 10,
-        "FlareSalvoInterval": 1.0,
+        "FlareSalvoInterval": 1,
         "ChaffBurstQty": 1,
         "ChaffBurstInterval": 0.0200000000000000004163336342,
         "ChaffSalvoQty": 10,
-        "ChaffSalvoInterval": 1.0
+        "ChaffSalvoInterval": 1
       },
       {
         "Number": 2,
@@ -67,11 +66,11 @@
         "FlareBurstQty": 2,
         "FlareBurstInterval": 0.1000000000000000055511151231,
         "FlareSalvoQty": 5,
-        "FlareSalvoInterval": 1.0,
+        "FlareSalvoInterval": 1,
         "ChaffBurstQty": 2,
         "ChaffBurstInterval": 0.1000000000000000055511151231,
         "ChaffSalvoQty": 5,
-        "ChaffSalvoInterval": 1.0
+        "ChaffSalvoInterval": 1
       },
       {
         "Number": 4,
@@ -379,17 +378,16 @@
   "HARM": {
     "Tables": [
       {
-        "TableNumber": 1,
         "Emitters": [
           110,
           104,
           103,
           115,
           107
-        ]
+        ],
+        "TableNumber": 1
       },
       {
-        "TableNumber": 2,
         "ToBeUpdated": true,
         "Emitters": [
           120,
@@ -397,17 +395,18 @@
           117,
           121,
           109
-        ]
+        ],
+        "TableNumber": 2
       },
       {
-        "TableNumber": 3,
         "Emitters": [
           123,
           122,
           108,
           126,
           118
-        ]
+        ],
+        "TableNumber": 3
       }
     ]
   },
@@ -443,5 +442,6 @@
     "TACANBand": 1,
     "ILSFrequency": 108.10
   },
+  "Aircraft": "F16C",
   "Version": 2
 }

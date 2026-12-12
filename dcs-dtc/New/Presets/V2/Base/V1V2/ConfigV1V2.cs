@@ -1,7 +1,6 @@
 ﻿using DTC.New.Presets.V2.Aircrafts.F15E;
 using DTC.New.Presets.V2.Aircrafts.F16;
 using DTC.New.Presets.V2.Aircrafts.FA18;
-using Newtonsoft.Json;
 
 namespace DTC.New.Presets.V2.Base.V1V2;
 
