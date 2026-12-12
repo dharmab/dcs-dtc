@@ -110,12 +110,6 @@ This is a Windows application that mimics the functions of a DTC (Data Cartridge
 - PVI-800 steerpoints (ППМ 1-6)
 
 
-# Requirements
-
-DTC requires the .NET Desktop Runtime 11. Download it from Microsoft:
-
-https://dotnet.microsoft.com/download/dotnet/11.0
-
 # Installation
 
 - Grab the latest installer from the Releases tab on Github (the file with msi extension).
