@@ -88,13 +88,16 @@ public class ValidationTests
     }
 
     [Fact]
-    public void F16CMSBingoSettersParseWithoutRangeChecks()
+    public void F16CMSBingoSettersKeepTheValueForInvalidInput()
     {
         var cms = new F16.CMSSystem();
 
-        Assert.Equal("150", cms.SetChaffBingo("150"));
-        Assert.Equal("-1", cms.SetFlareBingo("-1"));
-        Assert.Throws<FormatException>(() => cms.SetChaffBingo("x"));
+        Assert.Equal("0", cms.SetChaffBingo("0"));
+        Assert.Equal("99", cms.SetFlareBingo("99"));
+        Assert.Equal("0", cms.SetChaffBingo("100"));
+        Assert.Equal("99", cms.SetFlareBingo("-1"));
+        Assert.Equal("0", cms.SetChaffBingo("x"));
+        Assert.Equal("99", cms.SetFlareBingo(""));
     }
 
     [Theory]

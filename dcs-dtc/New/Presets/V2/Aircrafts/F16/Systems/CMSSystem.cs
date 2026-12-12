@@ -326,13 +326,35 @@ public class CMSSystem
 
     public string SetChaffBingo(string txt)
     {
-        ChaffBingo = int.Parse(txt);
-        return ChaffBingo.ToString();
+        if (TryParseBingo(txt, out var bingo))
+        {
+            ChaffBingo = bingo;
+        }
+        return ChaffBingo.ToString(CultureInfo.InvariantCulture);
     }
 
     public string SetFlareBingo(string txt)
     {
-        FlareBingo = int.Parse(txt);
-        return FlareBingo.ToString();
+        if (TryParseBingo(txt, out var bingo))
+        {
+            FlareBingo = bingo;
+        }
+        return FlareBingo.ToString(CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>
+    /// Parses a bingo quantity from 0 to 99, the range that the CMS page's two-digit text box
+    /// allows.
+    /// </summary>
+    private static bool TryParseBingo(string txt, out int bingo)
+    {
+        var isInteger = int.TryParse(
+            txt,
+            NumberStyles.None,
+            CultureInfo.InvariantCulture,
+            out bingo
+        );
+        var isInRange = bingo is >= 0 and <= 99;
+        return isInteger && isInRange;
     }
 }
