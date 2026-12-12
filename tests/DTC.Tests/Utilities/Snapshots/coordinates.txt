@@ -1,6 +1,6 @@
 41.6020500 41.6076000
   DegreesMinutesTenths: N 41°36.1’ E 041°36.5’
-  DegreesMinutesHundredths: N 41°36.123’ E 041°36.456’
+  DegreesMinutesHundredths: N 41°36.12’ E 041°36.46’
   DegreesMinutesThousandths: N 41°36.123’ E 041°36.456’
   DegreesMinutesTenThousandths: N 41°36.1230’ E 041°36.4560’
   DegreesMinutesSeconds: N 41°36’07” E 041°36’27”
@@ -16,7 +16,7 @@
   Hornet non-precise: N 41°36’07” E 041°36’27”
 -33.8539000 -70.7613000
   DegreesMinutesTenths: S 33°51.2’ W 070°45.7’
-  DegreesMinutesHundredths: S 33°51.234’ W 070°45.678’
+  DegreesMinutesHundredths: S 33°51.23’ W 070°45.68’
   DegreesMinutesThousandths: S 33°51.234’ W 070°45.678’
   DegreesMinutesTenThousandths: S 33°51.2340’ W 070°45.6780’
   DegreesMinutesSeconds: S 33°51’14” W 070°45’41”
@@ -32,19 +32,19 @@
   Hornet non-precise: S 33°51’14” W 070°45’41”
 41.9999950 41.9999940
   DegreesMinutesTenths: N 42°00.0’ E 042°00.0’
-  DegreesMinutesHundredths: N 41°60.000’ E 041°60.000’
-  DegreesMinutesThousandths: N 41°60.000’ E 041°60.000’
-  DegreesMinutesTenThousandths: N 41°60.0000’ E 041°60.0000’
+  DegreesMinutesHundredths: N 42°00.00’ E 042°00.00’
+  DegreesMinutesThousandths: N 42°00.000’ E 042°00.000’
+  DegreesMinutesTenThousandths: N 41°59.9997’ E 041°59.9996’
   DegreesMinutesSeconds: N 42°00’00” E 042°00’00”
   DegreesMinutesSecondsHundredths: N 41°59’59.98” E 041°59’59.98”
   MGRSSixDigits: 37T GG 484 541
   MGRSTenDigits: 37T GG 48464 54130
   MGRS eight digits: 37T GG 4846 5413
   PVI-800: 42000 042000
-  F-16: N 41°60.000’ E 041°60.000’
-  F-15E: N 41°60.000’ E 041°60.000’
+  F-16: N 42°00.000’ E 042°00.000’
+  F-15E: N 42°00.000’ E 042°00.000’
   Hornet preplanned: N 41°59’59.98” E 041°59’59.98”
-  Hornet precise: N 41°60.000’ E 041°60.000’
+  Hornet precise: N 42°00.000’ E 042°00.000’
   Hornet non-precise: N 42°00’00” E 042°00’00”
 0.0000000 0.0000000
   DegreesMinutesTenths: N 00°00.0’ E 000°00.0’
@@ -64,9 +64,9 @@
   Hornet non-precise: N 00°00’00” E 000°00’00”
 69.0512345 -179.9912345
   DegreesMinutesTenths: N 69°03.1’ W 179°59.5’
-  DegreesMinutesHundredths: N 69°03.074’ W 179°59.474’
+  DegreesMinutesHundredths: N 69°03.07’ W 179°59.47’
   DegreesMinutesThousandths: N 69°03.074’ W 179°59.474’
-  DegreesMinutesTenThousandths: N 69°03.0740’ W 179°59.4740’
+  DegreesMinutesTenThousandths: N 69°03.0741’ W 179°59.4741’
   DegreesMinutesSeconds: N 69°03’04” W 179°59’28”
   DegreesMinutesSecondsHundredths: N 69°03’04.44” W 179°59’28.44”
   MGRSSixDigits: 1W CS 806 629

@@ -100,6 +100,18 @@ public class CoordinateTests
     }
 
     [Fact]
+    public void DecimalMinutesHaveTheFormatsNumberOfDecimals()
+    {
+        // 69.05 is on a whole minute. Its minutes as a double are slightly above or below 3,
+        // depending on the platform.
+        var c = Coordinate.FromDCS("69.05", "41.99999999")!;
+
+        Assert.Equal("N 69°03.00’ E 042°00.00’", c.ToDegreesMinutesHundredths().ToString());
+        Assert.Equal("N 69°03.000’ E 042°00.000’", c.ToDegreesMinutesThousandths().ToString());
+        Assert.Equal("N 69°03.0000’ E 042°00.0000’", c.ToDegreesMinutesTenThousandths().ToString());
+    }
+
+    [Fact]
     public void DistanceIsInWholeNauticalMiles()
     {
         var a = Coordinate.FromDCS("41", "41")!;

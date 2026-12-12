@@ -118,15 +118,15 @@ namespace DTC.Utilities
         {
             string formatLatLong(CoordinatePart part, int leadingDegZeros)
             {
-                var deg = part.Degrees.ToString().PadLeft(leadingDegZeros, '0');
-                var minD = new decimal(part.DecimalMinute);
-                var minAndFrac = decimal.Round(minD, 3);
-                var min = decimal.Truncate(minAndFrac).ToString().PadLeft(2, '0');
-                var minRem = decimal.Remainder(minAndFrac, 1m)
-                    .ToString(CultureInfo.InvariantCulture);
-                if (minRem.Length < 2)
-                    minRem = minRem.PadLeft(2, '0');
-                var minFrac = minRem.Substring(2).PadRight(roundDigits, '0');
+                var (degrees, minutes, fraction) = RoundToFractionOfMinute(part, roundDigits);
+                var deg = degrees
+                    .ToString(CultureInfo.InvariantCulture)
+                    .PadLeft(leadingDegZeros, '0');
+                var min = minutes.ToString("00", CultureInfo.InvariantCulture);
+                var minFrac = fraction.ToString(
+                    new string('0', roundDigits),
+                    CultureInfo.InvariantCulture
+                );
                 var str = $"{part.Position} {deg}°{min}.{minFrac}’";
                 return str;
             }
@@ -134,6 +134,32 @@ namespace DTC.Utilities
             var latStr = formatLatLong(this.c.Latitude, 2);
             var lonStr = formatLatLong(this.c.Longitude, 3);
             return new LatLon(latStr, lonStr);
+        }
+
+        /// <summary>
+        /// Rounds a coordinate to <paramref name="digits"/> decimal places of a minute, and
+        /// returns the degrees, the whole minutes, and the decimal places as an integer.
+        /// </summary>
+        /// <remarks>
+        /// Rounds the decimal degrees, not CoordinateSharp's minutes, which are a double whose
+        /// last digits depend on the platform. Rounding the whole value carries into the
+        /// degrees, so that 59.9996 minutes rounds to the next degree instead of to 60.000.
+        /// </remarks>
+        private static (int degrees, int minutes, long fraction) RoundToFractionOfMinute(
+            CoordinatePart part,
+            int digits
+        )
+        {
+            var unitsPerMinute = (long)Math.Pow(10, digits);
+            var unitsPerDegree = 60 * unitsPerMinute;
+            var decimalDegrees = new decimal(Math.Abs(part.DecimalDegree));
+            var total = (long)
+                decimal.Round(decimalDegrees * unitsPerDegree, MidpointRounding.AwayFromZero);
+
+            var degrees = (int)(total / unitsPerDegree);
+            var minutes = (int)(total % unitsPerDegree / unitsPerMinute);
+            var fraction = total % unitsPerMinute;
+            return (degrees, minutes, fraction);
         }
 
         public LatLon ToDegreesMinutesTenths()
