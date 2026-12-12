@@ -1756,6 +1756,7 @@ DTC_FA18C_ExecCmd_SetDispenser('repeat', 5, 35, 3024, 3022, 3023, 220, 1, 220)
 DTC_FA18C_ExecCmd_SetDispenser('interval', 1.0, 35, 3025, 3022, 3023, 220, 1, 220)
 DTC_ExecCommand(35, 3029, 220, 1, 220)
 DTC_FA18C_ExecCmd_SelectDispenserProgram(3, 35, 3030, 220, 1, 220)
+DTC_Wait()
 DTC_ExecCommand(35, 3019, 220, 1, 220)
 end
 end
