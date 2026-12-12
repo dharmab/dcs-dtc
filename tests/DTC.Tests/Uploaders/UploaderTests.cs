@@ -1,6 +1,8 @@
 using DTC.New.Presets.V2.Aircrafts.AH64D;
 using DTC.New.Presets.V2.Aircrafts.C130;
 using DTC.New.Presets.V2.Aircrafts.CH47F;
+using DTC.New.Presets.V2.Aircrafts.FA18;
+using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Presets.V2.Aircrafts.OH58D;
 using DTC.New.Presets.V2.Base;
 using DTC.New.Presets.V2.Base.Systems;
@@ -116,6 +118,20 @@ public class UploaderTests
             CH47FConfiguration c => c.Waypoints.Waypoints.Cast<IWaypoint>().ToList(),
             _ => throw new ArgumentException(cfg.GetType().Name),
         };
+    }
+
+    [Fact]
+    public void FA18SequenceInRangeModeWithoutARangeEntersNoWaypoints()
+    {
+        var withoutRange = (FA18Configuration)Fixtures.LoadPreset("FA18C");
+        withoutRange.Sequences.Seq2.Waypoints = new();
+        var withEmptyRange = (FA18Configuration)Fixtures.LoadPreset("FA18C");
+        withEmptyRange.Sequences.Seq2.Mode = SequenceMode.UseSpecific;
+        withEmptyRange.Sequences.Seq2.Waypoints = new();
+
+        var script = UploadScript.Generate(withoutRange);
+
+        Assert.Equal(UploadScript.Generate(withEmptyRange), script);
     }
 
     public static TheoryData<string> Aircraft => Fixtures.AircraftTheoryData();
