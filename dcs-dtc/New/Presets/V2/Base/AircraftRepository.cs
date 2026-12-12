@@ -14,51 +14,33 @@ namespace DTC.New.Presets.V2.Base
 {
     internal static class AircraftRepository
     {
-        private static Dictionary<string, Aircraft> aircrafts;
+        // The named pipe import calls GetAircraft from another thread than the UI. Lazy
+        // creates the aircraft once, and other threads wait until it finishes.
+        // https://learn.microsoft.com/dotnet/framework/performance/lazy-initialization#thread-safe-initialization
+        private static readonly Lazy<Dictionary<string, Aircraft>> aircrafts = new(CreateAircrafts);
 
         public static Aircraft GetAircraft(string code)
         {
-            if (aircrafts == null)
+            return aircrafts.Value[code];
+        }
+
+        private static Dictionary<string, Aircraft> CreateAircrafts()
+        {
+            var list = new Aircraft[]
             {
-                aircrafts = new();
-
-                Aircraft ac;
-
-                ac = new F16Aircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new FA18Aircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new F15EAircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new AH64DAircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new C130Aircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new A10Aircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new CH47FAircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new AV8BAircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new F14BUAircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new OH58DAircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-
-                ac = new KA50Aircraft();
-                aircrafts.Add(ac.GetAircraftModelName(), ac);
-            }
-
-            return aircrafts[code];
+                new F16Aircraft(),
+                new FA18Aircraft(),
+                new F15EAircraft(),
+                new AH64DAircraft(),
+                new C130Aircraft(),
+                new A10Aircraft(),
+                new CH47FAircraft(),
+                new AV8BAircraft(),
+                new F14BUAircraft(),
+                new OH58DAircraft(),
+                new KA50Aircraft(),
+            };
+            return list.ToDictionary(ac => ac.GetAircraftModelName());
         }
     }
 }
