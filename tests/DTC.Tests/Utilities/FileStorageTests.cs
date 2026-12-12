@@ -62,6 +62,20 @@ public class FileStorageTests
     }
 
     [Fact]
+    public void LoadPresetsSkipsInvalidFiles()
+    {
+        var aircraft = new TestAircraft(typeof(A10Configuration));
+        var folder = FileStorage.GetAircraftPresetsPath(aircraft);
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(folder, "Invalid.json"), "not json");
+        FileStorage.PersistPreset(aircraft, new Preset("Valid", new A10Configuration()));
+
+        var loaded = ConfigLoader.LoadPresets(aircraft);
+
+        Assert.Equal(new[] { "Valid" }, loaded.Keys);
+    }
+
+    [Fact]
     public void LoadFileReturnsNullForAMissingFile()
     {
         Assert.Null(

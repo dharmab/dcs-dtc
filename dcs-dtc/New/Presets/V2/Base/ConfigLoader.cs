@@ -16,8 +16,13 @@ internal class ConfigLoader
             {
                 var json = File.ReadAllText(file);
                 var type = ac.GetAircraftConfigurationType();
-                var cfg = GetConfiguration(json, type);
-                dic.Add(Path.GetFileNameWithoutExtension(file), (IConfiguration)cfg);
+                // Skips a file that fails to load, so that the aircraft's other presets load.
+                var cfg = FromJson(json, type);
+                if (cfg == null)
+                {
+                    continue;
+                }
+                dic.Add(Path.GetFileNameWithoutExtension(file), cfg);
             }
         }
         return dic;
