@@ -28,7 +28,7 @@ lint-cs: ## Build the C# projects and report warnings
 	dotnet build dcs-dtc.sln
 
 test-cs: ## Run the C# tests (Windows only)
-	dotnet test dcs-dtc.sln
+	dotnet test --project tests/DTC.Tests/DTC.Tests.csproj
 
 format-lua: ## Format Lua
 	stylua .
