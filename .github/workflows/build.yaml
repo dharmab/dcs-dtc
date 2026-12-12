@@ -43,10 +43,13 @@ jobs:
       - name: Restore Packages
         run: dotnet restore dcs-dtc/DTC.csproj
 
+      # The tool finds the Visual Studio instance from the current directory, so it must run
+      # from its own folder.
       - name: Disable Out of Process Building
         shell: pwsh
         run: |
-          & "$env:VS_INSTALL_PATH\Common7\IDE\CommonExtensions\Microsoft\VSI\DisableOutOfProcBuild\DisableOutOfProcBuild.exe"
+          Set-Location "$env:VS_INSTALL_PATH\Common7\IDE\CommonExtensions\Microsoft\VSI\DisableOutOfProcBuild"
+          .\DisableOutOfProcBuild.exe
 
       - name: Build Solution
         run: |
