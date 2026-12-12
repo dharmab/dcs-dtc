@@ -1,4 +1,5 @@
-﻿using DTC.New.Uploader.Base;
+﻿using System.Globalization;
+using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
 namespace DTC.New.Uploader.Aircrafts.F16;
@@ -36,20 +37,30 @@ public partial class F16Uploader
             + $"allButtonId = {LMFD.OSB05.Id}, "
             + $"delay = {Settings.ViperCommandDelayMs * LMFD.OSB20.DelayFactor}, "
             + $"activation = {LMFD.OSB20.Activation}, "
-            + $"class1 = {(config.HTS.EnabledClasses[0] ? LMFD.OSB20.Id : false)}, "
-            + $"class2 = {(config.HTS.EnabledClasses[1] ? LMFD.OSB19.Id : false)}, "
-            + $"class3 = {(config.HTS.EnabledClasses[2] ? LMFD.OSB18.Id : false)}, "
-            + $"class4 = {(config.HTS.EnabledClasses[3] ? LMFD.OSB17.Id : false)}, "
-            + $"class5 = {(config.HTS.EnabledClasses[4] ? LMFD.OSB16.Id : false)}, "
-            + $"class6 = {(config.HTS.EnabledClasses[5] ? LMFD.OSB06.Id : false)}, "
-            + $"class7 = {(config.HTS.EnabledClasses[6] ? LMFD.OSB07.Id : false)}, "
-            + $"class8 = {(config.HTS.EnabledClasses[7] ? LMFD.OSB08.Id : false)}, "
-            + $"class9 = {(config.HTS.EnabledClasses[8] ? LMFD.OSB09.Id : false)}, "
-            + $"class10 = {(config.HTS.EnabledClasses[9] ? LMFD.OSB10.Id : false)}, "
-            + $"class11 = {(config.HTS.EnabledClasses[10] ? LMFD.OSB01.Id : false)}, "
-            + $"manual = {(!config.HTS.ManualTableEnabled ? LMFD.OSB02.Id : false)}, "
+            + $"class1 = {ButtonIf(config.HTS.EnabledClasses[0], LMFD.OSB20)}, "
+            + $"class2 = {ButtonIf(config.HTS.EnabledClasses[1], LMFD.OSB19)}, "
+            + $"class3 = {ButtonIf(config.HTS.EnabledClasses[2], LMFD.OSB18)}, "
+            + $"class4 = {ButtonIf(config.HTS.EnabledClasses[3], LMFD.OSB17)}, "
+            + $"class5 = {ButtonIf(config.HTS.EnabledClasses[4], LMFD.OSB16)}, "
+            + $"class6 = {ButtonIf(config.HTS.EnabledClasses[5], LMFD.OSB06)}, "
+            + $"class7 = {ButtonIf(config.HTS.EnabledClasses[6], LMFD.OSB07)}, "
+            + $"class8 = {ButtonIf(config.HTS.EnabledClasses[7], LMFD.OSB08)}, "
+            + $"class9 = {ButtonIf(config.HTS.EnabledClasses[8], LMFD.OSB09)}, "
+            + $"class10 = {ButtonIf(config.HTS.EnabledClasses[9], LMFD.OSB10)}, "
+            + $"class11 = {ButtonIf(config.HTS.EnabledClasses[10], LMFD.OSB01)}, "
+            + $"manual = {ButtonIf(!config.HTS.ManualTableEnabled, LMFD.OSB02)}, "
             + "}";
         Cmd(BuildHTSMFD(s));
+    }
+
+    /// <summary>
+    /// Returns the button's ID if <paramref name="press"/> is true, or the Lua literal
+    /// <c>false</c>. Interpolating a C# bool writes <c>False</c>, which Lua reads as an
+    /// undefined global.
+    /// </summary>
+    private static string ButtonIf(bool press, Command button)
+    {
+        return press ? button.Id.ToString(CultureInfo.InvariantCulture) : "false";
     }
 
     private void BuildHTSManualTable()

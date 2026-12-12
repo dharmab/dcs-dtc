@@ -950,7 +950,7 @@ DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 else
 end
 DTC_ExecCommand(17, 3032, 220, -1, 0)
-DTC_F16C_ExecCmd_BuildHTSMFD({firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, threatButtonId = 3004, allButtonId = 3005, delay = 55.00, activation = 1, class1 = 3020, class2 = False, class3 = 3018, class4 = False, class5 = 3016, class6 = False, class7 = 3007, class8 = False, class9 = 3009, class10 = False, class11 = 3001, manual = False, })
+DTC_F16C_ExecCmd_BuildHTSMFD({firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, threatButtonId = 3004, allButtonId = 3005, delay = 55.00, activation = 1, class1 = 3020, class2 = false, class3 = 3018, class4 = false, class5 = 3016, class6 = false, class7 = 3007, class8 = false, class9 = 3009, class10 = false, class11 = 3001, manual = false, })
 if not DTC_F16C_CheckCondition_NAVMode() then
 DTC_ExecCommand(16, 3030, -1, 0, 0)
 else
