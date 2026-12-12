@@ -168,11 +168,12 @@ namespace DTC.Utilities
             //DD°MM’SS”;
             string formatLatLong(CoordinatePart part, int leadingDegZeros)
             {
-                var deg = part.Degrees.ToString().PadLeft(leadingDegZeros, '0');
-                var min = part.Minutes.ToString().PadLeft(2, '0');
-                var sec = Math.Round(part.Seconds, 0, MidpointRounding.AwayFromZero)
+                var (degrees, minutes, seconds) = RoundToFractionOfSecond(part, 1);
+                var deg = degrees
                     .ToString(CultureInfo.InvariantCulture)
-                    .PadLeft(2, '0');
+                    .PadLeft(leadingDegZeros, '0');
+                var min = minutes.ToString("00", CultureInfo.InvariantCulture);
+                var sec = seconds.ToString("00", CultureInfo.InvariantCulture);
                 var str = $"{part.Position} {deg}°{min}’{sec}”";
                 return str;
             }
@@ -187,19 +188,13 @@ namespace DTC.Utilities
             //DD°MM’SS.SS”;
             string formatLatLong(CoordinatePart part, int leadingDegZeros)
             {
-                var deg = part.Degrees.ToString().PadLeft(leadingDegZeros, '0');
-                var min = part.Minutes.ToString().PadLeft(2, '0');
-                var secD = new decimal(Math.Round(part.Seconds, 2, MidpointRounding.AwayFromZero));
-                var sec = decimal.Truncate(secD)
+                var (degrees, minutes, hundredths) = RoundToFractionOfSecond(part, 100);
+                var deg = degrees
                     .ToString(CultureInfo.InvariantCulture)
-                    .PadLeft(2, '0');
-                var secFrac = Math.Round(
-                        decimal.Remainder(secD, 1m) * 100,
-                        0,
-                        MidpointRounding.AwayFromZero
-                    )
-                    .ToString(CultureInfo.InvariantCulture)
-                    .PadLeft(2, '0');
+                    .PadLeft(leadingDegZeros, '0');
+                var min = minutes.ToString("00", CultureInfo.InvariantCulture);
+                var sec = (hundredths / 100).ToString("00", CultureInfo.InvariantCulture);
+                var secFrac = (hundredths % 100).ToString("00", CultureInfo.InvariantCulture);
 
                 var str = $"{part.Position} {deg}°{min}’{sec}.{secFrac}”";
                 return str;
@@ -313,6 +308,29 @@ namespace DTC.Utilities
                 + minutes.ToString("00", CultureInfo.InvariantCulture)
                 + tenth.ToString(CultureInfo.InvariantCulture);
             return negative ? "-" + digits : digits;
+        }
+
+        /// <summary>
+        /// Rounds a coordinate to a fraction of a second, and returns the degrees, the minutes,
+        /// and the seconds in units of 1/<paramref name="unitsPerSecond"/> second. Rounding the
+        /// whole value carries into the minutes and degrees, so that 59.6 seconds rounds to the
+        /// next minute instead of to 60 seconds.
+        /// </summary>
+        private static (int degrees, int minutes, long seconds) RoundToFractionOfSecond(
+            CoordinatePart part,
+            int unitsPerSecond
+        )
+        {
+            var unitsPerMinute = 60L * unitsPerSecond;
+            var unitsPerDegree = 60L * unitsPerMinute;
+            var decimalDegrees = new decimal(Math.Abs(part.DecimalDegree));
+            var total = (long)
+                decimal.Round(decimalDegrees * unitsPerDegree, MidpointRounding.AwayFromZero);
+
+            var degrees = (int)(total / unitsPerDegree);
+            var minutes = (int)(total % unitsPerDegree / unitsPerMinute);
+            var seconds = total % unitsPerMinute;
+            return (degrees, minutes, seconds);
         }
 
         private static (int degrees, int minutes, int tenth) RoundToTenthOfMinute(
