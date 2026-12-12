@@ -357,9 +357,9 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T>
         return Json.Serialize(clip);
     }
 
-    public WaypointsOnClipboard<T> LoadWptsFromJson(string json)
+    public WaypointsOnClipboard<T>? LoadWptsFromJson(string json)
     {
-        WaypointsOnClipboard<T> wpts = null;
+        WaypointsOnClipboard<T>? wpts = null;
         try
         {
             wpts = Json.Deserialize<WaypointsOnClipboard<T>>(json);

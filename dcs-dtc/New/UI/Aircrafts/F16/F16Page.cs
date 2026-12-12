@@ -97,7 +97,7 @@ public class F16Page : AircraftPage
 
     public WaypointsPage<Waypoint> GetWaypointsPage()
     {
-        return (WaypointsPage<Waypoint>)this.GetPageOfType<WaypointsPage<Waypoint>>();
+        return this.GetRequiredPageOfType<WaypointsPage<Waypoint>>();
     }
 
     internal override bool AllowCopyFromClipboard(
@@ -132,7 +132,7 @@ public class F16Page : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(
+    internal override Configuration? ConvertConfigFromClipboard(
         Configuration cfg,
         List<ConfigurationSystem> systems
     )
@@ -142,7 +142,7 @@ public class F16Page : AircraftPage
 
         var cfgResult = new F16Configuration();
         cfgResult.ClearAllSystems();
-        WaypointSystem wptSystem = null;
+        WaypointSystem? wptSystem = null;
 
         if (isToWpts)
             wptSystem = cfgResult.Waypoints = new WaypointSystem();

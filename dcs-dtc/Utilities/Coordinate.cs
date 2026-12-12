@@ -56,7 +56,7 @@ namespace DTC.Utilities
 
         private readonly CoordinateSharp.Coordinate c;
 
-        public static Coordinate FromString(string coordinate)
+        public static Coordinate? FromString(string coordinate)
         {
             if (string.IsNullOrWhiteSpace(coordinate))
                 return null;

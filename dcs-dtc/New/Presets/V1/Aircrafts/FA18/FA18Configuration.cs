@@ -25,7 +25,7 @@ public class FA18Configuration : IConfiguration
         return StringCompressor.CompressString(json);
     }
 
-    public static FA18Configuration FromJson(string s)
+    public static FA18Configuration? FromJson(string s)
     {
         try
         {
@@ -64,7 +64,7 @@ public class FA18Configuration : IConfiguration
         }
     }
 
-    public static FA18Configuration FromCompressedString(string s)
+    public static FA18Configuration? FromCompressedString(string s)
     {
         try
         {
@@ -81,7 +81,8 @@ public class FA18Configuration : IConfiguration
     public FA18Configuration Clone()
     {
         var json = ToJson();
-        var cfg = FromJson(json);
+        var cfg = FromJson(json)
+            ?? throw new InvalidOperationException("The configuration could not be cloned.");
         return cfg;
     }
 

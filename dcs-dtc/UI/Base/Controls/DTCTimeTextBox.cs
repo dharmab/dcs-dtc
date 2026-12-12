@@ -19,11 +19,21 @@ public class DTCTimeTextBox : UserControl
     [AllowNull]
     public override string Text
     {
+        get => GetText() ?? "";
+        set => SetText(value);
+    }
+
+    /// <summary>
+    /// The time in <c>HH:MM:SS</c> format, or null if the box is empty.
+    /// </summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public string? Time
+    {
         get => GetText();
         set => SetText(value);
     }
 
-    private string GetText()
+    private string? GetText()
     {
         if (this.textBox.Text == "  :  :")
         {

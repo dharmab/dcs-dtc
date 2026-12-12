@@ -7,9 +7,10 @@
             get { return ""; }
         }
 
+        // Pages are only used after they are added to the main form.
         public MainForm MainForm
         {
-            get { return (MainForm)this.ParentForm; }
+            get { return (MainForm)this.ParentForm!; }
         }
     }
 }

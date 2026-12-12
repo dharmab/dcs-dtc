@@ -26,7 +26,7 @@ public class F16Configuration : IConfiguration
         return StringCompressor.CompressString(json);
     }
 
-    public static F16Configuration FromJson(string s)
+    public static F16Configuration? FromJson(string s)
     {
         try
         {
@@ -69,7 +69,7 @@ public class F16Configuration : IConfiguration
         }
     }
 
-    public static F16Configuration FromCompressedString(string s)
+    public static F16Configuration? FromCompressedString(string s)
     {
         try
         {
@@ -86,7 +86,8 @@ public class F16Configuration : IConfiguration
     public F16Configuration Clone()
     {
         var json = ToJson();
-        var cfg = FromJson(json);
+        var cfg = FromJson(json)
+            ?? throw new InvalidOperationException("The configuration could not be cloned.");
         return cfg;
     }
 

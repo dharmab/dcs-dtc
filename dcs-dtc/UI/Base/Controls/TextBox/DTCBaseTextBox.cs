@@ -7,7 +7,7 @@ internal class DTCBaseTextBox : System.Windows.Forms.TextBox
     private const int WM_PASTE = 0x0302;
     private bool firstClick = true;
 
-    public Regex AllowedCharacters { get; set; }
+    public Regex? AllowedCharacters { get; set; }
 
     public event EventHandler<PastingEventArgs>? Pasting;
 

@@ -156,7 +156,7 @@ public class AH64DPage : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(
+    internal override Configuration? ConvertConfigFromClipboard(
         Configuration cfg,
         List<ConfigurationSystem> systems
     )
@@ -166,7 +166,7 @@ public class AH64DPage : AircraftPage
 
         var cfgResult = new AH64DConfiguration();
         cfgResult.ClearAllSystems();
-        WaypointSystem wptSystem = null;
+        WaypointSystem? wptSystem = null;
 
         if (isToWpts)
             wptSystem = cfgResult.Waypoints = new WaypointSystem();

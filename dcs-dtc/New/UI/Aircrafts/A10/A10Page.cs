@@ -73,6 +73,6 @@ public class A10Page : AircraftPage
 
     public WaypointsPage<Waypoint> GetWaypointsPage()
     {
-        return (WaypointsPage<Waypoint>)this.GetPageOfType<WaypointsPage<Waypoint>>();
+        return this.GetRequiredPageOfType<WaypointsPage<Waypoint>>();
     }
 }

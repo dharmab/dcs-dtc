@@ -98,6 +98,6 @@ public class KA50Page : AircraftPage
 
     public WaypointsPage<Waypoint> GetWaypointsPage()
     {
-        return (WaypointsPage<Waypoint>)this.GetPageOfType<WaypointsPage<Waypoint>>();
+        return this.GetRequiredPageOfType<WaypointsPage<Waypoint>>();
     }
 }

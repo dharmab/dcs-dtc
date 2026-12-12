@@ -300,7 +300,7 @@ public class ValidationTests
         system.Set(F15E.StationNames.LWING, new F15E.SmartWeaponSetting { Elevation = 1 });
         system.Set(F15E.StationNames.LWING, new F15E.SmartWeaponSetting { Elevation = 2 });
 
-        Assert.Equal(2, system.Get(F15E.StationNames.LWING)!.GetFirst().Elevation);
+        Assert.Equal(2, system.Get(F15E.StationNames.LWING)!.GetFirst()!.Elevation);
         Assert.Null(system.Get(F15E.StationNames.RWING));
 
         system.ResetAll();

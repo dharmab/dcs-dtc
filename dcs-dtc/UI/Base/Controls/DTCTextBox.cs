@@ -87,7 +87,7 @@ namespace DTC.UI.Base.Controls
             set { textBox.PromptChar = value; }
         }
 
-        public Type ValidatingType
+        public Type? ValidatingType
         {
             get { return textBox.ValidatingType; }
             set { textBox.ValidatingType = value; }

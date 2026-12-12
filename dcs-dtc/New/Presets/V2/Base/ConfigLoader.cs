@@ -28,7 +28,7 @@ internal class ConfigLoader
         return dic;
     }
 
-    public static Configuration FromJson(string s, Type type)
+    public static Configuration? FromJson(string s, Type type)
     {
         try
         {

@@ -78,7 +78,7 @@ public class PresetFileTests
     public void SavingAPresetAgainWritesTheSameFile(string preset)
     {
         var first = Fixtures.SaveAndRead(Fixtures.LoadPreset(preset));
-        var reloaded = Configuration.FromJson(first, typeof(Configuration));
+        var reloaded = Fixtures.FromJson<Configuration>(first);
 
         var second = Fixtures.SaveAndRead(reloaded);
 
@@ -103,7 +103,7 @@ public class PresetFileTests
         cfg.CMS.FlareBingo = 0;
 
         var saved = Fixtures.SaveAndRead(cfg);
-        var reloaded = (F16Configuration)Configuration.FromJson(saved, typeof(F16Configuration));
+        var reloaded = Fixtures.FromJson<F16Configuration>(saved);
 
         Assert.Equal(0, reloaded.CMS.ChaffBingo);
         Assert.Equal(0, reloaded.CMS.FlareBingo);
@@ -141,7 +141,7 @@ public class PresetFileTests
         var json =
             """{ "Waypoints": { "EnableUpload": true, "Waypoints": [] }, "CMS": { "ChaffBingo": 3 } }""";
 
-        var cfg = (F16Configuration)Configuration.FromJson(json, typeof(F16Configuration));
+        var cfg = Fixtures.FromJson<F16Configuration>(json);
 
         Assert.NotNull(cfg.Waypoints);
         Assert.NotNull(cfg.CMS);
@@ -161,7 +161,7 @@ public class PresetFileTests
     {
         var json = """{ "HARM": { "EnableUpload": true }, "HTS": null }""";
 
-        var cfg = (F16Configuration)Configuration.FromJson(json, typeof(F16Configuration));
+        var cfg = Fixtures.FromJson<F16Configuration>(json);
 
         Assert.NotNull(cfg);
         Assert.NotNull(cfg.HARM);
@@ -187,7 +187,7 @@ public class PresetFileTests
     {
         var json = """{ "Aircraft": "A10", "Upload": { "Waypoints": true } }""";
 
-        var cfg = (A10Configuration)Configuration.FromJson(json, typeof(A10Configuration));
+        var cfg = Fixtures.FromJson<A10Configuration>(json);
 
         Assert.True(cfg.Upload.Waypoints);
     }
@@ -204,6 +204,7 @@ public class PresetFileTests
 
         var loaded = Configuration.FromCompressedString(cfg.ToCompressedString(), cfg.GetType());
 
+        Assert.NotNull(loaded);
         Assert.Equal(cfg.ToJson(), loaded.ToJson());
     }
 

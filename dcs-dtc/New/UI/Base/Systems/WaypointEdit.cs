@@ -135,7 +135,7 @@ public class WaypointEdit<T> : WaypointEditControl
             this.waypoint.Longitude
         );
         this.txtElevation.Value = this.waypoint.Elevation;
-        this.txtTimeOverSteerpoint.Text = this.waypoint.TimeOverSteerpoint ?? "";
+        this.txtTimeOverSteerpoint.Time = this.waypoint.TimeOverSteerpoint;
         this.chkTarget.Checked = this.waypoint.Target;
         this.customPanel?.LoadWaypoint(this.waypoint);
         this.txtCoordinate.Enabled = this.customPanel?.GenericCoordinateInputEnabled ?? true;
@@ -205,7 +205,7 @@ public class WaypointEdit<T> : WaypointEditControl
         this.waypoint.Name = this.txtName.Text;
         this.waypoint.Elevation = (int)this.txtElevation.Value;
         this.waypoint.Sequence = (int)this.txtSequence.Value;
-        this.waypoint.TimeOverSteerpoint = txtTimeOverSteerpoint.Text;
+        this.waypoint.TimeOverSteerpoint = txtTimeOverSteerpoint.Time;
         this.waypoint.Target = this.chkTarget.Checked;
 
         this.customPanel?.Save(this.waypoint);

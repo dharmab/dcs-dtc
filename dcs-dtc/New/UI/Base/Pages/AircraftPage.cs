@@ -49,7 +49,7 @@ public partial class AircraftPage : Page
         {
             this.Configuration.KneeboardNotes = notes;
             this.SavePreset();
-            var p = (KneeboardPage)GetPageOfType<KneeboardPage>();
+            var p = GetPageOfType<KneeboardPage>();
             if (p != null)
             {
                 p.Invoke(p.UpdateFields);
@@ -59,7 +59,7 @@ public partial class AircraftPage : Page
 
     public virtual void ShowKneeboard()
     {
-        var p = (KneeboardPage)GetPageOfType<KneeboardPage>();
+        var p = GetPageOfType<KneeboardPage>();
         if (p == null)
         {
             p = new KneeboardPage(this);
@@ -118,17 +118,29 @@ public partial class AircraftPage : Page
         aircraft.PersistPreset(preset);
     }
 
-    public AircraftSystemPage GetPageOfType<T>()
+    public T? GetPageOfType<T>()
+        where T : AircraftSystemPage
     {
         foreach (AircraftSystemPage ctl in pnlMain.Controls)
         {
-            if (ctl is T)
-                return ctl;
+            if (ctl is T page)
+                return page;
         }
         return null;
     }
 
-    public AircraftSystemPage GetPageOfTitle(string title)
+    /// <summary>
+    /// Returns the page of type <typeparamref name="T"/>. Use it for pages that
+    /// <see cref="GetPages"/> always returns.
+    /// </summary>
+    public T GetRequiredPageOfType<T>()
+        where T : AircraftSystemPage
+    {
+        return GetPageOfType<T>()
+            ?? throw new InvalidOperationException($"There is no {typeof(T).Name} page.");
+    }
+
+    public AircraftSystemPage? GetPageOfTitle(string title)
     {
         foreach (AircraftSystemPage ctl in pnlMain.Controls)
         {
@@ -204,7 +216,7 @@ public partial class AircraftPage : Page
         return false;
     }
 
-    internal virtual Configuration ConvertConfigFromClipboard(
+    internal virtual Configuration? ConvertConfigFromClipboard(
         Configuration cfg,
         List<ConfigurationSystem> systems
     )

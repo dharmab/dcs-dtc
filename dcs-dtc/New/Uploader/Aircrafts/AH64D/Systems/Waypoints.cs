@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
@@ -307,7 +308,8 @@ public partial class AH64DUploader
     /// Returns the text that the keyboard unit can type: letters in uppercase, without
     /// characters that have no key, such as '_'.
     /// </summary>
-    private static string KeyboardText(Device d, string? text)
+    [return: NotNullIfNotNull(nameof(text))]
+    private static string? KeyboardText(Device d, string? text)
     {
         if (text == null)
         {

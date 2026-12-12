@@ -37,7 +37,7 @@
             return airbaseListItems;
         }
 
-        private static Theater[] _theaters;
+        private static Theater[]? _theaters;
 
         public static Theater[] Theaters
         {

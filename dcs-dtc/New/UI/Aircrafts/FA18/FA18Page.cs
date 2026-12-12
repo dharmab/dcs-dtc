@@ -87,12 +87,12 @@ public class FA18Page : AircraftPage
 
     public PrePlannedPage GetPrePlannedPage()
     {
-        return (PrePlannedPage)this.GetPageOfType<PrePlannedPage>();
+        return this.GetRequiredPageOfType<PrePlannedPage>();
     }
 
     public WaypointsPage<Waypoint> GetWaypointsPage()
     {
-        return (WaypointsPage<Waypoint>)this.GetPageOfType<WaypointsPage<Waypoint>>();
+        return this.GetRequiredPageOfType<WaypointsPage<Waypoint>>();
     }
 
     internal override bool AllowCopyFromClipboard(
@@ -127,7 +127,7 @@ public class FA18Page : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(
+    internal override Configuration? ConvertConfigFromClipboard(
         Configuration cfg,
         List<ConfigurationSystem> systems
     )
@@ -137,7 +137,7 @@ public class FA18Page : AircraftPage
 
         var cfgResult = new FA18Configuration();
         cfgResult.ClearAllSystems();
-        WaypointSystem wptSystem = null;
+        WaypointSystem? wptSystem = null;
 
         if (isToWpts)
             wptSystem = cfgResult.Waypoints = new WaypointSystem();

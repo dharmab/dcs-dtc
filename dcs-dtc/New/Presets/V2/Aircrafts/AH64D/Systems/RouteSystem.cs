@@ -25,7 +25,7 @@ public class RouteSystem
 {
     public List<Route> Routes = new();
 
-    public Route GetByCode(RouteCode code)
+    public Route? GetByCode(RouteCode code)
     {
         return Routes.Where(r => r.Code == code).FirstOrDefault();
     }

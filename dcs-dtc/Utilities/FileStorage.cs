@@ -157,7 +157,7 @@ public class FileStorage
         }
     }
 
-    public static string LoadFile(string path)
+    public static string? LoadFile(string path)
     {
         if (File.Exists(path))
         {
@@ -176,11 +176,11 @@ public class FileStorage
         return File.ReadAllText(path);
     }
 
-    public static Theater[] LoadAirbases()
+    public static Theater[]? LoadAirbases()
     {
         try
         {
-            Theater[] list = null;
+            Theater[]? list = null;
             var path = GetAirbasesFilePath();
             if (File.Exists(path))
             {
@@ -214,7 +214,8 @@ public class FileStorage
         {
             customJson = File.ReadAllText(customPath);
         }
-        var arr = Json.Deserialize<Emitter[]>(json);
+        // Deserialize returns null when the file contains the JSON literal null.
+        var arr = Json.Deserialize<Emitter[]>(json) ?? [];
         if (customJson != null)
         {
             var customArr = Json.Deserialize<Emitter[]>(customJson);

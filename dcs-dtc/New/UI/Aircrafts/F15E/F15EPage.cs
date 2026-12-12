@@ -128,7 +128,7 @@ public class F15EPage : AircraftPage
 
     public SmartWeaponsPage GetSmartWeaponsPage()
     {
-        return (SmartWeaponsPage)this.GetPageOfType<SmartWeaponsPage>();
+        return this.GetRequiredPageOfType<SmartWeaponsPage>();
     }
 
     internal void RefreshRoutePages()
@@ -180,7 +180,7 @@ public class F15EPage : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(
+    internal override Configuration? ConvertConfigFromClipboard(
         Configuration cfg,
         List<ConfigurationSystem> systems
     )
@@ -194,7 +194,7 @@ public class F15EPage : AircraftPage
 
         var cfgResult = new F15EConfiguration();
         cfgResult.ClearAllSystems();
-        WaypointSystem wptSystem = null;
+        WaypointSystem? wptSystem = null;
 
         if (isToRouteA)
             wptSystem = cfgResult.RouteA = new WaypointSystem();

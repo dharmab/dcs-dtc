@@ -17,12 +17,12 @@ public abstract class Configuration : IConfiguration
 
     public abstract string GetAircraftName();
 
-    public static Configuration FromJson(string s, Type type)
+    public static Configuration? FromJson(string s, Type type)
     {
         return ConfigLoader.FromJson(s, type);
     }
 
-    public static Configuration FromCompressedString(string s, Type type)
+    public static Configuration? FromCompressedString(string s, Type type)
     {
         try
         {
@@ -52,7 +52,8 @@ public abstract class Configuration : IConfiguration
     public Configuration Clone()
     {
         var json = ToJson();
-        var cfg = FromJson(json, GetConfigurationType());
+        var cfg = FromJson(json, GetConfigurationType())
+            ?? throw new InvalidOperationException("The configuration could not be cloned.");
         return cfg;
     }
 
@@ -190,7 +191,7 @@ public abstract class Configuration : IConfiguration
         }
     }
 
-    internal Configuration LoadFromClipboard(Type type)
+    internal Configuration? LoadFromClipboard(Type type)
     {
         var txt = Clipboard.GetText();
         return FromCompressedString(txt, type);

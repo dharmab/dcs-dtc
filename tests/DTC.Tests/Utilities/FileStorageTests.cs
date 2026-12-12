@@ -87,6 +87,7 @@ public class FileStorageTests
     public void AirbasesAreSortedByTheaterAndName()
     {
         var theaters = FileStorage.LoadAirbases();
+        Assert.NotNull(theaters);
 
         Assert.NotEmpty(theaters);
         Assert.Equal(
