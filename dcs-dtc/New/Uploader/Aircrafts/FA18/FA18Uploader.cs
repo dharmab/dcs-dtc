@@ -1,6 +1,6 @@
-﻿using DTC.Utilities;
-using DTC.New.Presets.V2.Aircrafts.FA18;
+﻿using DTC.New.Presets.V2.Aircrafts.FA18;
 using DTC.New.Uploader.Base;
+using DTC.Utilities;
 using DTC.Utilities.Extensions;
 
 namespace DTC.New.Uploader.Aircrafts.FA18;
@@ -9,7 +9,8 @@ public partial class FA18Uploader : Base.Uploader
 {
     private FA18Configuration config;
 
-    public FA18Uploader(FA18Aircraft ac, FA18Configuration cfg) : base(ac, Settings.HornetCommandDelayMs)
+    public FA18Uploader(FA18Aircraft ac, FA18Configuration cfg)
+        : base(ac, Settings.HornetCommandDelayMs)
     {
         this.config = cfg;
     }
@@ -28,9 +29,14 @@ public partial class FA18Uploader : Base.Uploader
 
     private void Coord(string coord)
     {
-        var (direction, (numbers, _)) = coord.Replace("°", "").Replace("’", "").Replace("”", "").Split(' ');
+        var (direction, (numbers, _)) = coord
+            .Replace("°", "")
+            .Replace("’", "")
+            .Replace("”", "")
+            .Split(' ');
         var (coordDegMin, (coordDecimal, _)) = numbers.Split('.');
-        if (coordDegMin.StartsWith('0')) coordDegMin = coordDegMin.Substring(1);
+        if (coordDegMin.StartsWith('0'))
+            coordDegMin = coordDegMin.Substring(1);
         if (coordDecimal.Length == 1)
         {
             coordDecimal += '5';

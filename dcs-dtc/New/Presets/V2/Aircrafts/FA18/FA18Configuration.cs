@@ -38,9 +38,7 @@ public class FA18Configuration : Configuration
     [System("Misc")]
     public MiscSystem Misc { get; set; } = new MiscSystem();
 
-    public override void AfterLoadFromJson()
-    {
-    }
+    public override void AfterLoadFromJson() { }
 
     public override string GetAircraftName()
     {

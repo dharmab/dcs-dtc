@@ -6,9 +6,7 @@ namespace DTC.New.Presets.V2.Base.Systems;
 public class Radio6System
 {
     public Radio6 Radio { get; set; } = new();
-
 }
-
 
 public class Radio6SelectedMode
 {
@@ -16,7 +14,6 @@ public class Radio6SelectedMode
     public string? SelectedFrequency { get; set; } = string.Empty;
     public RadioMode SelectedMode { get; set; }
     public string SelectedPreset { get; set; } = string.Empty;
-
 
     public Radio6SelectedMode(int number)
     {
@@ -43,16 +40,15 @@ public class Radio6
         set { selectedModes = value; }
     }
 
-
-
     public Radio6SelectedMode? GetSelectedMode(int index)
     {
-        return selectedModes?.FirstOrDefault(p => p.Number == index) ?? new Radio6SelectedMode(index)
-        {
-            SelectedMode = RadioMode.Frequency,
-            SelectedFrequency = string.Empty,
-            SelectedPreset = string.Empty
-        };
+        return selectedModes?.FirstOrDefault(p => p.Number == index)
+            ?? new Radio6SelectedMode(index)
+            {
+                SelectedMode = RadioMode.Frequency,
+                SelectedFrequency = string.Empty,
+                SelectedPreset = string.Empty,
+            };
     }
 
     public Radio6Preset? GetPreset(int index)
@@ -62,7 +58,8 @@ public class Radio6
 
     internal void AddPreset(Radio6Preset radio6Preset)
     {
-        if (Presets == null) Presets = new();
+        if (Presets == null)
+            Presets = new();
         Presets.Add(radio6Preset);
     }
 
@@ -70,8 +67,6 @@ public class Radio6
     {
         Presets?.Remove(preset);
     }
-
-
 
     private Radio6SelectedMode EnsureSelectedMode(int index)
     {
@@ -85,7 +80,7 @@ public class Radio6
         {
             SelectedMode = RadioMode.Frequency,
             SelectedFrequency = string.Empty,
-            SelectedPreset = string.Empty
+            SelectedPreset = string.Empty,
         };
 
         selectedModes.Add(selectedMode);
@@ -96,6 +91,7 @@ public class Radio6
     {
         EnsureSelectedMode(index).SelectedMode = mode;
     }
+
     public void SetSelectedFrequency(int index, string? frequency)
     {
         EnsureSelectedMode(index).SelectedFrequency = frequency ?? string.Empty;
@@ -105,7 +101,6 @@ public class Radio6
     {
         EnsureSelectedMode(index).SelectedPreset = preset ?? string.Empty;
     }
-
 }
 
 public class Radio6Preset
@@ -119,7 +114,8 @@ public class Radio6Preset
     {
         set
         {
-            if (string.IsNullOrWhiteSpace(value)) return;
+            if (string.IsNullOrWhiteSpace(value))
+                return;
             if (Frequencies.Count == 0)
             {
                 Frequencies.Add(value);
@@ -153,17 +149,19 @@ public class Radio6Conf
     {
         return Type == RadioType.UHF;
     }
+
     public bool IsVHF()
     {
         return Type == RadioType.VHF;
     }
+
     public bool IsFM()
     {
         return Type == RadioType.FM;
     }
+
     public bool IsHF()
     {
         return Type == RadioType.HF;
     }
 }
-

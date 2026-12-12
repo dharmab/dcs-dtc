@@ -39,7 +39,7 @@ internal class KA50Capture : WaypointCapture<Waypoint, WaypointSystem>
                 Latitude = coord.Lat,
                 Longitude = coord.Lon,
                 Elevation = int.Parse(d.elevation),
-                Target = false
+                Target = false,
             };
 
             WaypointSystem wptSystem = cfg.Waypoints;
@@ -48,7 +48,9 @@ internal class KA50Capture : WaypointCapture<Waypoint, WaypointSystem>
         }
 
         cfg.Waypoints.Waypoints.RemoveAll(wpt =>
-            wpt.Sequence < WaypointSystem.FirstSteerpoint || wpt.Sequence > WaypointSystem.LastSteerpoint);
+            wpt.Sequence < WaypointSystem.FirstSteerpoint
+            || wpt.Sequence > WaypointSystem.LastSteerpoint
+        );
         cfg.Waypoints.ReorderBySequence();
 
         page.SavePreset();
@@ -70,7 +72,11 @@ internal class KA50Capture : WaypointCapture<Waypoint, WaypointSystem>
         page.UploadToJet(cfgUpload, true);
     }
 
-    private static void RemoveIdenticalSteerpoints(KA50Configuration cfgBefore, KA50Configuration cfgAfter, KA50Configuration cfgUpload)
+    private static void RemoveIdenticalSteerpoints(
+        KA50Configuration cfgBefore,
+        KA50Configuration cfgAfter,
+        KA50Configuration cfgUpload
+    )
     {
         var wptsToRemove = new List<Waypoint>();
 

@@ -25,23 +25,29 @@ public class NamedPipeServer
     {
         _isRunning = true;
 
-
         WaitForClientAsync();
     }
 
     private void WaitForClientAsync()
     {
-        if (!_isRunning) return;
+        if (!_isRunning)
+            return;
 
-        _pipeServer = new NamedPipeServerStream(_pipeName, PipeDirection.InOut, 
-            1, PipeTransmissionMode.Message, PipeOptions.Asynchronous);
+        _pipeServer = new NamedPipeServerStream(
+            _pipeName,
+            PipeDirection.InOut,
+            1,
+            PipeTransmissionMode.Message,
+            PipeOptions.Asynchronous
+        );
 
         _pipeServer.BeginWaitForConnection(OnClientConnected, _pipeServer);
     }
 
     private void OnClientConnected(IAsyncResult ar)
     {
-        if (!_isRunning) return;
+        if (!_isRunning)
+            return;
 
         try
         {
@@ -62,9 +68,7 @@ public class NamedPipeServer
                 }
             }
         }
-        catch(Exception)
-        {
-        }
+        catch (Exception) { }
         finally
         {
             _pipeServer.Dispose();

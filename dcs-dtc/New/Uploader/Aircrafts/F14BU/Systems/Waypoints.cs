@@ -17,11 +17,9 @@ public partial class F14BUUploader
 
     private static string ToLuaString(string value)
     {
-        return "\"" + value
-            .Replace("\\", "\\\\")
-            .Replace("\"", "\\\"")
-            .Replace("\r", "")
-            .Replace("\n", "") + "\"";
+        return "\""
+            + value.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "").Replace("\n", "")
+            + "\"";
     }
 
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
@@ -37,11 +35,9 @@ public partial class F14BUUploader
         Cmd(Wait(300));
         Cmd(new CustomCommand($"FindLSKCodes()"));
 
-
         Cmd(CDNU.Dir);
         Cmd(Wait(300));
-       // Cmd(new CustomCommand($"EndFlightPlan()"));
-
+        // Cmd(new CustomCommand($"EndFlightPlan()"));
 
         foreach (var wpt in config.Waypoints.Waypoints)
         {
@@ -50,7 +46,11 @@ public partial class F14BUUploader
             var waypointName = string.IsNullOrEmpty(wpt.Name)
                 ? ""
                 : "/" + wpt.Name.Substring(0, Math.Min(5, wpt.Name.Length));
-            Cmd(new CustomCommand($"EndFlightPlan({wpt.Sequence},{ToLuaString(waypointName)},{ToLuaString(mgrs)},{wpt.Elevation})"));
+            Cmd(
+                new CustomCommand(
+                    $"EndFlightPlan({wpt.Sequence},{ToLuaString(waypointName)},{ToLuaString(mgrs)},{wpt.Elevation})"
+                )
+            );
         }
     }
 }

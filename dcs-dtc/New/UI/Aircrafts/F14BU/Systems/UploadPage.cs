@@ -4,7 +4,8 @@ namespace DTC.New.UI.Aircrafts.F14BU.Systems;
 
 public partial class UploadPage : AircraftSystemPage
 {
-    public UploadPage(F14BUPage parent) : base(parent, nameof(parent.Configuration.Upload))
+    public UploadPage(F14BUPage parent)
+        : base(parent, nameof(parent.Configuration.Upload))
     {
         InitializeComponent();
 
@@ -23,4 +24,3 @@ public partial class UploadPage : AircraftSystemPage
         return "Upload Settings";
     }
 }
-

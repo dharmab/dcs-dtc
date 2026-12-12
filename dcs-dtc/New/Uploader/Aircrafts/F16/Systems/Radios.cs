@@ -7,7 +7,8 @@ public partial class F16Uploader
 {
     public void BuildRadios()
     {
-        if (!config.Upload.Radios || config.Radios == null) return;
+        if (!config.Upload.Radios || config.Radios == null)
+            return;
 
         Cmd(UFC.RTN);
         Cmd(UFC.RTN);
@@ -19,13 +20,16 @@ public partial class F16Uploader
 
     private void BuildRadios(Command radioCmd, Radio radio)
     {
-        if (radio == null) return;
+        if (radio == null)
+            return;
 
-        if (!radio.EnableGuard &&
-            (radio.Presets == null || radio.Presets.Count == 0) &&
-            radio.SelectedFrequency == null &&
-            radio.SelectedPreset == null &&
-            radio.Mode == 0)
+        if (
+            !radio.EnableGuard
+            && (radio.Presets == null || radio.Presets.Count == 0)
+            && radio.SelectedFrequency == null
+            && radio.SelectedPreset == null
+            && radio.Mode == 0
+        )
         {
             return;
         }
@@ -43,7 +47,10 @@ public partial class F16Uploader
             Cmd(UFC.ENTR);
             Cmd(radioCmd);
         }
-        else if (radio.Mode == RadioMode.Frequency && !string.IsNullOrEmpty(radio.SelectedFrequency))
+        else if (
+            radio.Mode == RadioMode.Frequency
+            && !string.IsNullOrEmpty(radio.SelectedFrequency)
+        )
         {
             Cmd(Digits(UFC, GetDigitsFromFrequency(radio.SelectedFrequency)));
             Cmd(UFC.ENTR);
@@ -73,7 +80,8 @@ public partial class F16Uploader
         var a = parts[0];
         var b = parts[1];
 
-        if (a.Length == 2) b = b.Substring(0, 2);
+        if (a.Length == 2)
+            b = b.Substring(0, 2);
 
         return a + b;
     }

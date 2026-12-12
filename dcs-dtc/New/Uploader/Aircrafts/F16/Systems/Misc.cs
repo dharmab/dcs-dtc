@@ -7,7 +7,8 @@ public partial class F16Uploader
 {
     public void BuildMisc()
     {
-        if (!config.Upload.Misc || config.Misc == null) return;
+        if (!config.Upload.Misc || config.Misc == null)
+            return;
 
         Cmd(UFC.RTN);
         Cmd(UFC.RTN);
@@ -74,7 +75,7 @@ public partial class F16Uploader
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        If(SniperPodLoaded(), new[] {UFC.DOWN, UFC.DOWN});
+        If(SniperPodLoaded(), new[] { UFC.DOWN, UFC.DOWN });
 
         Cmd(Digits(UFC, IntegerString(config.Misc.LaserStartTime)));
         Cmd(UFC.ENTR);

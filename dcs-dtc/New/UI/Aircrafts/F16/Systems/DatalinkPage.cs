@@ -8,7 +8,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
     {
         private DatalinkSystem datalink;
 
-        public DatalinkPage(F16Page parent) : base(parent, nameof(parent.Configuration.Datalink))
+        public DatalinkPage(F16Page parent)
+            : base(parent, nameof(parent.Configuration.Datalink))
         {
             this.datalink = parent.Configuration.Datalink;
 
@@ -29,14 +30,22 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             pnlMembers.Enabled = chkFlightMembers.Checked;
             if (datalink.OwnshipIndex.HasValue)
             {
-                if (datalink.OwnshipIndex == 1) radOwn1.Checked = true;
-                if (datalink.OwnshipIndex == 2) radOwn2.Checked = true;
-                if (datalink.OwnshipIndex == 3) radOwn3.Checked = true;
-                if (datalink.OwnshipIndex == 4) radOwn4.Checked = true;
-                if (datalink.OwnshipIndex == 5) radOwn5.Checked = true;
-                if (datalink.OwnshipIndex == 6) radOwn6.Checked = true;
-                if (datalink.OwnshipIndex == 7) radOwn7.Checked = true;
-                if (datalink.OwnshipIndex == 8) radOwn8.Checked = true;
+                if (datalink.OwnshipIndex == 1)
+                    radOwn1.Checked = true;
+                if (datalink.OwnshipIndex == 2)
+                    radOwn2.Checked = true;
+                if (datalink.OwnshipIndex == 3)
+                    radOwn3.Checked = true;
+                if (datalink.OwnshipIndex == 4)
+                    radOwn4.Checked = true;
+                if (datalink.OwnshipIndex == 5)
+                    radOwn5.Checked = true;
+                if (datalink.OwnshipIndex == 6)
+                    radOwn6.Checked = true;
+                if (datalink.OwnshipIndex == 7)
+                    radOwn7.Checked = true;
+                if (datalink.OwnshipIndex == 8)
+                    radOwn8.Checked = true;
             }
 
             if (datalink.Members != null)
@@ -65,9 +74,12 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             if (datalink.DatalinkMode != null)
             {
-                if (datalink.DatalinkMode == DatalinkMode.OFF) cboDatalinkMode.SelectedIndex = 1;
-                if (datalink.DatalinkMode == DatalinkMode.TNDL) cboDatalinkMode.SelectedIndex = 2;
-                if (datalink.DatalinkMode == DatalinkMode.SMDL) cboDatalinkMode.SelectedIndex = 3;
+                if (datalink.DatalinkMode == DatalinkMode.OFF)
+                    cboDatalinkMode.SelectedIndex = 1;
+                if (datalink.DatalinkMode == DatalinkMode.TNDL)
+                    cboDatalinkMode.SelectedIndex = 2;
+                if (datalink.DatalinkMode == DatalinkMode.SMDL)
+                    cboDatalinkMode.SelectedIndex = 3;
             }
 
             chkOwnCallsign.CheckedChanged += (s, e) =>
@@ -124,10 +136,14 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             cboDatalinkMode.SelectedValueChanged += (s, e) =>
             {
-                if (cboDatalinkMode.SelectedIndex == 0) datalink.DatalinkMode = null;
-                if (cboDatalinkMode.SelectedIndex == 1) datalink.DatalinkMode = DatalinkMode.OFF;
-                if (cboDatalinkMode.SelectedIndex == 2) datalink.DatalinkMode = DatalinkMode.TNDL;
-                if (cboDatalinkMode.SelectedIndex == 3) datalink.DatalinkMode = DatalinkMode.SMDL;
+                if (cboDatalinkMode.SelectedIndex == 0)
+                    datalink.DatalinkMode = null;
+                if (cboDatalinkMode.SelectedIndex == 1)
+                    datalink.DatalinkMode = DatalinkMode.OFF;
+                if (cboDatalinkMode.SelectedIndex == 2)
+                    datalink.DatalinkMode = DatalinkMode.TNDL;
+                if (cboDatalinkMode.SelectedIndex == 3)
+                    datalink.DatalinkMode = DatalinkMode.SMDL;
                 this.SavePreset();
             };
         }
@@ -163,9 +179,18 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
         private void CallsignChanged()
         {
-            if (cboCallsign1.SelectedItem != null && cboCallsign2.SelectedItem != null && cboCallsign3.SelectedItem != null && cboCallsign4.SelectedItem != null)
+            if (
+                cboCallsign1.SelectedItem != null
+                && cboCallsign2.SelectedItem != null
+                && cboCallsign3.SelectedItem != null
+                && cboCallsign4.SelectedItem != null
+            )
             {
-                var callsign = cboCallsign1.SelectedItem.ToString() + cboCallsign2.SelectedItem.ToString() + cboCallsign3.SelectedItem.ToString() + cboCallsign4.SelectedItem.ToString();
+                var callsign =
+                    cboCallsign1.SelectedItem.ToString()
+                    + cboCallsign2.SelectedItem.ToString()
+                    + cboCallsign3.SelectedItem.ToString()
+                    + cboCallsign4.SelectedItem.ToString();
                 this.datalink.OwnCallsign = callsign;
                 this.SavePreset();
             }

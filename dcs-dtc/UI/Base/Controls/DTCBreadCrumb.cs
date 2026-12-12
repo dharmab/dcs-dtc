@@ -1,5 +1,4 @@
-﻿
-namespace DTC.UI.Base.Controls
+﻿namespace DTC.UI.Base.Controls
 {
     public partial class DTCBreadCrumb : UserControl
     {

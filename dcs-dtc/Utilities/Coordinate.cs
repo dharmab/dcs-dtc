@@ -1,6 +1,6 @@
-﻿using CoordinateSharp;
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text.RegularExpressions;
+using CoordinateSharp;
 
 namespace DTC.Utilities
 {
@@ -14,7 +14,7 @@ namespace DTC.Utilities
         DegreesMinutesSeconds,
         DegreesMinutesSecondsHundredths,
         MGRSSixDigits,
-        MGRSTenDigits
+        MGRSTenDigits,
     }
 
     public class LatLon
@@ -36,15 +36,22 @@ namespace DTC.Utilities
 
     public class Coordinate
     {
-        public static Regex DegreesMinutesTenthsRegex = new Regex("^([N|S] \\d\\d\\°\\d\\d\\.\\d\\’) ([E|W] \\d\\d\\d\\°\\d\\d\\.\\d\\’)$");
-        public static Regex DegreesMinutesHundredthsRegex = new Regex("^([N|S] \\d\\d\\°\\d\\d\\.\\d\\d\\’) ([E|W] \\d\\d\\d\\°\\d\\d\\.\\d\\d\\’)$");
-        public static Regex DegreesMinutesThousandthsRegex = new Regex("^([N|S] \\d\\d\\°\\d\\d\\.\\d\\d\\d\\’) ([E|W] \\d\\d\\d\\°\\d\\d\\.\\d\\d\\d\\’)$");
-        
+        public static Regex DegreesMinutesTenthsRegex = new Regex(
+            "^([N|S] \\d\\d\\°\\d\\d\\.\\d\\’) ([E|W] \\d\\d\\d\\°\\d\\d\\.\\d\\’)$"
+        );
+        public static Regex DegreesMinutesHundredthsRegex = new Regex(
+            "^([N|S] \\d\\d\\°\\d\\d\\.\\d\\d\\’) ([E|W] \\d\\d\\d\\°\\d\\d\\.\\d\\d\\’)$"
+        );
+        public static Regex DegreesMinutesThousandthsRegex = new Regex(
+            "^([N|S] \\d\\d\\°\\d\\d\\.\\d\\d\\d\\’) ([E|W] \\d\\d\\d\\°\\d\\d\\.\\d\\d\\d\\’)$"
+        );
+
         public static string DegreesMinutesTenthsMask = ">L 00°00\\.0’ L 000°00\\.0’";
         public static string DegreesMinutesHundredthsMask = ">L 00°00\\.00’ L 000°00\\.00’";
         public static string DegreesMinutesThousandthsMask = ">L 00°00\\.000’ L 000°00\\.000’";
         public static string DegreesMinutesSecondsMask = ">L 00°00’00” L 000°00’00”";
-        public static string DegreesMinutesSecondsHundredthsMask = ">L 00°00’00\\.00” L 000°00’00\\.00”";
+        public static string DegreesMinutesSecondsHundredthsMask =
+            ">L 00°00’00\\.00” L 000°00’00\\.00”";
         public static string MGRSTenDigitsMask = ">00 L LL 00000 00000";
 
         private readonly CoordinateSharp.Coordinate c;
@@ -59,7 +66,8 @@ namespace DTC.Utilities
             if (CoordinateSharp.Coordinate.TryParse(coordinate, out var c) == false)
                 throw new Exception("Cannot parse coordinate - " + coordinate);
 
-            if (c == null) return null;
+            if (c == null)
+                return null;
             return new Coordinate(c);
         }
 
@@ -73,9 +81,7 @@ namespace DTC.Utilities
                     return true;
                 }
             }
-            catch
-            {
-            }
+            catch { }
 
             c = null;
             return false;
@@ -98,7 +104,8 @@ namespace DTC.Utilities
             var longitude = double.Parse(lon, NumberStyles.Any, CultureInfo.InvariantCulture);
             var c = new CoordinateSharp.Coordinate(latitude, longitude);
 
-            if (c == null) return null;
+            if (c == null)
+                return null;
             return new Coordinate(c);
         }
 
@@ -115,8 +122,10 @@ namespace DTC.Utilities
                 var minD = new decimal(part.DecimalMinute);
                 var minAndFrac = decimal.Round(minD, 3);
                 var min = decimal.Truncate(minAndFrac).ToString().PadLeft(2, '0');
-                var minRem = decimal.Remainder(minAndFrac, 1m).ToString(CultureInfo.InvariantCulture);
-                if (minRem.Length < 2) minRem = minRem.PadLeft(2, '0');
+                var minRem = decimal.Remainder(minAndFrac, 1m)
+                    .ToString(CultureInfo.InvariantCulture);
+                if (minRem.Length < 2)
+                    minRem = minRem.PadLeft(2, '0');
                 var minFrac = minRem.Substring(2).PadRight(roundDigits, '0');
                 var str = $"{part.Position} {deg}°{min}.{minFrac}’";
                 return str;
@@ -130,7 +139,10 @@ namespace DTC.Utilities
         public LatLon ToDegreesMinutesTenths()
         {
             //DD°MM.M’  — one decimal minute, the PVI-800 precision.
-            return new LatLon(FormatDegreesMinutesTenths(this.c.Latitude, 2), FormatDegreesMinutesTenths(this.c.Longitude, 3));
+            return new LatLon(
+                FormatDegreesMinutesTenths(this.c.Latitude, 2),
+                FormatDegreesMinutesTenths(this.c.Longitude, 3)
+            );
         }
 
         public LatLon ToDegreesMinutesHundredths()
@@ -158,7 +170,9 @@ namespace DTC.Utilities
             {
                 var deg = part.Degrees.ToString().PadLeft(leadingDegZeros, '0');
                 var min = part.Minutes.ToString().PadLeft(2, '0');
-                var sec = Math.Round(part.Seconds, 0, MidpointRounding.AwayFromZero).ToString(CultureInfo.InvariantCulture).PadLeft(2, '0');
+                var sec = Math.Round(part.Seconds, 0, MidpointRounding.AwayFromZero)
+                    .ToString(CultureInfo.InvariantCulture)
+                    .PadLeft(2, '0');
                 var str = $"{part.Position} {deg}°{min}’{sec}”";
                 return str;
             }
@@ -176,8 +190,16 @@ namespace DTC.Utilities
                 var deg = part.Degrees.ToString().PadLeft(leadingDegZeros, '0');
                 var min = part.Minutes.ToString().PadLeft(2, '0');
                 var secD = new decimal(Math.Round(part.Seconds, 2, MidpointRounding.AwayFromZero));
-                var sec = decimal.Truncate(secD).ToString(CultureInfo.InvariantCulture).PadLeft(2, '0');
-                var secFrac = Math.Round(decimal.Remainder(secD, 1m) * 100, 0, MidpointRounding.AwayFromZero).ToString(CultureInfo.InvariantCulture).PadLeft(2, '0');
+                var sec = decimal.Truncate(secD)
+                    .ToString(CultureInfo.InvariantCulture)
+                    .PadLeft(2, '0');
+                var secFrac = Math.Round(
+                        decimal.Remainder(secD, 1m) * 100,
+                        0,
+                        MidpointRounding.AwayFromZero
+                    )
+                    .ToString(CultureInfo.InvariantCulture)
+                    .PadLeft(2, '0');
 
                 var str = $"{part.Position} {deg}°{min}’{sec}.{secFrac}”";
                 return str;
@@ -192,7 +214,7 @@ namespace DTC.Utilities
         {
             var mgrs = this.ToMGRSTenDigits();
             var parts = mgrs.Split(' ');
-            return $"{parts[0]} {parts[1]} {parts[2].Substring(0,3)} {parts[3].Substring(0,3)}";
+            return $"{parts[0]} {parts[1]} {parts[2].Substring(0, 3)} {parts[3].Substring(0, 3)}";
         }
 
         public string ToMGRSEightDigits()
@@ -286,15 +308,19 @@ namespace DTC.Utilities
             var hemisphere = part.Position.ToString();
             var negative = hemisphere == "S" || hemisphere == "W";
             var (degrees, minutes, tenth) = RoundToTenthOfMinute(part);
-            var digits = degrees.ToString(CultureInfo.InvariantCulture).PadLeft(degreeDigits, '0')
+            var digits =
+                degrees.ToString(CultureInfo.InvariantCulture).PadLeft(degreeDigits, '0')
                 + minutes.ToString("00", CultureInfo.InvariantCulture)
                 + tenth.ToString(CultureInfo.InvariantCulture);
             return negative ? "-" + digits : digits;
         }
 
-        private static (int degrees, int minutes, int tenth) RoundToTenthOfMinute(CoordinatePart part)
+        private static (int degrees, int minutes, int tenth) RoundToTenthOfMinute(
+            CoordinatePart part
+        )
         {
-            var degrees = (int)Math.Truncate(Convert.ToDouble(part.Degrees, CultureInfo.InvariantCulture));
+            var degrees = (int)
+                Math.Truncate(Convert.ToDouble(part.Degrees, CultureInfo.InvariantCulture));
             var tenths = (int)Math.Round(part.DecimalMinute * 10d, MidpointRounding.AwayFromZero);
             if (tenths >= 600)
             {

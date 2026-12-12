@@ -1,7 +1,7 @@
-﻿using DTC.Utilities;
-using System.Globalization;
+﻿using System.Globalization;
 using System.Xml;
 using System.Xml.Linq;
+using DTC.Utilities;
 
 namespace DTC.New.UI.Base.Systems.WaypointImport.Types;
 
@@ -9,12 +9,12 @@ public class CombatFliteXML
 {
     public static ImportRoute[]? Import()
     {
-        var path = DTCOpenFileDialog.Open(new Tuple<string, string>[]
-            {
-                new("CombatFlite XML Export files", "*.xml")
-            });
+        var path = DTCOpenFileDialog.Open(
+            new Tuple<string, string>[] { new("CombatFlite XML Export files", "*.xml") }
+        );
 
-        if (path == null) return null;
+        if (path == null)
+            return null;
 
         const string invalidFile = "The file is not a valid CombatFlite XML Export file.";
 
@@ -42,21 +42,48 @@ public class CombatFliteXML
 
         try
         {
-            cfRoutes = routes.Select((r, routeIndex) => new ImportRoute
-            {
-                Name = "Route " + routeIndex++,
-                Aircraft = "Unknown",
-                Waypoints = r.Descendants(XName.Get("Waypoint")).Select((w, index) => new ImportWaypoint
-                {
-                    Sequence = index + 1,
-                    Name = w.Descendants(XName.Get("Name")).First().Value,
-                    Coordinate = Coordinate.FromDCS(
-                        w.Descendants(XName.Get("Position")).First().Descendants(XName.Get("Latitude")).First().Value,
-                        w.Descendants(XName.Get("Position")).First().Descendants(XName.Get("Longitude")).First().Value),
-                    Elevation = (int)decimal.Parse(w.Descendants(XName.Get("Position")).First().Descendants(XName.Get("Altitude")).First().Value, CultureInfo.InvariantCulture),
-                    TimeOverSteerpoint = "00:00:00"
-                }).ToArray()
-            }).ToArray();
+            cfRoutes = routes
+                .Select(
+                    (r, routeIndex) =>
+                        new ImportRoute
+                        {
+                            Name = "Route " + routeIndex++,
+                            Aircraft = "Unknown",
+                            Waypoints = r.Descendants(XName.Get("Waypoint"))
+                                .Select(
+                                    (w, index) =>
+                                        new ImportWaypoint
+                                        {
+                                            Sequence = index + 1,
+                                            Name = w.Descendants(XName.Get("Name")).First().Value,
+                                            Coordinate = Coordinate.FromDCS(
+                                                w.Descendants(XName.Get("Position"))
+                                                    .First()
+                                                    .Descendants(XName.Get("Latitude"))
+                                                    .First()
+                                                    .Value,
+                                                w.Descendants(XName.Get("Position"))
+                                                    .First()
+                                                    .Descendants(XName.Get("Longitude"))
+                                                    .First()
+                                                    .Value
+                                            ),
+                                            Elevation = (int)
+                                                decimal.Parse(
+                                                    w.Descendants(XName.Get("Position"))
+                                                        .First()
+                                                        .Descendants(XName.Get("Altitude"))
+                                                        .First()
+                                                        .Value,
+                                                    CultureInfo.InvariantCulture
+                                                ),
+                                            TimeOverSteerpoint = "00:00:00",
+                                        }
+                                )
+                                .ToArray(),
+                        }
+                )
+                .ToArray();
         }
         catch (XmlException)
         {

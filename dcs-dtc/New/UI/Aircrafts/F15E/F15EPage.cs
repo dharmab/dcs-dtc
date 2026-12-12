@@ -14,7 +14,8 @@ public class F15EPage : AircraftPage
 {
     private F15ECapture capture;
 
-    public F15EPage(Aircraft aircraft, Preset preset) : base(aircraft, preset)
+    public F15EPage(Aircraft aircraft, Preset preset)
+        : base(aircraft, preset)
     {
         this.capture = new(this, this.Configuration);
     }
@@ -30,18 +31,49 @@ public class F15EPage : AircraftPage
         {
             new LoadSavePage(this),
             new AircraftSystemPage.Divider(),
-
             new UploadPage(this),
             new WaypointCapturePage(this, Configuration.WaypointsCapture),
             new AircraftSystemPage.Divider(),
-
-            new WaypointsPage<Waypoint>(this, Configuration.RouteA, new WaypointEditPanel(Configuration.RouteA), nameof(Configuration.RouteA), "Route A", FormatWaypointRow, nameof(Waypoint.DisplayName), waypoint => ConfirmWaypointDelete(waypoint, Configuration.RouteA), nameof(Waypoint.DisplayLatitude), nameof(Waypoint.DisplayLongitude)),
-            new WaypointsPage<Waypoint>(this, Configuration.RouteB, new WaypointEditPanel(Configuration.RouteB), nameof(Configuration.RouteB), "Route B", FormatWaypointRow, nameof(Waypoint.DisplayName), waypoint => ConfirmWaypointDelete(waypoint, Configuration.RouteB), nameof(Waypoint.DisplayLatitude), nameof(Waypoint.DisplayLongitude)),
-            new WaypointsPage<Waypoint>(this, Configuration.RouteC, new WaypointEditPanel(Configuration.RouteC), nameof(Configuration.RouteC), "Route C", FormatWaypointRow, nameof(Waypoint.DisplayName), waypoint => ConfirmWaypointDelete(waypoint, Configuration.RouteC), nameof(Waypoint.DisplayLatitude), nameof(Waypoint.DisplayLongitude)),
+            new WaypointsPage<Waypoint>(
+                this,
+                Configuration.RouteA,
+                new WaypointEditPanel(Configuration.RouteA),
+                nameof(Configuration.RouteA),
+                "Route A",
+                FormatWaypointRow,
+                nameof(Waypoint.DisplayName),
+                waypoint => ConfirmWaypointDelete(waypoint, Configuration.RouteA),
+                nameof(Waypoint.DisplayLatitude),
+                nameof(Waypoint.DisplayLongitude)
+            ),
+            new WaypointsPage<Waypoint>(
+                this,
+                Configuration.RouteB,
+                new WaypointEditPanel(Configuration.RouteB),
+                nameof(Configuration.RouteB),
+                "Route B",
+                FormatWaypointRow,
+                nameof(Waypoint.DisplayName),
+                waypoint => ConfirmWaypointDelete(waypoint, Configuration.RouteB),
+                nameof(Waypoint.DisplayLatitude),
+                nameof(Waypoint.DisplayLongitude)
+            ),
+            new WaypointsPage<Waypoint>(
+                this,
+                Configuration.RouteC,
+                new WaypointEditPanel(Configuration.RouteC),
+                nameof(Configuration.RouteC),
+                "Route C",
+                FormatWaypointRow,
+                nameof(Waypoint.DisplayName),
+                waypoint => ConfirmWaypointDelete(waypoint, Configuration.RouteC),
+                nameof(Waypoint.DisplayLatitude),
+                nameof(Waypoint.DisplayLongitude)
+            ),
             new RadiosPage(this),
             new DisplaysPage(this),
             new SmartWeaponsPage(this),
-            new MiscPage(this)
+            new MiscPage(this),
         };
     }
 
@@ -49,24 +81,27 @@ public class F15EPage : AircraftPage
     {
         if (row.DataBoundItem is Waypoint waypoint)
         {
-            row.DefaultCellStyle.BackColor = !waypoint.Offset
-                ? Color.Beige
-                : Color.LightGray;
+            row.DefaultCellStyle.BackColor = !waypoint.Offset ? Color.Beige : Color.LightGray;
         }
     }
 
     private static bool ConfirmWaypointDelete(Waypoint waypoint, WaypointSystem waypointSystem)
     {
-        if (waypoint.Offset || !waypointSystem.Waypoints.Any(otherWaypoint =>
-            otherWaypoint != waypoint &&
-            otherWaypoint.Offset &&
-            otherWaypoint.Identifier.WaypointNumber == waypoint.Identifier.WaypointNumber))
+        if (
+            waypoint.Offset
+            || !waypointSystem.Waypoints.Any(otherWaypoint =>
+                otherWaypoint != waypoint
+                && otherWaypoint.Offset
+                && otherWaypoint.Identifier.WaypointNumber == waypoint.Identifier.WaypointNumber
+            )
+        )
         {
             return true;
         }
 
         return DTCMessageBox.ShowQuestion(
-            $"Deleting waypoint {waypoint.Identifier.WaypointId} will also delete all offset or aimpoints associated with it. Are you sure you want to proceed?");
+            $"Deleting waypoint {waypoint.Identifier.WaypointId} will also delete all offset or aimpoints associated with it. Are you sure you want to proceed?"
+        );
     }
 
     public override void UploadToJet(bool pilot, bool cpg)
@@ -108,12 +143,18 @@ public class F15EPage : AircraftPage
         pageC.RefreshList();
     }
 
-    internal override bool AllowCopyFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal override bool AllowCopyFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
-        var isToRoute = systems.Count == 1 &&
-                (systems[0].PropertyName == nameof(F15EConfiguration.RouteA) ||
-                systems[0].PropertyName == nameof(F15EConfiguration.RouteB) ||
-                systems[0].PropertyName == nameof(F15EConfiguration.RouteC));
+        var isToRoute =
+            systems.Count == 1
+            && (
+                systems[0].PropertyName == nameof(F15EConfiguration.RouteA)
+                || systems[0].PropertyName == nameof(F15EConfiguration.RouteB)
+                || systems[0].PropertyName == nameof(F15EConfiguration.RouteC)
+            );
 
         var cfgF18 = cfg as Presets.V2.Aircrafts.FA18.FA18Configuration;
         if (cfgF18 != null && isToRoute && cfgF18.Waypoints != null)
@@ -127,7 +168,11 @@ public class F15EPage : AircraftPage
         }
 
         var cfgF15 = cfg as Presets.V2.Aircrafts.F15E.F15EConfiguration;
-        if (cfgF15 != null && isToRoute && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null))
+        if (
+            cfgF15 != null
+            && isToRoute
+            && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null)
+        )
         {
             return true;
         }
@@ -135,19 +180,28 @@ public class F15EPage : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal override Configuration ConvertConfigFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
-        var isToRouteA = systems.Count == 1 && systems[0].PropertyName == nameof(F15EConfiguration.RouteA);
-        var isToRouteB = systems.Count == 1 && systems[0].PropertyName == nameof(F15EConfiguration.RouteB);
-        var isToRouteC = systems.Count == 1 && systems[0].PropertyName == nameof(F15EConfiguration.RouteC);
-        
+        var isToRouteA =
+            systems.Count == 1 && systems[0].PropertyName == nameof(F15EConfiguration.RouteA);
+        var isToRouteB =
+            systems.Count == 1 && systems[0].PropertyName == nameof(F15EConfiguration.RouteB);
+        var isToRouteC =
+            systems.Count == 1 && systems[0].PropertyName == nameof(F15EConfiguration.RouteC);
+
         var cfgResult = new F15EConfiguration();
         cfgResult.ClearAllSystems();
         WaypointSystem wptSystem = null;
 
-        if (isToRouteA) wptSystem = cfgResult.RouteA = new WaypointSystem();
-        if (isToRouteB) wptSystem = cfgResult.RouteB = new WaypointSystem();
-        if (isToRouteC) wptSystem = cfgResult.RouteC = new WaypointSystem();
+        if (isToRouteA)
+            wptSystem = cfgResult.RouteA = new WaypointSystem();
+        if (isToRouteB)
+            wptSystem = cfgResult.RouteB = new WaypointSystem();
+        if (isToRouteC)
+            wptSystem = cfgResult.RouteC = new WaypointSystem();
 
         if (wptSystem == null)
         {
@@ -166,7 +220,10 @@ public class F15EPage : AircraftPage
             wptSystem.ImportWptsFromJson(cfgF16.Waypoints.ExportWptsToJson());
         }
         var cfgF15 = cfg as Presets.V2.Aircrafts.F15E.F15EConfiguration;
-        if (cfgF15 != null && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null))
+        if (
+            cfgF15 != null
+            && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null)
+        )
         {
             if (cfgF15.RouteA != null)
             {

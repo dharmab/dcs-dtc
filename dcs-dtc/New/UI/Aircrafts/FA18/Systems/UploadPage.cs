@@ -8,7 +8,8 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
     {
         private readonly UploadSystem upload;
 
-        public UploadPage(FA18Page parent) : base(parent, nameof(parent.Configuration.Upload))
+        public UploadPage(FA18Page parent)
+            : base(parent, nameof(parent.Configuration.Upload))
         {
             InitializeComponent();
 

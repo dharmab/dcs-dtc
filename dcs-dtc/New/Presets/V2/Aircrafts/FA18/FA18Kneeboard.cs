@@ -1,5 +1,5 @@
-﻿using DTC.Utilities;
-using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.FA18;
 
@@ -103,10 +103,12 @@ public static class FA18Kneeboard
 
         for (var i = 0; i < maxRadio; i++)
         {
-            if (cfg.Radios != null &&
-                cfg.Radios.Radio1 != null &&
-                cfg.Radios.Radio1.Presets != null &&
-                cfg.Radios.Radio1.Presets.Count > i)
+            if (
+                cfg.Radios != null
+                && cfg.Radios.Radio1 != null
+                && cfg.Radios.Radio1.Presets != null
+                && cfg.Radios.Radio1.Presets.Count > i
+            )
             {
                 var radio = cfg.Radios.Radio1.Presets[i];
                 sb.AppendJustifyRight(radio.Number, 2, '0');
@@ -122,10 +124,12 @@ public static class FA18Kneeboard
 
             sb.Append(" | ");
 
-            if (cfg.Radios != null &&
-                cfg.Radios.Radio2 != null &&
-                cfg.Radios.Radio2.Presets != null &&
-                cfg.Radios.Radio2.Presets.Count > i)
+            if (
+                cfg.Radios != null
+                && cfg.Radios.Radio2 != null
+                && cfg.Radios.Radio2.Presets != null
+                && cfg.Radios.Radio2.Presets.Count > i
+            )
             {
                 var radio = cfg.Radios.Radio2.Presets[i];
                 sb.AppendJustifyRight(radio.Number, 2, '0');
@@ -200,16 +204,12 @@ public static class FA18Kneeboard
     private static int GetMaxRadio(FA18Configuration cfg)
     {
         var radio1Max = 0;
-        if (cfg.Radios != null &&
-            cfg.Radios.Radio1 != null &&
-            cfg.Radios.Radio1.Presets != null)
+        if (cfg.Radios != null && cfg.Radios.Radio1 != null && cfg.Radios.Radio1.Presets != null)
         {
             radio1Max = cfg.Radios.Radio1.Presets.Count;
         }
         var radio2Max = 0;
-        if (cfg.Radios != null &&
-            cfg.Radios.Radio2 != null &&
-            cfg.Radios.Radio2.Presets != null)
+        if (cfg.Radios != null && cfg.Radios.Radio2 != null && cfg.Radios.Radio2.Presets != null)
         {
             radio2Max = cfg.Radios.Radio2.Presets.Count;
         }

@@ -58,7 +58,8 @@ public abstract class Configuration : IConfiguration
         return cfg;
     }
 
-    public void CopyConfiguration<T>(T cfg) where T : Configuration
+    public void CopyConfiguration<T>(T cfg)
+        where T : Configuration
     {
         var systems = GetSystems();
 
@@ -73,9 +74,7 @@ public abstract class Configuration : IConfiguration
         }
     }
 
-    public virtual void AfterLoadFromJson()
-    {
-    }
+    public virtual void AfterLoadFromJson() { }
 
     private List<ConfigurationSystem> systems;
 
@@ -85,10 +84,14 @@ public abstract class Configuration : IConfiguration
         {
             var props = new List<ConfigurationSystem>();
 
-            var properties = from property in GetType().GetProperties()
-                             where Attribute.IsDefined(property, typeof(SystemAttribute))
-                             orderby ((SystemAttribute)property.GetCustomAttributes(typeof(SystemAttribute), false).Single()).Order
-                             select property;
+            var properties =
+                from property in GetType().GetProperties()
+                where Attribute.IsDefined(property, typeof(SystemAttribute))
+                orderby (
+                    (SystemAttribute)
+                        property.GetCustomAttributes(typeof(SystemAttribute), false).Single()
+                ).Order
+                select property;
 
             foreach (var prop in properties)
             {
@@ -96,7 +99,14 @@ public abstract class Configuration : IConfiguration
                 if (attrs.Length > 0)
                 {
                     var attr = (SystemAttribute)attrs[0];
-                    props.Add(new ConfigurationSystem() { PropertyName = prop.Name, SystemName = attr.Name, IgnoreForLoadSave = attr.IgnoreForLoadSave });
+                    props.Add(
+                        new ConfigurationSystem()
+                        {
+                            PropertyName = prop.Name,
+                            SystemName = attr.Name,
+                            IgnoreForLoadSave = attr.IgnoreForLoadSave,
+                        }
+                    );
                 }
             }
             this.systems = props;

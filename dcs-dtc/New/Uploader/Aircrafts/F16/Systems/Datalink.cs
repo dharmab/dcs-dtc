@@ -8,7 +8,8 @@ public partial class F16Uploader
 {
     public void BuildDatalink()
     {
-        if (!config.Upload.Datalink || config.Datalink == null) return;
+        if (!config.Upload.Datalink || config.Datalink == null)
+            return;
 
         if (config.Datalink.EnableOwnCallsign == true || config.Datalink.EnableMembers == true)
         {
@@ -19,13 +20,18 @@ public partial class F16Uploader
             Cmd(UFC.ENTR);
             Cmd(UFC.SEQ);
 
-            if (config.Datalink.EnableOwnCallsign == true && string.IsNullOrEmpty(config.Datalink.OwnCallsign) == false)
+            if (
+                config.Datalink.EnableOwnCallsign == true
+                && string.IsNullOrEmpty(config.Datalink.OwnCallsign) == false
+            )
             {
                 Cmd(UFC.DOWN);
                 Cmd(UFC.DOWN);
                 Cmd(UFC.DOWN);
 
-                var numbers = config.Datalink.OwnCallsign[2].ToString() + config.Datalink.OwnCallsign[3].ToString();
+                var numbers =
+                    config.Datalink.OwnCallsign[2].ToString()
+                    + config.Datalink.OwnCallsign[3].ToString();
 
                 Cmd(Digits(UFC, numbers));
                 Cmd(UFC.ENTR);
@@ -57,10 +63,11 @@ public partial class F16Uploader
                 for (int i = 0; i < 8; i++)
                 {
                     var member = config.Datalink.Members[i];
-                    if ((string.IsNullOrEmpty(member)) || member == "-1") continue;
+                    if ((string.IsNullOrEmpty(member)) || member == "-1")
+                        continue;
 
                     var tdoa = false;
-                    
+
                     if (config.Datalink.TDOAMembers != null)
                     {
                         tdoa = config.Datalink.TDOAMembers[i];
@@ -92,20 +99,23 @@ public partial class F16Uploader
         if (config.Datalink.DatalinkMode != null)
         {
             var mode = "OFF";
-            if (config.Datalink.DatalinkMode == DatalinkMode.TNDL) mode = "TNDL";
-            if (config.Datalink.DatalinkMode == DatalinkMode.SMDL) mode = "SMDL";
+            if (config.Datalink.DatalinkMode == DatalinkMode.TNDL)
+                mode = "TNDL";
+            if (config.Datalink.DatalinkMode == DatalinkMode.SMDL)
+                mode = "SMDL";
 
-            var s = "{" +
-                $"firstPageId = {LMFD.OSB14.Id}, " +
-                $"secondPageId = {LMFD.OSB13.Id}, " +
-                $"thirdPageId = {LMFD.OSB12.Id}, " +
-                $"leftMFDDeviceID = {LMFD.Id}, " +
-                $"rightMFDDeviceID = {RMFD.Id}, " +
-                $"xmitButtonId = {LMFD.OSB06.Id}, " +
-                $"delay = {Settings.ViperCommandDelayMs * LMFD.OSB06.DelayFactor}, " +
-                $"activation = {LMFD.OSB06.Activation}, " +
-                $"expected = '{mode}'" +
-                "}";
+            var s =
+                "{"
+                + $"firstPageId = {LMFD.OSB14.Id}, "
+                + $"secondPageId = {LMFD.OSB13.Id}, "
+                + $"thirdPageId = {LMFD.OSB12.Id}, "
+                + $"leftMFDDeviceID = {LMFD.Id}, "
+                + $"rightMFDDeviceID = {RMFD.Id}, "
+                + $"xmitButtonId = {LMFD.OSB06.Id}, "
+                + $"delay = {Settings.ViperCommandDelayMs * LMFD.OSB06.DelayFactor}, "
+                + $"activation = {LMFD.OSB06.Activation}, "
+                + $"expected = '{mode}'"
+                + "}";
 
             Cmd(EnableXMIT(s));
         }

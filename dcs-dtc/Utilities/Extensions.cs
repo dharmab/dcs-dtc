@@ -1,5 +1,4 @@
-﻿
-namespace DTC.Utilities.Extensions;
+﻿namespace DTC.Utilities.Extensions;
 
 public static class ToolStripExtensions
 {
@@ -13,10 +12,13 @@ public static class ToolStripExtensions
     /// </summary>
     /// <param name="items">A collection of ToolStripItems</param>
     /// <param name="includeSubmenus">If true, also cleanup separators in submenus</param>
-    public static void CleanUpSeparators(this ToolStripItemCollection items, bool includeSubmenus = true)
+    public static void CleanUpSeparators(
+        this ToolStripItemCollection items,
+        bool includeSubmenus = true
+    )
     {
-        // Will be true when we have last seen a visible item 
-        // which is not a separator 
+        // Will be true when we have last seen a visible item
+        // which is not a separator
         bool canInsertSeparator = false;
 
         List<ToolStripSeparator> keepers = new List<ToolStripSeparator>();
@@ -60,7 +62,7 @@ public static class ToolStripExtensions
 
         if (!canInsertSeparator && lastSeparator != null)
         {
-            // The last separator has no following visible other entries, 
+            // The last separator has no following visible other entries,
             // so we don't want it
             gonners.Add(lastSeparator);
         }
@@ -79,6 +81,7 @@ public static class ToolStripExtensions
         }
     }
 }
+
 public static class Extension
 {
     public static void Deconstruct<T>(this IList<T> list, out T first, out IList<T> rest)
@@ -87,7 +90,12 @@ public static class Extension
         rest = list.Skip(1).ToList();
     }
 
-    public static void Deconstruct<T>(this IList<T> list, out T first, out T second, out IList<T> rest)
+    public static void Deconstruct<T>(
+        this IList<T> list,
+        out T first,
+        out T second,
+        out IList<T> rest
+    )
     {
         first = list.Count > 0 ? list[0] : default(T); // or throw
         second = list.Count > 1 ? list[1] : default(T); // or throw

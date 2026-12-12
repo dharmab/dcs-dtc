@@ -14,7 +14,8 @@ internal class RoutePage : AircraftSystemPage
     private readonly RadioButton radSpecific;
     private bool loading;
 
-    public RoutePage(C130Page parent) : base(parent, nameof(parent.Configuration.Route))
+    public RoutePage(C130Page parent)
+        : base(parent, nameof(parent.Configuration.Route))
     {
         route = parent.Configuration.Route.Route;
         route.Mode = route.Mode == 0 ? RouteMode.UseAll : route.Mode;
@@ -25,60 +26,56 @@ internal class RoutePage : AircraftSystemPage
         {
             Text = "Use all waypoints",
             Location = new Point(15, 15),
-            Width = 220
+            Width = 220,
         };
         radRange = new RadioButton
         {
             Text = "Use range",
             Location = new Point(15, 45),
-            Width = 220
+            Width = 220,
         };
         radSpecific = new RadioButton
         {
             Text = "Use specific",
             Location = new Point(15, 101),
-            Width = 220
+            Width = 220,
         };
 
         var lblFrom = new Label
         {
             Text = "From",
             Location = new Point(40, 73),
-            AutoSize = true
+            AutoSize = true,
         };
         numFrom = new NumericUpDown
         {
             Location = new Point(82, 70),
             Width = 70,
             Minimum = 1,
-            Maximum = 200
+            Maximum = 200,
         };
 
         var lblTo = new Label
         {
             Text = "To",
             Location = new Point(165, 73),
-            AutoSize = true
+            AutoSize = true,
         };
         numTo = new NumericUpDown
         {
             Location = new Point(190, 70),
             Width = 70,
             Minimum = 1,
-            Maximum = 200
+            Maximum = 200,
         };
 
         var lblSpecific = new Label
         {
             Text = "Waypoint sequence list (comma separated)",
             Location = new Point(40, 127),
-            AutoSize = true
+            AutoSize = true,
         };
-        txtSpecific = new TextBox
-        {
-            Location = new Point(40, 151),
-            Width = 420
-        };
+        txtSpecific = new TextBox { Location = new Point(40, 151), Width = 420 };
 
         Controls.Add(radAll);
         Controls.Add(radRange);
@@ -118,7 +115,11 @@ internal class RoutePage : AircraftSystemPage
         numTo.Enabled = route.Mode == RouteMode.UseRange;
         txtSpecific.Enabled = route.Mode == RouteMode.UseSpecific;
 
-        if (route.Mode == RouteMode.UseRange && route.Waypoints != null && route.Waypoints.Count > 0)
+        if (
+            route.Mode == RouteMode.UseRange
+            && route.Waypoints != null
+            && route.Waypoints.Count > 0
+        )
         {
             numFrom.Value = route.Waypoints[0];
             numTo.Value = route.Waypoints.Count > 1 ? route.Waypoints[1] : route.Waypoints[0];
@@ -127,7 +128,11 @@ internal class RoutePage : AircraftSystemPage
         if (!txtSpecific.Focused)
         {
             txtSpecific.Text = "";
-            if (route.Mode == RouteMode.UseSpecific && route.Waypoints != null && route.Waypoints.Count > 0)
+            if (
+                route.Mode == RouteMode.UseSpecific
+                && route.Waypoints != null
+                && route.Waypoints.Count > 0
+            )
             {
                 txtSpecific.Text = string.Join(",", route.Waypoints);
             }

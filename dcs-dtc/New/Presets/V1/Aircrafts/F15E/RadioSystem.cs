@@ -3,7 +3,7 @@
 public enum RadioMode
 {
     Frequency = 1,
-    Preset = 2
+    Preset = 2,
 }
 
 public class Radio

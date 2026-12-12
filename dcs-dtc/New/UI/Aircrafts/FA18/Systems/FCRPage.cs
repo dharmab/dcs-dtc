@@ -11,7 +11,8 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
             return "FCR";
         }
 
-        public FCRPage(FA18Page parent) : base(parent, nameof(parent.Configuration.FCR))
+        public FCRPage(FA18Page parent)
+            : base(parent, nameof(parent.Configuration.FCR))
         {
             InitializeComponent();
 

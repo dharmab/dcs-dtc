@@ -1,5 +1,4 @@
-﻿
-using System.Globalization;
+﻿using System.Globalization;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace DTC.New.Presets.V2.Base.Systems;
@@ -26,7 +25,8 @@ public class RadioSystem
 
     private string FixFrequency(string s)
     {
-        if (string.IsNullOrEmpty(s)) return s;
+        if (string.IsNullOrEmpty(s))
+            return s;
 
         var p = s.Split(".");
         if (p.Length == 2 && p[1].Length == 2)
@@ -40,7 +40,7 @@ public class RadioSystem
 public enum RadioMode
 {
     Frequency = 1,
-    Preset = 2
+    Preset = 2,
 }
 
 public class Radio
@@ -58,7 +58,8 @@ public class Radio
 
     internal void AddPreset(RadioPreset radioPreset)
     {
-        if (Presets == null) Presets = new();
+        if (Presets == null)
+            Presets = new();
         Presets.Add(radioPreset);
     }
 
@@ -78,14 +79,20 @@ public class RadioPreset
     {
         Number = number;
     }
+
     public bool IsUHF()
     {
-
-        if (!decimal.TryParse(Frequency, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal f))
+        if (
+            !decimal.TryParse(
+                Frequency,
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out decimal f
+            )
+        )
         {
             return false;
         }
-
 
         return (f >= 225.000M);
     }

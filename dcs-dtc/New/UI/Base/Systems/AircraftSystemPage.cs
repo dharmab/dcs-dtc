@@ -19,11 +19,10 @@ namespace DTC.New.UI.Base.Systems
         protected readonly AircraftPage parent;
         private readonly List<ConfigurationSystem> systems;
 
-        public AircraftSystemPage()
-        {
-        }
+        public AircraftSystemPage() { }
 
-        public AircraftSystemPage(AircraftPage parent, params string[] systemNames) : base()
+        public AircraftSystemPage(AircraftPage parent, params string[] systemNames)
+            : base()
         {
             this.parent = parent;
 
@@ -48,7 +47,13 @@ namespace DTC.New.UI.Base.Systems
 
         public delegate void TGPCodeChangedCallback(string value);
 
-        public Control[] MakeTGPCodeControls(int left, int top, int height, string initialValue, TGPCodeChangedCallback callback)
+        public Control[] MakeTGPCodeControls(
+            int left,
+            int top,
+            int height,
+            string initialValue,
+            TGPCodeChangedCallback callback
+        )
         {
             var cboWidth = 40;
             var padding = 5;
@@ -77,10 +82,12 @@ namespace DTC.New.UI.Base.Systems
 
             void changed(object sender, EventArgs args)
             {
-                callback(cboFirstDigit.SelectedItem.ToString() + 
-                    cboSecondDigit.SelectedItem.ToString() + 
-                    cboThirdDigit.SelectedItem.ToString() + 
-                    cboFourthDigit.SelectedItem.ToString());
+                callback(
+                    cboFirstDigit.SelectedItem.ToString()
+                        + cboSecondDigit.SelectedItem.ToString()
+                        + cboThirdDigit.SelectedItem.ToString()
+                        + cboFourthDigit.SelectedItem.ToString()
+                );
             }
 
             cboFirstDigit.SelectedIndexChanged += changed;
@@ -91,9 +98,7 @@ namespace DTC.New.UI.Base.Systems
             return new Control[] { cboFirstDigit, cboSecondDigit, cboThirdDigit, cboFourthDigit };
         }
 
-        public virtual void Shown()
-        {
-        }
+        public virtual void Shown() { }
 
         internal virtual void CopyToClipboard()
         {
@@ -102,13 +107,19 @@ namespace DTC.New.UI.Base.Systems
 
         internal virtual void PasteFromClipboard()
         {
-            var cfg = parent.Configuration.LoadFromClipboard(parent.Aircraft.GetAircraftConfigurationType());
+            var cfg = parent.Configuration.LoadFromClipboard(
+                parent.Aircraft.GetAircraftConfigurationType()
+            );
             if (cfg != null)
             {
-                if (cfg.GetAircraftName() != parent.Aircraft.GetAircraftModelName() || !cfg.HasSystems(this.systems))
+                if (
+                    cfg.GetAircraftName() != parent.Aircraft.GetAircraftModelName()
+                    || !cfg.HasSystems(this.systems)
+                )
                 {
                     cfg = parent.ConvertConfigFromClipboard(cfg, this.systems);
-                    if (cfg == null) return;
+                    if (cfg == null)
+                        return;
                 }
                 parent.Configuration.CopySystemsFrom(this.systems, cfg);
                 this.SavePreset();
@@ -118,11 +129,18 @@ namespace DTC.New.UI.Base.Systems
 
         internal virtual bool IsClipboardValid()
         {
-            var cfg = parent.Configuration.LoadFromClipboard(parent.Aircraft.GetAircraftConfigurationType());
-            if (cfg == null) return false;
-            if (cfg.GetAircraftName() != parent.Aircraft.GetAircraftModelName() || !cfg.HasSystems(this.systems))
+            var cfg = parent.Configuration.LoadFromClipboard(
+                parent.Aircraft.GetAircraftConfigurationType()
+            );
+            if (cfg == null)
+                return false;
+            if (
+                cfg.GetAircraftName() != parent.Aircraft.GetAircraftModelName()
+                || !cfg.HasSystems(this.systems)
+            )
             {
-                if (!parent.AllowCopyFromClipboard(cfg, this.systems)) return false;
+                if (!parent.AllowCopyFromClipboard(cfg, this.systems))
+                    return false;
             }
 
             return true;

@@ -24,7 +24,6 @@ public partial class CH47FUploader
                 UploadPointsFpln(wptsToUpload, true);
             }
         }
-
     }
 
     private void strToCmd(string str, int max)
@@ -47,7 +46,7 @@ public partial class CH47FUploader
             }
             try
             {
-              Cmd(CDU.GetCommand("Btn" + c));
+                Cmd(CDU.GetCommand("Btn" + c));
             }
             catch
             {
@@ -80,10 +79,28 @@ public partial class CH47FUploader
                 Cmd(CDU.DOWN);
             }
 
-            var x = wpt.Latitude.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "");
-            var y = wpt.Longitude.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "");
+            var x = wpt
+                .Latitude.Replace(".", "")
+                .Replace("'", "")
+                .Replace("\"", "")
+                .Replace("°", "")
+                .Replace(" ", "")
+                .Replace("’", "");
+            var y = wpt
+                .Longitude.Replace(".", "")
+                .Replace("'", "")
+                .Replace("\"", "")
+                .Replace("°", "")
+                .Replace(" ", "")
+                .Replace("’", "");
 
-            var cmd = x.Substring(0, 5) + "." + x.Substring(x.Length - 3, 3) +y.Substring(0, 6)+ "." + y.Substring(y.Length - 3, 3);
+            var cmd =
+                x.Substring(0, 5)
+                + "."
+                + x.Substring(x.Length - 3, 3)
+                + y.Substring(0, 6)
+                + "."
+                + y.Substring(y.Length - 3, 3);
             strToCmd(cmd);
             Cmd(CDU.GetCommand("LSK_L" + slot));
             submitted++;
@@ -102,10 +119,28 @@ public partial class CH47FUploader
             strToCmd(wpt.Sequence.ToString());
             Cmd(CDU.LSK_L1);
 
-            var x = wpt.Latitude.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "");
-            var y = wpt.Longitude.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("°", "").Replace(" ", "").Replace("’", "");
+            var x = wpt
+                .Latitude.Replace(".", "")
+                .Replace("'", "")
+                .Replace("\"", "")
+                .Replace("°", "")
+                .Replace(" ", "")
+                .Replace("’", "");
+            var y = wpt
+                .Longitude.Replace(".", "")
+                .Replace("'", "")
+                .Replace("\"", "")
+                .Replace("°", "")
+                .Replace(" ", "")
+                .Replace("’", "");
 
-            var cmd = x.Substring(0, 5) + "." + x.Substring(x.Length - 3, 3) + y.Substring(0, 6) + "." + y.Substring(y.Length - 3, 3);
+            var cmd =
+                x.Substring(0, 5)
+                + "."
+                + x.Substring(x.Length - 3, 3)
+                + y.Substring(0, 6)
+                + "."
+                + y.Substring(y.Length - 3, 3);
             strToCmd(cmd);
             Cmd(CDU.LSK_L1);
 
@@ -132,7 +167,11 @@ public partial class CH47FUploader
 
         var route = config.Route.Route;
 
-        if (route.Mode == RouteMode.UseRange && route.Waypoints != null && route.Waypoints.Count > 0)
+        if (
+            route.Mode == RouteMode.UseRange
+            && route.Waypoints != null
+            && route.Waypoints.Count > 0
+        )
         {
             var from = route.Waypoints[0];
             var to = route.Waypoints.Count > 1 ? route.Waypoints[1] : from;
@@ -141,10 +180,17 @@ public partial class CH47FUploader
                 (from, to) = (to, from);
             }
 
-            return source.Where(w => w.Sequence >= from && w.Sequence <= to).OrderBy(w => w.Sequence).ToList();
+            return source
+                .Where(w => w.Sequence >= from && w.Sequence <= to)
+                .OrderBy(w => w.Sequence)
+                .ToList();
         }
 
-        if (route.Mode == RouteMode.UseSpecific && route.Waypoints != null && route.Waypoints.Count > 0)
+        if (
+            route.Mode == RouteMode.UseSpecific
+            && route.Waypoints != null
+            && route.Waypoints.Count > 0
+        )
         {
             var list = new List<Waypoint>();
             foreach (var seq in route.Waypoints)

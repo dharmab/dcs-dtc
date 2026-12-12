@@ -15,7 +15,8 @@ public interface IWaypoint
     public string ExtraDescription { get; }
 }
 
-public interface IWaypointSystem<T> where T : IWaypoint
+public interface IWaypointSystem<T>
+    where T : IWaypoint
 {
     public void Add(T wpt);
     public int GetNextSequence();
@@ -23,18 +24,15 @@ public interface IWaypointSystem<T> where T : IWaypoint
     public int GetNextSequenceFromSequence(int navPointsRangeFrom);
 }
 
-public abstract class WaypointSystem<T> : IWaypointSystem<T> where T : class, IWaypoint, new()
+public abstract class WaypointSystem<T> : IWaypointSystem<T>
+    where T : class, IWaypoint, new()
 {
     public List<T> Waypoints { get; set; } = new();
 
     public virtual T NewWaypoint()
     {
         var seq = GetNextSequence();
-        return new T()
-        {
-            Sequence = seq,
-            Name = "STPT " + seq,
-        };
+        return new T() { Sequence = seq, Name = "STPT " + seq };
     }
 
     public bool HasWaypoints()
@@ -58,14 +56,13 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T> where T : class, IW
 
     public virtual bool IsEqual(IWaypoint a, IWaypoint b)
     {
-        return
-            a.Sequence == b.Sequence &&
-            a.Name == b.Name &&
-            a.Latitude == b.Latitude &&
-            a.Longitude == b.Longitude &&
-            a.Elevation == b.Elevation &&
-            a.TimeOverSteerpoint == b.TimeOverSteerpoint &&
-            a.Target == b.Target;
+        return a.Sequence == b.Sequence
+            && a.Name == b.Name
+            && a.Latitude == b.Latitude
+            && a.Longitude == b.Longitude
+            && a.Elevation == b.Elevation
+            && a.TimeOverSteerpoint == b.TimeOverSteerpoint
+            && a.Target == b.Target;
     }
 
     public virtual void Remove(T wpt)
@@ -115,7 +112,8 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T> where T : class, IW
         var seq = navPointsRangeFrom;
         foreach (var wpt in Waypoints)
         {
-            if (wpt.Sequence < seq) continue;
+            if (wpt.Sequence < seq)
+                continue;
 
             if (wpt.Sequence == seq)
             {
@@ -283,7 +281,6 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T> where T : class, IW
                 blockBefore.Start--;
                 Renumerate(blockBefore);
             }
-
         }
     }
 
@@ -308,7 +305,7 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T> where T : class, IW
     {
         var start = 0;
         var end = 0;
-        
+
         for (var i = from; i > -1; i--)
         {
             var seq = this.Waypoints[i].Sequence;
@@ -332,7 +329,13 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T> where T : class, IW
         var startSeq = this.Waypoints[start].Sequence;
         var endSeq = this.Waypoints[end].Sequence;
 
-        return new Block { Start = start, End = end, StartSeq = startSeq, EndSeq = endSeq };
+        return new Block
+        {
+            Start = start,
+            End = end,
+            StartSeq = startSeq,
+            EndSeq = endSeq,
+        };
     }
 
     public string ExportWptsToJson(int[] indexes)
@@ -361,18 +364,22 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T> where T : class, IW
         {
             wpts = JsonConvert.DeserializeObject<WaypointsOnClipboard<T>>(json);
         }
-        catch
-        {
-        }
+        catch { }
 
-        if (wpts == null || wpts.WaypointsOnClipboardList == null || wpts.WaypointsOnClipboardList.Count == 0) return null;
+        if (
+            wpts == null
+            || wpts.WaypointsOnClipboardList == null
+            || wpts.WaypointsOnClipboardList.Count == 0
+        )
+            return null;
         return wpts;
     }
 
     public void ImportWptsFromJson(string json, bool replace = true)
     {
         var wpts = LoadWptsFromJson(json);
-        if (wpts == null) return;
+        if (wpts == null)
+            return;
         if (replace)
         {
             this.Waypoints.Clear();

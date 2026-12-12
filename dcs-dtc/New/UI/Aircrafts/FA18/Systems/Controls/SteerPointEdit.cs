@@ -24,8 +24,10 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (ValidateFields()) {
-                for (int i = 0; i < 5; i++) {
+            if (ValidateFields())
+            {
+                for (int i = 0; i < 5; i++)
+                {
                     var stpEd = stpEditCtrls[i];
                     stpEd.StoreValues();
                 }
@@ -35,15 +37,16 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
             }
         }
 
-        private bool ValidateFields() {
+        private bool ValidateFields()
+        {
             for (int i = 0; i < 5; i++)
             {
                 string error;
-                if (!stpEditCtrls[i].ValidateFields(out error)) {
+                if (!stpEditCtrls[i].ValidateFields(out error))
+                {
                     lblValidation.Text = String.Format("STP {0}: {1}", i + 1, error);
                     return false;
                 }
-                
             }
             return true;
         }
@@ -70,7 +73,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
             this.lblTitle.Text = String.Format("Set Steerpoint (station {0})", station.Number);
             this.Visible = true;
             this.BringToFront();
-            
+
             _station = station;
 
             for (int i = 0; i < 5; i++)

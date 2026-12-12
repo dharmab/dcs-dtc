@@ -39,25 +39,34 @@ public class F15EConfiguration : Configuration
     {
         if (Displays != null)
         {
-            if (Displays.WSO == null) Displays.WSO = new();
+            if (Displays.WSO == null)
+                Displays.WSO = new();
 
-            if (Displays.WSO.LeftMPCD == null) Displays.WSO.LeftMPCD = new();
-            if (Displays.WSO.LeftMPD == null) Displays.WSO.LeftMPD = new();
-            if (Displays.WSO.RightMPD == null) Displays.WSO.RightMPD = new();
-            if (Displays.WSO.RightMPCD == null) Displays.WSO.RightMPCD = new();
+            if (Displays.WSO.LeftMPCD == null)
+                Displays.WSO.LeftMPCD = new();
+            if (Displays.WSO.LeftMPD == null)
+                Displays.WSO.LeftMPD = new();
+            if (Displays.WSO.RightMPD == null)
+                Displays.WSO.RightMPD = new();
+            if (Displays.WSO.RightMPCD == null)
+                Displays.WSO.RightMPCD = new();
         }
 
         if (Radios != null)
         {
-            if (Radios.Radio1 != null) FixRadioPreset(Radios.Radio1);
-            if (Radios.Radio2 != null) FixRadioPreset(Radios.Radio2);
+            if (Radios.Radio1 != null)
+                FixRadioPreset(Radios.Radio1);
+            if (Radios.Radio2 != null)
+                FixRadioPreset(Radios.Radio2);
         }
     }
 
     private void FixRadioPreset(Radio radio)
     {
-        if (radio.Presets == null || radio.Presets.Count == 0) return;
-        if (!radio.Presets.Any(p => p.Number == 0)) return;
+        if (radio.Presets == null || radio.Presets.Count == 0)
+            return;
+        if (!radio.Presets.Any(p => p.Number == 0))
+            return;
 
         foreach (var preset in radio.Presets)
         {

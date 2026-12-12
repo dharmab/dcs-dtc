@@ -300,7 +300,8 @@ namespace DTC.Utilities
 
         private static void LoadSettings()
         {
-            if (currentSettings != null) {
+            if (currentSettings != null)
+            {
                 return;
             }
 
@@ -310,7 +311,7 @@ namespace DTC.Utilities
             {
                 obj = JsonConvert.DeserializeObject<SettingsData>(json);
             }
-            catch {}
+            catch { }
 
             if (obj == null)
             {

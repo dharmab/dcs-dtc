@@ -35,5 +35,5 @@ public enum StationType
     SLAM,
     SLAMER,
     AA,
-    OTHER
+    OTHER,
 }

@@ -1,12 +1,12 @@
-﻿using DTC.New.Presets.V2.Base;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Windows.Forms;
+using DTC.New.Presets.V2.Base;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
 using Microsoft.VisualBasic.Devices;
-using System.ComponentModel.DataAnnotations;
-using System.Diagnostics;
-using System.Security.Cryptography;
-using System.Windows.Forms;
 
 namespace DTC.New.Uploader.Aircrafts.AH64D;
 
@@ -14,23 +14,33 @@ public partial class AH64DUploader
 {
     private void BuildRadios(bool pilot)
     {
-        if (!config.Upload.Radios || config.Radios == null) return;
+        if (!config.Upload.Radios || config.Radios == null)
+            return;
         BuildRadio(pilot);
     }
 
     private string mapPresetNoToBtn(int no)
     {
-        if (no == 1) return "L1";
-        if (no == 2) return "L2";
-        if (no == 3) return "L3";
-        if (no == 4) return "L4";
-        if (no == 5) return "L5";
-        if (no == 6) return "R1";
-        if (no == 7) return "R2";
-        if (no == 8) return "R3";
-        if (no == 9) return "R4";
-        if (no == 10) return "R5";
-
+        if (no == 1)
+            return "L1";
+        if (no == 2)
+            return "L2";
+        if (no == 3)
+            return "L3";
+        if (no == 4)
+            return "L4";
+        if (no == 5)
+            return "L5";
+        if (no == 6)
+            return "R1";
+        if (no == 7)
+            return "R2";
+        if (no == 8)
+            return "R3";
+        if (no == 9)
+            return "R4";
+        if (no == 10)
+            return "R5";
 
         return "";
     }
@@ -49,7 +59,6 @@ public partial class AH64DUploader
 
     private void BuildRadio(bool pilot)
     {
-
         var radio1 = config.Radios.Radio;
 
         Device display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
@@ -62,16 +71,22 @@ public partial class AH64DUploader
         {
             foreach (var mode in radio1.SelectedModes)
             {
-                if (mode.Number <= 5) modes[mode.Number] = mode;
+                if (mode.Number <= 5)
+                    modes[mode.Number] = mode;
             }
         }
         //==============================
         //======= MODE FREQ
         //==============================
         var first = true;
-        for (int i = 1; i <= 5; i++) //-HF2 
+        for (int i = 1; i <= 5; i++) //-HF2
         {
-            if (modes[i] == null || modes[i].SelectedMode != RadioMode.Frequency || modes[i].SelectedFrequency == null || modes[i].SelectedFrequency == "")
+            if (
+                modes[i] == null
+                || modes[i].SelectedMode != RadioMode.Frequency
+                || modes[i].SelectedFrequency == null
+                || modes[i].SelectedFrequency == ""
+            )
             {
                 continue;
             }
@@ -110,7 +125,6 @@ public partial class AH64DUploader
             Cmd(display.GetCommand("COM"));
         }
 
-
         //==============================
         //======= PRESETS
         //==============================
@@ -120,7 +134,8 @@ public partial class AH64DUploader
         {
             foreach (var preset in radio1.Presets)
             {
-                if (preset.Number <= 10) radios[preset.Number] = preset;
+                if (preset.Number <= 10)
+                    radios[preset.Number] = preset;
             }
         }
 
@@ -189,9 +204,14 @@ public partial class AH64DUploader
 
         Cmd(display.GetCommand("COM"));
         var lastPr = "0";
-        for (int i = 1; i <= 5; i++) //-HF2 
+        for (int i = 1; i <= 5; i++) //-HF2
         {
-            if (modes[i] == null || modes[i].SelectedMode != RadioMode.Preset || modes[i].SelectedPreset==null || modes[i].SelectedPreset=="")
+            if (
+                modes[i] == null
+                || modes[i].SelectedMode != RadioMode.Preset
+                || modes[i].SelectedPreset == null
+                || modes[i].SelectedPreset == ""
+            )
             {
                 continue;
             }
@@ -207,7 +227,6 @@ public partial class AH64DUploader
                 Cmd(display.GetCommand(btn));
             }
             lastPr = btn;
-
 
             if (i == 1) //UHF
             {
@@ -233,4 +252,3 @@ public partial class AH64DUploader
         }
     }
 }
-

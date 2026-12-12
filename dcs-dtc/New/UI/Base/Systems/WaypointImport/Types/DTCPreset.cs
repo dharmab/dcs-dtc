@@ -6,7 +6,5 @@ using System.Threading.Tasks;
 
 namespace DTC.New.UI.Base.Systems.WaypointImport.Types
 {
-    internal class DTCPreset
-    {
-    }
+    internal class DTCPreset { }
 }

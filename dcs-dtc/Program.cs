@@ -8,8 +8,6 @@ static class Program
     /// The main entry point for the application.
     /// </summary>
     /// using System.Globalization;
-
-    
     [STAThread]
     static void Main()
     {

@@ -22,7 +22,7 @@ public class AH64DPage : AircraftPage
 
     public new AH64DConfiguration Configuration
     {
-        get { return (AH64DConfiguration)preset.Configuration;}
+        get { return (AH64DConfiguration)preset.Configuration; }
     }
 
     protected override AircraftSystemPage[] GetPages(IConfiguration configuration)
@@ -38,36 +38,38 @@ public class AH64DPage : AircraftPage
         {
             new LoadSavePage(this),
             new AircraftSystemPage.Divider(),
-
             new UploadPage(this),
             new WaypointCapturePage(this, cfg.WaypointsCapture),
             new AircraftSystemPage.Divider(),
-
             new WaypointsPage<Waypoint>(
                 this,
-                cfg.Waypoints, 
-                new WaypointEditPanel(PointType.Waypoint, PointType.Hazard), 
-                nameof(cfg.Waypoints), 
-                "Waypoints"),
-
+                cfg.Waypoints,
+                new WaypointEditPanel(PointType.Waypoint, PointType.Hazard),
+                nameof(cfg.Waypoints),
+                "Waypoints"
+            ),
             new WaypointsPage<Waypoint>(
                 this,
                 cfg.ControlMeasures,
-                new WaypointEditPanel(PointType.GeneralControlMeasure, PointType.FriendlyControlMeasure, PointType.EnemyControlMeasure),
+                new WaypointEditPanel(
+                    PointType.GeneralControlMeasure,
+                    PointType.FriendlyControlMeasure,
+                    PointType.EnemyControlMeasure
+                ),
                 nameof(cfg.ControlMeasures),
-                "Control Measures"),
-
+                "Control Measures"
+            ),
             new WaypointsPage<Waypoint>(
                 this,
                 cfg.Targets,
                 new WaypointEditPanel(PointType.Target, PointType.Threat),
                 nameof(cfg.Targets),
-                "Targets"),
-
+                "Targets"
+            ),
             new RoutePage(this),
             new TSDPage(this),
             new LaserCodesPage(this),
-            new Radios6Page(this)
+            new Radios6Page(this),
         };
     }
 
@@ -122,9 +124,13 @@ public class AH64DPage : AircraftPage
         pageC.RefreshList();
     }
 
-    internal override bool AllowCopyFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal override bool AllowCopyFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
-        var isToWpts = systems.Count == 1 && systems[0].PropertyName == nameof(AH64DConfiguration.Waypoints);
+        var isToWpts =
+            systems.Count == 1 && systems[0].PropertyName == nameof(AH64DConfiguration.Waypoints);
 
         var cfgF18 = cfg as Presets.V2.Aircrafts.FA18.FA18Configuration;
         if (cfgF18 != null && isToWpts && cfgF18.Waypoints != null)
@@ -138,7 +144,11 @@ public class AH64DPage : AircraftPage
         }
 
         var cfgF15 = cfg as Presets.V2.Aircrafts.F15E.F15EConfiguration;
-        if (cfgF15 != null && isToWpts && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null))
+        if (
+            cfgF15 != null
+            && isToWpts
+            && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null)
+        )
         {
             return true;
         }
@@ -146,15 +156,20 @@ public class AH64DPage : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal override Configuration ConvertConfigFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
-        var isToWpts = systems.Count == 1 && systems[0].PropertyName == nameof(AH64DConfiguration.Waypoints);
+        var isToWpts =
+            systems.Count == 1 && systems[0].PropertyName == nameof(AH64DConfiguration.Waypoints);
 
         var cfgResult = new AH64DConfiguration();
         cfgResult.ClearAllSystems();
         WaypointSystem wptSystem = null;
 
-        if (isToWpts) wptSystem = cfgResult.Waypoints = new WaypointSystem();
+        if (isToWpts)
+            wptSystem = cfgResult.Waypoints = new WaypointSystem();
         if (wptSystem == null)
         {
             return null;
@@ -172,7 +187,10 @@ public class AH64DPage : AircraftPage
             wptSystem.ImportWptsFromJson(cfgAH64D.Waypoints.ExportWptsToJson());
         }
         var cfgF15 = cfg as Presets.V2.Aircrafts.F15E.F15EConfiguration;
-        if (cfgF15 != null && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null))
+        if (
+            cfgF15 != null
+            && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null)
+        )
         {
             if (cfgF15.RouteA != null)
             {

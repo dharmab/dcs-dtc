@@ -14,7 +14,8 @@ public class F14BUPage : AircraftPage
 {
     private readonly F14BUCapture capture;
 
-    public F14BUPage(Aircraft aircraft, Preset preset) : base(aircraft, preset)
+    public F14BUPage(Aircraft aircraft, Preset preset)
+        : base(aircraft, preset)
     {
         capture = new(this, this.Configuration);
     }
@@ -28,9 +29,12 @@ public class F14BUPage : AircraftPage
     {
         var cfg = Configuration;
 
-        if (cfg.Upload == null) cfg.Upload = new();
-        if (cfg.WaypointsCapture == null) cfg.WaypointsCapture = new();
-        if (cfg.Waypoints == null) cfg.Waypoints = new();
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
+        if (cfg.Waypoints == null)
+            cfg.Waypoints = new();
 
         return new AircraftSystemPage[]
         {
@@ -39,7 +43,13 @@ public class F14BUPage : AircraftPage
             new UploadPage(this),
             new WaypointCapturePage(this, cfg.WaypointsCapture),
             new AircraftSystemPage.Divider(),
-            new WaypointsPage<Waypoint>(this, Configuration.Waypoints, null, nameof(Configuration.Waypoints), "Waypoints")
+            new WaypointsPage<Waypoint>(
+                this,
+                Configuration.Waypoints,
+                null,
+                nameof(Configuration.Waypoints),
+                "Waypoints"
+            ),
         };
     }
 

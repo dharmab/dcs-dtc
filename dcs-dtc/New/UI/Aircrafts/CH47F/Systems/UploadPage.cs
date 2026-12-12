@@ -4,7 +4,8 @@ namespace DTC.New.UI.Aircrafts.CH47F.Systems;
 
 public partial class UploadPage : AircraftSystemPage
 {
-    public UploadPage(CH47FPage parent) : base(parent, nameof(parent.Configuration.Upload))
+    public UploadPage(CH47FPage parent)
+        : base(parent, nameof(parent.Configuration.Upload))
     {
         InitializeComponent();
 

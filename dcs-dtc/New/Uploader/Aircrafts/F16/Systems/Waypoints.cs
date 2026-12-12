@@ -8,7 +8,13 @@ public partial class F16Uploader
 {
     public void BuildWaypoints()
     {
-        if (!config.Upload.Waypoints || config.Waypoints == null || config.Waypoints.Waypoints == null || config.Waypoints.Waypoints.Count == 0) return;
+        if (
+            !config.Upload.Waypoints
+            || config.Waypoints == null
+            || config.Waypoints.Waypoints == null
+            || config.Waypoints.Waypoints.Count == 0
+        )
+            return;
 
         BuildWaypoints(config.Waypoints.Waypoints);
         BuildVIP(config.Waypoints.Waypoints);
@@ -105,7 +111,8 @@ public partial class F16Uploader
             }
         }
 
-        if (wpt == null) return;
+        if (wpt == null)
+            return;
 
         Cmd(UFC.RTN);
         Cmd(UFC.RTN);
@@ -163,7 +170,8 @@ public partial class F16Uploader
             }
         }
 
-        if (wpt == null) return;
+        if (wpt == null)
+            return;
 
         Cmd(UFC.RTN);
         Cmd(UFC.RTN);
@@ -238,7 +246,8 @@ public partial class F16Uploader
     private void Time(string time)
     {
         time = time.Replace(":", "");
-        while (time[0] == '0' && time.Length > 1) time = time.Substring(1);
+        while (time[0] == '0' && time.Length > 1)
+            time = time.Substring(1);
         Cmd(Digits(UFC, time));
     }
 

@@ -13,7 +13,7 @@ namespace DTC.UI.Base.Controls
             Degree,
             Feet,
             NauticalMile,
-            Octal
+            Octal,
         }
 
         public event TextBoxChangedCallback TextBoxChanged;
@@ -36,10 +36,7 @@ namespace DTC.UI.Base.Controls
 
         public decimal? Value
         {
-            get
-            {
-                return currentValue;
-            }
+            get { return currentValue; }
             set
             {
                 var str = value?.ToString(CultureInfo.InvariantCulture);
@@ -65,10 +62,7 @@ namespace DTC.UI.Base.Controls
 
         public UnitEnum Unit
         {
-            get
-            {
-                return unit;
-            }
+            get { return unit; }
             set
             {
                 unit = value;
@@ -81,9 +75,12 @@ namespace DTC.UI.Base.Controls
                     textBox.Width += label.Right - textBox.Right - 5;
                 }
 
-                if (unit == UnitEnum.Degree) label.Text = "°";
-                if (unit == UnitEnum.Feet) label.Text = "ft";
-                if (unit == UnitEnum.NauticalMile) label.Text = "nm";
+                if (unit == UnitEnum.Degree)
+                    label.Text = "°";
+                if (unit == UnitEnum.Feet)
+                    label.Text = "ft";
+                if (unit == UnitEnum.NauticalMile)
+                    label.Text = "nm";
             }
         }
 
@@ -113,7 +110,14 @@ namespace DTC.UI.Base.Controls
                 return true;
             }
 
-            if (decimal.TryParse(textBox.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out var result))
+            if (
+                decimal.TryParse(
+                    textBox.Text,
+                    NumberStyles.Number,
+                    CultureInfo.InvariantCulture,
+                    out var result
+                )
+            )
             {
                 var min = MinimumValue;
                 var max = MaximumValue;
@@ -121,7 +125,8 @@ namespace DTC.UI.Base.Controls
                 if (unit == UnitEnum.Degree)
                 {
                     max = 359M;
-                    if (AllowFraction) max = 359.9M;
+                    if (AllowFraction)
+                        max = 359.9M;
                 }
 
                 if (result < min || result > max)
@@ -150,18 +155,32 @@ namespace DTC.UI.Base.Controls
             return true;
         }
 
-        private char[] allowedChars = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
+        private char[] allowedChars = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' };
 
         private void TextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (e.KeyChar == (char)Keys.Back) return;
-            if (allowedChars.Contains(e.KeyChar)) return;
-            if (AllowNegative && e.KeyChar == '-' && textBox.SelectionStart == 0 && !textBox.Text.Contains('-')) return;
+            if (e.KeyChar == (char)Keys.Back)
+                return;
+            if (allowedChars.Contains(e.KeyChar))
+                return;
+            if (
+                AllowNegative
+                && e.KeyChar == '-'
+                && textBox.SelectionStart == 0
+                && !textBox.Text.Contains('-')
+            )
+                return;
             if (MinimumValue < 0 && e.KeyChar == '-')
             {
-                if (textBox.Text == "" || 
-                    textBox.SelectionLength == textBox.TextLength ||
-                    (textBox.SelectionStart == 0 && textBox.SelectionLength == 0 && textBox.Text.First() != '-'))
+                if (
+                    textBox.Text == ""
+                    || textBox.SelectionLength == textBox.TextLength
+                    || (
+                        textBox.SelectionStart == 0
+                        && textBox.SelectionLength == 0
+                        && textBox.Text.First() != '-'
+                    )
+                )
                 {
                     return;
                 }
@@ -173,20 +192,22 @@ namespace DTC.UI.Base.Controls
 
         private void TextBox_TextChanged(object sender, EventArgs e)
         {
-            if (suppressTextChanged) return;
+            if (suppressTextChanged)
+                return;
             suppressTextChanged = true;
             textBox.Text = textBox.Text.Replace(".", "").Replace(" ", "");
 
             if (AllowFraction && textBox.Text.Length > 0)
             {
-                textBox.Text = textBox.Text.Substring(0, textBox.Text.Length - 1) + "." + textBox.Text.Last();
+                textBox.Text =
+                    textBox.Text.Substring(0, textBox.Text.Length - 1) + "." + textBox.Text.Last();
                 if (textBox.Text.First() == '.')
                 {
                     textBox.Text = "0" + textBox.Text;
                 }
                 if (textBox.Text.First() == '0' && textBox.Text.Substring(0, 2) != "0.")
                 {
-                    textBox.Text = textBox.Text.Substring(1, textBox.Text.Length-1);
+                    textBox.Text = textBox.Text.Substring(1, textBox.Text.Length - 1);
                 }
             }
 
@@ -236,7 +257,13 @@ namespace DTC.UI.Base.Controls
 
             this.textBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.textBox.BorderStyle = BorderStyle.None;
-            this.textBox.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
+            this.textBox.Font = new Font(
+                "Microsoft Sans Serif",
+                10F,
+                FontStyle.Regular,
+                GraphicsUnit.Point,
+                ((byte)(0))
+            );
             this.textBox.Location = new Point(4, 4);
             this.textBox.Name = "textBox";
             this.textBox.Size = new Size(115, 19);
@@ -258,8 +285,13 @@ namespace DTC.UI.Base.Controls
             this.label.Location = new Point(120, 4);
             this.label.Size = new Size(30, 19);
             this.label.TextAlign = ContentAlignment.MiddleLeft;
-            this.label.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
-
+            this.label.Font = new Font(
+                "Microsoft Sans Serif",
+                10F,
+                FontStyle.Regular,
+                GraphicsUnit.Point,
+                ((byte)(0))
+            );
 
             this.BackColor = System.Drawing.SystemColors.Window;
             this.Controls.Add(this.textBox);

@@ -17,15 +17,20 @@ public class FileStorage
         {
             try
             {
-                storageFolder = IniFile.ReadValue(Path.Combine(GetCurrentFolder(), "dtc.ini"), "DTC", "StorageFolder");
+                storageFolder = IniFile.ReadValue(
+                    Path.Combine(GetCurrentFolder(), "dtc.ini"),
+                    "DTC",
+                    "StorageFolder"
+                );
             }
-            catch
-            {
-            }
+            catch { }
 
             if (string.IsNullOrEmpty(storageFolder))
             {
-                storageFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "DCS-DTC");
+                storageFolder = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                    "DCS-DTC"
+                );
             }
 
             try
@@ -34,7 +39,10 @@ public class FileStorage
             }
             catch (Exception ex)
             {
-                throw new Exception($"Unable to create storage folder: {storageFolder}. Check if the path is correct and that you have appropriate permissions.", ex);
+                throw new Exception(
+                    $"Unable to create storage folder: {storageFolder}. Check if the path is correct and that you have appropriate permissions.",
+                    ex
+                );
             }
         }
 
@@ -131,11 +139,15 @@ public class FileStorage
     {
         var path = GetAircraftPresetsPath(ac);
         Directory.CreateDirectory(path);
-        var json = JsonConvert.SerializeObject(preset.Configuration, Formatting.Indented, new JsonSerializerSettings
-        {
-            NullValueHandling = NullValueHandling.Ignore,
-            DefaultValueHandling = DefaultValueHandling.Ignore
-        });
+        var json = JsonConvert.SerializeObject(
+            preset.Configuration,
+            Formatting.Indented,
+            new JsonSerializerSettings
+            {
+                NullValueHandling = NullValueHandling.Ignore,
+                DefaultValueHandling = DefaultValueHandling.Ignore,
+            }
+        );
         WriteFile(Path.Combine(path, preset.Name + ".json"), json);
     }
 
@@ -188,9 +200,7 @@ public class FileStorage
             }
             return list;
         }
-        catch
-        {
-        }
+        catch { }
         return null;
     }
 

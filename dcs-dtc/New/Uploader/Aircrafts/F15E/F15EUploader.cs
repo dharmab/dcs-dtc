@@ -8,7 +8,8 @@ public partial class F15EUploader : Base.Uploader
 {
     private F15EConfiguration config;
 
-    public F15EUploader(F15EAircraft ac, F15EConfiguration cfg) : base(ac, Settings.StrikeEagleCommandDelayMs)
+    public F15EUploader(F15EAircraft ac, F15EConfiguration cfg)
+        : base(ac, Settings.StrikeEagleCommandDelayMs)
     {
         this.config = cfg;
     }
@@ -37,7 +38,12 @@ public partial class F15EUploader : Base.Uploader
 
     private void InputCoordinate(Device device, string coord)
     {
-        var str = coord.Replace("°", "").Replace("’", "").Replace("”", "").Replace(" ", "").Replace(".", "");
+        var str = coord
+            .Replace("°", "")
+            .Replace("’", "")
+            .Replace("”", "")
+            .Replace(" ", "")
+            .Replace(".", "");
         System.Diagnostics.Debug.WriteLine(str);
 
         foreach (var c in str.ToCharArray())

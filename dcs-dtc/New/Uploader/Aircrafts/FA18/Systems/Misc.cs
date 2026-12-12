@@ -1,7 +1,7 @@
-﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
-using System.Globalization;
 
 namespace DTC.New.Uploader.Aircrafts.FA18;
 
@@ -9,8 +9,7 @@ public partial class FA18Uploader
 {
     private void BuildMisc()
     {
-        if (!config.Upload.Misc ||
-            config.Misc == null)
+        if (!config.Upload.Misc || config.Misc == null)
         {
             return;
         }
@@ -77,7 +76,6 @@ public partial class FA18Uploader
         EndIf();
     }
 
-
     private void BuildRadarWarn()
     {
         if (config.Misc.RadarWarn <= 5000)
@@ -105,7 +103,7 @@ public partial class FA18Uploader
                     Cmd(RADALT.INC);
                 }
             }
-            // one line = 50ft while 400 < x < 1000 
+            // one line = 50ft while 400 < x < 1000
             if (config.Misc.RadarWarn > 1000)
             {
                 for (var i = 0; i < 5 * 12; i++)
@@ -121,7 +119,7 @@ public partial class FA18Uploader
                     Cmd(RADALT.INC);
                 }
             }
-            // one line = 500ft while 1000 < x < 5000 
+            // one line = 500ft while 1000 < x < 5000
             if (config.Misc.RadarWarn > 1000)
             {
                 var step = (500 / 5);
@@ -147,8 +145,14 @@ public partial class FA18Uploader
     {
         var inc = IFEI.UP;
         var dec = IFEI.DOWN;
-        var delay = (Settings.HornetCommandDelayMs * inc.DelayFactor).ToString(CultureInfo.InvariantCulture);
-        var postDelay = (Settings.HornetCommandDelayMs * inc.PostDelayFactor).ToString(CultureInfo.InvariantCulture);
-        return new CustomCommand($"SetBingo({bingo}, {IFEI.Id}, {inc.Id}, {dec.Id}, {delay}, {inc.Activation}, {postDelay})");
+        var delay = (Settings.HornetCommandDelayMs * inc.DelayFactor).ToString(
+            CultureInfo.InvariantCulture
+        );
+        var postDelay = (Settings.HornetCommandDelayMs * inc.PostDelayFactor).ToString(
+            CultureInfo.InvariantCulture
+        );
+        return new CustomCommand(
+            $"SetBingo({bingo}, {IFEI.Id}, {inc.Id}, {dec.Id}, {delay}, {inc.Activation}, {postDelay})"
+        );
     }
 }

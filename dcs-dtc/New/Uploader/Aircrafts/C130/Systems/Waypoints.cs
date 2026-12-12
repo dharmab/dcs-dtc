@@ -24,7 +24,7 @@ public partial class C130Uploader
         }
     }
 
-    private void strToCmd(string str,int max)
+    private void strToCmd(string str, int max)
     {
         strToCmd(str.Substring(0, Math.Min(max, str.Length)));
     }
@@ -39,7 +39,7 @@ public partial class C130Uploader
             }
             if (c == '.')
             {
-                Cmd(CNI.GetCommand("BtnPoint" ));
+                Cmd(CNI.GetCommand("BtnPoint"));
             }
             else
             {
@@ -51,7 +51,7 @@ public partial class C130Uploader
                 {
                     continue;
                 }
-        }
+            }
         }
     }
 
@@ -83,7 +83,6 @@ public partial class C130Uploader
             Cmd(CNI.LSK_L3);
             Cmd(CNI.LSK_R6);
         }
-
     }
 
     private void BuildRoute(List<Waypoint> waypoints)
@@ -151,7 +150,11 @@ public partial class C130Uploader
 
         var route = config.Route.Route;
 
-        if (route.Mode == RouteMode.UseRange && route.Waypoints != null && route.Waypoints.Count > 0)
+        if (
+            route.Mode == RouteMode.UseRange
+            && route.Waypoints != null
+            && route.Waypoints.Count > 0
+        )
         {
             var from = route.Waypoints[0];
             var to = route.Waypoints.Count > 1 ? route.Waypoints[1] : from;
@@ -163,7 +166,11 @@ public partial class C130Uploader
             return orderedSource.Where(w => w.Sequence >= from && w.Sequence <= to).ToList();
         }
 
-        if (route.Mode == RouteMode.UseSpecific && route.Waypoints != null && route.Waypoints.Count > 0)
+        if (
+            route.Mode == RouteMode.UseSpecific
+            && route.Waypoints != null
+            && route.Waypoints.Count > 0
+        )
         {
             var list = new List<Waypoint>();
             foreach (var seq in route.Waypoints)

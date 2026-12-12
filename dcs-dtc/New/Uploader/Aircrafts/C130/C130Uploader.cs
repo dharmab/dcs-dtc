@@ -7,7 +7,8 @@ public partial class C130Uploader : Base.Uploader
 {
     private C130Configuration config;
 
-    public C130Uploader(C130Aircraft ac, C130Configuration cfg) : base(ac, Settings.C130CommandDelayMs)
+    public C130Uploader(C130Aircraft ac, C130Configuration cfg)
+        : base(ac, Settings.C130CommandDelayMs)
     {
         this.config = cfg;
     }

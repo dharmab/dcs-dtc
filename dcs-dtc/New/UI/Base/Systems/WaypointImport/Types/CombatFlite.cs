@@ -1,9 +1,9 @@
-﻿using DTC.Utilities;
-using System.Globalization;
+﻿using System.Globalization;
 using System.IO.Compression;
 using System.Text;
-using System.Xml.Linq;
 using System.Xml;
+using System.Xml.Linq;
+using DTC.Utilities;
 
 namespace DTC.New.UI.Base.Systems.WaypointImport.Types;
 
@@ -11,12 +11,12 @@ public class CombatFlite
 {
     public static ImportRoute[]? Import()
     {
-        var path = DTCOpenFileDialog.Open(new Tuple<string, string>[]
-            {
-            new("CombatFlite files", "*.cf")
-            });
+        var path = DTCOpenFileDialog.Open(
+            new Tuple<string, string>[] { new("CombatFlite files", "*.cf") }
+        );
 
-        if (path == null) return null;
+        if (path == null)
+            return null;
 
         const string invalidFile = "The file is not a valid CombatFlite file.";
 
@@ -37,8 +37,8 @@ public class CombatFlite
             return null;
         }
 
-        var entry = zipFile.Entries
-            .Where(x => x.Name.Equals("mission.xml", StringComparison.InvariantCulture))
+        var entry = zipFile
+            .Entries.Where(x => x.Name.Equals("mission.xml", StringComparison.InvariantCulture))
             .FirstOrDefault();
         if (entry == null)
         {
@@ -80,21 +80,39 @@ public class CombatFlite
 
         try
         {
-            cfRoutes = routes.Select(r => new ImportRoute
-            {
-                Name = r.Descendants(XName.Get("Name")).First().Value,
-                Aircraft = r.Descendants(XName.Get("Aircraft")).First().Descendants(XName.Get("Type")).First().Value,
-                Waypoints = r.Descendants(XName.Get("Waypoint")).Select((w, index) => new ImportWaypoint
+            cfRoutes = routes
+                .Select(r => new ImportRoute
                 {
-                    Sequence = index + 1,
-                    Name = w.Descendants(XName.Get("Name")).First().Value,
-                    Coordinate = Coordinate.FromDCS(
-                        w.Descendants(XName.Get("Lat")).First().Value,
-                        w.Descendants(XName.Get("Lon")).First().Value),
-                    Elevation = (int)decimal.Parse(w.Descendants(XName.Get("Altitude")).First().Value, CultureInfo.InvariantCulture),
-                    TimeOverSteerpoint = ParseTOT(w.Descendants(XName.Get("TOT")).First().Value)
-                }).ToArray()
-            }).ToArray();
+                    Name = r.Descendants(XName.Get("Name")).First().Value,
+                    Aircraft = r.Descendants(XName.Get("Aircraft"))
+                        .First()
+                        .Descendants(XName.Get("Type"))
+                        .First()
+                        .Value,
+                    Waypoints = r.Descendants(XName.Get("Waypoint"))
+                        .Select(
+                            (w, index) =>
+                                new ImportWaypoint
+                                {
+                                    Sequence = index + 1,
+                                    Name = w.Descendants(XName.Get("Name")).First().Value,
+                                    Coordinate = Coordinate.FromDCS(
+                                        w.Descendants(XName.Get("Lat")).First().Value,
+                                        w.Descendants(XName.Get("Lon")).First().Value
+                                    ),
+                                    Elevation = (int)
+                                        decimal.Parse(
+                                            w.Descendants(XName.Get("Altitude")).First().Value,
+                                            CultureInfo.InvariantCulture
+                                        ),
+                                    TimeOverSteerpoint = ParseTOT(
+                                        w.Descendants(XName.Get("TOT")).First().Value
+                                    ),
+                                }
+                        )
+                        .ToArray(),
+                })
+                .ToArray();
         }
         catch (XmlException)
         {
@@ -119,11 +137,11 @@ public class CombatFlite
         {
             try
             {
-                result = DateTime.Parse(value, CultureInfo.GetCultureInfo("en-US")).ToString("HH:mm:ss");
+                result = DateTime
+                    .Parse(value, CultureInfo.GetCultureInfo("en-US"))
+                    .ToString("HH:mm:ss");
             }
-            catch
-            {
-            }
+            catch { }
         }
 
         return result;

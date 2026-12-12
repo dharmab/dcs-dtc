@@ -6,7 +6,7 @@ namespace DTC.New.Presets.V2.Aircrafts.F16.Systems;
 public enum TACANBands
 {
     X = 0,
-    Y = 1
+    Y = 1,
 }
 
 public class MiscSystem
@@ -157,16 +157,15 @@ public class MiscSystem
     {
         if (int.TryParse(txt, out int val))
         {
-            if
-            (
-                txt.Length == 4 &&
-                (txt.Substring(0, 1) == "1" || txt.Substring(0, 1) == "2") &&
-                int.Parse(txt.Substring(1, 1)) >= 1 &&
-                int.Parse(txt.Substring(1, 1)) <= 8 &&
-                int.Parse(txt.Substring(2, 1)) >= 1 &&
-                int.Parse(txt.Substring(2, 1)) <= 8 &&
-                int.Parse(txt.Substring(3, 1)) >= 1 &&
-                int.Parse(txt.Substring(3, 1)) <= 8
+            if (
+                txt.Length == 4
+                && (txt.Substring(0, 1) == "1" || txt.Substring(0, 1) == "2")
+                && int.Parse(txt.Substring(1, 1)) >= 1
+                && int.Parse(txt.Substring(1, 1)) <= 8
+                && int.Parse(txt.Substring(2, 1)) >= 1
+                && int.Parse(txt.Substring(2, 1)) <= 8
+                && int.Parse(txt.Substring(3, 1)) >= 1
+                && int.Parse(txt.Substring(3, 1)) <= 8
             )
             {
                 TGPCode = val;
@@ -179,16 +178,15 @@ public class MiscSystem
     {
         if (int.TryParse(txt, out int val))
         {
-            if
-            (
-                txt.Length == 4 &&
-                (txt.Substring(0, 1) == "1" || txt.Substring(0, 1) == "2") &&
-                int.Parse(txt.Substring(1, 1)) >= 1 &&
-                int.Parse(txt.Substring(1, 1)) <= 8 &&
-                int.Parse(txt.Substring(2, 1)) >= 1 &&
-                int.Parse(txt.Substring(2, 1)) <= 8 &&
-                int.Parse(txt.Substring(3, 1)) >= 1 &&
-                int.Parse(txt.Substring(3, 1)) <= 8
+            if (
+                txt.Length == 4
+                && (txt.Substring(0, 1) == "1" || txt.Substring(0, 1) == "2")
+                && int.Parse(txt.Substring(1, 1)) >= 1
+                && int.Parse(txt.Substring(1, 1)) <= 8
+                && int.Parse(txt.Substring(2, 1)) >= 1
+                && int.Parse(txt.Substring(2, 1)) <= 8
+                && int.Parse(txt.Substring(3, 1)) >= 1
+                && int.Parse(txt.Substring(3, 1)) <= 8
             )
             {
                 LSTCode = val;

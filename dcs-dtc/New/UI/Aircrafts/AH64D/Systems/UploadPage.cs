@@ -4,12 +4,12 @@ namespace DTC.New.UI.Aircrafts.AH64D.Systems;
 
 public partial class UploadPage : AircraftSystemPage
 {
-    public UploadPage(AH64DPage parent) : base(parent, nameof(parent.Configuration.Upload))
+    public UploadPage(AH64DPage parent)
+        : base(parent, nameof(parent.Configuration.Upload))
     {
         InitializeComponent();
 
         var upload = parent.Configuration.Upload;
-
 
         chkRadios.Checked = upload.Radios;
         chkRadios.CheckedChanged += (s, e) =>

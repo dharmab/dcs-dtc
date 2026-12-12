@@ -17,23 +17,28 @@ public class MFDSystem
             new ModeConfiguration(
                 Mode.NAV,
                 new MFDConfiguration(Page.FCR, Page.BLANK, Page.BLANK, 1),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
             new ModeConfiguration(
                 Mode.AA,
                 new MFDConfiguration(Page.FCR, Page.BLANK, Page.BLANK, 1),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
             new ModeConfiguration(
                 Mode.AG,
                 new MFDConfiguration(Page.TGP, Page.WPN, Page.BLANK, 1),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
             new ModeConfiguration(
                 Mode.DGFT,
                 new MFDConfiguration(Page.FCR, Page.BLANK, Page.BLANK, 1),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
             new ModeConfiguration(
                 Mode.MSL,
                 new MFDConfiguration(Page.FCR, Page.BLANK, Page.BLANK, 1),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
         };
     }
 }

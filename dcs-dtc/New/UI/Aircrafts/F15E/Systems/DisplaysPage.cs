@@ -13,7 +13,8 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
 
         private DisplaySystem displaySystem;
 
-        public DisplaysPage(F15EPage parent) : base(parent, nameof(parent.Configuration.Displays))
+        public DisplaysPage(F15EPage parent)
+            : base(parent, nameof(parent.Configuration.Displays))
         {
             this.displaySystem = parent.Configuration.Displays;
             InitializeComponent();
@@ -88,7 +89,13 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             BuildDisplay(parentControl, left, top, displaySystem.WSO.RightMPCD, true);
         }
 
-        private void BuildDisplay(Control parentControl, int left, int top, DisplayConfig display, bool removeA2G = false)
+        private void BuildDisplay(
+            Control parentControl,
+            int left,
+            int top,
+            DisplayConfig display,
+            bool removeA2G = false
+        )
         {
             var originalLeft = left;
 
@@ -162,13 +169,14 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 }
                 else
                 {
-                    display.FirstDisplay = (Display)Enum.Parse(typeof(Display), disp1.SelectedItem.ToString());
+                    display.FirstDisplay = (Display)
+                        Enum.Parse(typeof(Display), disp1.SelectedItem.ToString());
                     this.SavePreset();
 
                     disp1Mode.Enabled = true;
                     PopulateCombo(disp1Mode, modeOptions);
                     disp2.Enabled = true;
-                    PopulateCombo(disp2, displayOptions, new[] { disp1.SelectedItem});
+                    PopulateCombo(disp2, displayOptions, new[] { disp1.SelectedItem });
                 }
             };
 
@@ -187,13 +195,18 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 }
                 else
                 {
-                    display.SecondDisplay = (Display)Enum.Parse(typeof(Display), disp2.SelectedItem.ToString());
+                    display.SecondDisplay = (Display)
+                        Enum.Parse(typeof(Display), disp2.SelectedItem.ToString());
                     this.SavePreset();
 
                     disp2Mode.Enabled = true;
                     PopulateCombo(disp2Mode, modeOptions, new[] { disp1Mode.SelectedItem });
                     disp3.Enabled = true;
-                    PopulateCombo(disp3, displayOptions, new[] { disp1.SelectedItem, disp2.SelectedItem });
+                    PopulateCombo(
+                        disp3,
+                        displayOptions,
+                        new[] { disp1.SelectedItem, disp2.SelectedItem }
+                    );
                 }
             };
 
@@ -209,11 +222,16 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 }
                 else
                 {
-                    display.ThirdDisplay = (Display)Enum.Parse(typeof(Display), disp3.SelectedItem.ToString());
+                    display.ThirdDisplay = (Display)
+                        Enum.Parse(typeof(Display), disp3.SelectedItem.ToString());
                     this.SavePreset();
 
                     disp3Mode.Enabled = true;
-                    PopulateCombo(disp3Mode, modeOptions, new[] { disp1Mode.SelectedItem, disp2Mode.SelectedItem });
+                    PopulateCombo(
+                        disp3Mode,
+                        modeOptions,
+                        new[] { disp1Mode.SelectedItem, disp2Mode.SelectedItem }
+                    );
                 }
             };
 
@@ -228,7 +246,8 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 }
                 else
                 {
-                    display.FirstDisplayMode = (DisplayMode)Enum.Parse(typeof(DisplayMode), disp1Mode.SelectedItem.ToString());
+                    display.FirstDisplayMode = (DisplayMode)
+                        Enum.Parse(typeof(DisplayMode), disp1Mode.SelectedItem.ToString());
                     this.SavePreset();
 
                     PopulateCombo(disp2Mode, modeOptions, new[] { disp1Mode.SelectedItem });
@@ -246,10 +265,15 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 }
                 else
                 {
-                    display.SecondDisplayMode = (DisplayMode)Enum.Parse(typeof(DisplayMode), disp2Mode.SelectedItem.ToString());
+                    display.SecondDisplayMode = (DisplayMode)
+                        Enum.Parse(typeof(DisplayMode), disp2Mode.SelectedItem.ToString());
                     this.SavePreset();
 
-                    PopulateCombo(disp3Mode, modeOptions, new[] { disp1Mode.SelectedItem, disp2Mode.SelectedItem });
+                    PopulateCombo(
+                        disp3Mode,
+                        modeOptions,
+                        new[] { disp1Mode.SelectedItem, disp2Mode.SelectedItem }
+                    );
                 }
             };
 
@@ -262,21 +286,44 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 }
                 else
                 {
-                    display.ThirdDisplayMode = (DisplayMode)Enum.Parse(typeof(DisplayMode), disp3Mode.SelectedItem.ToString());
+                    display.ThirdDisplayMode = (DisplayMode)
+                        Enum.Parse(typeof(DisplayMode), disp3Mode.SelectedItem.ToString());
                     this.SavePreset();
                 }
             };
 
-            if (d1 != Display.None) { disp1.SelectedItem = d1.ToString(); }
-            if (d2 != Display.None) { disp2.SelectedItem = d2.ToString(); }
-            if (d3 != Display.None) { disp3.SelectedItem = d3.ToString(); }
+            if (d1 != Display.None)
+            {
+                disp1.SelectedItem = d1.ToString();
+            }
+            if (d2 != Display.None)
+            {
+                disp2.SelectedItem = d2.ToString();
+            }
+            if (d3 != Display.None)
+            {
+                disp3.SelectedItem = d3.ToString();
+            }
 
-            if (d1Mode != DisplayMode.None) { disp1Mode.SelectedItem = d1Mode.ToString(); }
-            if (d2Mode != DisplayMode.None) { disp2Mode.SelectedItem = d2Mode.ToString(); }
-            if (d3Mode != DisplayMode.None) { disp3Mode.SelectedItem = d3Mode.ToString(); }
+            if (d1Mode != DisplayMode.None)
+            {
+                disp1Mode.SelectedItem = d1Mode.ToString();
+            }
+            if (d2Mode != DisplayMode.None)
+            {
+                disp2Mode.SelectedItem = d2Mode.ToString();
+            }
+            if (d3Mode != DisplayMode.None)
+            {
+                disp3Mode.SelectedItem = d3Mode.ToString();
+            }
         }
 
-        private static void PopulateCombo(DTCDropDown cbo, List<string> items, object[] removeItems = null)
+        private static void PopulateCombo(
+            DTCDropDown cbo,
+            List<string> items,
+            object[] removeItems = null
+        )
         {
             var selectedItem = cbo.SelectedItem;
             var removeItemsStr = removeItems?.Select(x => x.ToString()).ToArray();

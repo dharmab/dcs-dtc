@@ -23,7 +23,10 @@ public class DTCDropDownButton : DTCButton
 
     public DTCDropDownButton()
     {
-        this.Items.CollectionChanged += (sender, args) => { this.rebuildMenu = true; } ;
+        this.Items.CollectionChanged += (sender, args) =>
+        {
+            this.rebuildMenu = true;
+        };
         this.menu = new ContextMenuStrip();
         this.menu.BackColor = this.BackColor;
         this.menu.ShowImageMargin = false;
@@ -32,7 +35,8 @@ public class DTCDropDownButton : DTCButton
 
     private void RebuildMenu()
     {
-        if (!this.rebuildMenu) return;
+        if (!this.rebuildMenu)
+            return;
 
         this.menu.Items.Clear();
         this.rebuildMenu = false;
@@ -66,7 +70,12 @@ public class DTCDropDownButton : DTCButton
         Color color = Enabled ? ForeColor : SystemColors.ControlDark;
         using (Brush brush = new SolidBrush(color))
         {
-            Point[] arrows = new Point[] { new Point(arrowX, arrowY), new Point(arrowX + 7, arrowY), new Point(arrowX + 3, arrowY + 4) };
+            Point[] arrows = new Point[]
+            {
+                new Point(arrowX, arrowY),
+                new Point(arrowX + 7, arrowY),
+                new Point(arrowX + 3, arrowY + 4),
+            };
             pevent.Graphics.FillPolygon(brush, arrows);
         }
     }

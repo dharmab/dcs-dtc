@@ -47,7 +47,8 @@ public class FA18Configuration : IConfiguration
 
     private void FixWaypointCoordinateFormat()
     {
-        if (this.Waypoints == null) return;
+        if (this.Waypoints == null)
+            return;
 
         foreach (var wpt in this.Waypoints.Waypoints)
         {

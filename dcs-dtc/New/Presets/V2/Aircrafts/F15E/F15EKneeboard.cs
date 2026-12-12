@@ -1,5 +1,5 @@
-﻿using DTC.Utilities;
-using DTC.New.Presets.V2.Aircrafts.F15E.Systems;
+﻿using DTC.New.Presets.V2.Aircrafts.F15E.Systems;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.F15E;
 
@@ -68,7 +68,16 @@ public static class F15EKneeboard
             }
             else if (wp.UseRelativeOffsetLatLong)
             {
-                sb.AppendJustifyLeft(wp.RelativeOffsetLatLong?.LatitudeDirection + " " + wp.RelativeOffsetLatLong?.RelativeLatitude + " " + wp.RelativeOffsetLatLong?.LongitudeDirection + " " + wp.RelativeOffsetLatLong?.RelativeLongitude,26);
+                sb.AppendJustifyLeft(
+                    wp.RelativeOffsetLatLong?.LatitudeDirection
+                        + " "
+                        + wp.RelativeOffsetLatLong?.RelativeLatitude
+                        + " "
+                        + wp.RelativeOffsetLatLong?.LongitudeDirection
+                        + " "
+                        + wp.RelativeOffsetLatLong?.RelativeLongitude,
+                    26
+                );
                 sb.AppendSpace();
             }
 
@@ -107,10 +116,12 @@ public static class F15EKneeboard
 
         for (var i = 0; i < maxRadio; i++)
         {
-            if (cfg.Radios != null &&
-                cfg.Radios.Radio1 != null &&
-                cfg.Radios.Radio1.Presets != null &&
-                cfg.Radios.Radio1.Presets.Count > i)
+            if (
+                cfg.Radios != null
+                && cfg.Radios.Radio1 != null
+                && cfg.Radios.Radio1.Presets != null
+                && cfg.Radios.Radio1.Presets.Count > i
+            )
             {
                 var radio = cfg.Radios.Radio1.Presets[i];
                 sb.AppendJustifyRight(radio.Number, 2, '0');
@@ -126,10 +137,12 @@ public static class F15EKneeboard
 
             sb.Append(" | ");
 
-            if (cfg.Radios != null &&
-                cfg.Radios.Radio2 != null &&
-                cfg.Radios.Radio2.Presets != null &&
-                cfg.Radios.Radio2.Presets.Count > i)
+            if (
+                cfg.Radios != null
+                && cfg.Radios.Radio2 != null
+                && cfg.Radios.Radio2.Presets != null
+                && cfg.Radios.Radio2.Presets.Count > i
+            )
             {
                 var radio = cfg.Radios.Radio2.Presets[i];
                 sb.AppendJustifyRight(radio.Number, 2, '0');
@@ -180,16 +193,12 @@ public static class F15EKneeboard
     private static int GetMaxRadio(F15EConfiguration cfg)
     {
         var radio1Max = 0;
-        if (cfg.Radios != null &&
-            cfg.Radios.Radio1 != null &&
-            cfg.Radios.Radio1.Presets != null)
+        if (cfg.Radios != null && cfg.Radios.Radio1 != null && cfg.Radios.Radio1.Presets != null)
         {
             radio1Max = cfg.Radios.Radio1.Presets.Count;
         }
         var radio2Max = 0;
-        if (cfg.Radios != null &&
-            cfg.Radios.Radio2 != null &&
-            cfg.Radios.Radio2.Presets != null)
+        if (cfg.Radios != null && cfg.Radios.Radio2 != null && cfg.Radios.Radio2.Presets != null)
         {
             radio2Max = cfg.Radios.Radio2.Presets.Count;
         }

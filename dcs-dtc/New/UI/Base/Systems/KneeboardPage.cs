@@ -9,7 +9,8 @@ public partial class KneeboardPage : AircraftSystemPage
         InitializeComponent();
     }
 
-    public KneeboardPage(AircraftPage parent) : base(parent)
+    public KneeboardPage(AircraftPage parent)
+        : base(parent)
     {
         InitializeComponent();
     }

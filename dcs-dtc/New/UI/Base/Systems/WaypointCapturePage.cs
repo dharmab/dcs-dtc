@@ -7,13 +7,16 @@ namespace DTC.New.UI.Base.Systems
     {
         private WaypointCaptureSystem settings;
 
-        public WaypointCapturePage(AircraftPage parent, WaypointCaptureSystem capture) : base(parent)
+        public WaypointCapturePage(AircraftPage parent, WaypointCaptureSystem capture)
+            : base(parent)
         {
             InitializeComponent();
 
             this.settings = capture;
-            radNavEndOfList.Checked = settings.NavPointsMode == SteerpointCaptureMode.AddToEndOfList;
-            radNavEndOfGap.Checked = settings.NavPointsMode == SteerpointCaptureMode.AddToEndOfFirstGap;
+            radNavEndOfList.Checked =
+                settings.NavPointsMode == SteerpointCaptureMode.AddToEndOfList;
+            radNavEndOfGap.Checked =
+                settings.NavPointsMode == SteerpointCaptureMode.AddToEndOfFirstGap;
             radNavRange.Checked = settings.NavPointsMode == SteerpointCaptureMode.AddToRange;
             txtNavRangeFrom.Value = settings.NavPointsRangeFrom;
 

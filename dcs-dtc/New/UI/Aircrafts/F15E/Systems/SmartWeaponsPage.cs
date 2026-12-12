@@ -9,7 +9,8 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
         private readonly SmartWeaponsSystem swsystem;
         private SmartWeaponsPageEdit dialog;
 
-        public SmartWeaponsPage(F15EPage parent) : base(parent, nameof(parent.Configuration.SmartWeapons))
+        public SmartWeaponsPage(F15EPage parent)
+            : base(parent, nameof(parent.Configuration.SmartWeapons))
         {
             InitializeComponent();
             this.swsystem = parent.Configuration.SmartWeapons;
@@ -26,26 +27,28 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
 
             RefreshButtons();
 
-            this.dialog = new SmartWeaponsPageEdit((station, coord) =>
-            {
-                if (string.IsNullOrEmpty(coord.Latitude))
+            this.dialog = new SmartWeaponsPageEdit(
+                (station, coord) =>
                 {
-                    station.Settings = null;
-                }
-                else
-                {
-                    if (station.Settings == null || station.Settings.Length == 0)
+                    if (string.IsNullOrEmpty(coord.Latitude))
                     {
-                        station.Settings = new SmartWeaponSetting[] { coord };
+                        station.Settings = null;
                     }
                     else
                     {
-                        station.Settings[0] = coord;
+                        if (station.Settings == null || station.Settings.Length == 0)
+                        {
+                            station.Settings = new SmartWeaponSetting[] { coord };
+                        }
+                        else
+                        {
+                            station.Settings[0] = coord;
+                        }
                     }
+                    SavePreset();
+                    RefreshButtons();
                 }
-                SavePreset();
-                RefreshButtons();
-            });
+            );
             this.Controls.Add(dialog);
             dialog.Visible = false;
         }
@@ -74,7 +77,10 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 if (wpn != null)
                 {
                     button.Font = new Font(button.Font, FontStyle.Bold);
-                    toolTip.SetToolTip(button, $"{wpn.Latitude}\n{wpn.Longitude}\n{wpn.Elevation} ft\n{wpn.Notes}");
+                    toolTip.SetToolTip(
+                        button,
+                        $"{wpn.Latitude}\n{wpn.Longitude}\n{wpn.Elevation} ft\n{wpn.Notes}"
+                    );
                 }
             }
         }

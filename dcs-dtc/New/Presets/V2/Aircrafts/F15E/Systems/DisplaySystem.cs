@@ -16,7 +16,7 @@ public enum Display
     AGDLVRY = 11,
     TF = 12,
     SMART = 13,
-    SIT = 14
+    SIT = 14,
 }
 
 public enum DisplayMode
@@ -24,7 +24,7 @@ public enum DisplayMode
     None = 0,
     AA = 1,
     AG = 2,
-    NAV = 3
+    NAV = 3,
 }
 
 public class DisplayConfig

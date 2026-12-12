@@ -7,17 +7,17 @@ public partial class C130Uploader
 {
     private void BuildRadios()
     {
-        if (!config.Upload.Radios || config.Radios == null) return;
+        if (!config.Upload.Radios || config.Radios == null)
+            return;
 
         BuildRadio(config.Radios.Radio1, 1);
         BuildRadio(config.Radios.Radio2, 2);
-
     }
-
 
     private void BuildRadio(Radio radio, int type)
     {
-        if (radio == null) return;
+        if (radio == null)
+            return;
 
         Cmd(CNI.CLR);
 
@@ -33,7 +33,7 @@ public partial class C130Uploader
 
         Cmd(Wait(200));
         Cmd(new CustomCommand($"SetCNIPage1()"));
-      
+
         if (radio.Mode == RadioMode.Frequency && !string.IsNullOrEmpty(radio.SelectedFrequency))
         {
             strToCmd(radio.SelectedFrequency.ToString());
@@ -67,7 +67,6 @@ public partial class C130Uploader
                     }
 
                     strToCmd(name);
-
                 }
 
                 Cmd(CNI.BtnSlash);
@@ -76,7 +75,6 @@ public partial class C130Uploader
                 var btn = presetNo - (int)Math.Round((pageNo - 1) * 4, 0);
 
                 Cmd(CNI.GetCommand("LSK_L" + (btn + 1).ToString()));
-
             }
 
             if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)

@@ -10,7 +10,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
         private int _lastTabIndex = 0;
 
-        public CMSPage(F16Page parent) : base(parent, nameof(parent.Configuration.CMS))
+        public CMSPage(F16Page parent)
+            : base(parent, nameof(parent.Configuration.CMS))
         {
             cms = parent.Configuration.CMS;
             InitializeComponent();
@@ -36,21 +37,25 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             this.Controls.Add(DTCLabel.Make("Chaff Bingo", left, top, columnWidth, rowHeight));
             left += columnWidth + padding;
 
-            this.Controls.Add(CreateTextBox(left, top, columnWidth, cms.ChaffBingo.ToString(), qtyMask, (txt) =>
-            {
-                txt.Text = cms.SetChaffBingo(txt.Text);
-                this.SavePreset();
-            }));
+            this.Controls.Add(
+                CreateTextBox(left, top, columnWidth, cms.ChaffBingo.ToString(), qtyMask, (txt) =>
+                {
+                    txt.Text = cms.SetChaffBingo(txt.Text);
+                    this.SavePreset();
+                })
+            );
             left += columnWidth + padding;
 
             this.Controls.Add(DTCLabel.Make("Flare Bingo", left, top, columnWidth, rowHeight));
             left += columnWidth + padding;
 
-            this.Controls.Add(CreateTextBox(left, top, columnWidth, cms.FlareBingo.ToString(), qtyMask, (txt) =>
-            {
-                txt.Text = cms.SetFlareBingo(txt.Text);
-                this.SavePreset();
-            }));
+            this.Controls.Add(
+                CreateTextBox(left, top, columnWidth, cms.FlareBingo.ToString(), qtyMask, (txt) =>
+                {
+                    txt.Text = cms.SetFlareBingo(txt.Text);
+                    this.SavePreset();
+                })
+            );
             left += columnWidth + padding;
             top += rowHeight + padding;
 
@@ -75,79 +80,172 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 var program = cms.Programs[i];
 
                 left = margin;
-                this.Controls.Add(DTCCheckBox.Make(left, top + ((rowHeight + padding) / 2), chkWidth, rowHeight, program.ToBeUpdated, (chk) =>
-                {
-                    program.ToBeUpdated = chk.Checked;
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    DTCCheckBox.Make(
+                        left,
+                        top + ((rowHeight + padding) / 2),
+                        chkWidth,
+                        rowHeight,
+                        program.ToBeUpdated,
+                        (chk) =>
+                        {
+                            program.ToBeUpdated = chk.Checked;
+                            this.SavePreset();
+                        }
+                    )
+                );
                 left += chkWidth;
 
-                this.Controls.Add(DTCLabel.Make("Program " + (i + 1).ToString(), left, top + ((rowHeight + padding) / 2), firstColumnWidth, rowHeight));
+                this.Controls.Add(
+                    DTCLabel.Make(
+                        "Program " + (i + 1).ToString(),
+                        left,
+                        top + ((rowHeight + padding) / 2),
+                        firstColumnWidth,
+                        rowHeight
+                    )
+                );
                 left += firstColumnWidth + padding;
 
-                this.Controls.Add(DTCLabel.Make("Chaff", left, top, chaffFlareLabelWidth, rowHeight));
+                this.Controls.Add(
+                    DTCLabel.Make("Chaff", left, top, chaffFlareLabelWidth, rowHeight)
+                );
                 left += chaffFlareLabelWidth + padding;
 
-                this.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetChaffBurstQty(), qtyMask, (txt) =>
-                {
-                    txt.Text = program.SetChaffBurstQty(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    CreateTextBox(
+                        left,
+                        top,
+                        columnWidth,
+                        program.GetChaffBurstQty(),
+                        qtyMask,
+                        (txt) =>
+                        {
+                            txt.Text = program.SetChaffBurstQty(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
                 left += columnWidth + padding;
 
-                this.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetChaffBurstInterval(), burstIntervalMask, (txt) =>
-                {
-                    txt.Text = program.SetChaffBurstInterval(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    CreateTextBox(
+                        left,
+                        top,
+                        columnWidth,
+                        program.GetChaffBurstInterval(),
+                        burstIntervalMask,
+                        (txt) =>
+                        {
+                            txt.Text = program.SetChaffBurstInterval(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
                 left += columnWidth + padding;
 
-                this.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetChaffSalvoQty(), qtyMask, (txt) =>
-                {
-                    txt.Text = program.SetChaffSalvoQty(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    CreateTextBox(
+                        left,
+                        top,
+                        columnWidth,
+                        program.GetChaffSalvoQty(),
+                        qtyMask,
+                        (txt) =>
+                        {
+                            txt.Text = program.SetChaffSalvoQty(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
                 left += columnWidth + padding;
 
-                this.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetChaffSalvoInterval(), salvoIntervalMask, (txt) =>
-                {
-                    txt.Text = program.SetChaffSalvoInterval(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    CreateTextBox(
+                        left,
+                        top,
+                        columnWidth,
+                        program.GetChaffSalvoInterval(),
+                        salvoIntervalMask,
+                        (txt) =>
+                        {
+                            txt.Text = program.SetChaffSalvoInterval(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
                 left += columnWidth + padding;
 
                 top += rowHeight + padding;
                 left = margin + chkWidth + firstColumnWidth + padding;
 
-                this.Controls.Add(DTCLabel.Make("Flare", left, top, chaffFlareLabelWidth, rowHeight));
+                this.Controls.Add(
+                    DTCLabel.Make("Flare", left, top, chaffFlareLabelWidth, rowHeight)
+                );
                 left += chaffFlareLabelWidth + padding;
 
-                this.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetFlareBurstQty(), qtyMask, (txt) =>
-                {
-                    txt.Text = program.SetFlareBurstQty(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    CreateTextBox(
+                        left,
+                        top,
+                        columnWidth,
+                        program.GetFlareBurstQty(),
+                        qtyMask,
+                        (txt) =>
+                        {
+                            txt.Text = program.SetFlareBurstQty(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
                 left += columnWidth + padding;
 
-                this.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetFlareBurstInterval(), burstIntervalMask, (txt) =>
-                {
-                    txt.Text = program.SetFlareBurstInterval(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    CreateTextBox(
+                        left,
+                        top,
+                        columnWidth,
+                        program.GetFlareBurstInterval(),
+                        burstIntervalMask,
+                        (txt) =>
+                        {
+                            txt.Text = program.SetFlareBurstInterval(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
                 left += columnWidth + padding;
 
-                this.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetFlareSalvoQty(), qtyMask, (txt) =>
-                {
-                    txt.Text = program.SetFlareSalvoQty(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    CreateTextBox(
+                        left,
+                        top,
+                        columnWidth,
+                        program.GetFlareSalvoQty(),
+                        qtyMask,
+                        (txt) =>
+                        {
+                            txt.Text = program.SetFlareSalvoQty(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
                 left += columnWidth + padding;
 
-                this.Controls.Add(CreateTextBox(left, top, columnWidth, program.GetFlareSalvoInterval(), salvoIntervalMask, (txt) =>
-                {
-                    txt.Text = program.SetFlareSalvoInterval(txt.Text);
-                    this.SavePreset();
-                }));
+                this.Controls.Add(
+                    CreateTextBox(
+                        left,
+                        top,
+                        columnWidth,
+                        program.GetFlareSalvoInterval(),
+                        salvoIntervalMask,
+                        (txt) =>
+                        {
+                            txt.Text = program.SetFlareSalvoInterval(txt.Text);
+                            this.SavePreset();
+                        }
+                    )
+                );
                 left += columnWidth + padding;
 
                 top += rowHeight + padding;
@@ -164,7 +262,14 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
         private delegate void TextBoxChangedCallback(DTCTextBox txt);
 
-        private Control CreateTextBox(int left, int top, int width, string value, string mask, TextBoxChangedCallback callback)
+        private Control CreateTextBox(
+            int left,
+            int top,
+            int width,
+            string value,
+            string mask,
+            TextBoxChangedCallback callback
+        )
         {
             var txt = new DTCTextBox();
             txt.Font = new System.Drawing.Font("Microsoft Sans Serif", 10);

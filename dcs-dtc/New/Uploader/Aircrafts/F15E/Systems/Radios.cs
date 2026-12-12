@@ -39,13 +39,16 @@ public partial class F15EUploader : Base.Uploader
 
     private void BuildRadio(Device ufc, Radio radio, string pb, string radioId)
     {
-        if (radio == null) return;
+        if (radio == null)
+            return;
 
-        if (!radio.EnableGuard && 
-            (radio.Presets == null || radio.Presets.Count == 0) &&
-            radio.SelectedFrequency == null && 
-            radio.SelectedPreset == null &&
-            radio.Mode == 0)
+        if (
+            !radio.EnableGuard
+            && (radio.Presets == null || radio.Presets.Count == 0)
+            && radio.SelectedFrequency == null
+            && radio.SelectedPreset == null
+            && radio.Mode == 0
+        )
         {
             return;
         }
@@ -117,11 +120,19 @@ public partial class F15EUploader : Base.Uploader
 
         if (radio.EnableGuard)
         {
-            If(IsRadioGuardEnabledDisabled(ufc, radioId, "disabled"), ufc.GetCommand("SHF"), guardChannelBtn);
+            If(
+                IsRadioGuardEnabledDisabled(ufc, radioId, "disabled"),
+                ufc.GetCommand("SHF"),
+                guardChannelBtn
+            );
         }
         else
         {
-            If(IsRadioGuardEnabledDisabled(ufc, radioId, "enabled"), ufc.GetCommand("SHF"), guardChannelBtn);
+            If(
+                IsRadioGuardEnabledDisabled(ufc, radioId, "enabled"),
+                ufc.GetCommand("SHF"),
+                guardChannelBtn
+            );
         }
     }
 
@@ -148,7 +159,7 @@ public partial class F15EUploader : Base.Uploader
     private void BuildRadioPresets(Device ufc, Radio radio)
     {
         foreach (var preset in radio.Presets)
-        { 
+        {
             if (!string.IsNullOrEmpty(preset.Frequency))
             {
                 Cmd(Digits(ufc, preset.Number.ToString()));

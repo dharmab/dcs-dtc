@@ -3,7 +3,8 @@ using DTC.Utilities;
 
 namespace DTC.New.UI.Base.Systems;
 
-public class WaypointEdit<T> : WaypointEditControl where T : class, IWaypoint, new()
+public class WaypointEdit<T> : WaypointEditControl
+    where T : class, IWaypoint, new()
 {
     private readonly Action refreshListCallback;
     private readonly IWaypointEditCustomPanel? customPanel;
@@ -14,7 +15,15 @@ public class WaypointEdit<T> : WaypointEditControl where T : class, IWaypoint, n
     private T waypoint;
     private bool adding = false;
 
-    public WaypointEdit(Action callback, WaypointSystem<T> waypoints, T? wpt, IWaypointEditCustomPanel? customPanel, int maxWptElevation, int minWptElevation, CoordinateFormat coordinateFormat = CoordinateFormat.DegreesMinutesThousandths)
+    public WaypointEdit(
+        Action callback,
+        WaypointSystem<T> waypoints,
+        T? wpt,
+        IWaypointEditCustomPanel? customPanel,
+        int maxWptElevation,
+        int minWptElevation,
+        CoordinateFormat coordinateFormat = CoordinateFormat.DegreesMinutesThousandths
+    )
     {
         this.coordinateFormat = coordinateFormat;
         this.txtCoordinate.Format = coordinateFormat;
@@ -31,8 +40,12 @@ public class WaypointEdit<T> : WaypointEditControl where T : class, IWaypoint, n
             var ctl = customPanel.GetControl();
             ctl.Dock = DockStyle.Fill;
             this.pnlCustomControls.Controls.Add(ctl);
-            customPanel.SetCoordinateInputEnabledCallback(enabled => this.txtCoordinate.Enabled = enabled);
-            customPanel.SetTimeOverSteerpointEnabledCallback(enabled => this.txtTimeOverSteerpoint.Enabled = enabled);
+            customPanel.SetCoordinateInputEnabledCallback(enabled =>
+                this.txtCoordinate.Enabled = enabled
+            );
+            customPanel.SetTimeOverSteerpointEnabledCallback(enabled =>
+                this.txtTimeOverSteerpoint.Enabled = enabled
+            );
         }
 
         this.waypoint = this.ShowDialog(wpt);
@@ -48,12 +61,16 @@ public class WaypointEdit<T> : WaypointEditControl where T : class, IWaypoint, n
             abSearch.AirbaseSelected += (item) =>
             {
                 this.txtName.Text = item.Name;
-                this.txtCoordinate.Coordinate = Coordinate.FromString(item.Latitude, item.Longitude);
+                this.txtCoordinate.Coordinate = Coordinate.FromString(
+                    item.Latitude,
+                    item.Longitude
+                );
                 this.txtElevation.Value = item.Elevation;
             };
             abSearch.Location = new Point(0, 0);
             abSearch.Size = this.Size;
-            abSearch.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            abSearch.Anchor =
+                AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             this.Controls.Add(abSearch);
             abSearch.BringToFront();
             abSearch.Visible = false;
@@ -64,7 +81,8 @@ public class WaypointEdit<T> : WaypointEditControl where T : class, IWaypoint, n
 
     protected override void SaveButtonClick(object sender, EventArgs e)
     {
-        if (!this.SaveWaypoint()) return;
+        if (!this.SaveWaypoint())
+            return;
 
         if (this.adding)
         {
@@ -112,7 +130,10 @@ public class WaypointEdit<T> : WaypointEditControl where T : class, IWaypoint, n
     {
         this.txtName.Text = this.waypoint.Name;
         this.txtSequence.Value = this.waypoint.Sequence;
-        this.txtCoordinate.Coordinate = Coordinate.FromString(this.waypoint.Latitude, this.waypoint.Longitude);
+        this.txtCoordinate.Coordinate = Coordinate.FromString(
+            this.waypoint.Latitude,
+            this.waypoint.Longitude
+        );
         this.txtElevation.Value = this.waypoint.Elevation;
         this.txtTimeOverSteerpoint.Text = this.waypoint.TimeOverSteerpoint ?? "";
         this.chkTarget.Checked = this.waypoint.Target;
@@ -129,7 +150,10 @@ public class WaypointEdit<T> : WaypointEditControl where T : class, IWaypoint, n
             return false;
         }
 
-        if (this.txtCoordinate.Enabled && (this.txtCoordinate.Coordinate == null || !this.txtCoordinate.Valid))
+        if (
+            this.txtCoordinate.Enabled
+            && (this.txtCoordinate.Coordinate == null || !this.txtCoordinate.Valid)
+        )
         {
             this.lblValidation.Text = "Invalid coordinate";
             this.txtCoordinate.Focus();
@@ -171,9 +195,10 @@ public class WaypointEdit<T> : WaypointEditControl where T : class, IWaypoint, n
         }
         if (this.txtCoordinate.Enabled)
         {
-            var c = this.coordinateFormat == CoordinateFormat.DegreesMinutesTenths
-                ? this.txtCoordinate.Coordinate.ToDegreesMinutesTenths()
-                : this.txtCoordinate.Coordinate.ToDegreesMinutesThousandths();
+            var c =
+                this.coordinateFormat == CoordinateFormat.DegreesMinutesTenths
+                    ? this.txtCoordinate.Coordinate.ToDegreesMinutesTenths()
+                    : this.txtCoordinate.Coordinate.ToDegreesMinutesThousandths();
             this.waypoint.Latitude = c.Lat;
             this.waypoint.Longitude = c.Lon;
         }

@@ -7,8 +7,7 @@ public partial class FA18Uploader
 {
     private void BuildRadios()
     {
-        if (!config.Upload.Radios ||
-            config.Radios == null)
+        if (!config.Upload.Radios || config.Radios == null)
         {
             return;
         }
@@ -19,13 +18,16 @@ public partial class FA18Uploader
 
     private void BuildRadio(int radioId, Radio radio, Command toggleRadioCmd, Command radioIncCmd)
     {
-        if (radio == null) return;
+        if (radio == null)
+            return;
 
-        if (!radio.EnableGuard &&
-            (radio.Presets == null || radio.Presets.Count == 0) &&
-            radio.SelectedFrequency == null &&
-            radio.SelectedPreset == null &&
-            radio.Mode == 0)
+        if (
+            !radio.EnableGuard
+            && (radio.Presets == null || radio.Presets.Count == 0)
+            && radio.SelectedFrequency == null
+            && radio.SelectedPreset == null
+            && radio.Mode == 0
+        )
         {
             return;
         }
@@ -59,7 +61,10 @@ public partial class FA18Uploader
             Cmd(Wait());
             Cmd(Wait());
         }
-        else if (radio.Mode == RadioMode.Frequency && !string.IsNullOrEmpty(radio.SelectedFrequency))
+        else if (
+            radio.Mode == RadioMode.Frequency
+            && !string.IsNullOrEmpty(radio.SelectedFrequency)
+        )
         {
             Cmd(toggleRadioCmd);
             Loop(30, InRadioChannel(radioId, "M"), radioIncCmd);
@@ -77,7 +82,8 @@ public partial class FA18Uploader
         var parts = frequency.Split('.');
         var a = parts[0];
         var b = parts[1];
-        if (b.Length < 3) b += "0";
+        if (b.Length < 3)
+            b += "0";
         return a + b;
     }
 

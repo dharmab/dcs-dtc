@@ -3,7 +3,7 @@
 public enum TACANBands
 {
     X = 0,
-    Y = 1
+    Y = 1,
 }
 
 public class MiscSystem

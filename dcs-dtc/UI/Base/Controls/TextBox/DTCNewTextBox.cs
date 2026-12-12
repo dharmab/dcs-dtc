@@ -21,7 +21,13 @@ internal class DTCNewTextBox : Control
         this.textBox.AllowedCharacters = GetAllowedChars();
         this.textBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         this.textBox.Location = new Point(7, 4);
-        this.textBox.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
+        this.textBox.Font = new Font(
+            "Microsoft Sans Serif",
+            10F,
+            FontStyle.Regular,
+            GraphicsUnit.Point,
+            ((byte)(0))
+        );
         this.textBox.Size = new Size(137, 19);
         this.textBox.TextAlign = GetTextAlignment();
         this.textBox.Text = "";

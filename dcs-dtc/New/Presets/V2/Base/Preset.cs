@@ -9,9 +9,7 @@ public class Preset : IPreset
 
     IConfiguration IPreset.Configuration => Configuration;
 
-    public Preset()
-    {
-    }
+    public Preset() { }
 
     public Preset(string name, Configuration configuration)
     {

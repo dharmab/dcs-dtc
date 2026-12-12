@@ -23,7 +23,6 @@ public class CH47FConfiguration : Configuration
     [System("Capture Settings")]
     public WaypointCaptureSystem WaypointsCapture { get; set; } = new();
 
-
     protected override Type GetConfigurationType()
     {
         return typeof(CH47FConfiguration);

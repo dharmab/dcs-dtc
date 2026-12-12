@@ -6,7 +6,8 @@ namespace DTC.New.UI.Aircrafts.AH64D.Systems;
 
 public partial class RoutePage : AircraftSystemPage
 {
-    public RoutePage(AH64DPage parent) : base(parent, nameof(parent.Configuration.Upload))
+    public RoutePage(AH64DPage parent)
+        : base(parent, nameof(parent.Configuration.Upload))
     {
         InitializeComponent();
 

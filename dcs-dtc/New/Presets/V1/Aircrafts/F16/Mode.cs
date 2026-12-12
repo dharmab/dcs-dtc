@@ -6,5 +6,5 @@ public enum Mode
     AA = 2,
     AG = 3,
     DGFT = 4,
-    MSL = 5
+    MSL = 5,
 }

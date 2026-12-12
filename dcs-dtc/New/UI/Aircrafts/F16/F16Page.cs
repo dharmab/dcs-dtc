@@ -29,27 +29,41 @@ public class F16Page : AircraftPage
     {
         var cfg = Configuration;
 
-        if (cfg.Upload == null) cfg.Upload = new();
-        if (cfg.WaypointsCapture == null) cfg.WaypointsCapture = new();
-        if (cfg.Waypoints == null) cfg.Waypoints = new();
-        if (cfg.CMS == null) cfg.CMS = new();
-        if (cfg.Radios == null) cfg.Radios = new();
-        if (cfg.MFD == null) cfg.MFD = new();
-        if (cfg.HARM == null) cfg.HARM = new();
-        if (cfg.HTS == null) cfg.HTS = new();
-        if (cfg.Datalink == null) cfg.Datalink = new();
-        if (cfg.Misc == null) cfg.Misc = new();
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
+        if (cfg.Waypoints == null)
+            cfg.Waypoints = new();
+        if (cfg.CMS == null)
+            cfg.CMS = new();
+        if (cfg.Radios == null)
+            cfg.Radios = new();
+        if (cfg.MFD == null)
+            cfg.MFD = new();
+        if (cfg.HARM == null)
+            cfg.HARM = new();
+        if (cfg.HTS == null)
+            cfg.HTS = new();
+        if (cfg.Datalink == null)
+            cfg.Datalink = new();
+        if (cfg.Misc == null)
+            cfg.Misc = new();
 
         return new AircraftSystemPage[]
         {
             new LoadSavePage(this),
             new AircraftSystemPage.Divider(),
-
             new UploadPage(this),
             new WaypointCapturePage(this, cfg.WaypointsCapture),
             new AircraftSystemPage.Divider(),
-
-            new WaypointsPage<Waypoint>(this, cfg.Waypoints, new WaypointEditPanel(cfg.Waypoints, this), nameof(cfg.Waypoints), "Steerpoints"),
+            new WaypointsPage<Waypoint>(
+                this,
+                cfg.Waypoints,
+                new WaypointEditPanel(cfg.Waypoints, this),
+                nameof(cfg.Waypoints),
+                "Steerpoints"
+            ),
             new CMSPage(this),
             new RadiosPage(this),
             new MFDPage(this),
@@ -86,9 +100,13 @@ public class F16Page : AircraftPage
         return (WaypointsPage<Waypoint>)this.GetPageOfType<WaypointsPage<Waypoint>>();
     }
 
-    internal override bool AllowCopyFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal override bool AllowCopyFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
-        var isToWpts = systems.Count == 1 && systems[0].PropertyName == nameof(F16Configuration.Waypoints);
+        var isToWpts =
+            systems.Count == 1 && systems[0].PropertyName == nameof(F16Configuration.Waypoints);
 
         var cfgF18 = cfg as Presets.V2.Aircrafts.FA18.FA18Configuration;
         if (cfgF18 != null && isToWpts && cfgF18.Waypoints != null)
@@ -102,7 +120,11 @@ public class F16Page : AircraftPage
         }
 
         var cfgF15 = cfg as Presets.V2.Aircrafts.F15E.F15EConfiguration;
-        if (cfgF15 != null && isToWpts && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null))
+        if (
+            cfgF15 != null
+            && isToWpts
+            && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null)
+        )
         {
             return true;
         }
@@ -110,15 +132,20 @@ public class F16Page : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(Configuration cfg, List<ConfigurationSystem> systems)
+    internal override Configuration ConvertConfigFromClipboard(
+        Configuration cfg,
+        List<ConfigurationSystem> systems
+    )
     {
-        var isToWpts = systems.Count == 1 && systems[0].PropertyName == nameof(F16Configuration.Waypoints);
+        var isToWpts =
+            systems.Count == 1 && systems[0].PropertyName == nameof(F16Configuration.Waypoints);
 
         var cfgResult = new F16Configuration();
         cfgResult.ClearAllSystems();
         WaypointSystem wptSystem = null;
 
-        if (isToWpts) wptSystem = cfgResult.Waypoints = new WaypointSystem();
+        if (isToWpts)
+            wptSystem = cfgResult.Waypoints = new WaypointSystem();
         if (wptSystem == null)
         {
             return null;
@@ -136,7 +163,10 @@ public class F16Page : AircraftPage
             wptSystem.ImportWptsFromJson(cfgF16.Waypoints.ExportWptsToJson());
         }
         var cfgF15 = cfg as Presets.V2.Aircrafts.F15E.F15EConfiguration;
-        if (cfgF15 != null && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null))
+        if (
+            cfgF15 != null
+            && (cfgF15.RouteA != null || cfgF15.RouteB != null || cfgF15.RouteC != null)
+        )
         {
             if (cfgF15.RouteA != null)
             {

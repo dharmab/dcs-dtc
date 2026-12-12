@@ -7,7 +7,8 @@ public partial class AH64DUploader : Base.Uploader
 {
     private AH64DConfiguration config;
 
-    public AH64DUploader(AH64DAircraft ac, AH64DConfiguration cfg) : base(ac, Settings.ApacheCommandDelayMs)
+    public AH64DUploader(AH64DAircraft ac, AH64DConfiguration cfg)
+        : base(ac, Settings.ApacheCommandDelayMs)
     {
         this.config = cfg;
     }

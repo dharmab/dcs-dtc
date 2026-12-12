@@ -14,7 +14,7 @@ public enum Page
     TEST = 10,
     FLIR = 11,
     TFR = 12,
-    RCCE = 13
+    RCCE = 13,
 }
 
 public enum FCRMode
@@ -24,7 +24,7 @@ public enum FCRMode
     TWS = 3,
     GM = 4,
     GMT = 5,
-    SEA = 6
+    SEA = 6,
 }
 
 public class MFDConfiguration
@@ -38,7 +38,16 @@ public class MFDConfiguration
     public int? FCRBars { get; set; }
     public int? FCRRange { get; set; }
 
-    public MFDConfiguration(Page page1, Page page2, Page page3, int selectedPage, FCRMode? fcrMode = null, int? fcrAz = null, int? fcrBars = null, int? fcrRange = null)
+    public MFDConfiguration(
+        Page page1,
+        Page page2,
+        Page page3,
+        int selectedPage,
+        FCRMode? fcrMode = null,
+        int? fcrAz = null,
+        int? fcrBars = null,
+        int? fcrRange = null
+    )
     {
         Page1 = page1;
         Page2 = page2;
@@ -89,7 +98,7 @@ public enum Mode
     AA = 2,
     AG = 3,
     DGFT = 4,
-    MSL = 5
+    MSL = 5,
 }
 
 public class ModeConfiguration
@@ -123,23 +132,28 @@ public class MFDSystem
             new ModeConfiguration(
                 Mode.NAV,
                 new MFDConfiguration(Page.FCR, Page.BLANK, Page.BLANK, 1, FCRMode.RWS, 6, 4, 40),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
             new ModeConfiguration(
                 Mode.AA,
                 new MFDConfiguration(Page.FCR, Page.BLANK, Page.BLANK, 1, FCRMode.RWS, 6, 4, 40),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
             new ModeConfiguration(
                 Mode.AG,
                 new MFDConfiguration(Page.TGP, Page.WPN, Page.BLANK, 1),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
             new ModeConfiguration(
                 Mode.DGFT,
                 new MFDConfiguration(Page.FCR, Page.BLANK, Page.BLANK, 1),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
             new ModeConfiguration(
                 Mode.MSL,
                 new MFDConfiguration(Page.FCR, Page.BLANK, Page.BLANK, 1, FCRMode.RWS, 6, 4, 40),
-                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)),
+                new MFDConfiguration(Page.SMS, Page.HSD, Page.BLANK, 2)
+            ),
         };
     }
 
@@ -158,16 +172,23 @@ public class MFDSystem
         {
             if (mode == Mode.AA || mode == Mode.MSL || mode == Mode.NAV)
             {
-                if (mfd.FCRMode == null) mfd.FCRMode = FCRMode.RWS;
-                if (mfd.FCRAzimuth == null) mfd.FCRAzimuth = 6;
-                if (mfd.FCRBars == null) mfd.FCRBars = 4;
-                if (mfd.FCRRange == null) mfd.FCRRange = 40;
+                if (mfd.FCRMode == null)
+                    mfd.FCRMode = FCRMode.RWS;
+                if (mfd.FCRAzimuth == null)
+                    mfd.FCRAzimuth = 6;
+                if (mfd.FCRBars == null)
+                    mfd.FCRBars = 4;
+                if (mfd.FCRRange == null)
+                    mfd.FCRRange = 40;
             }
             else if (mode == Mode.AG)
             {
-                if (mfd.FCRMode == null) mfd.FCRMode = FCRMode.GM;
-                if (mfd.FCRRange == null) mfd.FCRRange = 40;
-                if (mfd.FCRAzimuth == null) mfd.FCRAzimuth = 6;
+                if (mfd.FCRMode == null)
+                    mfd.FCRMode = FCRMode.GM;
+                if (mfd.FCRRange == null)
+                    mfd.FCRRange = 40;
+                if (mfd.FCRAzimuth == null)
+                    mfd.FCRAzimuth = 6;
             }
         }
     }

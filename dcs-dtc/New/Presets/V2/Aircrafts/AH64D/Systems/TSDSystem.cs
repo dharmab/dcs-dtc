@@ -1,26 +1,25 @@
-﻿
-namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
+﻿namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 
 public enum MapType
 {
     Chart,
     Elevation,
     Satellite,
-    Stick
+    Stick,
 }
 
 public enum ColorBand
 {
     None,
     Aircraft,
-    Elevation
+    Elevation,
 }
 
 public enum MapOrientation
 {
     HeadingUp,
     TrackUp,
-    NorthUp
+    NorthUp,
 }
 
 public class TSDSystem

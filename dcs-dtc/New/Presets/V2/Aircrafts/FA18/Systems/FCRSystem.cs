@@ -8,9 +8,12 @@ namespace DTC.New.Presets.V2.Aircrafts.FA18.Systems
 {
     public class FCRSystem
     {
-        public FCRWeaponSettings AMRAAMSettings { get; set; } = new FCRWeaponSettings(40, 2, 140, FCRPRFMode.Interleaved, 4);
-        public FCRWeaponSettings AIM9Settings { get; set; } = new FCRWeaponSettings(40, 4, 80, FCRPRFMode.Interleaved, 8);
-        public FCRWeaponSettings AIM7Settings { get; set; } = new FCRWeaponSettings(40, 4, 140, FCRPRFMode.Interleaved, 8);
+        public FCRWeaponSettings AMRAAMSettings { get; set; } =
+            new FCRWeaponSettings(40, 2, 140, FCRPRFMode.Interleaved, 4);
+        public FCRWeaponSettings AIM9Settings { get; set; } =
+            new FCRWeaponSettings(40, 4, 80, FCRPRFMode.Interleaved, 8);
+        public FCRWeaponSettings AIM7Settings { get; set; } =
+            new FCRWeaponSettings(40, 4, 140, FCRPRFMode.Interleaved, 8);
 
         public FCRDeclutterMode DeclutterMode { get; set; } = FCRDeclutterMode.Declutter2;
         public bool EnableRWR { get; set; }
@@ -44,13 +47,13 @@ namespace DTC.New.Presets.V2.Aircrafts.FA18.Systems
     {
         High = 1,
         Medium = 2,
-        Interleaved = 3
+        Interleaved = 3,
     }
 
     public enum FCRDeclutterMode
     {
         Normal = 1,
         Declutter1 = 2,
-        Declutter2 = 3
+        Declutter2 = 3,
     }
 }

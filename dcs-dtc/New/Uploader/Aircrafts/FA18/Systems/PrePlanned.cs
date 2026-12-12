@@ -1,7 +1,7 @@
-﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
-using System.Globalization;
 
 namespace DTC.New.Uploader.Aircrafts.FA18;
 
@@ -9,9 +9,11 @@ public partial class FA18Uploader
 {
     private void BuildPrePlanned()
     {
-        if (!config.Upload.PrePlanned ||
-            config.PrePlanned == null ||
-            !config.PrePlanned.HasAnyPPEnabled())
+        if (
+            !config.Upload.PrePlanned
+            || config.PrePlanned == null
+            || !config.PrePlanned.HasAnyPPEnabled()
+        )
         {
             return;
         }
@@ -29,17 +31,20 @@ public partial class FA18Uploader
             {
                 foreach (var station in group.Value)
                 {
-                    if (!station.HasAnyStptEnabled()) continue;
+                    if (!station.HasAnyStptEnabled())
+                        continue;
 
                     Loop(IsStationSelected(station.Number), LMFD.OSB13);
                     InputSteerpoints(station);
                 }
             }
 
-            if (group.Key == StationType.GBU38 ||
-                group.Key == StationType.GBU32 ||
-                group.Key == StationType.GBU31PP ||
-                group.Key == StationType.GBU31NP)
+            if (
+                group.Key == StationType.GBU38
+                || group.Key == StationType.GBU32
+                || group.Key == StationType.GBU31PP
+                || group.Key == StationType.GBU31NP
+            )
             {
                 Cmd(LMFD.OSB11); //JDAM DISPLAY
             }
@@ -60,7 +65,8 @@ public partial class FA18Uploader
                 {
                     var idx = kv.Key;
                     var pp = kv.Value;
-                    if (!pp.Enabled) continue;
+                    if (!pp.Enabled)
+                        continue;
 
                     ICommand cmd;
                     if (idx == 1)
@@ -121,7 +127,8 @@ public partial class FA18Uploader
         int stpProgNumber = 1;
         foreach (var stp in sta.Steerpoints)
         {
-            if (!stp.Enabled) continue;
+            if (!stp.Enabled)
+                continue;
 
             ICommand cmdStptNumber;
             if (stpProgNumber == 1)
@@ -202,8 +209,7 @@ public partial class FA18Uploader
 
         foreach (var sta in config.PrePlanned.Stations.Values)
         {
-            if (sta.Type == StationType.EMPTY ||
-                !sta.HasAnyPPEnabled())
+            if (sta.Type == StationType.EMPTY || !sta.HasAnyPPEnabled())
             {
                 continue;
             }
@@ -219,7 +225,6 @@ public partial class FA18Uploader
 
         return result;
     }
-
 
     private Condition IsStationSelected(int station)
     {
@@ -249,9 +254,13 @@ public partial class FA18Uploader
         var b3 = LMFD.OSB08.Id;
         var b4 = LMFD.OSB09.Id;
         var b5 = LMFD.OSB10.Id;
-        var delay = (Settings.HornetCommandDelayMs * LMFD.OSB06.DelayFactor).ToString(CultureInfo.InvariantCulture);
+        var delay = (Settings.HornetCommandDelayMs * LMFD.OSB06.DelayFactor).ToString(
+            CultureInfo.InvariantCulture
+        );
         var act = LMFD.OSB06.Activation;
 
-        return new CustomCommand($"SelectStore('{store}', {device}, {b1}, {b2}, {b3}, {b4}, {b5}, {delay}, {act})");
+        return new CustomCommand(
+            $"SelectStore('{store}', {device}, {b1}, {b2}, {b3}, {b4}, {b5}, {delay}, {act})"
+        );
     }
 }

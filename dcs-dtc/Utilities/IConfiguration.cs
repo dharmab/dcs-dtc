@@ -2,8 +2,8 @@
 
 public interface IConfiguration
 {
-	string ToJson();
-	IConfiguration Clone();
-	void AfterLoadFromJson();
-	int Version { get; }
+    string ToJson();
+    IConfiguration Clone();
+    void AfterLoadFromJson();
+    int Version { get; }
 }

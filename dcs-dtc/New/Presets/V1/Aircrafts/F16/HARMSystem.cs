@@ -17,7 +17,7 @@ public class HARMSystem
     {
         new HARMTable(1, 110, 104, 103, 115, 107),
         new HARMTable(2, 120, 119, 117, 121, 109),
-        new HARMTable(3, 123, 122, 108, 126, 118)
+        new HARMTable(3, 123, 122, 108, 126, 118),
     };
 }
 
@@ -28,11 +28,16 @@ public class HARMTable
 
     public int[] Emitters { get; set; }
 
-    public HARMTable()
-    {
-    }
+    public HARMTable() { }
 
-    public HARMTable(int tableNumber, int emitter1, int emitter2, int emitter3, int emitter4, int emitter5)
+    public HARMTable(
+        int tableNumber,
+        int emitter1,
+        int emitter2,
+        int emitter3,
+        int emitter4,
+        int emitter5
+    )
     {
         TableNumber = tableNumber;
         Emitters = new int[] { emitter1, emitter2, emitter3, emitter4, emitter5 };

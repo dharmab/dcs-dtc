@@ -14,16 +14,23 @@ public partial class ImportDialog : UserControl
 
         this.gridRoutes.SetColumns(
             new DTCGridColumn { Name = "Name" },
-            new DTCGridColumn { Name = "Aircraft" });
+            new DTCGridColumn { Name = "Aircraft" }
+        );
         this.gridRoutes.Multiselect = false;
         this.gridRoutes.ColumnHeadersVisible = false;
         this.gridRoutes.SelectionChanged += GridRoutes_SelectionChanged;
 
         this.gridWaypoints.SetColumns(
-            new DTCGridColumn { Name = "Seq", DataBindName = "Sequence", Width = 50 },
+            new DTCGridColumn
+            {
+                Name = "Seq",
+                DataBindName = "Sequence",
+                Width = 50,
+            },
             new DTCGridColumn { Name = "Name", Width = 200 },
             new DTCGridColumn { Name = "Coordinate", DataBindName = "CoordinateString" },
-            new DTCGridColumn { Name = "Elevation", Width = 75 });
+            new DTCGridColumn { Name = "Elevation", Width = 75 }
+        );
         this.gridWaypoints.Multiselect = true;
 
         this.radInsert.Checked = true;
@@ -36,7 +43,9 @@ public partial class ImportDialog : UserControl
     {
         if (this.gridRoutes.SelectedRows.Count > 0)
         {
-            this.gridWaypoints.RefreshList(((ImportRoute)this.gridRoutes.SelectedRows[0].DataBoundItem).Waypoints);
+            this.gridWaypoints.RefreshList(
+                ((ImportRoute)this.gridRoutes.SelectedRows[0].DataBoundItem).Waypoints
+            );
             this.gridWaypoints.SelectAllRows();
         }
     }

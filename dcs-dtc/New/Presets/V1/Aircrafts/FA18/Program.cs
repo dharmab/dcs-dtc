@@ -9,7 +9,14 @@ public class Program
     public int Repeat { get; set; }
     public bool ToBeUpdated { get; set; }
 
-    public Program(int number, int chaffQty, int flareQty, decimal interval, int repeat, bool toBeUpdated)
+    public Program(
+        int number,
+        int chaffQty,
+        int flareQty,
+        decimal interval,
+        int repeat,
+        bool toBeUpdated
+    )
     {
         Number = number;
         FlareQty = flareQty;

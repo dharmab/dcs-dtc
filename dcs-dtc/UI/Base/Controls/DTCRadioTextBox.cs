@@ -24,17 +24,24 @@ namespace DTC.UI.Base.Controls
             set
             {
                 textBox.Text = value;
-                if (decimal.TryParse(textBox.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out var result))
+                if (
+                    decimal.TryParse(
+                        textBox.Text,
+                        NumberStyles.Number,
+                        CultureInfo.InvariantCulture,
+                        out var result
+                    )
+                )
                 {
                     ValidAllowedRange(result);
                 }
             }
         }
 
-        public int FractionDigits 
+        public int FractionDigits
         {
             get { return fractionDigits; }
-            set 
+            set
             {
                 fractionDigits = value;
                 UpdateMaxLength();
@@ -70,7 +77,14 @@ namespace DTC.UI.Base.Controls
         {
             get
             {
-                if (decimal.TryParse(textBox.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out var value))
+                if (
+                    decimal.TryParse(
+                        textBox.Text,
+                        NumberStyles.Number,
+                        CultureInfo.InvariantCulture,
+                        out var value
+                    )
+                )
                 {
                     return value;
                 }
@@ -83,9 +97,9 @@ namespace DTC.UI.Base.Controls
             }
         }
 
-        public DTCRadioTextBox() : this(true)
-        {
-        }
+        public DTCRadioTextBox()
+            : this(true) { }
+
         public DTCRadioTextBox(bool showLabel)
         {
             this.showLabel = showLabel;
@@ -95,7 +109,14 @@ namespace DTC.UI.Base.Controls
         private void TextBox_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
             label.Text = "";
-            if (decimal.TryParse(textBox.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out var result))
+            if (
+                decimal.TryParse(
+                    textBox.Text,
+                    NumberStyles.Number,
+                    CultureInfo.InvariantCulture,
+                    out var result
+                )
+            )
             {
                 e.Cancel = !ValidAllowedRange(result);
                 if (e.Cancel)
@@ -151,17 +172,25 @@ namespace DTC.UI.Base.Controls
             return false;
         }
 
-        private char[] allowedChars = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
+        private char[] allowedChars = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' };
 
         private void TextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (e.KeyChar == (char)Keys.Back) return;
-            if (allowedChars.Contains(e.KeyChar)) return;
+            if (e.KeyChar == (char)Keys.Back)
+                return;
+            if (allowedChars.Contains(e.KeyChar))
+                return;
             if (AllowNegative && e.KeyChar == '-')
             {
-                if (textBox.Text == "" || 
-                    textBox.SelectionLength == textBox.TextLength ||
-                    (textBox.SelectionStart == 0 && textBox.SelectionLength == 0 && textBox.Text.First() != '-'))
+                if (
+                    textBox.Text == ""
+                    || textBox.SelectionLength == textBox.TextLength
+                    || (
+                        textBox.SelectionStart == 0
+                        && textBox.SelectionLength == 0
+                        && textBox.Text.First() != '-'
+                    )
+                )
                 {
                     return;
                 }
@@ -175,7 +204,8 @@ namespace DTC.UI.Base.Controls
         {
             textBox.ForeColor = Color.Black;
 
-            if (inEvent) return;
+            if (inEvent)
+                return;
 
             if (textBox.Text.Length == 0)
             {
@@ -296,10 +326,16 @@ namespace DTC.UI.Base.Controls
                 this.textBox.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             }
             this.textBox.BorderStyle = BorderStyle.None;
-            this.textBox.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
+            this.textBox.Font = new Font(
+                "Microsoft Sans Serif",
+                10F,
+                FontStyle.Regular,
+                GraphicsUnit.Point,
+                ((byte)(0))
+            );
             this.textBox.Location = new Point(4, 4);
             this.textBox.Name = "textBox";
-            this.textBox.Size = new Size(this.showLabel?105:50, 19);
+            this.textBox.Size = new Size(this.showLabel ? 105 : 50, 19);
             this.textBox.TabIndex = 0;
             this.textBox.TabStop = true;
             this.textBox.TextAlign = HorizontalAlignment.Right;
@@ -317,7 +353,13 @@ namespace DTC.UI.Base.Controls
             this.label.Location = new Point(110, 4);
             this.label.Size = new Size(40, 19);
             this.label.TextAlign = ContentAlignment.MiddleLeft;
-            this.label.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
+            this.label.Font = new Font(
+                "Microsoft Sans Serif",
+                10F,
+                FontStyle.Regular,
+                GraphicsUnit.Point,
+                ((byte)(0))
+            );
             this.label.Visible = this.showLabel;
 
             this.label.Click += (sender, args) =>
@@ -329,7 +371,7 @@ namespace DTC.UI.Base.Controls
             this.Controls.Add(this.textBox);
             this.Controls.Add(this.label);
             this.Name = "DTCNumericTextBox";
-            this.Size = new System.Drawing.Size(this.showLabel?150:60, 28);
+            this.Size = new System.Drawing.Size(this.showLabel ? 150 : 60, 28);
             this.ResumeLayout(false);
             this.PerformLayout();
         }

@@ -4,7 +4,11 @@ public class CMSystem
 {
     private Program[] programs;
 
-    public Program[] Programs { get => programs; set => programs = value; }
+    public Program[] Programs
+    {
+        get => programs;
+        set => programs = value;
+    }
     public bool EnableUpload { get; set; }
 
     public CMSystem()

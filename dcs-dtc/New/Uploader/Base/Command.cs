@@ -1,5 +1,4 @@
-﻿
-using System.Globalization;
+﻿using System.Globalization;
 
 namespace DTC.New.Uploader.Base;
 
@@ -57,4 +56,3 @@ public class CustomCommand : ICommand
         return $"DTC_{aircraftModel}_ExecCmd_{this.cmd}";
     }
 }
-

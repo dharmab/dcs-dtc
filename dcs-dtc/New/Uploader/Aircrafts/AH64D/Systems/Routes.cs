@@ -7,10 +7,12 @@ public partial class AH64DUploader
 {
     private void BuildRoutes(bool pilot)
     {
-        if (!config.Upload.Routes ||
-            config.Routes == null || 
-            config.Routes.Routes == null || 
-            config.Routes.Routes.Count == 0)
+        if (
+            !config.Upload.Routes
+            || config.Routes == null
+            || config.Routes.Routes == null
+            || config.Routes.Routes.Count == 0
+        )
         {
             return;
         }
@@ -30,11 +32,13 @@ public partial class AH64DUploader
 
             Cmd(display.GetCommand("L5"));
 
-            if (route.Code == RouteCode.India ||
-                route.Code == RouteCode.Lima ||
-                route.Code == RouteCode.Oscar ||
-                route.Code == RouteCode.Romeo ||
-                route.Code == RouteCode.Tango)
+            if (
+                route.Code == RouteCode.India
+                || route.Code == RouteCode.Lima
+                || route.Code == RouteCode.Oscar
+                || route.Code == RouteCode.Romeo
+                || route.Code == RouteCode.Tango
+            )
             {
                 Cmd(display.GetCommand("B3"));
             }
@@ -91,7 +95,12 @@ public partial class AH64DUploader
             {
                 Cmd(display.GetCommand("R1"));
                 Cmd(display.GetCommand("L1"));
-                Cmd(Keyboard(keyboard, wpt.GetDCSPointType() + wpt.Sequence.ToString().PadLeft(2, '0')));
+                Cmd(
+                    Keyboard(
+                        keyboard,
+                        wpt.GetDCSPointType() + wpt.Sequence.ToString().PadLeft(2, '0')
+                    )
+                );
                 Cmd(keyboard.GetCommand("ENTER"));
                 Cmd(ClickEnd(display));
             }
@@ -107,11 +116,20 @@ public partial class AH64DUploader
         {
             if (route.IncludeAllWaypoints || route.IncludeAllHazards)
             {
-                wpts.AddRange(config.Waypoints.Waypoints.Where((w) =>
-                {
-                    return (route.IncludeAllWaypoints && w.PointType == PointType.Waypoint.Code) ||
-                            (route.IncludeAllHazards && w.PointType == PointType.Hazard.Code);
-                }));
+                wpts.AddRange(
+                    config.Waypoints.Waypoints.Where(
+                        (w) =>
+                        {
+                            return (
+                                    route.IncludeAllWaypoints
+                                    && w.PointType == PointType.Waypoint.Code
+                                )
+                                || (
+                                    route.IncludeAllHazards && w.PointType == PointType.Hazard.Code
+                                );
+                        }
+                    )
+                );
             }
             if (route.IncludeAllControlMeasures)
             {
@@ -130,7 +148,7 @@ public partial class AH64DUploader
             {
                 end = config.Waypoints.GetLastAllowedSequence();
             }
-            
+
             foreach (var wpt in config.Waypoints.Waypoints)
             {
                 if (wpt.Sequence >= start && wpt.Sequence <= end)
@@ -151,8 +169,10 @@ public partial class AH64DUploader
             foreach (var seq in route.Waypoints)
             {
                 var wpt = config.Waypoints.GetBySequence(seq);
-                if (wpt == null) wpt = config.ControlMeasures.GetBySequence(seq);
-                if (wpt == null) continue;
+                if (wpt == null)
+                    wpt = config.ControlMeasures.GetBySequence(seq);
+                if (wpt == null)
+                    continue;
                 wpts.Add(wpt);
             }
         }

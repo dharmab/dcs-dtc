@@ -7,8 +7,9 @@ namespace DTC.New.UI.Aircrafts.AH64D.Systems;
 public class LaserCodesPage : AircraftSystemPage
 {
     private readonly LaserCodesSystem _laserCodes;
-  
-    public LaserCodesPage(AH64DPage parent) : base(parent, nameof(parent.Configuration.LaserCodes))
+
+    public LaserCodesPage(AH64DPage parent)
+        : base(parent, nameof(parent.Configuration.LaserCodes))
     {
         _laserCodes = parent.Configuration.LaserCodes;
 
@@ -29,11 +30,19 @@ public class LaserCodesPage : AircraftSystemPage
             }
 
             this.Controls.Add(DTCLabel.Make(letter.ToString(), left, y, 20, rowHeight));
-            var codeField = DTCTextBox.Make(left + 30, y, 65, rowHeight, "0000", _laserCodes.GetCode(letter), (txt) =>
-            {
-                txt.Text = _laserCodes.SetCode(letter, txt.Text.Trim());
-                this.SavePreset();
-            });
+            var codeField = DTCTextBox.Make(
+                left + 30,
+                y,
+                65,
+                rowHeight,
+                "0000",
+                _laserCodes.GetCode(letter),
+                (txt) =>
+                {
+                    txt.Text = _laserCodes.SetCode(letter, txt.Text.Trim());
+                    this.SavePreset();
+                }
+            );
             codeField.GotFocus += (sender, e) =>
             {
                 codeField.Text = codeField.Text.Trim();

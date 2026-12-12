@@ -3,14 +3,14 @@ using DTC.New.Presets.V2.Base;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
 
-
 namespace DTC.New.Uploader.Aircrafts.CH47F;
 
 public partial class CH47FUploader
 {
     private void BuildRadios()
     {
-        if (!config.Upload.Radios || config.Radios == null) return;
+        if (!config.Upload.Radios || config.Radios == null)
+            return;
 
         BuildRadio(config.Radios.Radio1, 1);
         BuildRadio(config.Radios.Radio2, 2);
@@ -18,12 +18,17 @@ public partial class CH47FUploader
 
     private void BuildRadio(Radio radio, int type)
     {
-        if (radio == null) return;
+        if (radio == null)
+            return;
 
         Cmd(CDU.CLR);
         Cmd(CDU.MSN);
 
-        if (type == 1 && radio.Mode == RadioMode.Frequency && !string.IsNullOrEmpty(radio.SelectedFrequency))
+        if (
+            type == 1
+            && radio.Mode == RadioMode.Frequency
+            && !string.IsNullOrEmpty(radio.SelectedFrequency)
+        )
         {
             strToCmd(radio.SelectedFrequency.ToString());
             if (type == 1)
@@ -47,17 +52,19 @@ public partial class CH47FUploader
             Cmd(ARC186.MODE_PRESET);
         }
 
-        if (type == 2 && radio.Mode == RadioMode.Frequency && !string.IsNullOrEmpty(radio.SelectedFrequency))
+        if (
+            type == 2
+            && radio.Mode == RadioMode.Frequency
+            && !string.IsNullOrEmpty(radio.SelectedFrequency)
+        )
         {
             Cmd(new CustomCommand($"SetV3(\"" + radio.SelectedFrequency + "\")"));
         }
-
 
         var inPage = 1;
 
         if (radio.Presets != null && radio.Presets.Count > 0)
         {
-
             if (type == 1)
             {
                 Cmd(CDU.LSK_L2);
@@ -68,7 +75,6 @@ public partial class CH47FUploader
             }
 
             Cmd(CDU.LSK_L1);
-
 
             var presets = radio.Presets.OrderBy(x => x.Number);
 
@@ -93,14 +99,13 @@ public partial class CH47FUploader
             }
         }
 
-
         if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)
         {
-
             var presetNo = int.Parse(radio.SelectedPreset);
             var pageNo = Math.Ceiling((decimal)presetNo / 5);
 
-            for (var i = 1; i <= 2; i++) { //DCS bug, it doesn’t set on the first attempt
+            for (var i = 1; i <= 2; i++)
+            { //DCS bug, it doesn’t set on the first attempt
                 while (inPage < pageNo)
                 {
                     Cmd(CDU.DOWN);
@@ -118,8 +123,5 @@ public partial class CH47FUploader
                 inPage = 1;
             }
         }
-
     }
-
 }
-

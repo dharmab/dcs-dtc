@@ -9,10 +9,7 @@ public partial class PresetsPage : Page
 
     public override string PageTitle
     {
-        get
-        {
-            return _aircraft.Name + " Presets";
-        }
+        get { return _aircraft.Name + " Presets"; }
     }
 
     public PresetsPage(Aircraft aircraft)
@@ -143,7 +140,9 @@ public partial class PresetsPage : Page
     {
         if (FileStorage.PresetExists(_aircraft, name))
         {
-            return DTCMessageBox.ShowQuestion($"Preset with name {name} already exists. Do you want to overwrite it?");
+            return DTCMessageBox.ShowQuestion(
+                $"Preset with name {name} already exists. Do you want to overwrite it?"
+            );
         }
         return true;
     }

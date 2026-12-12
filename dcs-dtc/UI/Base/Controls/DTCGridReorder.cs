@@ -44,7 +44,7 @@ public class DTCGridReorder : DataGridView
             AutoSize = false,
             BackColor = Color.Black,
             Parent = this,
-            Visible = false
+            Visible = false,
         };
 
         this.Controls.Add(this.dragBar);
@@ -58,18 +58,19 @@ public class DTCGridReorder : DataGridView
     {
         base.OnMouseDown(e);
 
-        if (!HandleMouseDown(e))
-        {
-        }
+        if (!HandleMouseDown(e)) { }
     }
 
     private bool HandleMouseDown(MouseEventArgs e)
     {
         var ht = this.HitTest(e.X, e.Y);
 
-        if (!EnableReorder) return false;
-        if ((e.Button & MouseButtons.Left) != MouseButtons.Left) return false;
-        if (ht.Type != DataGridViewHitTestType.Cell) return false;
+        if (!EnableReorder)
+            return false;
+        if ((e.Button & MouseButtons.Left) != MouseButtons.Left)
+            return false;
+        if (ht.Type != DataGridViewHitTestType.Cell)
+            return false;
 
         mousedown = true;
         reordering = false;
@@ -86,13 +87,17 @@ public class DTCGridReorder : DataGridView
 
     private void DragTimer_Tick(object? sender, EventArgs e)
     {
-        if (!dragTimer.Enabled) return;
+        if (!dragTimer.Enabled)
+            return;
 
         dragTimer.Stop();
 
-        if (multiselecting) return;
-        if (dragStartLocation == null) return;
-        if (dragCurrentLocation == null) return;
+        if (multiselecting)
+            return;
+        if (dragStartLocation == null)
+            return;
+        if (dragCurrentLocation == null)
+            return;
 
         var ht = this.HitTest(dragCurrentLocation.Value.X, dragCurrentLocation.Value.Y);
         if (ht.RowIndex == dragSourceIndex)
@@ -112,8 +117,10 @@ public class DTCGridReorder : DataGridView
 
     private bool HandleMouseMove(MouseEventArgs e)
     {
-        if (!EnableReorder) return false;
-        if (!mousedown) return false;
+        if (!EnableReorder)
+            return false;
+        if (!mousedown)
+            return false;
 
         dragCurrentLocation = new Point(e.X, e.Y);
 
@@ -141,7 +148,8 @@ public class DTCGridReorder : DataGridView
 
     private bool HandleMouseUp()
     {
-        if (!Enabled) return false;
+        if (!Enabled)
+            return false;
 
         dragTimer.Stop();
 
@@ -149,7 +157,14 @@ public class DTCGridReorder : DataGridView
         {
             if (!(dragSourceIndex == dragTarget1Index || dragSourceIndex == dragTarget2Index))
             {
-                Reorder?.Invoke(new DTCGridReorderArgs { From = dragSourceIndex, Between1 = dragTarget1Index, Between2 = dragTarget2Index});
+                Reorder?.Invoke(
+                    new DTCGridReorderArgs
+                    {
+                        From = dragSourceIndex,
+                        Between1 = dragTarget1Index,
+                        Between2 = dragTarget2Index,
+                    }
+                );
             }
         }
 
@@ -170,11 +185,16 @@ public class DTCGridReorder : DataGridView
             return;
         }
 
-        if (dragCurrentLocation == null) return;
+        if (dragCurrentLocation == null)
+            return;
 
         var ht = this.HitTest(dragCurrentLocation.Value.X, dragCurrentLocation.Value.Y);
 
-        if (this.SelectedRows.Count == 0 || this.SelectedRows.Count > 1 || this.Rows[dragSourceIndex].Selected == false)
+        if (
+            this.SelectedRows.Count == 0
+            || this.SelectedRows.Count > 1
+            || this.Rows[dragSourceIndex].Selected == false
+        )
         {
             this.ClearSelection();
             this.Rows[dragSourceIndex].Selected = true;
@@ -182,7 +202,8 @@ public class DTCGridReorder : DataGridView
 
         Cursor.Current = dragCursor;
 
-        if (ht.Type != DataGridViewHitTestType.Cell) return;
+        if (ht.Type != DataGridViewHitTestType.Cell)
+            return;
 
         var top = ht.RowY;
         var bottom = top + this.Rows[ht.RowIndex].Height;

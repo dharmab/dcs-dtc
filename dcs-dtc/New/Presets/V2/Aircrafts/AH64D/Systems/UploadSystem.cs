@@ -14,4 +14,3 @@ public class UploadSystem
     public bool LaserCodes { get; set; }
     public bool Radios { get; set; }
 }
-

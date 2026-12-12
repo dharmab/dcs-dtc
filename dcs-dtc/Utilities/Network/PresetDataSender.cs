@@ -19,7 +19,9 @@ internal class PresetDataSender
         }
         catch (SocketException)
         {
-            DTCMessageBox.ShowError("Error connecting to DCS. Make sure DTC is installed correctly, DCS is running and you are in the cockpit.");
+            DTCMessageBox.ShowError(
+                "Error connecting to DCS. Make sure DTC is installed correctly, DCS is running and you are in the cockpit."
+            );
         }
     }
 }

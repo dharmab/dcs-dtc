@@ -37,10 +37,14 @@ public class Waypoint : IWaypoint
         get
         {
             var str = "";
-            if (UseOA) str = str + "OA, ";
-            if (UseVIP) str = str + "VIP, ";
-            if (UseVRP) str = str + "VRP, ";
-            if (Target) str = str + "TGT, ";
+            if (UseOA)
+                str = str + "OA, ";
+            if (UseVIP)
+                str = str + "VIP, ";
+            if (UseVRP)
+                str = str + "VRP, ";
+            if (Target)
+                str = str + "TGT, ";
             str = str.TrimEnd(' ', ',');
             return str;
         }

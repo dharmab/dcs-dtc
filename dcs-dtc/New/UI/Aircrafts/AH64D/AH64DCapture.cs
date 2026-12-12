@@ -63,13 +63,17 @@ internal class AH64DCapture
                 {
                     wpt.Sequence = cfg.Waypoints.GetNextSequence();
                 }
-                else if (cfg.WaypointsCapture.NavPointsMode == SteerpointCaptureMode.AddToEndOfFirstGap)
+                else if (
+                    cfg.WaypointsCapture.NavPointsMode == SteerpointCaptureMode.AddToEndOfFirstGap
+                )
                 {
                     wpt.Sequence = cfg.Waypoints.GetNextSequenceOfFirstGap();
                 }
                 else if (cfg.WaypointsCapture.NavPointsMode == SteerpointCaptureMode.AddToRange)
                 {
-                    wpt.Sequence = cfg.Waypoints.GetNextSequenceFromSequence(cfg.WaypointsCapture.NavPointsRangeFrom);
+                    wpt.Sequence = cfg.Waypoints.GetNextSequenceFromSequence(
+                        cfg.WaypointsCapture.NavPointsRangeFrom
+                    );
                 }
                 wpt.Name = "STPT " + wpt.Sequence;
                 cfg.Waypoints.Add(wpt);
@@ -86,13 +90,17 @@ internal class AH64DCapture
                 {
                     wpt.Sequence = cfg.Targets.GetNextSequence();
                 }
-                else if (cfg.WaypointsCapture.TgtPointsMode == SteerpointCaptureMode.AddToEndOfFirstGap)
+                else if (
+                    cfg.WaypointsCapture.TgtPointsMode == SteerpointCaptureMode.AddToEndOfFirstGap
+                )
                 {
                     wpt.Sequence = cfg.Targets.GetNextSequenceOfFirstGap();
                 }
                 else if (cfg.WaypointsCapture.TgtPointsMode == SteerpointCaptureMode.AddToRange)
                 {
-                    wpt.Sequence = cfg.Targets.GetNextSequenceFromSequence(cfg.WaypointsCapture.TgtPointsRangeFrom);
+                    wpt.Sequence = cfg.Targets.GetNextSequenceFromSequence(
+                        cfg.WaypointsCapture.TgtPointsRangeFrom
+                    );
                 }
                 wpt.Name = "TGT " + wpt.Sequence;
                 wpt.Target = true;

@@ -217,4 +217,3 @@ public partial class F15EUploader : Base.Uploader
         return new Condition($"IsTACANOff('{ufc.Name}')");
     }
 }
-

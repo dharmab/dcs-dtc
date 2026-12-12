@@ -38,7 +38,8 @@ public class WaypointCaptureReceiver
 
     public static void Start()
     {
-        if (running) return;
+        if (running)
+            return;
 
         socket.StartReceiving("127.0.0.1", 43002, (string s) =>
         {

@@ -8,15 +8,24 @@ public partial class KA50Uploader
 {
     private void BuildWaypoints(bool pilot)
     {
-        if (!config.Upload.Waypoints || config.Waypoints == null || !config.Waypoints.HasWaypoints())
+        if (
+            !config.Upload.Waypoints
+            || config.Waypoints == null
+            || !config.Waypoints.HasWaypoints()
+        )
         {
             return;
         }
 
         var entries = new List<string>();
-        foreach (var wpt in config.Waypoints.Waypoints
-            .Where(wpt => wpt.Sequence >= WaypointSystem.FirstSteerpoint && wpt.Sequence <= WaypointSystem.LastSteerpoint)
-            .OrderBy(wpt => wpt.Sequence))
+        foreach (
+            var wpt in config
+                .Waypoints.Waypoints.Where(wpt =>
+                    wpt.Sequence >= WaypointSystem.FirstSteerpoint
+                    && wpt.Sequence <= WaypointSystem.LastSteerpoint
+                )
+                .OrderBy(wpt => wpt.Sequence)
+        )
         {
             var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
             if (coord == null)

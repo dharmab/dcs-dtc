@@ -7,7 +7,8 @@ public partial class F16Uploader
 {
     public void BuildMFDs()
     {
-        if (!config.Upload.MFDs) return;
+        if (!config.Upload.MFDs)
+            return;
 
         var cfgs = new List<ModeConfiguration>();
 
@@ -68,7 +69,7 @@ public partial class F16Uploader
     {
         Cmd(d.GetCommand("OSB14"));
         Cmd(d.GetCommand("OSB13"));
-        
+
         Cmd(d.GetCommand("OSB14"));
         Cmd(d.GetCommand("OSB14"));
         BuildPage(d, mfd.Page1, mode, mfd);
@@ -152,9 +153,11 @@ public partial class F16Uploader
 
     private void SetupFCR(Device d, Page page, Mode masterMode, MFDConfiguration mfd)
     {
-        if (masterMode == Mode.DGFT) return;
+        if (masterMode == Mode.DGFT)
+            return;
 
-        if (mfd.FCRMode == null) return;
+        if (mfd.FCRMode == null)
+            return;
 
         if (masterMode == Mode.NAV)
         {
@@ -162,7 +165,7 @@ public partial class F16Uploader
             Cmd(UFC.AG);
         }
 
-        var mfdSide = d == LMFD ? "left" : "right"; 
+        var mfdSide = d == LMFD ? "left" : "right";
         var mode = Enum.GetName(typeof(FCRMode), mfd.FCRMode)!;
         if (mfd.FCRMode == FCRMode.RWS || mfd.FCRMode == FCRMode.TWS || mfd.FCRMode == FCRMode.VSR)
         {
@@ -177,12 +180,19 @@ public partial class F16Uploader
                 Loop(FCRBars(mfdSide, mfd.FCRBars.Value), d.GetCommand("OSB17"), Wait());
             }
         }
-        else if (mfd.FCRMode == FCRMode.GM || mfd.FCRMode == FCRMode.GMT || mfd.FCRMode == FCRMode.SEA)
+        else if (
+            mfd.FCRMode == FCRMode.GM
+            || mfd.FCRMode == FCRMode.GMT
+            || mfd.FCRMode == FCRMode.SEA
+        )
         {
             Cmd(d.GetCommand("OSB01"));
-            if (mfd.FCRMode == FCRMode.GM) Cmd(d.GetCommand("OSB06"));
-            if (mfd.FCRMode == FCRMode.GMT) Cmd(d.GetCommand("OSB07"));
-            if (mfd.FCRMode == FCRMode.SEA) Cmd(d.GetCommand("OSB08"));
+            if (mfd.FCRMode == FCRMode.GM)
+                Cmd(d.GetCommand("OSB06"));
+            if (mfd.FCRMode == FCRMode.GMT)
+                Cmd(d.GetCommand("OSB07"));
+            if (mfd.FCRMode == FCRMode.SEA)
+                Cmd(d.GetCommand("OSB08"));
         }
 
         if (mfd.FCRAzimuth != null)

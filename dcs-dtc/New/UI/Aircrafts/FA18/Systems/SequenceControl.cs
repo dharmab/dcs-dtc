@@ -29,7 +29,8 @@ public partial class SequenceControl : UserControl
 
     private void SaveSequence(Sequence seq)
     {
-        if (this.loading) return;
+        if (this.loading)
+            return;
 
         seq.Waypoints = null;
 
@@ -67,7 +68,8 @@ public partial class SequenceControl : UserControl
                     {
                         if (int.TryParse(item.Trim(), out int n))
                         {
-                            if (!list.Contains(n)) list.Add(n);
+                            if (!list.Contains(n))
+                                list.Add(n);
                         }
                     }
                     if (list.Count > 0)

@@ -1,11 +1,11 @@
-﻿using DTC.New.Presets.V2.Base;
-using DTC.Utilities;
-using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
+using Newtonsoft.Json;
 
 namespace DTC.New.UI.Base
 {
@@ -16,7 +16,8 @@ namespace DTC.New.UI.Base
         public void Start()
         {
             namedPipeServer = new NamedPipeServer("DTC-Preset-Import");
-            namedPipeServer.OnMessageReceived += NamedPipeServer_OnMessageReceived; ;
+            namedPipeServer.OnMessageReceived += NamedPipeServer_OnMessageReceived;
+            ;
             namedPipeServer.Start();
         }
 
@@ -41,9 +42,7 @@ namespace DTC.New.UI.Base
 
                 obj.Success = true;
             }
-            catch
-            {
-            }
+            catch { }
         }
     }
 }

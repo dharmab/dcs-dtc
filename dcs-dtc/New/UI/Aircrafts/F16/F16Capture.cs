@@ -33,14 +33,15 @@ internal class F16Capture : WaypointCapture<Waypoint, WaypointSystem>
     {
         foreach (var d in data.data)
         {
-            if (d.smart) continue;
+            if (d.smart)
+                continue;
             var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToF15EFormat();
             var wpt = new Waypoint
             {
                 Latitude = coord.Lat,
                 Longitude = coord.Lon,
                 Elevation = int.Parse(d.elevation),
-                Target = d.target
+                Target = d.target,
             };
 
             CommonAddWaypoint(wpt, cfg.WaypointsCapture, cfg.Waypoints);
@@ -67,7 +68,11 @@ internal class F16Capture : WaypointCapture<Waypoint, WaypointSystem>
         page.UploadToJet(cfgUpload);
     }
 
-    private static void RemoveIdenticalSteerpoints(F16Configuration cfgBefore, F16Configuration cfgAfter, F16Configuration cfgUpload)
+    private static void RemoveIdenticalSteerpoints(
+        F16Configuration cfgBefore,
+        F16Configuration cfgAfter,
+        F16Configuration cfgUpload
+    )
     {
         var wptsToRemove = new List<Waypoint>();
 
