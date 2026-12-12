@@ -77,6 +77,19 @@ public class UploaderTests
         Assert.NotNull(script);
     }
 
+    [Fact]
+    public void AH64DKeyboardTypesLowercaseAsUppercaseAndSkipsCharactersWithoutAKey()
+    {
+        var withUnsupported = (AH64DConfiguration)Fixtures.LoadPreset("AH64D");
+        withUnsupported.Waypoints.Waypoints[0].Free = "a_b";
+        var withUppercase = (AH64DConfiguration)Fixtures.LoadPreset("AH64D");
+        withUppercase.Waypoints.Waypoints[0].Free = "AB";
+
+        var script = UploadScript.Generate(withUnsupported);
+
+        Assert.Equal(UploadScript.Generate(withUppercase), script);
+    }
+
     public static TheoryData<string> Aircraft => Fixtures.AircraftTheoryData();
 
     [Theory]
