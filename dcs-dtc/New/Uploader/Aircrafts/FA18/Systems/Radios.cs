@@ -89,7 +89,7 @@ public partial class FA18Uploader
 
     private Condition InRadioChannel(int radio, string channel)
     {
-        return new Condition($"InRadioChannel({radio}, '{channel}')");
+        return new Condition($"InRadioChannel({Lua.Number(radio)}, '{channel}')");
     }
 
     private Condition RadioGuardDisabled()

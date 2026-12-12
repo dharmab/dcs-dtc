@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
@@ -145,14 +144,10 @@ public partial class FA18Uploader
     {
         var inc = IFEI.UP;
         var dec = IFEI.DOWN;
-        var delay = (Settings.HornetCommandDelayMs * inc.DelayFactor).ToString(
-            CultureInfo.InvariantCulture
-        );
-        var postDelay = (Settings.HornetCommandDelayMs * inc.PostDelayFactor).ToString(
-            CultureInfo.InvariantCulture
-        );
+        var delay = Lua.Number(Settings.HornetCommandDelayMs * inc.DelayFactor);
+        var postDelay = Lua.Number(Settings.HornetCommandDelayMs * inc.PostDelayFactor);
         return new CustomCommand(
-            $"SetBingo({bingo}, {IFEI.Id}, {inc.Id}, {dec.Id}, {delay}, {inc.Activation}, {postDelay})"
+            $"SetBingo({Lua.Number(bingo)}, {IFEI.Id}, {inc.Id}, {dec.Id}, {delay}, {Lua.Number(inc.Activation)}, {postDelay})"
         );
     }
 }

@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Base.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
 
 namespace DTC.New.Uploader.Aircrafts.A10;
@@ -164,13 +165,14 @@ public partial class A10Uploader
                 }
 
                 //MOD
-                if (decimal.Parse(preset.Frequency) <= 87.975M)
+                var frequency = decimal.Parse(preset.Frequency, CultureInfo.InvariantCulture);
+                if (frequency <= 87.975M)
                 {
-                    Cmd(new CustomCommand($"SetAMFM({curPos},\"FM\")"));
+                    Cmd(new CustomCommand($"SetAMFM({Lua.Number(curPos)},\"FM\")"));
                 }
                 else
                 {
-                    Cmd(new CustomCommand($"SetAMFM({curPos},\"AM\")"));
+                    Cmd(new CustomCommand($"SetAMFM({Lua.Number(curPos)},\"AM\")"));
                 }
             }
         }

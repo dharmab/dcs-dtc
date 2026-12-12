@@ -48,7 +48,7 @@ public partial class F14BUUploader
                 : "/" + wpt.Name.Substring(0, Math.Min(5, wpt.Name.Length));
             Cmd(
                 new CustomCommand(
-                    $"EndFlightPlan({wpt.Sequence},{ToLuaString(waypointName)},{ToLuaString(mgrs)},{wpt.Elevation})"
+                    $"EndFlightPlan({Lua.Number(wpt.Sequence)},{ToLuaString(waypointName)},{ToLuaString(mgrs)},{Lua.Number(wpt.Elevation)})"
                 )
             );
         }

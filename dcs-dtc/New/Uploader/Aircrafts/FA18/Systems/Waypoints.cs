@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
@@ -285,19 +284,19 @@ public partial class FA18Uploader
 
     private Condition IsSequenceSelected(int sequence)
     {
-        return new Condition($"SequenceSelected('{sequence}')");
+        return new Condition($"SequenceSelected('{Lua.Number(sequence)}')");
     }
 
     private Condition IsInSequence(int wpt)
     {
-        return new Condition($"InSequence('{wpt}')");
+        return new Condition($"InSequence('{Lua.Number(wpt)}')");
     }
 
     private CustomCommand GoToWaypoint(int sequence)
     {
-        var delay = (Settings.HornetCommandDelayMs * 2).ToString(CultureInfo.InvariantCulture);
+        var delay = Lua.Number(Settings.HornetCommandDelayMs * 2);
         return new CustomCommand(
-            $"GoToWaypoint({sequence}, '{this.RMFD.Id}', '{this.RMFD.OSB12.Id}', '{this.RMFD.OSB13.Id}', {delay}, {this.RMFD.OSB12.Activation})"
+            $"GoToWaypoint({Lua.Number(sequence)}, '{this.RMFD.Id}', '{this.RMFD.OSB12.Id}', '{this.RMFD.OSB13.Id}', {delay}, {Lua.Number(this.RMFD.OSB12.Activation)})"
         );
     }
 }

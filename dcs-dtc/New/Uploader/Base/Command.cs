@@ -1,6 +1,4 @@
-﻿using System.Globalization;
-
-namespace DTC.New.Uploader.Base;
+﻿namespace DTC.New.Uploader.Base;
 
 public interface ICommand
 {
@@ -27,13 +25,13 @@ public abstract class Command : ICommand
         var postDelay = "0";
         if (DelayFactor > -1)
         {
-            delay = (baseDelay * DelayFactor).ToString(CultureInfo.InvariantCulture);
+            delay = Lua.Number(baseDelay * DelayFactor);
         }
         if (PostDelayFactor > 0)
         {
-            postDelay = (baseDelay * PostDelayFactor).ToString(CultureInfo.InvariantCulture);
+            postDelay = Lua.Number(baseDelay * PostDelayFactor);
         }
-        return $"DTC_ExecCommand({Device.Id}, {Id}, {delay}, {Activation.ToString(CultureInfo.InvariantCulture)}, {postDelay})";
+        return $"DTC_ExecCommand({Device.Id}, {Id}, {delay}, {Lua.Number(Activation)}, {postDelay})";
     }
 }
 

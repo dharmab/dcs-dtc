@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using DTC.New.Uploader.Base;
+﻿using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
 namespace DTC.New.Uploader.Aircrafts.F16;
@@ -35,8 +34,8 @@ public partial class F16Uploader
             + $"rightMFDDeviceID = {RMFD.Id}, "
             + $"threatButtonId = {LMFD.OSB04.Id}, "
             + $"allButtonId = {LMFD.OSB05.Id}, "
-            + $"delay = {Settings.ViperCommandDelayMs * LMFD.OSB20.DelayFactor}, "
-            + $"activation = {LMFD.OSB20.Activation}, "
+            + $"delay = {Lua.Number(Settings.ViperCommandDelayMs * LMFD.OSB20.DelayFactor)}, "
+            + $"activation = {Lua.Number(LMFD.OSB20.Activation)}, "
             + $"class1 = {ButtonIf(config.HTS.EnabledClasses[0], LMFD.OSB20)}, "
             + $"class2 = {ButtonIf(config.HTS.EnabledClasses[1], LMFD.OSB19)}, "
             + $"class3 = {ButtonIf(config.HTS.EnabledClasses[2], LMFD.OSB18)}, "
@@ -55,12 +54,11 @@ public partial class F16Uploader
 
     /// <summary>
     /// Returns the button's ID if <paramref name="press"/> is true, or the Lua literal
-    /// <c>false</c>. Interpolating a C# bool writes <c>False</c>, which Lua reads as an
-    /// undefined global.
+    /// <c>false</c>.
     /// </summary>
     private static string ButtonIf(bool press, Command button)
     {
-        return press ? button.Id.ToString(CultureInfo.InvariantCulture) : "false";
+        return press ? Lua.Number(button.Id) : Lua.Bool(false);
     }
 
     private void BuildHTSManualTable()
@@ -145,8 +143,8 @@ public partial class F16Uploader
             + $"leftMFDDeviceID = {LMFD.Id}, "
             + $"rightMFDDeviceID = {RMFD.Id}, "
             + $"weaponStep = {LMFD.OSB06.Id}, "
-            + $"delay = {Settings.ViperCommandDelayMs * LMFD.OSB06.DelayFactor}, "
-            + $"activation = {LMFD.OSB06.Activation}"
+            + $"delay = {Lua.Number(Settings.ViperCommandDelayMs * LMFD.OSB06.DelayFactor)}, "
+            + $"activation = {Lua.Number(LMFD.OSB06.Activation)}"
             + "}";
 
         return new CustomCommand("SelectHARM(" + data + ")");

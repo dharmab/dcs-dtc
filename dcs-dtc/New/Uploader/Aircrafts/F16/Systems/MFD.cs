@@ -228,17 +228,17 @@ public partial class F16Uploader
 
     private Condition FCRBars(string mfd, int bars)
     {
-        return new Condition("FCRBars('" + mfd + "','" + bars + "')");
+        return new Condition("FCRBars('" + mfd + "','" + Lua.Number(bars) + "')");
     }
 
     private Condition FCRAzimuth(string mfd, int az)
     {
-        return new Condition("FCRAzimuth('" + mfd + "','" + az + "')");
+        return new Condition("FCRAzimuth('" + mfd + "','" + Lua.Number(az) + "')");
     }
 
     private Condition FCRRange(string mfd, int range)
     {
-        return new Condition("FCRRange('" + mfd + "','" + range + "')");
+        return new Condition("FCRRange('" + mfd + "','" + Lua.Number(range) + "')");
     }
 
     private Condition FCRRangeAuto(string mfd)
