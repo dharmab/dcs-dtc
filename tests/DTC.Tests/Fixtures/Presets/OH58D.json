@@ -1,0 +1,91 @@
+{
+  "Aircraft": "OH58D",
+  "Upload": {
+    "Waypoints": true,
+    "Radios": true
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "WP1",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 30
+      },
+      {
+        "Sequence": 2,
+        "Name": "WP2",
+        "Latitude": "S 33°51.234’",
+        "Longitude": "W 070°45.678’",
+        "Elevation": 1500
+      }
+    ]
+  },
+  "Radios": {
+    "Radio": {
+      "Presets": [
+        {
+          "Number": 1,
+          "Name": "TOWERCHAT",
+          "Frequencies": [
+            "251.000",
+            "124.500",
+            "",
+            "31.250"
+          ]
+        },
+        {
+          "Number": 2,
+          "Frequencies": [
+            "",
+            "",
+            "40.000",
+            ""
+          ]
+        },
+        {
+          "Number": 20,
+          "Name": "SKIPPED",
+          "Frequencies": [
+            "251.000",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "SelectedModes": [
+        {
+          "Number": 1,
+          "SelectedFrequency": "243.000",
+          "SelectedMode": 1,
+          "SelectedPreset": ""
+        },
+        {
+          "Number": 2,
+          "SelectedFrequency": "",
+          "SelectedMode": 2,
+          "SelectedPreset": "1"
+        },
+        {
+          "Number": 3,
+          "SelectedFrequency": "30.000",
+          "SelectedMode": 1,
+          "SelectedPreset": ""
+        },
+        {
+          "Number": 4,
+          "SelectedFrequency": "",
+          "SelectedMode": 2,
+          "SelectedPreset": "2"
+        }
+      ]
+    }
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Version": 2
+}

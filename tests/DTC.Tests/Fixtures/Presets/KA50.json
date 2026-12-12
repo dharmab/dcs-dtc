@@ -1,0 +1,45 @@
+{
+  "Aircraft": "KA50",
+  "Upload": {
+    "Waypoints": true
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 2,
+        "Name": "WP2",
+        "Latitude": "N 42°10.5’",
+        "Longitude": "E 042°28.7’"
+      },
+      {
+        "Sequence": 1,
+        "Name": "WP1",
+        "Latitude": "N 41°36.1’",
+        "Longitude": "E 041°36.4’"
+      },
+      {
+        "Sequence": 3,
+        "Name": "WP3",
+        "Latitude": "S 33°51.2’",
+        "Longitude": "W 070°45.6’"
+      },
+      {
+        "Sequence": 4,
+        "Name": "ROUND",
+        "Latitude": "N 41°59.97’",
+        "Longitude": "E 041°59.96’"
+      },
+      {
+        "Sequence": 7,
+        "Name": "OUT OF RANGE",
+        "Latitude": "N 41°36.1’",
+        "Longitude": "E 041°36.4’"
+      }
+    ]
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Version": 2
+}

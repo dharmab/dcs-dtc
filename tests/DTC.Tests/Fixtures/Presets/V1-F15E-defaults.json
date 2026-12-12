@@ -1,0 +1,150 @@
+{
+  "Waypoints": {
+    "Waypoints": [],
+    "SteerpointStart": 0,
+    "SteerpointEnd": 0,
+    "OverrideRange": false,
+    "EnableUpload": false,
+    "CaptureSettings": {
+      "AppendToWaypointList": true,
+      "OverwriteFrom": 1,
+      "OverwriteUntil": -1
+    }
+  },
+  "Radios": {
+    "Radio1": {
+      "Frequencies": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "SelectedFrequency": null,
+      "SelectedPreset": "1",
+      "EnableGuard": false,
+      "Mode": 1
+    },
+    "Radio2": {
+      "Frequencies": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "SelectedFrequency": null,
+      "SelectedPreset": "1",
+      "EnableGuard": false,
+      "Mode": 1
+    },
+    "EnableUpload": false
+  },
+  "Displays": {
+    "Pilot": {
+      "LeftMPD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "RightMPD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "MPCD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      }
+    },
+    "WSO": {
+      "LeftMPCD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "LeftMPD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "RightMPD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "RightMPCD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      }
+    },
+    "UploadMode": 0,
+    "EnableUpload": false
+  },
+  "Misc": {
+    "Bingo": 4000,
+    "BingoToBeUpdated": false,
+    "CARAALOW": 250,
+    "CARAALOWToBeUpdated": false,
+    "TACANChannel": 1,
+    "TACANBand": 0,
+    "TACANToBeUpdated": false,
+    "ILSFrequency": 108.10,
+    "ILSToBeUpdated": false,
+    "EnableUpload": false
+  },
+  "Version": 1
+}

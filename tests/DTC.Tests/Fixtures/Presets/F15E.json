@@ -1,0 +1,242 @@
+{
+  "Aircraft": "F15E",
+  "Upload": {
+    "DisplayUploadMode": 2,
+    "RouteA": true,
+    "RouteB": true,
+    "RouteC": true,
+    "Radios": true,
+    "Displays": true,
+    "SmartWeapons": true,
+    "Misc": true,
+    "Kneeboard": true
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "RouteA": {
+    "FirstAllowedWaypointNumber": 1,
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "TGT",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 100,
+        "Target": true,
+        "MEA": 2000,
+        "RelativeOffsetBearingAndRange": {
+          "Range": 0.1
+        },
+        "RelativeOffsetLatLong": {
+          "LatitudeDirection": "N",
+          "RelativeLatitude": 1,
+          "LongitudeDirection": "E",
+          "RelativeLongitude": 1
+        }
+      },
+      {
+        "Sequence": 2,
+        "Name": "OFS BR",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 120,
+        "Target": true,
+        "Offset": true,
+        "UseRelativeOffsetBearingAndRange": true,
+        "RelativeOffsetBearingAndRange": {
+          "Direction": 45,
+          "Range": 2.5
+        },
+        "RelativeOffsetLatLong": {
+          "LatitudeDirection": "N",
+          "RelativeLatitude": 1,
+          "LongitudeDirection": "E",
+          "RelativeLongitude": 1
+        }
+      },
+      {
+        "Sequence": 3,
+        "Name": "OFS LL",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 130,
+        "Target": true,
+        "Offset": true,
+        "RelativeOffsetBearingAndRange": {
+          "Range": 0.1
+        },
+        "UseRelativeOffsetLatLong": true,
+        "RelativeOffsetLatLong": {
+          "LatitudeDirection": "S",
+          "RelativeLatitude": 1500,
+          "LongitudeDirection": "W"
+        }
+      },
+      {
+        "Sequence": 4,
+        "Name": "EGRESS",
+        "Latitude": "S 33°51.234’",
+        "Longitude": "W 070°45.678’",
+        "Elevation": 5000,
+        "MEA": 3000,
+        "RelativeOffsetBearingAndRange": {
+          "Range": 0.1
+        },
+        "RelativeOffsetLatLong": {
+          "LatitudeDirection": "N",
+          "RelativeLatitude": 1,
+          "LongitudeDirection": "E",
+          "RelativeLongitude": 1
+        }
+      }
+    ]
+  },
+  "RouteB": {
+    "FirstAllowedWaypointNumber": 1,
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "B1",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "RelativeOffsetBearingAndRange": {
+          "Range": 0.1
+        },
+        "RelativeOffsetLatLong": {
+          "LatitudeDirection": "N",
+          "RelativeLatitude": 1,
+          "LongitudeDirection": "E",
+          "RelativeLongitude": 1
+        }
+      },
+      {
+        "Sequence": 2,
+        "Name": "B1 OFS",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "Offset": true,
+        "RelativeOffsetBearingAndRange": {
+          "Range": 0.1
+        },
+        "RelativeOffsetLatLong": {
+          "LatitudeDirection": "N",
+          "RelativeLatitude": 1,
+          "LongitudeDirection": "E",
+          "RelativeLongitude": 1
+        }
+      }
+    ]
+  },
+  "RouteC": {
+    "FirstAllowedWaypointNumber": 1,
+    "Waypoints": []
+  },
+  "Radios": {
+    "Radio1": {
+      "Presets": [
+        {
+          "Number": 1,
+          "Frequency": "243.000"
+        },
+        {
+          "Number": 2,
+          "Frequency": "30.000"
+        },
+        {
+          "Number": 3,
+          "Frequency": ""
+        }
+      ],
+      "SelectedFrequency": "251.00",
+      "SelectedPreset": "G",
+      "Mode": 1
+    },
+    "Radio2": {
+      "SelectedPreset": "GV",
+      "EnableGuard": true,
+      "Mode": 2
+    }
+  },
+  "Displays": {
+    "Pilot": {
+      "LeftMPD": {
+        "FirstDisplay": 1,
+        "SecondDisplay": 4,
+        "ThirdDisplay": 11,
+        "FirstDisplayMode": 2,
+        "SecondDisplayMode": 3,
+        "ThirdDisplayMode": 1
+      },
+      "RightMPD": {
+        "FirstDisplay": 13,
+        "SecondDisplay": 14
+      },
+      "MPCD": {}
+    },
+    "WSO": {
+      "LeftMPCD": {
+        "FirstDisplay": 10,
+        "SecondDisplay": 9
+      },
+      "LeftMPD": {
+        "FirstDisplay": 8,
+        "SecondDisplay": 7,
+        "ThirdDisplay": 6
+      },
+      "RightMPD": {
+        "FirstDisplay": 5,
+        "SecondDisplay": 3,
+        "ThirdDisplay": 2
+      },
+      "RightMPCD": {
+        "FirstDisplay": 12
+      }
+    }
+  },
+  "SmartWeapons": {
+    "Stations": {
+      "RCFTMID": {
+        "Name": "RCFTMID",
+        "Settings": [
+          {
+            "Latitude": "N 42°10.500’",
+            "Longitude": "E 042°28.750’",
+            "Elevation": 250
+          }
+        ]
+      },
+      "LWING": {
+        "Name": "LWING",
+        "Settings": [
+          {
+            "Latitude": "N 41°36.123’",
+            "Longitude": "E 041°36.456’",
+            "Elevation": 50,
+            "Notes": "Bridge"
+          }
+        ]
+      }
+    }
+  },
+  "Misc": {
+    "Bingo": 6000,
+    "BingoToBeUpdated": true,
+    "BullseyeToBeUpdated": true,
+    "BullseyeCoord": "N 41°36.123’ E 041°36.456’",
+    "CARAALOW": 300,
+    "CARAALOWToBeUpdated": true,
+    "TACANChannel": 73,
+    "TACANBand": 1,
+    "TACANToBeUpdated": true,
+    "TACANMode": 1,
+    "TACANState": 1,
+    "ILSFrequency": 109.3,
+    "ILSToBeUpdated": true,
+    "LaserSettingsToBeUpdated": true,
+    "TGPCode": 1511
+  },
+  "Version": 2,
+  "KneeboardNotes": "Mudhen notes"
+}

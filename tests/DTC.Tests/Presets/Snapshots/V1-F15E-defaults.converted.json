@@ -1,0 +1,56 @@
+{
+  "Aircraft": "F15E",
+  "Upload": {
+    "DisplayUploadMode": 1
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "RouteA": {
+    "FirstAllowedWaypointNumber": 1,
+    "Waypoints": []
+  },
+  "RouteB": {
+    "FirstAllowedWaypointNumber": 1,
+    "Waypoints": []
+  },
+  "RouteC": {
+    "FirstAllowedWaypointNumber": 1,
+    "Waypoints": []
+  },
+  "Radios": {
+    "Radio1": {
+      "SelectedPreset": "1",
+      "Mode": 1
+    },
+    "Radio2": {
+      "SelectedPreset": "1",
+      "Mode": 1
+    }
+  },
+  "Displays": {
+    "Pilot": {
+      "LeftMPD": {},
+      "RightMPD": {},
+      "MPCD": {}
+    },
+    "WSO": {
+      "LeftMPCD": {},
+      "LeftMPD": {},
+      "RightMPD": {},
+      "RightMPCD": {}
+    }
+  },
+  "SmartWeapons": {
+    "Stations": {}
+  },
+  "Misc": {
+    "Bingo": 4000,
+    "CARAALOW": 250,
+    "TACANChannel": 1,
+    "ILSFrequency": 108.10,
+    "TGPCode": 1688
+  },
+  "Version": 2
+}

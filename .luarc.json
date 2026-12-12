@@ -2,6 +2,6 @@
   "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
   "runtime.version": "Lua 5.1",
   "workspace.library": ["lua-types"],
-  "workspace.ignoreDir": [".git", "dcs-dtc/bin", "dcs-dtc/obj"],
+  "workspace.ignoreDir": [".git", "dcs-dtc/bin", "dcs-dtc/obj", "tests/DTC.Tests"],
   "diagnostics.disable": ["need-check-nil"]
 }

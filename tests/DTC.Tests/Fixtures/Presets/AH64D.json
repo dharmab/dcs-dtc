@@ -1,0 +1,224 @@
+{
+  "Aircraft": "AH64D",
+  "Upload": {
+    "Waypoints": true,
+    "ControlMeasures": true,
+    "Targets": true,
+    "Routes": true,
+    "TSD": true,
+    "DeleteTargets": true,
+    "Kneeboard": true,
+    "LaserCodes": true,
+    "Radios": true
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "P1",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 30,
+        "PointType": "WP",
+        "Identifier": "WP",
+        "Free": "ALPHA 1"
+      },
+      {
+        "Sequence": 2,
+        "Name": "P2",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "Elevation": 400,
+        "PointType": "HZ",
+        "Identifier": "TU",
+        "Free": ""
+      },
+      {
+        "Sequence": 4,
+        "Name": "P4",
+        "Latitude": "N 43°05.007’",
+        "Longitude": "E 040°59.990’",
+        "PointType": "WP",
+        "Identifier": "WP",
+        "Free": ""
+      }
+    ]
+  },
+  "ControlMeasures": {
+    "Waypoints": [
+      {
+        "Sequence": 51,
+        "Name": "P51",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 10,
+        "PointType": "GC",
+        "Identifier": "CP",
+        "Free": ""
+      },
+      {
+        "Sequence": 53,
+        "Name": "P53",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "Elevation": 20,
+        "PointType": "FC",
+        "Identifier": "AD",
+        "Free": "FARP"
+      }
+    ]
+  },
+  "Targets": {
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "P1",
+        "Latitude": "N 43°05.007’",
+        "Longitude": "E 040°59.990’",
+        "Elevation": 5,
+        "PointType": "TG",
+        "Identifier": "TG",
+        "Free": ""
+      },
+      {
+        "Sequence": 2,
+        "Name": "P2",
+        "Latitude": "S 33°51.234’",
+        "Longitude": "W 070°45.678’",
+        "Elevation": 6,
+        "PointType": "TH",
+        "Identifier": "11",
+        "Free": "SA-11"
+      }
+    ]
+  },
+  "Routes": {
+    "Routes": [
+      {
+        "Mode": 1,
+        "IncludeAllWaypoints": true,
+        "IncludeAllControlMeasures": true
+      },
+      {
+        "Code": 6,
+        "Mode": 2,
+        "Waypoints": [
+          2
+        ]
+      },
+      {
+        "Code": 9,
+        "Mode": 3,
+        "Waypoints": [
+          4,
+          53,
+          99
+        ]
+      },
+      {
+        "Code": 3,
+        "Mode": 1,
+        "IncludeAllHazards": true
+      }
+    ]
+  },
+  "TSD": {
+    "ShowPresentPosition": true,
+    "MapType": 1,
+    "MapOrientation": 2,
+    "MapShowGrid": true,
+    "MapElevationColorBand": 2,
+    "MapElevationGray": true,
+    "NavPhaseShowWptData": true,
+    "NavPhaseShowHSI": true,
+    "AttkPhaseShowTargets": true,
+    "AttkPhaseShowShot": true,
+    "ShowThreatRings": true
+  },
+  "LaserCodes": {
+    "A": "1688",
+    "B": "15",
+    "G": "1511",
+    "R": "1788"
+  },
+  "Radios": {
+    "Radio": {
+      "Presets": [
+        {
+          "Number": 1,
+          "Name": "TWR ABCDEFGHIJ",
+          "Frequencies": [
+            "251.000",
+            "124.500",
+            "30.000",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "Number": 2,
+          "Name": "AWACS",
+          "Frequencies": [
+            "",
+            "",
+            "",
+            "40.000",
+            "2.500",
+            "3.000"
+          ]
+        },
+        {
+          "Number": 11,
+          "Name": "SKIPPED",
+          "Frequencies": [
+            "251.000",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "SelectedModes": [
+        {
+          "Number": 1,
+          "SelectedFrequency": "251.000",
+          "SelectedMode": 1,
+          "SelectedPreset": ""
+        },
+        {
+          "Number": 2,
+          "SelectedFrequency": "",
+          "SelectedMode": 2,
+          "SelectedPreset": "2"
+        },
+        {
+          "Number": 3,
+          "SelectedFrequency": "",
+          "SelectedMode": 2,
+          "SelectedPreset": "2"
+        },
+        {
+          "Number": 4,
+          "SelectedFrequency": "",
+          "SelectedMode": 2,
+          "SelectedPreset": "1"
+        },
+        {
+          "Number": 5,
+          "SelectedFrequency": "2.500",
+          "SelectedMode": 1,
+          "SelectedPreset": ""
+        }
+      ]
+    }
+  },
+  "Version": 2,
+  "KneeboardNotes": "Apache notes"
+}

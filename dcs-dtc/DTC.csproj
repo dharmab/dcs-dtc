@@ -93,6 +93,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="DTC.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference
       Include="..\DTCCodeGenerator\DTCCodeGenerator.csproj"
       OutputItemType="Analyzer"

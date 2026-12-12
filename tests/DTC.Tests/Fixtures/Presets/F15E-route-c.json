@@ -1,0 +1,80 @@
+{
+  "Aircraft": "F15E",
+  "Upload": {
+    "DisplayUploadMode": 1,
+    "RouteC": true,
+    "Radios": true,
+    "Displays": true,
+    "Misc": true
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "RouteA": {
+    "FirstAllowedWaypointNumber": 1,
+    "Waypoints": []
+  },
+  "RouteB": {
+    "FirstAllowedWaypointNumber": 1,
+    "Waypoints": []
+  },
+  "RouteC": {
+    "FirstAllowedWaypointNumber": 1,
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "C1",
+        "Latitude": "N 43°05.007’",
+        "Longitude": "E 040°59.990’",
+        "Elevation": 10,
+        "RelativeOffsetBearingAndRange": {
+          "Range": 0.1
+        },
+        "RelativeOffsetLatLong": {
+          "LatitudeDirection": "N",
+          "RelativeLatitude": 1,
+          "LongitudeDirection": "E",
+          "RelativeLongitude": 1
+        }
+      }
+    ]
+  },
+  "Radios": {
+    "Radio1": {
+      "SelectedPreset": "G",
+      "Mode": 2
+    },
+    "Radio2": {
+      "SelectedFrequency": "124.500",
+      "SelectedPreset": "G"
+    }
+  },
+  "Displays": {
+    "Pilot": {
+      "LeftMPD": {},
+      "RightMPD": {},
+      "MPCD": {}
+    },
+    "WSO": {
+      "LeftMPCD": {},
+      "LeftMPD": {
+        "FirstDisplay": 14
+      },
+      "RightMPD": {},
+      "RightMPCD": {}
+    }
+  },
+  "SmartWeapons": {
+    "Stations": {}
+  },
+  "Misc": {
+    "Bingo": 4000,
+    "CARAALOW": 250,
+    "TACANChannel": 1,
+    "TACANToBeUpdated": true,
+    "ILSFrequency": 108.10,
+    "TGPCode": 1688
+  },
+  "Version": 2
+}

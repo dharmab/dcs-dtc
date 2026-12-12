@@ -1,0 +1,64 @@
+{
+  "Aircraft": "C130",
+  "Upload": {
+    "Route": true
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "WPT1",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’"
+      },
+      {
+        "Sequence": 2,
+        "Name": "WPT2",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’"
+      },
+      {
+        "Sequence": 3,
+        "Name": "WPT3",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’"
+      },
+      {
+        "Sequence": 4,
+        "Name": "",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’"
+      },
+      {
+        "Sequence": 5,
+        "Name": "WPT5",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’"
+      },
+      {
+        "Sequence": 6,
+        "Name": "WPT6",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’"
+      }
+    ]
+  },
+  "Route": {
+    "Route": {
+      "Mode": 2,
+      "Waypoints": [
+        6,
+        2
+      ]
+    }
+  },
+  "Radios": {
+    "Radio1": {},
+    "Radio2": {}
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Version": 2
+}

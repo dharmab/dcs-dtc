@@ -1,0 +1,6 @@
+DTC_KA50_ExecCmd_BeginWaypointUpload()
+DTC_KA50_ExecCmd_EnterWaypoint(1, "41361", 0, "041364", 0)
+DTC_KA50_ExecCmd_EnterWaypoint(2, "42105", 0, "042287", 0)
+DTC_KA50_ExecCmd_EnterWaypoint(3, "33512", 1, "070456", 1)
+DTC_KA50_ExecCmd_EnterWaypoint(4, "42000", 0, "042000", 0)
+DTC_KA50_ExecCmd_EndWaypointUpload()

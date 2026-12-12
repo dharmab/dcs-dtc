@@ -5,6 +5,25 @@ local Harness = {}
 local testsDir = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "."
 Harness.scriptsDir = testsDir .. "/../../dcs-dtc/DCS"
 
+-- lfs.writedir() returns this prefix. The scripts load each other with
+-- dofile(lfs.writedir() .. "Scripts/DCSDTC/..."), and the mock dofile maps the
+-- prefix to dcs-dtc/DCS.
+local WRITEDIR = "SavedGames/DCS/"
+
+---Return a mock file that records what the scripts write to it.
+---@return table
+local function newFile()
+    local file = { written = {} }
+    function file:write(...)
+        for _, s in ipairs({ ... }) do
+            self.written[#self.written + 1] = s
+        end
+    end
+    function file:flush() end
+    function file:close() end
+    return file
+end
+
 ---Return mock globals that record what the scripts send to DCS.
 ---@return table
 local function newMocks()
@@ -12,6 +31,20 @@ local function newMocks()
         logged = {},
         indications = {},
         selfData = nil,
+        -- Each performClickableAction and LoSetCommand call, in order.
+        actions = {},
+        -- arguments[device][argument] is the value that get_argument_value returns.
+        arguments = {},
+        -- Each UDP datagram that the scripts send, as { data, port }.
+        sent = {},
+        -- Scripts that the next TCP clients send, in order.
+        received = {},
+        -- The clock that socket.gettime returns. Each call advances it by `tick` seconds,
+        -- so that DTC_Wait ends without real time passing.
+        time = 0,
+        tick = 0.05,
+        files = {},
+        camera = { p = { x = 100, y = 0, z = 200 } },
     }
     mocks.log = {
         INFO = 8,
@@ -26,6 +59,80 @@ local function newMocks()
     mocks.LoGetSelfData = function()
         return mocks.selfData
     end
+    mocks.GetDevice = function(id)
+        return {
+            performClickableAction = function(_, argument, value)
+                mocks.actions[#mocks.actions + 1] = { device = id, argument = argument, value = value }
+            end,
+            get_argument_value = function(_, argument)
+                local values = mocks.arguments[id] or {}
+                return values[argument] or 0
+            end,
+        }
+    end
+    mocks.LoSetCommand = function(command, value)
+        mocks.actions[#mocks.actions + 1] = { device = "LoSetCommand", argument = command, value = value }
+    end
+    mocks.LoGetCameraPosition = function()
+        return mocks.camera
+    end
+    mocks.LoGetAltitude = function(x, z)
+        return x + z
+    end
+    mocks.LoLoCoordinatesToGeoCoordinates = function(x, z)
+        return { latitude = x / 10, longitude = z / 10 }
+    end
+    mocks.lfs = {
+        writedir = function()
+            return WRITEDIR
+        end,
+        currentdir = function()
+            return "DCS"
+        end,
+    }
+    mocks.socket = {
+        gettime = function()
+            mocks.time = mocks.time + mocks.tick
+            return mocks.time
+        end,
+        try = function(...)
+            return ...
+        end,
+        udp = function()
+            return {
+                settimeout = function() end,
+                sendto = function(_, data, _, port)
+                    mocks.sent[#mocks.sent + 1] = { data = data, port = port }
+                    return true
+                end,
+            }
+        end,
+        bind = function()
+            return {
+                settimeout = function() end,
+                accept = function()
+                    local script = table.remove(mocks.received, 1)
+                    if script == nil then
+                        return nil
+                    end
+                    return {
+                        settimeout = function() end,
+                        receive = function()
+                            return script
+                        end,
+                        close = function() end,
+                    }
+                end,
+            }
+        end,
+    }
+    mocks.io = setmetatable({
+        open = function(path)
+            local file = newFile()
+            mocks.files[path] = file
+            return file
+        end,
+    }, { __index = io })
     return mocks
 end
 
@@ -34,21 +141,68 @@ end
 ---that one test's scripts define do not leak into another test.
 ---@param ... string Script paths relative to dcs-dtc/DCS
 ---@return table env The scripts' globals
----@return table mocks Mock DCS state. Set `indications[id]` to the text that `list_indication(id)` returns, and `selfData` to the table that `LoGetSelfData()` returns.
+---@return table mocks Mock DCS state. See newMocks for the fields.
 function Harness.load(...)
     local mocks = newMocks()
     local env = setmetatable({
         log = mocks.log,
         list_indication = mocks.list_indication,
         LoGetSelfData = mocks.LoGetSelfData,
+        GetDevice = mocks.GetDevice,
+        LoSetCommand = mocks.LoSetCommand,
+        LoGetCameraPosition = mocks.LoGetCameraPosition,
+        LoGetAltitude = mocks.LoGetAltitude,
+        LoLoCoordinatesToGeoCoordinates = mocks.LoLoCoordinatesToGeoCoordinates,
+        lfs = mocks.lfs,
+        io = mocks.io,
+        package = { path = "", cpath = "" },
     }, { __index = _G })
     env._G = env
-    for _, path in ipairs({ ... }) do
+
+    local function run(path)
         local chunk = assert(loadfile(Harness.scriptsDir .. "/" .. path))
         setfenv(chunk, env)
-        chunk()
+        return chunk()
+    end
+
+    env.dofile = function(path)
+        local relative = path:gsub("\\", "/"):match("^" .. WRITEDIR .. "Scripts/(.*)$")
+        assert(relative, "unexpected dofile path " .. path)
+        return run(relative)
+    end
+    env.require = function(name)
+        assert(name == "socket", "unexpected require " .. name)
+        return mocks.socket
+    end
+    env.loadfile = function(path)
+        assert(path == "Scripts\\JSON.lua", "unexpected loadfile " .. path)
+        return function()
+            return {}
+        end
+    end
+    -- DCS runs every script in one global table, so a chunk that DCSDTC.lua loads from an
+    -- upload sees the DCS functions. Lua 5.1 gives new chunks the real globals instead.
+    env.loadstring = function(source, name)
+        local chunk, err = loadstring(source, name)
+        if chunk then
+            setfenv(chunk, env)
+        end
+        return chunk, err
+    end
+    -- The scripts write their log with DTC_Log, which needs the log file that DCSDTC.lua opens.
+    env.DTC_logFile = newFile()
+
+    for _, path in ipairs({ ... }) do
+        run(path)
     end
     return env, mocks
+end
+
+---Return the messages that the scripts wrote with DTC_Log.
+---@param env table
+---@return string
+function Harness.logText(env)
+    return table.concat(env.DTC_logFile.written)
 end
 
 local tests = {}

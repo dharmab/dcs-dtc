@@ -1,0 +1,29 @@
+{
+  "Aircraft": "AV8B",
+  "Upload": {
+    "Waypoints": true
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "WP1",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 30
+      },
+      {
+        "Sequence": 2,
+        "Name": "WP2",
+        "Latitude": "S 33°51.234’",
+        "Longitude": "W 070°45.678’",
+        "Elevation": 1500
+      }
+    ]
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Version": 2
+}

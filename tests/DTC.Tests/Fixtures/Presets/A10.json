@@ -1,0 +1,64 @@
+{
+  "Aircraft": "A10",
+  "Upload": {
+    "Waypoints": true,
+    "Radios": true
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "BATUMI",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 30
+      },
+      {
+        "Sequence": 2,
+        "Name": "IP 2/A.B,C LONGNAME",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "Elevation": 1500
+      },
+      {
+        "Sequence": 5,
+        "Name": "",
+        "Latitude": "N 43°05.007’",
+        "Longitude": "E 040°59.990’"
+      }
+    ]
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Radios": {
+    "Radio1": {
+      "Presets": [
+        {
+          "Number": 1,
+          "Name": "TOWER",
+          "Frequency": "251.000"
+        },
+        {
+          "Number": 2,
+          "Name": "FM CHAT",
+          "Frequency": "30.000"
+        },
+        {
+          "Number": 4,
+          "Frequency": "133.250"
+        },
+        {
+          "Number": 20,
+          "Name": "AWACS OVERLORD",
+          "Frequency": "264.000"
+        }
+      ],
+      "SelectedFrequency": "251.000",
+      "Mode": 1
+    },
+    "Radio2": {}
+  },
+  "Version": 2
+}

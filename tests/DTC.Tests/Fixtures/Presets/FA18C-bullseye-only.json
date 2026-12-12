@@ -1,0 +1,184 @@
+{
+  "Aircraft": "FA18C",
+  "Upload": {
+    "Radios": true,
+    "Misc": true
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Waypoints": {
+    "Waypoints": []
+  },
+  "Sequences": {
+    "Seq1": {},
+    "Seq2": {},
+    "Seq3": {}
+  },
+  "CMS": {
+    "Programs": [
+      {
+        "Number": 1,
+        "FlareQty": 1,
+        "ChaffQty": 1,
+        "Interval": 1.0,
+        "Repeat": 10
+      },
+      {
+        "Number": 2,
+        "FlareQty": 1,
+        "ChaffQty": 1,
+        "Interval": 0.5,
+        "Repeat": 10
+      },
+      {
+        "Number": 3,
+        "FlareQty": 2,
+        "ChaffQty": 2,
+        "Interval": 1.0,
+        "Repeat": 5
+      },
+      {
+        "Number": 4,
+        "FlareQty": 2,
+        "ChaffQty": 2,
+        "Interval": 0.5,
+        "Repeat": 10
+      },
+      {
+        "Number": 5,
+        "FlareQty": 1,
+        "ChaffQty": 1,
+        "Interval": 1.0,
+        "Repeat": 2
+      }
+    ]
+  },
+  "Radios": {
+    "Radio1": {},
+    "Radio2": {
+      "Presets": [
+        {
+          "Number": 3,
+          "Frequency": "40.000"
+        }
+      ]
+    }
+  },
+  "FCR": {
+    "AMRAAMSettings": {
+      "Range": 40,
+      "Bars": 2,
+      "Azimuth": 140,
+      "PRF": 3,
+      "Aging": 4
+    },
+    "AIM9Settings": {
+      "Range": 40,
+      "Bars": 4,
+      "Azimuth": 80,
+      "PRF": 3,
+      "Aging": 8
+    },
+    "AIM7Settings": {
+      "Range": 40,
+      "Bars": 4,
+      "Azimuth": 140,
+      "PRF": 3,
+      "Aging": 8
+    },
+    "DeclutterMode": 3
+  },
+  "PrePlanned": {
+    "Stations": {
+      "2": {
+        "PP": {
+          "1": {},
+          "2": {},
+          "3": {},
+          "4": {},
+          "5": {},
+          "6": {}
+        },
+        "Steerpoints": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "Number": 2
+      },
+      "3": {
+        "PP": {
+          "1": {},
+          "2": {},
+          "3": {},
+          "4": {},
+          "5": {},
+          "6": {}
+        },
+        "Steerpoints": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "Number": 3
+      },
+      "7": {
+        "PP": {
+          "1": {},
+          "2": {},
+          "3": {},
+          "4": {},
+          "5": {},
+          "6": {}
+        },
+        "Steerpoints": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "Number": 7
+      },
+      "8": {
+        "PP": {
+          "1": {},
+          "2": {},
+          "3": {},
+          "4": {},
+          "5": {},
+          "6": {}
+        },
+        "Steerpoints": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ],
+        "Number": 8
+      }
+    }
+  },
+  "HMD": {
+    "RejectSettings": {}
+  },
+  "Misc": {
+    "Bingo": 2000,
+    "BullseyeToBeUpdated": true,
+    "BullseyeWP": 59,
+    "BaroWarn": 5000,
+    "RadarWarn": 750,
+    "RadarToBeUpdated": true,
+    "TACANChannel": 1,
+    "TGPCode": 1688,
+    "LSTCode": 1688
+  },
+  "Version": 2
+}

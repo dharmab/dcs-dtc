@@ -1,0 +1,80 @@
+41.6020500 41.6076000
+  DegreesMinutesTenths: N 41°36.1’ E 041°36.5’
+  DegreesMinutesHundredths: N 41°36.123’ E 041°36.456’
+  DegreesMinutesThousandths: N 41°36.123’ E 041°36.456’
+  DegreesMinutesTenThousandths: N 41°36.1230’ E 041°36.4560’
+  DegreesMinutesSeconds: N 41°36’07” E 041°36’27”
+  DegreesMinutesSecondsHundredths: N 41°36’07.38” E 041°36’27.36”
+  MGRSSixDigits: 37T GG 173 088
+  MGRSTenDigits: 37T GG 17304 08878
+  MGRS eight digits: 37T GG 1730 0887
+  PVI-800: 41361 041365
+  F-16: N 41°36.123’ E 041°36.456’
+  F-15E: N 41°36.123’ E 041°36.456’
+  Hornet preplanned: N 41°36’07.38” E 041°36’27.36”
+  Hornet precise: N 41°36.123’ E 041°36.456’
+  Hornet non-precise: N 41°36’07” E 041°36’27”
+-33.8539000 -70.7613000
+  DegreesMinutesTenths: S 33°51.2’ W 070°45.7’
+  DegreesMinutesHundredths: S 33°51.234’ W 070°45.678’
+  DegreesMinutesThousandths: S 33°51.234’ W 070°45.678’
+  DegreesMinutesTenThousandths: S 33°51.2340’ W 070°45.6780’
+  DegreesMinutesSeconds: S 33°51’14” W 070°45’41”
+  DegreesMinutesSecondsHundredths: S 33°51’14.04” W 070°45’40.68”
+  MGRSSixDigits: 19H CC 370 526
+  MGRSTenDigits: 19H CC 37060 52647
+  MGRS eight digits: 19H CC 3706 5264
+  PVI-800: -33512 -070457
+  F-16: S 33°51.234’ W 070°45.678’
+  F-15E: S 33°51.234’ W 070°45.678’
+  Hornet preplanned: S 33°51’14.04” W 070°45’40.68”
+  Hornet precise: S 33°51.234’ W 070°45.678’
+  Hornet non-precise: S 33°51’14” W 070°45’41”
+41.9999950 41.9999940
+  DegreesMinutesTenths: N 42°00.0’ E 042°00.0’
+  DegreesMinutesHundredths: N 41°60.000’ E 041°60.000’
+  DegreesMinutesThousandths: N 41°60.000’ E 041°60.000’
+  DegreesMinutesTenThousandths: N 41°60.0000’ E 041°60.0000’
+  DegreesMinutesSeconds: N 41°59’60” E 041°59’60”
+  DegreesMinutesSecondsHundredths: N 41°59’59.98” E 041°59’59.98”
+  MGRSSixDigits: 37T GG 484 541
+  MGRSTenDigits: 37T GG 48464 54130
+  MGRS eight digits: 37T GG 4846 5413
+  PVI-800: 42000 042000
+  F-16: N 41°60.000’ E 041°60.000’
+  F-15E: N 41°60.000’ E 041°60.000’
+  Hornet preplanned: N 41°59’59.98” E 041°59’59.98”
+  Hornet precise: N 41°60.000’ E 041°60.000’
+  Hornet non-precise: N 41°59’60” E 041°59’60”
+0.0000000 0.0000000
+  DegreesMinutesTenths: N 00°00.0’ E 000°00.0’
+  DegreesMinutesHundredths: N 00°00.00’ E 000°00.00’
+  DegreesMinutesThousandths: N 00°00.000’ E 000°00.000’
+  DegreesMinutesTenThousandths: N 00°00.0000’ E 000°00.0000’
+  DegreesMinutesSeconds: N 00°00’00” E 000°00’00”
+  DegreesMinutesSecondsHundredths: N 00°00’00.00” E 000°00’00.00”
+  MGRSSixDigits: 31N AA 660 000
+  MGRSTenDigits: 31N AA 66021 00000
+  MGRS eight digits: 31N AA 6602 0000
+  PVI-800: 00000 000000
+  F-16: N 00°00.000’ E 000°00.000’
+  F-15E: N 00°00.000’ E 000°00.000’
+  Hornet preplanned: N 00°00’00.00” E 000°00’00.00”
+  Hornet precise: N 00°00.000’ E 000°00.000’
+  Hornet non-precise: N 00°00’00” E 000°00’00”
+69.0500000 -179.9900000
+  DegreesMinutesTenths: N 69°03.0’ W 179°59.4’
+  DegreesMinutesHundredths: N 69°03.000’ W 179°59.400’
+  DegreesMinutesThousandths: N 69°03.000’ W 179°59.400’
+  DegreesMinutesTenThousandths: N 69°03.0000’ W 179°59.4000’
+  DegreesMinutesSeconds: N 69°02’60” W 179°59’24”
+  DegreesMinutesSecondsHundredths: N 69°02’60.00” W 179°59’24.00”
+  MGRSSixDigits: 1W CS 807 628
+  MGRSTenDigits: 1W CS 80729 62844
+  MGRS eight digits: 1W CS 8072 6284
+  PVI-800: 69030 -179594
+  F-16: N 69°03.000’ W 179°59.400’
+  F-15E: N 69°03.000’ W 179°59.400’
+  Hornet preplanned: N 69°02’60.00” W 179°59’24.00”
+  Hornet precise: N 69°03.000’ W 179°59.400’
+  Hornet non-precise: N 69°02’60” W 179°59’24”

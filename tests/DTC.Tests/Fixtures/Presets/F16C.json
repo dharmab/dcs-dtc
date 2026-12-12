@@ -1,0 +1,392 @@
+{
+  "Aircraft": "F16C",
+  "Upload": {
+    "Waypoints": true,
+    "CMS": true,
+    "Radios": true,
+    "MFDs": true,
+    "HARMHTS": true,
+    "Datalink": true,
+    "Misc": true,
+    "Kneeboard": true
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "HOME",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 1500,
+        "TimeOverSteerpoint": "08:30:05"
+      },
+      {
+        "Sequence": 2,
+        "Name": "OA",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "Elevation": -100,
+        "UseOA": true,
+        "OffsetAimpoint1": {
+          "Range": 1200.0,
+          "Bearing": 45.5,
+          "Elevation": 300.0
+        },
+        "OffsetAimpoint2": {
+          "Range": 800.0,
+          "Bearing": 270.0,
+          "Elevation": -50.0
+        }
+      },
+      {
+        "Sequence": 3,
+        "Name": "VIP",
+        "Latitude": "N 43°05.007’",
+        "Longitude": "E 040°59.990’",
+        "UseVIP": true,
+        "VIPtoTGT": {
+          "Range": 12.3,
+          "Bearing": 180.2,
+          "Elevation": 100.0
+        },
+        "VIPtoPUP": {
+          "Range": 4.5,
+          "Bearing": 90.0,
+          "Elevation": -20.0
+        }
+      },
+      {
+        "Sequence": 4,
+        "Name": "VRP",
+        "Latitude": "S 33°51.234’",
+        "Longitude": "W 070°45.678’",
+        "Elevation": 20,
+        "Target": true,
+        "UseVRP": true,
+        "TGTtoVRP": {
+          "Range": 5000.0,
+          "Bearing": 10.5,
+          "Elevation": 200.0
+        },
+        "TGTtoPUP": {
+          "Range": 2000.0,
+          "Bearing": 350.0,
+          "Elevation": -10.0
+        }
+      }
+    ]
+  },
+  "CMS": {
+    "Programs": [
+      {
+        "Number": 1,
+        "FlareBurstQty": 3,
+        "FlareBurstInterval": 0.25,
+        "FlareSalvoQty": 6,
+        "FlareSalvoInterval": 12.25,
+        "ChaffBurstQty": 4,
+        "ChaffBurstInterval": 0.125,
+        "ChaffSalvoQty": 2,
+        "ChaffSalvoInterval": 1.5,
+        "ToBeUpdated": true
+      },
+      {
+        "Number": 2,
+        "FlareBurstQty": 1,
+        "FlareBurstInterval": 0.0200000000000000004163336342,
+        "FlareSalvoQty": 10,
+        "FlareSalvoInterval": 0.5,
+        "ChaffBurstQty": 1,
+        "ChaffBurstInterval": 0.0200000000000000004163336342,
+        "ChaffSalvoQty": 10,
+        "ChaffSalvoInterval": 0.5
+      },
+      {
+        "Number": 3,
+        "FlareBurstQty": 2,
+        "FlareBurstInterval": 0.1000000000000000055511151231,
+        "FlareSalvoQty": 5,
+        "FlareSalvoInterval": 1.0,
+        "ChaffBurstQty": 2,
+        "ChaffBurstInterval": 0.1000000000000000055511151231,
+        "ChaffSalvoQty": 5,
+        "ChaffSalvoInterval": 1.0
+      },
+      {
+        "Number": 4,
+        "FlareBurstQty": 2,
+        "FlareBurstInterval": 0.1000000000000000055511151231,
+        "FlareSalvoQty": 5,
+        "FlareSalvoInterval": 0.5,
+        "ChaffBurstQty": 2,
+        "ChaffBurstInterval": 0.1000000000000000055511151231,
+        "ChaffSalvoQty": 5,
+        "ChaffSalvoInterval": 0.5
+      },
+      {
+        "Number": 5,
+        "FlareBurstQty": 2,
+        "FlareBurstInterval": 0.0500000000000000027755575616,
+        "FlareSalvoQty": 20,
+        "FlareSalvoInterval": 0.75,
+        "ChaffBurstQty": 2,
+        "ChaffBurstInterval": 0.0500000000000000027755575616,
+        "ChaffSalvoQty": 20,
+        "ChaffSalvoInterval": 0.75,
+        "ToBeUpdated": true
+      },
+      {
+        "Number": 6,
+        "FlareBurstQty": 1,
+        "FlareBurstInterval": 0.0200000000000000004163336342,
+        "FlareSalvoQty": 1,
+        "FlareSalvoInterval": 0.5,
+        "ChaffBurstQty": 1,
+        "ChaffBurstInterval": 0.0200000000000000004163336342,
+        "ChaffSalvoQty": 1,
+        "ChaffSalvoInterval": 0.5
+      }
+    ],
+    "ChaffBingo": 15,
+    "FlareBingo": 12
+  },
+  "Radios": {
+    "Radio1": {
+      "Presets": [
+        {
+          "Number": 1,
+          "Name": "TWR",
+          "Frequency": "251.000"
+        },
+        {
+          "Number": 3,
+          "Frequency": "264.250"
+        }
+      ],
+      "SelectedPreset": "3",
+      "EnableGuard": true,
+      "Mode": 2
+    },
+    "Radio2": {
+      "Presets": [
+        {
+          "Number": 2,
+          "Frequency": "30.250"
+        }
+      ],
+      "SelectedFrequency": "127.500",
+      "Mode": 1
+    }
+  },
+  "MFD": {
+    "Configurations": [
+      {
+        "Mode": 1,
+        "LeftMFD": {
+          "SelectedPage": 2,
+          "Page1": 2,
+          "Page2": 9,
+          "Page3": 10,
+          "FCRMode": 3,
+          "FCRAzimuth": 3,
+          "FCRBars": 2,
+          "FCRRange": -1
+        },
+        "RightMFD": {
+          "SelectedPage": 3,
+          "Page1": 3,
+          "Page2": 8,
+          "Page3": 11
+        },
+        "ToBeUpdated": true
+      },
+      {
+        "Mode": 2,
+        "LeftMFD": {
+          "SelectedPage": 1,
+          "Page1": 2,
+          "Page2": 1,
+          "Page3": 1,
+          "FCRMode": 1,
+          "FCRAzimuth": 6,
+          "FCRBars": 4,
+          "FCRRange": 40
+        },
+        "RightMFD": {
+          "SelectedPage": 2,
+          "Page1": 4,
+          "Page2": 3,
+          "Page3": 1
+        }
+      },
+      {
+        "Mode": 3,
+        "LeftMFD": {
+          "SelectedPage": 1,
+          "Page1": 2,
+          "Page2": 5,
+          "Page3": 7,
+          "FCRMode": 5,
+          "FCRAzimuth": 6,
+          "FCRRange": 20
+        },
+        "RightMFD": {
+          "SelectedPage": 1,
+          "Page1": 6,
+          "Page2": 4,
+          "Page3": 13
+        },
+        "ToBeUpdated": true
+      },
+      {
+        "Mode": 4,
+        "LeftMFD": {
+          "SelectedPage": 1,
+          "Page1": 2,
+          "Page2": 12,
+          "Page3": 1,
+          "FCRMode": 1,
+          "FCRAzimuth": 6,
+          "FCRBars": 4,
+          "FCRRange": 40
+        },
+        "RightMFD": {
+          "SelectedPage": 2,
+          "Page1": 4,
+          "Page2": 3,
+          "Page3": 1
+        },
+        "ToBeUpdated": true
+      },
+      {
+        "Mode": 5,
+        "LeftMFD": {
+          "SelectedPage": 1,
+          "Page1": 2,
+          "Page2": 1,
+          "Page3": 1,
+          "FCRMode": 1,
+          "FCRAzimuth": 6,
+          "FCRBars": 4,
+          "FCRRange": 40
+        },
+        "RightMFD": {
+          "SelectedPage": 1,
+          "Page1": 2,
+          "Page2": 1,
+          "Page3": 1,
+          "FCRMode": 6
+        },
+        "ToBeUpdated": true
+      }
+    ]
+  },
+  "HARM": {
+    "Tables": [
+      {
+        "TableNumber": 1,
+        "ToBeUpdated": true,
+        "Emitters": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ]
+      },
+      {
+        "TableNumber": 2,
+        "Emitters": [
+          120,
+          119,
+          117,
+          121,
+          109
+        ]
+      },
+      {
+        "TableNumber": 3,
+        "ToBeUpdated": true,
+        "Emitters": [
+          120,
+          121
+        ]
+      }
+    ]
+  },
+  "HTS": {
+    "ManualTableEnabled": true,
+    "ManualEmitters": [
+      116,
+      117,
+      118
+    ],
+    "EnabledClasses": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  "Datalink": {
+    "EnableOwnCallsign": true,
+    "OwnCallsign": "VP12",
+    "FlightLead": true,
+    "EnableMembers": true,
+    "OwnshipIndex": 1,
+    "Members": [
+      "11",
+      "12",
+      "",
+      "-1",
+      "21",
+      "22",
+      "",
+      ""
+    ],
+    "TDOAMembers": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "DatalinkMode": 1
+  },
+  "Misc": {
+    "Bingo": 3500,
+    "BingoToBeUpdated": true,
+    "BullseyeToBeUpdated": true,
+    "BullseyeWP": 3,
+    "CARAALOW": 300,
+    "CARAALOWToBeUpdated": true,
+    "MSLFloor": 10000,
+    "MSLFloorToBeUpdated": true,
+    "LaserSettingsToBeUpdated": true,
+    "TGPCode": 1511,
+    "LSTCode": 1522,
+    "LaserStartTime": 16,
+    "TACANChannel": 73,
+    "TACANBand": 1,
+    "TACANToBeUpdated": true,
+    "ILSFrequency": 109.3,
+    "ILSCourse": 270,
+    "ILSToBeUpdated": true
+  },
+  "Version": 2,
+  "KneeboardNotes": "Notes line 1\nNotes line 2"
+}

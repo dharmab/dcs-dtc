@@ -38,7 +38,18 @@ If you commit a change that only reformats code, such as after a formatter upgra
 
 CSharpier does not format `*.Designer.cs` files, because the Visual Studio Windows Forms designer rewrites them.
 
-The tests are in `tests/DTC.Tests` and use [xUnit](https://xunit.net/).
+The tests are in `tests/DTC.Tests` and use [xUnit](https://xunit.net/). They record the current behavior of the app, so that a refactor or upgrade that changes behavior fails a test.
+
+`tests/DTC.Tests/Fixtures/Presets` contains preset files in the format that DTC saves to disk, including presets from DTC 7 and earlier (`V1-*.json`). The tests load each fixture, save it again, and run the aircraft's uploader on it. Don't regenerate the fixtures from the current code. Users' saved presets don't change when the code does, so the fixtures must not change either.
+
+Many tests compare output to a snapshot file in a `Snapshots` folder next to the test. For example, `Uploaders/Snapshots/F16C.lua` contains the Lua script that the F-16C uploader sends to DCS for `Fixtures/Presets/F16C.json`. If you change behavior on purpose, update the snapshots and review their diff before you commit:
+
+```sh
+UPDATE_SNAPSHOTS=1 make test-cs
+git diff tests/DTC.Tests
+```
+
+`xunit.runner.json` runs the tests under the invariant culture. Parts of the app format numbers with the current culture, so without it the snapshots would depend on the machine's locale.
 
 ### Lua
 
@@ -46,7 +57,7 @@ DCS runs the scripts on Lua 5.1. lua-language-server checks them against Lua 5.1
 
 The stubs use [LuaLS annotations](https://luals.github.io/wiki/annotations/). Editors with a lua-language-server extension read `.luarc.json` and offer completion and type checking for the scripts.
 
-The tests are in `tests/lua`. `tests/lua/harness.lua` loads scripts into an environment with mock DCS globals. Run a test file directly with:
+The tests are in `tests/lua`. `tests/lua/harness.lua` loads scripts into an environment with mock DCS and LuaSocket globals, and records the cockpit commands and network messages that the scripts send. `uploader_contract_test.lua` checks that each C# uploader snapshot is valid Lua 5.1 and calls only `DTC_*` functions that the scripts define. Run a test file directly with:
 
 ```sh
 luajit tests/lua/run.lua tests/lua/commonFunctions_test.lua

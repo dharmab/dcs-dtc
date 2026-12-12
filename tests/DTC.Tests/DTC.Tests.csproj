@@ -24,4 +24,12 @@
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
+
+  <ItemGroup>
+    <!-- Runs every test under the invariant culture. Parts of the app format numbers with the
+         current culture, so without this the snapshots would depend on the machine's locale.
+         https://xunit.net/docs/config-xunit-runner-json -->
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
