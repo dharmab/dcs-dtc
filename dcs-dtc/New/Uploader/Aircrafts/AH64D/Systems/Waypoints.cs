@@ -177,22 +177,24 @@ public partial class AH64DUploader
         var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
         var mgrs = coord.ToMGRSEightDigits().Replace(" ", "");
         var type = wpt.GetDCSPointType();
+        // Compares the text that the cockpit contains after the upload. Otherwise, a point
+        // with lowercase letters never matches, and every upload enters it again.
+        var identifier = KeyboardText(keyboard, wpt.Identifier);
+        var free = KeyboardText(keyboard, wpt.Free);
 
         StartIf(SequenceInUse(type, wpt.Sequence));
         {
-            StartIf(
-                IsPointEqual(type, wpt.Sequence, wpt.Identifier, wpt.Free, mgrs, wpt.Elevation)
-            );
+            StartIf(IsPointEqual(type, wpt.Sequence, identifier, free, mgrs, wpt.Elevation));
             Else();
             {
                 DeletePoint(display, keyboard, type, wpt.Sequence);
-                AddPoint(type, display, keyboard, wpt.Identifier, wpt.Free, wpt.Elevation, mgrs);
+                AddPoint(type, display, keyboard, identifier, free, wpt.Elevation, mgrs);
             }
             EndIf();
         }
         Else();
         {
-            AddPoint(type, display, keyboard, wpt.Identifier, wpt.Free, wpt.Elevation, mgrs);
+            AddPoint(type, display, keyboard, identifier, free, wpt.Elevation, mgrs);
         }
         EndIf();
     }
@@ -284,53 +286,60 @@ public partial class AH64DUploader
         return Keyboard(d, text.Substring(0, Math.Min(max, text.Length)));
     }
 
+    /// <summary>
+    /// Returns the text that the keyboard unit can type: letters in uppercase, without
+    /// characters that have no key, such as '_'.
+    /// </summary>
+    private static string KeyboardText(Device d, string? text)
+    {
+        if (text == null)
+        {
+            return null;
+        }
+        var typeable = text.Select(char.ToUpperInvariant)
+            .Where(c => d.GetType().GetProperty(KeyName(c)) != null);
+        return new string(typeable.ToArray());
+    }
+
     private ICommand[] Keyboard(Device d, string text)
     {
-        var list = new List<ICommand>();
-        var type = d.GetType();
-        var props = type.GetProperties();
+        return KeyboardText(d, text).Select(c => (ICommand)d.GetCommand(KeyName(c))).ToArray();
+    }
 
-        foreach (var c in text)
+    private static string KeyName(char c)
+    {
+        var name = c.ToString();
+
+        if (c == '.')
         {
-            var name = c.ToString();
-
-            if (c == '.')
-            {
-                name = "DOT";
-            }
-            else if (c == ' ')
-            {
-                name = "SPC";
-            }
-            else if (c == '-')
-            {
-                name = "MINUS";
-            }
-            else if (c == '+')
-            {
-                name = "PLUS";
-            }
-            else if (c == '/')
-            {
-                name = "SLASH";
-            }
-            else if (c == '*')
-            {
-                name = "MULT";
-            }
-            else if (char.IsDigit(c))
-            {
-                name = "D" + c.ToString();
-            }
-
-            var prop = props.First(p => p.Name == name);
-            try
-            {
-                list.Add(d.GetCommand(name));
-            }
-            catch { }
+            name = "DOT";
         }
-        return list.ToArray();
+        else if (c == ' ')
+        {
+            name = "SPC";
+        }
+        else if (c == '-')
+        {
+            name = "MINUS";
+        }
+        else if (c == '+')
+        {
+            name = "PLUS";
+        }
+        else if (c == '/')
+        {
+            name = "SLASH";
+        }
+        else if (c == '*')
+        {
+            name = "MULT";
+        }
+        else if (char.IsDigit(c))
+        {
+            name = "D" + c.ToString();
+        }
+
+        return name;
     }
 
     private CustomCommand QueuePointToDelete(string type, int sequence)
