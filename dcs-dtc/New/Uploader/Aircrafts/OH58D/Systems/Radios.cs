@@ -35,7 +35,9 @@ public partial class OH58DUploader
     private void BuildRadio(bool pilot)
     {
         var radio1 = config.Radios.Radio;
-        var modes = radio1.SelectedModes;
+        // Looks up the modes by radio number. SelectedModes omits empty modes, so its
+        // positions don't match the radios.
+        var modes = Enumerable.Range(1, 4).Select(radio1.GetSelectedMode).ToList();
 
         //==============================
         //======= MODE FREQ
@@ -60,12 +62,12 @@ public partial class OH58DUploader
                 Cmd(LineAddress.L5);
             }
 
-            foreach (var preset in radio1.Presets)
+            foreach (var preset in radio1.Presets ?? new())
             {
                 if (preset.Number > 19)
                     continue;
-                var freq = preset.Frequencies[i - 1];
-                if (freq == "")
+                var freq = preset.Frequencies.ElementAtOrDefault(i - 1);
+                if (string.IsNullOrEmpty(freq))
                 {
                     continue;
                 }
