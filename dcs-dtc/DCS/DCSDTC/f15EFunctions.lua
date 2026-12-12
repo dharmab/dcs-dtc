@@ -1,4 +1,4 @@
-dofile(lfs.writedir()..'Scripts/DCSDTC/commonFunctions.lua')
+dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
 -- Displays
 -- 0 - NF FOV
@@ -64,21 +64,21 @@ function DTC_F15E_GetUFCRear()
 end
 
 function DTC_F15E_GetDisplay(disp)
-    local table;
+    local table
     if disp == "FLMPD" then
-        table = DTC_F15E_GetFrontLeftMPD();
+        table = DTC_F15E_GetFrontLeftMPD()
     elseif disp == "FRMPD" then
-        table = DTC_F15E_GetFrontRightMPD();
-    elseif disp	== "FMPCD" then
-        table = DTC_F15E_GetFrontMPCD();
-    elseif disp	== "RLMPCD" then
-        table = DTC_F15E_GetRearLeftMPCD();
-    elseif disp	== "RLMPD" then
-        table = DTC_F15E_GetRearLeftMPD();
-    elseif disp	== "RRMPD" then
-        table = DTC_F15E_GetRearRightMPD();
-    elseif disp	== "RRMPCD" then
-        table = DTC_F15E_GetRearRightMPCD();
+        table = DTC_F15E_GetFrontRightMPD()
+    elseif disp == "FMPCD" then
+        table = DTC_F15E_GetFrontMPCD()
+    elseif disp == "RLMPCD" then
+        table = DTC_F15E_GetRearLeftMPCD()
+    elseif disp == "RLMPD" then
+        table = DTC_F15E_GetRearLeftMPD()
+    elseif disp == "RRMPD" then
+        table = DTC_F15E_GetRearRightMPD()
+    elseif disp == "RRMPCD" then
+        table = DTC_F15E_GetRearRightMPCD()
     end
     return table
 end
@@ -86,9 +86,9 @@ end
 -- # Shared #
 
 function DTC_F15E_CheckCondition_DisplayInMainMenu(display)
-    local table = DTC_F15E_GetDisplay(display);
-    local pb06 = table["PB06"] or "";
-    local pb11 = table["PB11"] or "";
+    local table = DTC_F15E_GetDisplay(display)
+    local pb06 = table["PB06"] or ""
+    local pb11 = table["PB11"] or ""
     if pb06 == "PROG" and pb11 == "M2" then
         return true
     end
@@ -96,8 +96,8 @@ function DTC_F15E_CheckCondition_DisplayInMainMenu(display)
 end
 
 function DTC_F15E_CheckCondition_ProgBoxed(display)
-    local table = DTC_F15E_GetDisplay(display);
-    local pb06 = table["PRG_PB06_T"] or "";
+    local table = DTC_F15E_GetDisplay(display)
+    local pb06 = table["PRG_PB06_T"] or ""
     if pb06 == "PROG" then
         return true
     end
@@ -142,7 +142,7 @@ end
 -- # Displays #
 
 function DTC_F15E_CheckCondition_NoDisplaysProgrammed(disp)
-    local table = DTC_F15E_GetDisplay(disp);
+    local table = DTC_F15E_GetDisplay(disp)
     local str = table["PRG_Label_1"] or table["PRG_Label_2"] or table["PRG_Label_3"] or ""
     if str == "" then
         return true
@@ -167,8 +167,8 @@ end
 -- # Misc #
 
 function DTC_F15E_CheckCondition_IsTACANBand(ufc, band)
-    local table = DTC_F15E_GetUFC(ufc);
-    local str = table["UFC_SC_01"] or "";
+    local table = DTC_F15E_GetUFC(ufc)
+    local str = table["UFC_SC_01"] or ""
     if str ~= "" and str.sub(str, -1) == band then
         return true
     end
@@ -176,7 +176,7 @@ function DTC_F15E_CheckCondition_IsTACANBand(ufc, band)
 end
 
 function DTC_F15E_CheckCondition_IsTACANOff(ufc)
-    local table = DTC_F15E_GetUFC(ufc);
+    local table = DTC_F15E_GetUFC(ufc)
     local str = table["UFC_SC_12"] or ""
     if str == "TCN ON " then
         return false
@@ -187,8 +187,8 @@ end
 -- # Radios #
 
 function DTC_F15E_CheckCondition_AMSelected(ufc)
-    local table = DTC_F15E_GetUFC(ufc);
-    local str = table["UFC_SC_11"] or "";
+    local table = DTC_F15E_GetUFC(ufc)
+    local str = table["UFC_SC_11"] or ""
     if str == "MAN-AM*" then
         return true
     end
@@ -196,11 +196,11 @@ function DTC_F15E_CheckCondition_AMSelected(ufc)
 end
 
 function DTC_F15E_CheckCondition_IsRadioPresetOrFreqSelected(ufc, radio, mode)
-    local table = DTC_F15E_GetUFC(ufc);
-    local radio1Preset = table["UFC_SC_06"] or "x";
-    local radio2Preset = table["UFC_SC_07"] or "x";
-    local radio1Freq = table["UFC_SC_05"] or "x";
-    local radio2Freq = table["UFC_SC_08"] or "x";
+    local table = DTC_F15E_GetUFC(ufc)
+    local radio1Preset = table["UFC_SC_06"] or "x"
+    local radio2Preset = table["UFC_SC_07"] or "x"
+    local radio1Freq = table["UFC_SC_05"] or "x"
+    local radio2Freq = table["UFC_SC_08"] or "x"
 
     if radio == "1" then
         if mode == "preset" then
@@ -220,9 +220,9 @@ function DTC_F15E_CheckCondition_IsRadioPresetOrFreqSelected(ufc, radio, mode)
 end
 
 function DTC_F15E_CheckCondition_IsRadioGuardEnabledDisabled(ufc, radio, mode)
-    local table = DTC_F15E_GetUFC(ufc);
-    local radio1Freq = table["UFC_SC_05"] or "x";
-    local radio2Freq = table["UFC_SC_08"] or "x";
+    local table = DTC_F15E_GetUFC(ufc)
+    local radio1Freq = table["UFC_SC_05"] or "x"
+    local radio2Freq = table["UFC_SC_08"] or "x"
     radio2Freq = radio2Freq:gsub("*", ""):gsub("%s+", "")
 
     if radio == "1" then
@@ -245,7 +245,7 @@ end
 -- # SmartWeapons #
 
 function DTC_F15E_CheckCondition_SmartStationSelected(display, station)
-    local table = DTC_F15E_GetDisplay(display);
+    local table = DTC_F15E_GetDisplay(display)
     local str = table["SWPNS_Page_Title_2"] or ""
     if str == station then
         return true
@@ -256,8 +256,8 @@ end
 -- # Waypoints #
 
 function DTC_F15E_CheckCondition_UFCScratchPadDifferent(ufc, expected)
-    local table = DTC_F15E_GetUFC(ufc);
-    local str = table["UFC_SC_01"] or "";
+    local table = DTC_F15E_GetUFC(ufc)
+    local str = table["UFC_SC_01"] or ""
     if str ~= expected then
         return true
     end
@@ -273,14 +273,22 @@ end
 --end
 
 function DTC_F15E_AfterNextFrame(params)
-    local mainPanel = GetDevice(0);
-    local ipButtonFront = mainPanel:get_argument_value(297);
-    local ipButtonRear = mainPanel:get_argument_value(1322);
-    local emButtonFront = mainPanel:get_argument_value(287);
-    local emButtonRear = mainPanel:get_argument_value(1312);
+    local mainPanel = GetDevice(0)
+    local ipButtonFront = mainPanel:get_argument_value(297)
+    local ipButtonRear = mainPanel:get_argument_value(1322)
+    local emButtonFront = mainPanel:get_argument_value(287)
+    local emButtonRear = mainPanel:get_argument_value(1312)
 
-    if ipButtonFront == 1 then params["uploadCommand"] = "1" end
-    if ipButtonRear == 1 then params["uploadCommand"] = "1" end
-    if emButtonFront == 1 then params["toggleDTCCommand"] = "1" end
-    if emButtonRear == 1 then params["toggleDTCCommand"] = "1" end
+    if ipButtonFront == 1 then
+        params["uploadCommand"] = "1"
+    end
+    if ipButtonRear == 1 then
+        params["uploadCommand"] = "1"
+    end
+    if emButtonFront == 1 then
+        params["toggleDTCCommand"] = "1"
+    end
+    if emButtonRear == 1 then
+        params["toggleDTCCommand"] = "1"
+    end
 end

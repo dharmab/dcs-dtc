@@ -1,5 +1,4 @@
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/commonFunctions.lua')
-
+dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
 local function DTC_A10_GetLMFD()
     return DTC_ParseDisplay(1)
@@ -16,8 +15,6 @@ end
 local function DTC_A10_ARC210()
     return DTC_ParseDisplay(18)
 end
-
-
 
 local function DTC_A10_parseFreq(needed)
     local b, c = string.match(needed, "([^%.]+)%.([^%.]+)")
@@ -41,7 +38,6 @@ local function DTC_A10_parseFreq(needed)
 
     local sk4 = tonumber(string.sub(c, 1, 1))
     local sk5 = tonumber(string.sub(c, 2, 3))
-
 
     if sk5 == 25 then
         sk5 = 1
@@ -89,13 +85,12 @@ function DTC_A10_ExecCmd_SetFreq(needed)
     local res = 0
     for a = 1, 5 do
         if freqCurr[a] < freqNeed[a] then
-
-            for b = freqCurr[a], freqNeed[a] -1 do
+            for b = freqCurr[a], freqNeed[a] - 1 do
                 DTC_ExecCommand(55, 3044 + a, -1, 1, 50)
                 res = res + 1
             end
         elseif freqCurr[a] > freqNeed[a] then
-            for b = freqNeed[a], freqCurr[a] -1 do
+            for b = freqNeed[a], freqCurr[a] - 1 do
                 DTC_ExecCommand(55, 3044 + a, -1, -1, 50)
                 res = res - 1
             end
@@ -105,8 +100,6 @@ function DTC_A10_ExecCmd_SetFreq(needed)
     return res
     -- freqMhz.."."..freqKhz
 end
-
-
 
 function DTC_A10_ExecCmd_SetPreset(needed)
     local table = DTC_A10_ARC210()
@@ -133,7 +126,6 @@ function DTC_A10_ExecCmd_SetPreset(needed)
 
     return false
 end
-
 
 function DTC_A10_ExecCmd_NumMode()
     local table = DTC_A10_GetHUD()
@@ -165,11 +157,10 @@ function DTC_A10_ExecCmd_SetReqWptQty(need)
     end
 
     return true
-end 
-
+end
 
 function DTC_A10_ExecCmd_SetInputFormat()
-    local table = DTC_A10_GetCDU();
+    local table = DTC_A10_GetCDU()
     local str1 = table["WAYPTCoordFormat1"] or ""
     if DTC_trim(str1) == "UTM" then
         DTC_ExecCommand(-2, 1235, 150, 1, 100)
@@ -177,9 +168,10 @@ function DTC_A10_ExecCmd_SetInputFormat()
     return true
 end
 
-
 function DTC_A10_AfterNextFrame(params)
-    local mainPanel = GetDevice(0);
-    local rtnBtn = mainPanel:get_argument_value(533);
-    if rtnBtn == 1 then params["uploadCommand"] = "1" end
+    local mainPanel = GetDevice(0)
+    local rtnBtn = mainPanel:get_argument_value(533)
+    if rtnBtn == 1 then
+        params["uploadCommand"] = "1"
+    end
 end

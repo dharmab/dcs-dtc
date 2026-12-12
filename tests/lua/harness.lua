@@ -76,7 +76,10 @@ end
 ---@param message? string
 function Harness.eq(actual, expected, message)
     if actual ~= expected then
-        error((message and (message .. ": ") or "") .. "expected " .. describe(expected) .. ", got " .. describe(actual), 2)
+        error(
+            (message and (message .. ": ") or "") .. "expected " .. describe(expected) .. ", got " .. describe(actual),
+            2
+        )
     end
 end
 

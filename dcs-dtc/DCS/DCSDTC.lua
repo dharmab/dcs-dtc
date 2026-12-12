@@ -1,28 +1,28 @@
-local upstreamLuaExportStart           = LuaExportStart
-local upstreamLuaExportAfterNextFrame  = LuaExportAfterNextFrame
+local upstreamLuaExportStart = LuaExportStart
+local upstreamLuaExportAfterNextFrame = LuaExportAfterNextFrame
 local upstreamLuaExportBeforeNextFrame = LuaExportBeforeNextFrame
 
-package.path                           = package.path .. ";" .. lfs.currentdir() .. "/LuaSocket/?.lua"
-package.cpath                          = package.cpath .. ";" .. lfs.currentdir() .. "/LuaSocket/?.dll"
-package.path                           = package.path .. ";" .. lfs.currentdir() .. "/Scripts/?.lua"
+package.path = package.path .. ";" .. lfs.currentdir() .. "/LuaSocket/?.lua"
+package.cpath = package.cpath .. ";" .. lfs.currentdir() .. "/LuaSocket/?.dll"
+package.path = package.path .. ";" .. lfs.currentdir() .. "/Scripts/?.lua"
 
-local socket                           = require("socket")
-local JSON                             = loadfile("Scripts\\JSON.lua")()
+local socket = require("socket")
+local JSON = loadfile("Scripts\\JSON.lua")()
 
-DTC_logFile                            = io.open(lfs.writedir() .. [[Logs\DCSDTC.log]], "w")
+DTC_logFile = io.open(lfs.writedir() .. [[Logs\DCSDTC.log]], "w")
 
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/commonFunctions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/f16Functions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/f18Functions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/f15EFunctions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/ah64DFunctions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/C130Functions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/A10Functions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/CH47FFunctions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/AV8BFunctions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/F14BUFunctions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/OH58DFunctions.lua')
-dofile(lfs.writedir() .. 'Scripts/DCSDTC/KA50Functions.lua')
+dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/f16Functions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/f18Functions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/f15EFunctions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/ah64DFunctions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/C130Functions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/A10Functions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/CH47FFunctions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/AV8BFunctions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/F14BUFunctions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/OH58DFunctions.lua")
+dofile(lfs.writedir() .. "Scripts/DCSDTC/KA50Functions.lua")
 
 local udpSpeaker = nil
 local tcpServer = nil
@@ -40,8 +40,8 @@ function DTC_Net_SendData(data, port)
     end
 
     if pcall(function()
-            socket.try(udpSpeaker:sendto(data, "127.0.0.1", port))
-        end) then
+        socket.try(udpSpeaker:sendto(data, "127.0.0.1", port))
+    end) then
     else
         DTC_DCSLogError("Unable to send data")
     end
@@ -66,7 +66,7 @@ function DTC_Net_ReceiveData()
     end
 
     client:settimeout(10)
-    local data, err = client:receive('*a')
+    local data, err = client:receive("*a")
 
     if err then
         DTC_DCSLogError("Error at receiving: " .. err)
@@ -134,7 +134,7 @@ end
 function DTC_ExecCommand(device, argument, delay, action, postDelay)
     postDelay = postDelay or 0
 
-    if device == -2 then 
+    if device == -2 then
         LoSetCommand(argument, action)
         --DTC_Log("Executed command LoSetCommand("..argument..",  "..action..")")
         if delay > 0 then
@@ -143,9 +143,9 @@ function DTC_ExecCommand(device, argument, delay, action, postDelay)
         if delay >= 0 then
             LoSetCommand(argument, 0)
         end
-    elseif device ==-1 then
+    elseif device == -1 then
         LoSetCommand(argument, nil)
-    else 
+    else
         GetDevice(device):performClickableAction(argument, action)
         if delay > 0 then
             DTC_Wait(delay)
@@ -198,20 +198,20 @@ function LuaExportAfterNextFrame()
     end
 
     local camPos = LoGetCameraPosition()
-    local loX = camPos['p']['x']
-    local loZ = camPos['p']['z']
+    local loX = camPos["p"]["x"]
+    local loZ = camPos["p"]["z"]
     local elevation = LoGetAltitude(loX, loZ)
     local coords = LoLoCoordinatesToGeoCoordinates(loX, loZ)
-    local model = DTC_GetPlayerAircraftType();
+    local model = DTC_GetPlayerAircraftType()
 
-    local params = {};
-    params["uploadCommand"] = "0";
-    params["showDTCCommand"] = "0";
-    params["hideDTCCommand"] = "0";
-    params["toggleDTCCommand"] = "0";
-    params["toggleDTCCommand"] = "0";
-    params["pilot"] = "0";
-    params["cpg"] = "0";
+    local params = {}
+    params["uploadCommand"] = "0"
+    params["showDTCCommand"] = "0"
+    params["hideDTCCommand"] = "0"
+    params["toggleDTCCommand"] = "0"
+    params["toggleDTCCommand"] = "0"
+    params["pilot"] = "0"
+    params["cpg"] = "0"
 
     if model == "F16C" then
         DTC_F16C_AfterNextFrame(params)
@@ -257,18 +257,57 @@ function LuaExportAfterNextFrame()
         DTC_KA50_AfterNextFrame(params)
     end
 
-    local toSend = "{" ..
-        "\"model\": " .. "\"" .. model .. "\"" ..
-        ", " .. "\"latitude\": " .. "\"" .. coords.latitude .. "\"" ..
-        ", " .. "\"longitude\": " .. "\"" .. coords.longitude .. "\"" ..
-        ", " .. "\"elevation\": " .. "\"" .. elevation .. "\"" ..
-        ", " .. "\"upload\": " .. "\"" .. params["uploadCommand"] .. "\"" ..
-        ", " .. "\"pilot\": " .. "\"" .. params["pilot"] .. "\"" ..
-        ", " .. "\"cpg\": " .. "\"" .. params["cpg"] .. "\"" ..
-        ", " .. "\"showDTC\": " .. "\"" .. params["showDTCCommand"] .. "\"" ..
-        ", " .. "\"hideDTC\": " .. "\"" .. params["hideDTCCommand"] .. "\"" ..
-        ", " .. "\"toggleDTC\": " .. "\"" .. params["toggleDTCCommand"] .. "\"" ..
-        "}"
+    local toSend = "{"
+        .. '"model": '
+        .. '"'
+        .. model
+        .. '"'
+        .. ", "
+        .. '"latitude": '
+        .. '"'
+        .. coords.latitude
+        .. '"'
+        .. ", "
+        .. '"longitude": '
+        .. '"'
+        .. coords.longitude
+        .. '"'
+        .. ", "
+        .. '"elevation": '
+        .. '"'
+        .. elevation
+        .. '"'
+        .. ", "
+        .. '"upload": '
+        .. '"'
+        .. params["uploadCommand"]
+        .. '"'
+        .. ", "
+        .. '"pilot": '
+        .. '"'
+        .. params["pilot"]
+        .. '"'
+        .. ", "
+        .. '"cpg": '
+        .. '"'
+        .. params["cpg"]
+        .. '"'
+        .. ", "
+        .. '"showDTC": '
+        .. '"'
+        .. params["showDTCCommand"]
+        .. '"'
+        .. ", "
+        .. '"hideDTC": '
+        .. '"'
+        .. params["hideDTCCommand"]
+        .. '"'
+        .. ", "
+        .. '"toggleDTC": '
+        .. '"'
+        .. params["toggleDTCCommand"]
+        .. '"'
+        .. "}"
 
     DTC_Net_SendData(toSend, udpPortDTCApp)
 end

@@ -1,4 +1,4 @@
-local dxgui = require('dxgui')
+local dxgui = require("dxgui")
 local DialogLoader = require("DialogLoader")
 local lfs = require("lfs")
 
@@ -9,7 +9,7 @@ local DTCUploadInProgress = {
     height = 40,
     reloadPending = false,
     dialog = nil,
-    visible = false
+    visible = false,
 }
 
 function DTCUploadInProgress:init(eventCallback)
@@ -26,7 +26,7 @@ end
 
 function DTCUploadInProgress:hide()
     self.dialog:setHasCursor(false)
-    self.dialog:setSize(0,0)
+    self.dialog:setSize(0, 0)
     self.visible = false
 end
 
@@ -40,4 +40,4 @@ function DTCUploadInProgress:destroy()
     self.dialog:destroy()
 end
 
-return DTCUploadInProgress;
+return DTCUploadInProgress

@@ -1,4 +1,4 @@
-dofile(lfs.writedir()..'Scripts/DCSDTC/commonFunctions.lua')
+dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
 --[[
 6 - Pilot left MPD
@@ -7,7 +7,8 @@ dofile(lfs.writedir()..'Scripts/DCSDTC/commonFunctions.lua')
 12 -- CPG right MPD
 17 - Pilot radio panel
 18 - CPG radio panel
-]]--
+]]
+--
 
 function DTC_AH64D_GetDisplay(display)
     if display == "MFD_PLT_RIGHT" then
@@ -60,12 +61,12 @@ local DTC_AH64D_PointsToDelete
 function DTC_AH64D_ExecCmd_QueuePointToDelete(type, sequence)
     table.insert(DTC_AH64D_PointsToDelete, {
         type = type,
-        sequence = sequence
+        sequence = sequence,
     })
 end
 
 function DTC_AH64D_CheckCondition_IsPointQueuedToDelete(type, sequence)
-    for k,v in pairs(DTC_AH64D_PointsToDelete) do
+    for k, v in pairs(DTC_AH64D_PointsToDelete) do
         if v.type == type and v.sequence == sequence then
             return true
         end
@@ -74,8 +75,11 @@ function DTC_AH64D_CheckCondition_IsPointQueuedToDelete(type, sequence)
 end
 
 function DTC_AH64D_CheckCondition_SequenceInUse(type, sequence)
-    for k,v in pairs(DTC_AH64D_Points) do
-        if v.sequence == sequence and (((v.type == "W" or v.type == "H") and (type == "W" or type == "H")) or (v.type == type)) then
+    for k, v in pairs(DTC_AH64D_Points) do
+        if
+            v.sequence == sequence
+            and (((v.type == "W" or v.type == "H") and (type == "W" or type == "H")) or (v.type == type))
+        then
             return true
         end
     end
@@ -83,8 +87,15 @@ function DTC_AH64D_CheckCondition_SequenceInUse(type, sequence)
 end
 
 function DTC_AH64D_CheckCondition_IsPointEqual(type, sequence, ident, free, coord, alt)
-    for k,v in pairs(DTC_AH64D_Points) do
-        if v.type == type and v.sequence == sequence and v.ident == ident and v.free == free and v.coord == coord and v.alt == alt then
+    for k, v in pairs(DTC_AH64D_Points) do
+        if
+            v.type == type
+            and v.sequence == sequence
+            and v.ident == ident
+            and v.free == free
+            and v.coord == coord
+            and v.alt == alt
+        then
             return true
         end
     end
@@ -110,88 +121,87 @@ function DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(coords, display, data)
     local tbl = DTC_AH64D_GetDisplay(display)
 
     for i = 1, 10, 1 do
-
         firstWptCurr = tbl["PB24_21"] or ""
-        tempId = firstWptCurr;
+        tempId = firstWptCurr
         if tempId ~= "" then
             table.insert(coords, {
-                id = tempId, 
+                id = tempId,
                 sequence = tonumber(string.sub(tempId, 2)),
                 type = string.sub(tempId, 1, 1),
-                ident = tbl["LABEL 1"] or "", 
-                free = DTC_AH64D_CleanFree(tbl["LABEL 2"] or "", tempId), 
-                coord = DTC_AH64D_CleanCoord(tbl["LABEL 5"] or ""), 
-                alt = DTC_AH64D_CleanAlt(tbl["LABEL 6"] or "")
+                ident = tbl["LABEL 1"] or "",
+                free = DTC_AH64D_CleanFree(tbl["LABEL 2"] or "", tempId),
+                coord = DTC_AH64D_CleanCoord(tbl["LABEL 5"] or ""),
+                alt = DTC_AH64D_CleanAlt(tbl["LABEL 6"] or ""),
             })
         end
 
         tempId = tbl["PB23_23"] or ""
         if tempId ~= "" then
             table.insert(coords, {
-                id = tempId, 
+                id = tempId,
                 sequence = tonumber(string.sub(tempId, 2)),
                 type = string.sub(tempId, 1, 1),
-                ident = tbl["LABEL 21"] or "", 
-                free = DTC_AH64D_CleanFree(tbl["LABEL 22"] or "", tempId), 
-                coord = DTC_AH64D_CleanCoord(tbl["LABEL 25"] or ""), 
-                alt = DTC_AH64D_CleanAlt(tbl["LABEL 26"] or "")
+                ident = tbl["LABEL 21"] or "",
+                free = DTC_AH64D_CleanFree(tbl["LABEL 22"] or "", tempId),
+                coord = DTC_AH64D_CleanCoord(tbl["LABEL 25"] or ""),
+                alt = DTC_AH64D_CleanAlt(tbl["LABEL 26"] or ""),
             })
         end
 
         tempId = tbl["PB22_25"] or ""
         if tempId ~= "" then
             table.insert(coords, {
-                id = tempId, 
+                id = tempId,
                 sequence = tonumber(string.sub(tempId, 2)),
                 type = string.sub(tempId, 1, 1),
-                ident = tbl["LABEL 41"] or "", 
-                free = DTC_AH64D_CleanFree(tbl["LABEL 42"] or "", tempId), 
-                coord = DTC_AH64D_CleanCoord(tbl["LABEL 45"] or ""), 
-                alt = DTC_AH64D_CleanAlt(tbl["LABEL 46"] or "")
+                ident = tbl["LABEL 41"] or "",
+                free = DTC_AH64D_CleanFree(tbl["LABEL 42"] or "", tempId),
+                coord = DTC_AH64D_CleanCoord(tbl["LABEL 45"] or ""),
+                alt = DTC_AH64D_CleanAlt(tbl["LABEL 46"] or ""),
             })
         end
 
         tempId = tbl["PB21_27"] or ""
         if tempId ~= "" then
             table.insert(coords, {
-                id = tempId, 
+                id = tempId,
                 sequence = tonumber(string.sub(tempId, 2)),
                 type = string.sub(tempId, 1, 1),
-                ident = tbl["LABEL 61"] or "", 
-                free = DTC_AH64D_CleanFree(tbl["LABEL 62"] or "", tempId), 
-                coord = DTC_AH64D_CleanCoord(tbl["LABEL 65"] or ""), 
-                alt = DTC_AH64D_CleanAlt(tbl["LABEL 66"] or "")
+                ident = tbl["LABEL 61"] or "",
+                free = DTC_AH64D_CleanFree(tbl["LABEL 62"] or "", tempId),
+                coord = DTC_AH64D_CleanCoord(tbl["LABEL 65"] or ""),
+                alt = DTC_AH64D_CleanAlt(tbl["LABEL 66"] or ""),
             })
         end
 
         tempId = tbl["PB20_29"] or ""
         if tempId ~= "" then
             table.insert(coords, {
-                id = tempId, 
+                id = tempId,
                 sequence = tonumber(string.sub(tempId, 2)),
                 type = string.sub(tempId, 1, 1),
-                ident = tbl["LABEL 81"] or "", 
-                free = DTC_AH64D_CleanFree(tbl["LABEL 82"] or "", tempId), 
-                coord = DTC_AH64D_CleanCoord(tbl["LABEL 85"] or ""), 
-                alt = DTC_AH64D_CleanAlt(tbl["LABEL 86"] or "")
+                ident = tbl["LABEL 81"] or "",
+                free = DTC_AH64D_CleanFree(tbl["LABEL 82"] or "", tempId),
+                coord = DTC_AH64D_CleanCoord(tbl["LABEL 85"] or ""),
+                alt = DTC_AH64D_CleanAlt(tbl["LABEL 86"] or ""),
             })
         end
 
         tempId = tbl["PB19_31"] or ""
         if tempId ~= "" then
             table.insert(coords, {
-                id = tempId, 
+                id = tempId,
                 sequence = tonumber(string.sub(tempId, 2)),
                 type = string.sub(tempId, 1, 1),
-                ident = tbl["LABEL 101"] or "", 
-                free = DTC_AH64D_CleanFree(tbl["LABEL 102"] or "", tempId), 
-                coord = DTC_AH64D_CleanCoord(tbl["LABEL 105"] or ""), 
-                alt = DTC_AH64D_CleanAlt(tbl["LABEL 106"] or "")
+                ident = tbl["LABEL 101"] or "",
+                free = DTC_AH64D_CleanFree(tbl["LABEL 102"] or "", tempId),
+                coord = DTC_AH64D_CleanCoord(tbl["LABEL 105"] or ""),
+                alt = DTC_AH64D_CleanAlt(tbl["LABEL 106"] or ""),
             })
         end
 
         DTC_ExecCommand(data.deviceID, data.next, data.delay, data.action)
-        
+
         tbl = DTC_AH64D_GetDisplay(display)
         firstWptNext = tbl["PB24_21"] or ""
 
@@ -200,7 +210,7 @@ function DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(coords, display, data)
         end
 
         local exists = false
-        for k,v in pairs(coords) do
+        for k, v in pairs(coords) do
             if v.id == firstWptNext then
                 exists = true
                 break
@@ -210,7 +220,6 @@ function DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(coords, display, data)
         if exists then
             break
         end
-
     end
 end
 
@@ -252,11 +261,11 @@ function DTC_AH64D_ExecCmd_ClickEnd(display, data)
 end
 
 function DTC_AH64D_AfterNextFrame(params)
-    local mainPanel = GetDevice(0);
-    local pilotDefog = mainPanel:get_argument_value(356);
-    local cpgDefog = mainPanel:get_argument_value(394);
+    local mainPanel = GetDevice(0)
+    local pilotDefog = mainPanel:get_argument_value(356)
+    local cpgDefog = mainPanel:get_argument_value(394)
 
-    if pilotDefog == 1 then 
+    if pilotDefog == 1 then
         params["uploadCommand"] = "1"
         params["pilot"] = "1"
     end

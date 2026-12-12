@@ -17,7 +17,7 @@ local function loadHookLogic()
     if hook then
         hook:dispose()
     end
-    hook = loadfile(lfs.writedir() .. 'Scripts/DCSDTC/hook.lua')()
+    hook = loadfile(lfs.writedir() .. "Scripts/DCSDTC/hook.lua")()
     hook.logFile = logFile
     if inMission then
         hook:onMissionLoadEnd()

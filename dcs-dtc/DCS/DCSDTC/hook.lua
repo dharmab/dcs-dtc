@@ -2,7 +2,7 @@
 --package.cpath = package.cpath..";.\\LuaSocket\\?.dll;"
 --package.path = package.path .. ";.\\Scripts\\?.lua;.\\Scripts\\UI\\?.lua;"
 
-local Terrain = require('terrain')
+local Terrain = require("terrain")
 local lfs = require("lfs")
 local socket = require("socket")
 
@@ -15,17 +15,17 @@ function DTCLoadFile(path)
 end
 
 ---@type DTCWptCapture
-local DTCCaptureDialog = dofile(lfs.writedir() .. 'Scripts/DCSDTC/wptCapture.lua')
+local DTCCaptureDialog = dofile(lfs.writedir() .. "Scripts/DCSDTC/wptCapture.lua")
 ---@type DTCWptCapturePP
-local DTCCapturePP = dofile(lfs.writedir() .. 'Scripts/DCSDTC/wptCapturePP.lua')
+local DTCCapturePP = dofile(lfs.writedir() .. "Scripts/DCSDTC/wptCapturePP.lua")
 ---@type DTCWptCaptureF15E
-local DTCCaptureF15E = DTCLoadFile('Scripts/DCSDTC/wptCaptureF15E.lua')
+local DTCCaptureF15E = DTCLoadFile("Scripts/DCSDTC/wptCaptureF15E.lua")
 ---@type DTCWptCaptureAH64D
-local DTCCaptureAH64D = DTCLoadFile('Scripts/DCSDTC/wptCaptureAH64D.lua')
+local DTCCaptureAH64D = DTCLoadFile("Scripts/DCSDTC/wptCaptureAH64D.lua")
 ---@type DTCUploadInProgress
-local DTCUploadInProgressDlg = DTCLoadFile('Scripts/DCSDTC/uploadInProgress.lua')
+local DTCUploadInProgressDlg = DTCLoadFile("Scripts/DCSDTC/uploadInProgress.lua")
 ---@type DTCKneeboard
-local DTCKneeboard = DTCLoadFile('Scripts/DCSDTC/kneeboard.lua')
+local DTCKneeboard = DTCLoadFile("Scripts/DCSDTC/kneeboard.lua")
 
 ---A coordinate captured from the F10 map or the player's position.
 ---@class DTCCoord
@@ -57,8 +57,7 @@ local DTCKneeboard = DTCLoadFile('Scripts/DCSDTC/kneeboard.lua')
 ---@field uploadInProgressDialog DTCUploadInProgress?
 ---@field kneeboardDialog DTCKneeboard?
 ---@field reloadPending boolean
-local DTCHook =
-{
+local DTCHook = {
     logFile = nil,
     inMission = false,
 
@@ -82,7 +81,7 @@ local DTCHook =
     currentAircraft = nil,
 
     lastWptAdded = nil,
-    lastNonOffsetWpt = nil
+    lastNonOffsetWpt = nil,
 }
 
 -- #########
@@ -90,8 +89,8 @@ local DTCHook =
 -- #########
 
 function DTCHook:log(str)
-    self.logFile:write(str .. "\n");
-    self.logFile:flush();
+    self.logFile:write(str .. "\n")
+    self.logFile:flush()
 end
 function DTCHook:setLastWptAdded(lastWpt)
     self.lastWpt = lastWpt
@@ -139,7 +138,7 @@ function DTCHook:addPPCoord(station, pp)
         self.currentCoord.ppStation = station
         self.currentCoord.ppNumber = pp
 
-        for k,v in pairs(self.coordList) do
+        for k, v in pairs(self.coordList) do
             if v.ppStation == station and v.ppNumber == pp then
                 self.coordList[k] = self.currentCoord
                 self:updateCoordListBox()
@@ -164,7 +163,7 @@ function DTCHook:addSmartCoord(station)
         self.currentCoord.smart = true
         self.currentCoord.smartStation = station
 
-        for k,v in pairs(self.coordList) do
+        for k, v in pairs(self.coordList) do
             if v.smartStation == station then
                 self.coordList[k] = self.currentCoord
                 self:updateCoordListBox()
@@ -180,7 +179,7 @@ function DTCHook:addSmartCoord(station)
 end
 
 function DTCHook:addApacheCoord(pointType, identifier, free)
-    self:addCoord(false, {pointType = pointType, identifier = identifier, free = free})
+    self:addCoord(false, { pointType = pointType, identifier = identifier, free = free })
 end
 
 function DTCHook:resetAllSmart()
@@ -193,7 +192,7 @@ function DTCHook:updateCurrentCoord()
     local alt = Terrain.GetSurfaceHeightWithSeabed(pos.x, pos.z)
     local lat, lon = Terrain.convertMetersToLatLon(pos.x, pos.z)
     local result = self:formatCoord(lat, lon, alt)
-    self.currentCoord = result;
+    self.currentCoord = result
     self.captureDialog:setCoordLabel(result.string)
 end
 
@@ -212,17 +211,31 @@ function DTCHook:updateCoordListBox()
     end
 
     local text = ""
-    for k,v in pairs(self.coordList) do
+    for k, v in pairs(self.coordList) do
         local route = ""
-        if v.extra and v.extra.route then route = v.extra.route end
+        if v.extra and v.extra.route then
+            route = v.extra.route
+        end
         local type = "STP  " .. route
         local sequence = ""
-        if v.sequence then sequence = string.format("%02d", v.sequence) .. "  " end
-        if v.target then type = "TGT  " .. route end
-        if v.pp then type = "STA" .. v.ppStation .. " PP" .. v.ppNumber end
-        if v.smart then type = v.smartStation .. "    " end
-        if v.extra and v.extra.isOffset == true and v.extra.parentWpt.target == true then type = "OFST " .. route  end
-        if v.extra and v.extra.isOffset == true and v.extra.parentWpt.target ~= true then type = "AIM  " .. route  end
+        if v.sequence then
+            sequence = string.format("%02d", v.sequence) .. "  "
+        end
+        if v.target then
+            type = "TGT  " .. route
+        end
+        if v.pp then
+            type = "STA" .. v.ppStation .. " PP" .. v.ppNumber
+        end
+        if v.smart then
+            type = v.smartStation .. "    "
+        end
+        if v.extra and v.extra.isOffset == true and v.extra.parentWpt.target == true then
+            type = "OFST " .. route
+        end
+        if v.extra and v.extra.isOffset == true and v.extra.parentWpt.target ~= true then
+            type = "AIM  " .. route
+        end
         text = text .. type .. " " .. sequence .. v.string .. "\n"
     end
     self.captureDialog:setCoordListBox(text)
@@ -230,7 +243,7 @@ end
 
 function DTCHook:updateCoordListBoxApache()
     local text = ""
-    for k,v in pairs(self.coordList) do
+    for k, v in pairs(self.coordList) do
         local type = "WP"
         if v.extra and v.extra.pointType then
             type = v.extra.pointType
@@ -251,7 +264,9 @@ function DTCHook:updateCoordListBoxApache()
         end
 
         local sequence = ""
-        if v.sequence then sequence = string.format("%02d", v.sequence) .. "  " end
+        if v.sequence then
+            sequence = string.format("%02d", v.sequence) .. "  "
+        end
 
         text = text .. type .. " " .. identifier .. " " .. free .. " " .. sequence .. v.string .. "\n"
     end
@@ -261,16 +276,16 @@ end
 function DTCHook:formatCoord(lat, lon, el)
     local originaLat = lat
     local originalLon = lon
-    local latH = 'N'
-    local lonH = 'E'
+    local latH = "N"
+    local lonH = "E"
 
     if lat < 0 then
-        latH = 'S'
+        latH = "S"
         lat = -lat
     end
 
     if lon < 0 then
-        lonH = 'W'
+        lonH = "W"
         lon = -lon
     end
 
@@ -281,19 +296,19 @@ function DTCHook:formatCoord(lat, lon, el)
 
     local latitude = string.format("%s %02d°%06.3f’", latH, latG, latM)
     local longitude = string.format("%s %03d°%06.3f’", lonH, lonG, lonM)
-    local elevation = string.format("%.0f", el*3.28084)
+    local elevation = string.format("%.0f", el * 3.28084)
 
     return {
         string = latitude .. " " .. longitude .. " " .. elevation .. "ft",
         latitude = originaLat,
         longitude = originalLon,
         elevation = elevation,
-        target = false
+        target = false,
     }
 end
 
 function DTCHook:updateKneeboardNotes(presetName, data)
-    self:sendData("preset_name:"..presetName.."|kneeboard_notes:" .. data)
+    self:sendData("preset_name:" .. presetName .. "|kneeboard_notes:" .. data)
 end
 
 function DTCHook:sendData(data)
@@ -331,64 +346,75 @@ function DTCHook:receiveData()
             local kbinfoprefix = "kneeboard_info:"
             local kbnotesprefix = "kneeboard_notes:"
             if string.sub(data, 1, string.len(kbpresetname)) == kbpresetname then
-                self.kneeboardDialog:setPresetName(string.sub(data, string.len(kbpresetname)+1))
+                self.kneeboardDialog:setPresetName(string.sub(data, string.len(kbpresetname) + 1))
             elseif string.sub(data, 1, string.len(kbinfoprefix)) == kbinfoprefix then
-                self.kneeboardDialog:setInfoText(string.sub(data, string.len(kbinfoprefix)+1))
+                self.kneeboardDialog:setInfoText(string.sub(data, string.len(kbinfoprefix) + 1))
             elseif string.sub(data, 1, string.len(kbnotesprefix)) == kbnotesprefix then
-                self.kneeboardDialog:setNotesText(string.sub(data, string.len(kbnotesprefix)+1))
+                self.kneeboardDialog:setNotesText(string.sub(data, string.len(kbnotesprefix) + 1))
             end
         end
     end
 end
 
 function DTCHook:sendToDTC(upload)
-    local str= '{"upload":"'..tostring(upload)..'","data":['
-    for k,v in pairs(self.coordList) do
-        local json = '{'..
-            '"latitude":"'..v.latitude..'"'..
-            ',"longitude":"'..v.longitude..'"'..
-            ',"elevation":"'..v.elevation..'"'..
-            ',"target":"'..tostring(v.target)..'"'
+    local str = '{"upload":"' .. tostring(upload) .. '","data":['
+    for k, v in pairs(self.coordList) do
+        local json = "{"
+            .. '"latitude":"'
+            .. v.latitude
+            .. '"'
+            .. ',"longitude":"'
+            .. v.longitude
+            .. '"'
+            .. ',"elevation":"'
+            .. v.elevation
+            .. '"'
+            .. ',"target":"'
+            .. tostring(v.target)
+            .. '"'
 
         if v.extra and v.extra.route then
-            json = json..
-                ',"route":"'..v.extra.route..'"'
+            json = json .. ',"route":"' .. v.extra.route .. '"'
         end
 
         if v.extra and v.extra.isOffset then
-            json = json..
-                ',"isOffset":"'..tostring(v.extra.isOffset)..'"'
+            json = json .. ',"isOffset":"' .. tostring(v.extra.isOffset) .. '"'
         end
 
         if v.extra and v.extra.pointType then
-            json = json..
-                ',"pointType":"'..v.extra.pointType..'"'
+            json = json .. ',"pointType":"' .. v.extra.pointType .. '"'
         end
 
         if v.extra and v.extra.identifier then
-            json = json..
-                ',"identifier":"'..v.extra.identifier..'"'
+            json = json .. ',"identifier":"' .. v.extra.identifier .. '"'
         end
 
         if v.extra and v.extra.free then
-            json = json..
-                ',"free":"'..v.extra.free..'"'
+            json = json .. ',"free":"' .. v.extra.free .. '"'
         end
 
         if v.pp then
-            json = json..
-                ',"pp":"'..tostring(v.pp)..'"'..
-                ',"ppStation":'..tostring(v.ppStation)..
-                ',"ppNumber":'..tostring(v.ppNumber)
+            json = json
+                .. ',"pp":"'
+                .. tostring(v.pp)
+                .. '"'
+                .. ',"ppStation":'
+                .. tostring(v.ppStation)
+                .. ',"ppNumber":'
+                .. tostring(v.ppNumber)
         end
 
         if v.smart then
-            json = json..
-                ',"smart":"'..tostring(v.smart)..'"'..
-                ',"smartStation":"'..tostring(v.smartStation)..'"'
+            json = json
+                .. ',"smart":"'
+                .. tostring(v.smart)
+                .. '"'
+                .. ',"smartStation":"'
+                .. tostring(v.smartStation)
+                .. '"'
         end
 
-        json = json .. '}'
+        json = json .. "}"
         str = str .. json .. ","
     end
     str = str .. "]}"
@@ -404,7 +430,7 @@ end
 -- ######
 
 function DTCHook:getSkin(skin)
-    return DTCLoadFile('Scripts/DCSDTC/Skins/'..skin..'.lua')
+    return DTCLoadFile("Scripts/DCSDTC/Skins/" .. skin .. ".lua")
 end
 
 function DTCHook:createDialogs()
@@ -571,15 +597,15 @@ function DTCHook:addSmartCoordButton(station)
 end
 
 function DTCHook:addButtonF15E(route)
-    self:addCoord(false, {route = route})
+    self:addCoord(false, { route = route })
 end
 
 function DTCHook:addTGTButtonF15E(route)
-    self:addCoord(true, {route = route})
+    self:addCoord(true, { route = route })
 end
 
 function DTCHook:addOFSTButtonF15E(route)
-    self:addCoord(true, {route = route, isOffset = true})
+    self:addCoord(true, { route = route, isOffset = true })
 end
 
 function DTCHook:addButtonApache()
@@ -594,17 +620,39 @@ function DTCHook:getAircraftType()
     local ac = Export.LoGetSelfData()
     if ac then
         local acName = ac["Name"]
-        if acName == "F-16C_50" then return "F16C" end
-        if acName == "FA-18C_hornet" then return "FA18C" end
-        if acName == "F-15ESE" then return "F15E" end
-        if acName == "AH-64D_BLK_II" then return "AH64D" end
-        if acName == "C-130J-30" then return "C130" end
-        if acName == "A-10C_2" then return "A10" end
-        if acName == "CH-47Fbl1" then return "CH47F" end
-        if acName == "AV8BNA" then return "AV8B" end
-        if acName == "F-14BU" then return "F14BU" end
-        if acName == "OH-58D" or acName == "OH58D" then return "OH58D" end
-        if acName == "Ka-50 III" or acName == "Ka-50" or acName == "Ka-50_3" then return "KA50" end
+        if acName == "F-16C_50" then
+            return "F16C"
+        end
+        if acName == "FA-18C_hornet" then
+            return "FA18C"
+        end
+        if acName == "F-15ESE" then
+            return "F15E"
+        end
+        if acName == "AH-64D_BLK_II" then
+            return "AH64D"
+        end
+        if acName == "C-130J-30" then
+            return "C130"
+        end
+        if acName == "A-10C_2" then
+            return "A10"
+        end
+        if acName == "CH-47Fbl1" then
+            return "CH47F"
+        end
+        if acName == "AV8BNA" then
+            return "AV8B"
+        end
+        if acName == "F-14BU" then
+            return "F14BU"
+        end
+        if acName == "OH-58D" or acName == "OH58D" then
+            return "OH58D"
+        end
+        if acName == "Ka-50 III" or acName == "Ka-50" or acName == "Ka-50_3" then
+            return "KA50"
+        end
     end
     return ""
 end
@@ -644,7 +692,7 @@ end
 
 function DTCHook:onMissionLoadEnd()
     self:createDialogs()
-    self.inMission = true;
+    self.inMission = true
 end
 
 function DTCHook:onSimulationFrame()
@@ -665,7 +713,7 @@ function DTCHook:onSimulationStop()
     self.captureAH64DDialog:hide()
     self.uploadInProgressDialog:hide()
     self.kneeboardDialog:hide()
-    self.inMission = false;
+    self.inMission = false
 end
 
 function DTCHook:needReload()
@@ -689,4 +737,4 @@ function DTCHook:dispose()
     self.reloadPending = false
 end
 
-return DTCHook;
+return DTCHook
