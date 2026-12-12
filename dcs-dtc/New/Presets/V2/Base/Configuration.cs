@@ -159,9 +159,11 @@ public abstract class Configuration : IConfiguration
     private Configuration CloneAndClearSystems(List<ConfigurationSystem> systemsToSave)
     {
         var clone = this.Clone();
-        foreach (var system in this.systems)
+        // Compares by name, so that systemsToSave may come from another instance's GetSystems.
+        var namesToSave = systemsToSave.Select(s => s.PropertyName).ToHashSet();
+        foreach (var system in GetSystems())
         {
-            if (!systemsToSave.Contains(system))
+            if (!namesToSave.Contains(system.PropertyName))
             {
                 clone.ClearSystem(system);
             }

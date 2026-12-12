@@ -12,6 +12,25 @@ namespace DTC.Tests.Presets;
 public class ConfigurationTests
 {
     [Fact]
+    public void CopyToFileAcceptsSystemsFromAnotherInstance()
+    {
+        // GetSystems is never called on cfg.
+        var cfg = (F16Configuration)Fixtures.LoadPreset("F16C");
+        var selected = new F16Configuration()
+            .GetSystems()
+            .Where(s => s.PropertyName == "Radios")
+            .ToList();
+        var path = Path.Combine(TestEnvironment.StorageFolder, Guid.NewGuid() + ".json");
+
+        cfg.CopyToFile(selected, path);
+
+        var saved = (F16Configuration)
+            Configuration.FromJson(File.ReadAllText(path), typeof(F16Configuration));
+        Assert.Equal(cfg.Radios.Radio1.SelectedPreset, saved.Radios.Radio1.SelectedPreset);
+        Assert.Null(saved.Waypoints);
+    }
+
+    [Fact]
     public void CopyToFileSavesOnlyTheSelectedSystems()
     {
         var cfg = (F16Configuration)Fixtures.LoadPreset("F16C");
