@@ -189,12 +189,14 @@ public partial class AH64DUploader
                 }
             }
 
-            add1(display, keyboard, preset.Frequencies[0], "T3", "R4");
-            add1(display, keyboard, preset.Frequencies[1], "T3", "L1");
-            add1(display, keyboard, preset.Frequencies[2], "T4", "L4");
-            add1(display, keyboard, preset.Frequencies[3], "T4", "R4");
-            add1(display, keyboard, preset.Frequencies[4], "T5", "R1");
-            add1(display, keyboard, preset.Frequencies[5], "T5", "R3");
+            // A preset may have fewer than 6 frequencies, for example one loaded from the
+            // single Frequency property of older presets.
+            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(0), "T3", "R4");
+            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(1), "T3", "L1");
+            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(2), "T4", "L4");
+            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(3), "T4", "R4");
+            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(4), "T5", "R1");
+            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(5), "T5", "R3");
             Cmd(display.GetCommand("B6"));
         }
 
