@@ -24,7 +24,9 @@
             public int MainWindowY;
         }
 
-        private static SettingsData currentSettings;
+        // volatile, so that a thread that reads it outside the lock in LoadSettings sees the
+        // settings only after they are fully read.
+        private static volatile SettingsData currentSettings;
 
         public static bool LuaInstallStable
         {
@@ -296,6 +298,11 @@
             FileStorage.PersistSettingsFile(json);
         }
 
+        // The named pipe import reads settings from another thread than the UI. Without the
+        // lock, two threads that load settings first can both copy the default settings file,
+        // and the second copy throws.
+        private static readonly object loadLock = new();
+
         private static void LoadSettings()
         {
             if (currentSettings != null)
@@ -303,6 +310,20 @@
                 return;
             }
 
+            lock (loadLock)
+            {
+                if (currentSettings != null)
+                {
+                    return;
+                }
+
+                currentSettings = ReadSettings();
+                SaveSettings();
+            }
+        }
+
+        private static SettingsData ReadSettings()
+        {
             var json = FileStorage.LoadSettingsFile();
             SettingsData obj = null;
             try
@@ -357,9 +378,7 @@
                 obj.KneeboardDialogShortcut = "Ctrl+Shift+k";
             }
 
-            currentSettings = obj;
-
-            SaveSettings();
+            return obj;
         }
     }
 }
