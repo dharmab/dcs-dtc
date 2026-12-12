@@ -9,10 +9,6 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-dotnet@v6.1.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'microsoft/setup-msbuild@v3.0.0'
-        - 'nuget/setup-nuget@v4.0'
-        - 'seanmiddleditch/gha-setup-vsdevenv@v5'
-        - 'svenstaro/upload-release-action@2.11.5'
     '.github/workflows/check.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-dotnet@v6.1.0'
@@ -38,23 +34,3 @@ dependencies:
         commit: 'sha1-76fd70c03e6340ceaf673366712db9b20560b402'
         owner_id: 19635171
         repo_id: 366488751
-    'microsoft/setup-msbuild@v3.0.0':
-        ref: 'v3.0.0'
-        commit: 'sha1-30375c66a4eea26614e0d39710365f22f8b0af57'
-        owner_id: 6154722
-        repo_id: 237360465
-    'nuget/setup-nuget@v4.0':
-        ref: 'v4.0'
-        commit: 'sha1-fd55a6f3b34392fa83fde1454582407d8c714123'
-        owner_id: 968310
-        repo_id: 221318382
-    'seanmiddleditch/gha-setup-vsdevenv@v5':
-        ref: 'v5'
-        commit: 'sha1-cf96bf5b227cac6af28c04c4a4e69286ea444163'
-        owner_id: 1817473
-        repo_id: 210193576
-    'svenstaro/upload-release-action@2.11.5':
-        ref: '2.11.5'
-        commit: 'sha1-29e53e917877a24fad85510ded594ab3c9ca12de'
-        owner_id: 1664
-        repo_id: 203697873
