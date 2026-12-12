@@ -35,8 +35,8 @@ public partial class KA50Uploader
 
             var lat = coord.ToPvi800Latitude();
             var lon = coord.ToPvi800Longitude();
-            var latNeg = lat.StartsWith("-") ? 1 : 0;
-            var lonNeg = lon.StartsWith("-") ? 1 : 0;
+            var latNeg = lat.StartsWith('-') ? 1 : 0;
+            var lonNeg = lon.StartsWith('-') ? 1 : 0;
             lat = lat.TrimStart('-');
             lon = lon.TrimStart('-');
 

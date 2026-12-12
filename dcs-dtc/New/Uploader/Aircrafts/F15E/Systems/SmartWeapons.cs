@@ -110,7 +110,7 @@ public partial class F15EUploader : Base.Uploader
                 Cmd(display.GetCommand("PB08"));
                 Cmd(display.GetCommand("PB05"));
 
-                Cmd(Digits(devUFC, coord.Elevation.ToString()));
+                Cmd(Digits(devUFC, coord.Elevation));
                 Cmd(display.GetCommand("PB08"));
 
                 Cmd(display.GetCommand("PB05"));

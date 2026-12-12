@@ -31,7 +31,7 @@ public partial class F16Uploader
 
         foreach (var wpt in wpts)
         {
-            Cmd(Digits(UFC, wpt.Sequence.ToString()));
+            Cmd(Digits(UFC, wpt.Sequence));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
@@ -48,7 +48,7 @@ public partial class F16Uploader
                 Cmd(UFC.D0);
             }
 
-            Cmd(Digits(UFC, wpt.Elevation.ToString()));
+            Cmd(Digits(UFC, wpt.Elevation));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
@@ -77,7 +77,7 @@ public partial class F16Uploader
     private void BuildOA(Waypoint wpt, Offset offset)
     {
         Cmd(UFC.SEQ);
-        Cmd(Digits(UFC, wpt.Sequence.ToString()));
+        Cmd(Digits(UFC, wpt.Sequence));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
@@ -136,7 +136,7 @@ public partial class F16Uploader
     private void BuildVIPDetail(Waypoint wpt, Offset offset)
     {
         Cmd(UFC.DOWN);
-        Cmd(Digits(UFC, wpt.Sequence.ToString()));
+        Cmd(Digits(UFC, wpt.Sequence));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
@@ -195,7 +195,7 @@ public partial class F16Uploader
     private void BuildVRPDetail(Waypoint wpt, Offset offset)
     {
         Cmd(UFC.DOWN);
-        Cmd(Digits(UFC, wpt.Sequence.ToString()));
+        Cmd(Digits(UFC, wpt.Sequence));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 

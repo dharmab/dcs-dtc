@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Aircrafts.F16.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.F16.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
@@ -57,7 +58,12 @@ public partial class F16Uploader
             if (config.Datalink.EnableMembers == true && config.Datalink.Members != null)
             {
                 Cmd(UFC.UP);
-                Cmd(Digits(UFC, config.Datalink.OwnshipIndex.ToString()));
+                Cmd(
+                    Digits(
+                        UFC,
+                        config.Datalink.OwnshipIndex?.ToString(CultureInfo.InvariantCulture) ?? ""
+                    )
+                );
                 Cmd(UFC.ENTR);
                 Cmd(UFC.DOWN);
 
@@ -81,11 +87,11 @@ public partial class F16Uploader
                     Cmd(UFC.UP);
                     if (tdoa == true)
                     {
-                        If(TDOA((i + 1).ToString(), ""), UFC.D1);
+                        If(TDOA(Lua.Number(i + 1), ""), UFC.D1);
                     }
                     else
                     {
-                        If(TDOA((i + 1).ToString(), "T"), UFC.D1);
+                        If(TDOA(Lua.Number(i + 1), "T"), UFC.D1);
                     }
 
                     Cmd(UFC.DOWN);

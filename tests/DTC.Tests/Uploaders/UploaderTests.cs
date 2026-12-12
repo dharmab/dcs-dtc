@@ -54,16 +54,31 @@ public class UploaderTests
         Snapshot.MatchLua(script, pilot ? preset : preset + ".cpg");
     }
 
-    // de-DE writes a decimal comma, which Lua reads as an argument separator.
+    // de-DE writes a decimal comma, which Lua reads as an argument separator. sv-SE writes
+    // U+2212 as the minus sign under ICU. tr-TR uppercases "i" to "İ". None of these has a key.
+    public static TheoryData<string, bool, string> PresetsAndCultures()
+    {
+        var data = new TheoryData<string, bool, string>();
+        foreach (var row in Presets)
+        {
+            var (preset, pilot) = row.Data;
+            foreach (var culture in new[] { "de-DE", "sv-SE", "tr-TR" })
+            {
+                data.Add(preset, pilot, culture);
+            }
+        }
+        return data;
+    }
+
     [Theory]
-    [MemberData(nameof(Presets))]
-    public void UploadScriptIsTheSameWithADecimalComma(string preset, bool pilot)
+    [MemberData(nameof(PresetsAndCultures))]
+    public void UploadScriptDoesNotDependOnTheCulture(string preset, bool pilot, string culture)
     {
         var cfg = Fixtures.LoadPreset(preset);
         var expected = UploadScript.Generate(cfg, pilot);
 
         var original = CultureInfo.CurrentCulture;
-        CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+        CultureInfo.CurrentCulture = new CultureInfo(culture);
         try
         {
             Assert.Equal(expected, UploadScript.Generate(cfg, pilot));

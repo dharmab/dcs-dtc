@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Aircrafts.AV8B.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.AV8B.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
@@ -17,7 +18,7 @@ public partial class AV8BUploader
 
     private void strToCmd(string str)
     {
-        foreach (var c in str.ToUpper())
+        foreach (var c in str.ToUpperInvariant())
         {
             if (c == ' ')
             {
@@ -43,7 +44,7 @@ public partial class AV8BUploader
         var kuris = 1;
         foreach (var wpt in config.Waypoints.Waypoints)
         {
-            strToCmd(kuris.ToString());
+            strToCmd(kuris.ToString(CultureInfo.InvariantCulture));
             Cmd(UFC.ENTER);
             Cmd(ODU.OPT2);
 
@@ -72,7 +73,7 @@ public partial class AV8BUploader
             strToCmd(Y);
             Cmd(UFC.ENTER);
             Cmd(ODU.OPT3);
-            strToCmd(wpt.Elevation.ToString());
+            strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
             Cmd(UFC.ENTER);
             Cmd(ODU.OPT1);
             kuris++;

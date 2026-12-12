@@ -140,7 +140,7 @@ public partial class F15EUploader : Base.Uploader
     {
         if (freq.Length == 6)
         {
-            if (freq.EndsWith("000"))
+            if (freq.EndsWith("000", StringComparison.Ordinal))
             {
                 freq = freq.Replace("000", "001");
             }
@@ -162,7 +162,7 @@ public partial class F15EUploader : Base.Uploader
         {
             if (!string.IsNullOrEmpty(preset.Frequency))
             {
-                Cmd(Digits(ufc, preset.Number.ToString()));
+                Cmd(Digits(ufc, preset.Number));
                 Cmd(ufc.GetCommand("PB01"));
 
                 InputFrequency(ufc, preset.Frequency);

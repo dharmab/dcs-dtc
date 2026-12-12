@@ -109,3 +109,14 @@ dotnet_style_qualification_for_field = false:silent
 dotnet_style_qualification_for_property = false:silent
 dotnet_style_qualification_for_method = false:silent
 dotnet_style_qualification_for_event = false:silent
+
+# The uploaders write numbers into Lua scripts and press keys for each character, so their
+# output must not depend on the user's culture. For example, sv-SE writes a negative number
+# with U+2212, which has no key. These rules flag a call that formats, parses, or compares
+# with the current culture.
+# https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/globalization-warnings
+[dcs-dtc/New/Uploader/**.cs]
+dotnet_diagnostic.CA1304.severity = warning
+dotnet_diagnostic.CA1305.severity = warning
+dotnet_diagnostic.CA1310.severity = warning
+dotnet_diagnostic.CA1311.severity = warning

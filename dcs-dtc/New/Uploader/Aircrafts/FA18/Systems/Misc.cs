@@ -21,14 +21,14 @@ public partial class FA18Uploader
         if (config.Misc.ILSToBeUpdated && config.Misc.ILSChannel != 0)
         {
             Cmd(UFC.ILS);
-            Cmd(Digits(UFC, config.Misc.ILSChannel.ToString()));
+            Cmd(Digits(UFC, config.Misc.ILSChannel));
             Cmd(UFC.ENT);
         }
 
         if (config.Misc.TACANToBeUpdated)
         {
             Cmd(UFC.TCN);
-            Cmd(Digits(UFC, config.Misc.TACANChannel.ToString()));
+            Cmd(Digits(UFC, config.Misc.TACANChannel));
             Cmd(UFC.ENT);
             if (config.Misc.TACANBand == TACANBands.X)
             {
@@ -62,11 +62,11 @@ public partial class FA18Uploader
             {
                 Cmd(LMFD.OSB14);
                 Cmd(UFC.OPT1);
-                Cmd(Digits(UFC, config.Misc.TGPCode.ToString()));
+                Cmd(Digits(UFC, config.Misc.TGPCode));
                 Cmd(UFC.ENT);
 
                 Cmd(UFC.OPT2);
-                Cmd(Digits(UFC, config.Misc.LSTCode.ToString()));
+                Cmd(Digits(UFC, config.Misc.LSTCode));
                 Cmd(UFC.ENT);
                 Cmd(LMFD.OSB14);
             }

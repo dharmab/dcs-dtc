@@ -84,6 +84,7 @@ public abstract partial class Uploader
         var ifnot = invertIf ? "not " : "";
 
         this.sb.AppendLine(
+            CultureInfo.InvariantCulture,
             @$"
             if {ifnot}{FormatCondition(condition)} then
                 {string.Join('\n', ifsStr)}
@@ -97,6 +98,7 @@ public abstract partial class Uploader
     protected void StartIf(Condition condition)
     {
         this.sb.AppendLine(
+            CultureInfo.InvariantCulture,
             @$"
             if {FormatCondition(condition)} then
         "
@@ -133,6 +135,7 @@ public abstract partial class Uploader
             cmdStr = cmds.Select(FormatCommand).ToArray();
 
         this.sb.AppendLine(
+            CultureInfo.InvariantCulture,
             @$"
             for i = 1, {Lua.Number(count)}, 1 do
                 if {FormatCondition(breakCondition)} then
@@ -143,6 +146,14 @@ public abstract partial class Uploader
             end
         "
         );
+    }
+
+    /// <summary>
+    /// Presses the keys for a number's digits. A minus sign is skipped.
+    /// </summary>
+    protected ICommand[] Digits(Device d, int number)
+    {
+        return Digits(d, number.ToString(CultureInfo.InvariantCulture));
     }
 
     protected ICommand[] Digits(Device d, string digits)

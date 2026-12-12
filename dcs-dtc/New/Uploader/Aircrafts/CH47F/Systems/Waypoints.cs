@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Aircrafts.CH47F.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.CH47F.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 
 namespace DTC.New.Uploader.Aircrafts.CH47F;
@@ -33,7 +34,7 @@ public partial class CH47FUploader
 
     private void strToCmd(string str)
     {
-        foreach (var cc in str.ToUpper())
+        foreach (var cc in str.ToUpperInvariant())
         {
             var c = cc.ToString();
             if (c == " ")
@@ -116,7 +117,7 @@ public partial class CH47FUploader
 
         foreach (var wpt in wptList)
         {
-            strToCmd(wpt.Sequence.ToString());
+            strToCmd(wpt.Sequence.ToString(CultureInfo.InvariantCulture));
             Cmd(CDU.LSK_L1);
 
             var x = wpt
@@ -144,7 +145,7 @@ public partial class CH47FUploader
             strToCmd(cmd);
             Cmd(CDU.LSK_L1);
 
-            strToCmd(wpt.Elevation.ToString());
+            strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
             Cmd(CDU.LSK_L3);
 
             if (!string.IsNullOrEmpty(wpt.Name))

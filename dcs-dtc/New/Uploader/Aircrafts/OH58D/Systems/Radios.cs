@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
+using System.Globalization;
 using System.Net;
 using System.Security.Cryptography;
 using System.Windows.Forms;
@@ -72,7 +73,7 @@ public partial class OH58DUploader
                     continue;
                 }
                 Cmd(LineAddress.R1);
-                strToCmd(preset.Number.ToString());
+                strToCmd(preset.Number.ToString(CultureInfo.InvariantCulture));
                 Cmd(Keyboard.Enter);
                 strToCmd(freq.Replace(".", ""));
                 Cmd(Keyboard.Enter);

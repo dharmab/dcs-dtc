@@ -43,7 +43,7 @@ public partial class FA18Uploader
             Cmd(toggleRadioCmd);
             foreach (var preset in radio.Presets)
             {
-                Loop(30, InRadioChannel(radioId, preset.Number.ToString()), radioIncCmd);
+                Loop(30, InRadioChannel(radioId, Lua.Number(preset.Number)), radioIncCmd);
                 Cmd(Wait());
                 Cmd(Wait());
                 Cmd(Wait());

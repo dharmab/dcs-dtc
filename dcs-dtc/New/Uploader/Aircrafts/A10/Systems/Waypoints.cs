@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Aircrafts.A10.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.A10.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
 
@@ -21,7 +22,7 @@ public partial class A10Uploader
 
     private void strToCmd(string str)
     {
-        foreach (var c in str.ToUpper())
+        foreach (var c in str.ToUpperInvariant())
         {
             if (c == '.' || c == ',')
             {
@@ -73,7 +74,7 @@ public partial class A10Uploader
 
         foreach (var wpt in config.Waypoints.Waypoints)
         {
-            strToCmd(wpt.Sequence.ToString());
+            strToCmd(wpt.Sequence.ToString(CultureInfo.InvariantCulture));
             Cmd(SYS.CDU_LSK_L3);
 
             if (!string.IsNullOrEmpty(wpt.Name))
@@ -102,7 +103,7 @@ public partial class A10Uploader
             Cmd(SYS.CDU_LSK_L9);
             if (wpt.Elevation > 0)
             {
-                strToCmd(wpt.Elevation.ToString());
+                strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
                 Cmd(SYS.CDU_LSK_L5);
             }
         }

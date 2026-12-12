@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Aircrafts.CH47F.Systems;
+﻿using System.Globalization;
+using DTC.New.Presets.V2.Aircrafts.CH47F.Systems;
 using DTC.New.Presets.V2.Base;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
@@ -91,17 +92,17 @@ public partial class CH47FUploader
                 if (!string.IsNullOrEmpty(preset.Name))
                 {
                     strToCmd(preset.Name, 8);
-                    Cmd(CDU.GetCommand("LSK_L" + btn.ToString()));
+                    Cmd(CDU.GetCommand("LSK_L" + btn.ToString(CultureInfo.InvariantCulture)));
                 }
 
                 strToCmd(preset.Frequency.ToString());
-                Cmd(CDU.GetCommand("LSK_R" + btn.ToString()));
+                Cmd(CDU.GetCommand("LSK_R" + btn.ToString(CultureInfo.InvariantCulture)));
             }
         }
 
         if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)
         {
-            var presetNo = int.Parse(radio.SelectedPreset);
+            var presetNo = int.Parse(radio.SelectedPreset, CultureInfo.InvariantCulture);
             var pageNo = Math.Ceiling((decimal)presetNo / 5);
 
             for (var i = 1; i <= 2; i++)
@@ -119,7 +120,7 @@ public partial class CH47FUploader
                 }
 
                 var btn = presetNo - (int)Math.Round((pageNo - 1) * 5, 0);
-                Cmd(CDU.GetCommand("LSK_L" + btn.ToString()));
+                Cmd(CDU.GetCommand("LSK_L" + btn.ToString(CultureInfo.InvariantCulture)));
                 inPage = 1;
             }
         }
