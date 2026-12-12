@@ -1,3 +1,6 @@
+using DTC.New.Presets.V2.Aircrafts.OH58D;
+using DTC.New.Presets.V2.Base.Systems;
+
 namespace DTC.Tests.Uploaders;
 
 /// <summary>
@@ -41,6 +44,24 @@ public class UploaderTests
 
         Assert.NotNull(script);
         Snapshot.MatchLua(script, pilot ? preset : preset + ".cpg");
+    }
+
+    [Fact]
+    public void OH58DRadioUploadWithSomeModesAndFrequencies()
+    {
+        var cfg = new OH58DConfiguration();
+        cfg.Upload.Radios = true;
+        var radio = cfg.Radios.Radio;
+        // Only the VHF radio (2) has a mode, and the preset has only a UHF frequency.
+        radio.SetSelectedMode(2, RadioMode.Preset);
+        radio.SetSelectedPreset(2, "1");
+        radio.AddPreset(new Radio6Preset(1) { Frequencies = { "251.000" } });
+
+        var script = UploadScript.Generate(cfg);
+
+        Assert.NotNull(script);
+        Assert.Contains("setType(3,0,1)", script);
+        Assert.DoesNotContain("setType(2,", script);
     }
 
     public static TheoryData<string> Aircraft => Fixtures.AircraftTheoryData();
