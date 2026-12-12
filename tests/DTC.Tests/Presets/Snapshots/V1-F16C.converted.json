@@ -5,9 +5,13 @@
     "Radios": true,
     "MFDs": true,
     "HARMHTS": true,
-    "Misc": true
+    "Datalink": false,
+    "Misc": true,
+    "Kneeboard": false
   },
   "WaypointsCapture": {
+    "NavPointsMode": 0,
+    "TgtPointsMode": 0,
     "NavPointsRangeFrom": 1,
     "TgtPointsRangeFrom": 1
   },
@@ -18,7 +22,11 @@
         "Name": "HOME",
         "Latitude": "N 41°36.123’",
         "Longitude": "E 041°36.456’",
-        "Elevation": 30
+        "Elevation": 30,
+        "Target": false,
+        "UseOA": false,
+        "UseVIP": false,
+        "UseVRP": false
       },
       {
         "Sequence": 2,
@@ -27,12 +35,15 @@
         "Longitude": "E 042°28.750’",
         "Elevation": 100,
         "TimeOverSteerpoint": "10:00:00",
+        "Target": false,
         "UseOA": true,
         "OffsetAimpoint1": {
           "Range": 100.0,
           "Bearing": 90.0,
           "Elevation": 10.0
-        }
+        },
+        "UseVIP": false,
+        "UseVRP": false
       }
     ]
   },
@@ -47,7 +58,8 @@
         "ChaffBurstQty": 1,
         "ChaffBurstInterval": 0.0200000000000000004163336342,
         "ChaffSalvoQty": 10,
-        "ChaffSalvoInterval": 1
+        "ChaffSalvoInterval": 1,
+        "ToBeUpdated": false
       },
       {
         "Number": 2,
@@ -70,7 +82,8 @@
         "ChaffBurstQty": 2,
         "ChaffBurstInterval": 0.1000000000000000055511151231,
         "ChaffSalvoQty": 5,
-        "ChaffSalvoInterval": 1
+        "ChaffSalvoInterval": 1,
+        "ToBeUpdated": false
       },
       {
         "Number": 4,
@@ -81,7 +94,8 @@
         "ChaffBurstQty": 2,
         "ChaffBurstInterval": 0.1000000000000000055511151231,
         "ChaffSalvoQty": 5,
-        "ChaffSalvoInterval": 0.5
+        "ChaffSalvoInterval": 0.5,
+        "ToBeUpdated": false
       },
       {
         "Number": 5,
@@ -92,7 +106,8 @@
         "ChaffBurstQty": 2,
         "ChaffBurstInterval": 0.0500000000000000027755575616,
         "ChaffSalvoQty": 20,
-        "ChaffSalvoInterval": 0.75
+        "ChaffSalvoInterval": 0.75,
+        "ToBeUpdated": false
       },
       {
         "Number": 6,
@@ -103,7 +118,8 @@
         "ChaffBurstQty": 1,
         "ChaffBurstInterval": 0.0200000000000000004163336342,
         "ChaffSalvoQty": 1,
-        "ChaffSalvoInterval": 0.5
+        "ChaffSalvoInterval": 0.5,
+        "ToBeUpdated": false
       }
     ],
     "ChaffBingo": 5,
@@ -194,6 +210,7 @@
         }
       ],
       "SelectedPreset": "3",
+      "EnableGuard": false,
       "Mode": 2
     },
     "Radio2": {
@@ -280,6 +297,7 @@
         }
       ],
       "SelectedPreset": "1",
+      "EnableGuard": false,
       "Mode": 2
     }
   },
@@ -302,7 +320,8 @@
           "Page1": 4,
           "Page2": 3,
           "Page3": 1
-        }
+        },
+        "ToBeUpdated": false
       },
       {
         "Mode": 2,
@@ -337,7 +356,8 @@
           "Page1": 4,
           "Page2": 3,
           "Page3": 1
-        }
+        },
+        "ToBeUpdated": false
       },
       {
         "Mode": 4,
@@ -352,7 +372,8 @@
           "Page1": 4,
           "Page2": 3,
           "Page3": 1
-        }
+        },
+        "ToBeUpdated": false
       },
       {
         "Mode": 5,
@@ -371,13 +392,15 @@
           "Page1": 4,
           "Page2": 3,
           "Page3": 1
-        }
+        },
+        "ToBeUpdated": false
       }
     ]
   },
   "HARM": {
     "Tables": [
       {
+        "ToBeUpdated": false,
         "Emitters": [
           110,
           104,
@@ -399,6 +422,7 @@
         "TableNumber": 2
       },
       {
+        "ToBeUpdated": false,
         "Emitters": [
           123,
           122,
@@ -414,6 +438,7 @@
     "ManualEmitters": [
       101
     ],
+    "ManualEmittersToBeUpdated": false,
     "EnabledClasses": [
       true,
       true,
@@ -426,21 +451,30 @@
       true,
       true,
       true
-    ]
+    ],
+    "ManualTableEnabledToBeUpdated": false,
+    "ManualTableEnabled": false
   },
   "Datalink": {},
   "Misc": {
     "Bingo": 2500,
     "BingoToBeUpdated": true,
+    "BullseyeToBeUpdated": false,
     "BullseyeWP": 25,
     "CARAALOW": 500,
+    "CARAALOWToBeUpdated": false,
     "MSLFloor": 5000,
+    "MSLFloorToBeUpdated": false,
+    "LaserSettingsToBeUpdated": false,
     "TGPCode": 1688,
     "LSTCode": 1688,
     "LaserStartTime": 8,
     "TACANChannel": 1,
     "TACANBand": 1,
-    "ILSFrequency": 108.10
+    "TACANToBeUpdated": false,
+    "ILSFrequency": 108.10,
+    "ILSCourse": 0,
+    "ILSToBeUpdated": false
   },
   "Aircraft": "F16C",
   "Version": 2

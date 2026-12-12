@@ -1,8 +1,18 @@
 {
   "Upload": {
-    "DisplayUploadMode": 1
+    "DisplayUploadMode": 1,
+    "RouteA": false,
+    "RouteB": false,
+    "RouteC": false,
+    "Radios": false,
+    "Displays": false,
+    "SmartWeapons": false,
+    "Misc": false,
+    "Kneeboard": false
   },
   "WaypointsCapture": {
+    "NavPointsMode": 0,
+    "TgtPointsMode": 0,
     "NavPointsRangeFrom": 1,
     "TgtPointsRangeFrom": 1
   },
@@ -21,24 +31,75 @@
   "Radios": {
     "Radio1": {
       "SelectedPreset": "1",
+      "EnableGuard": false,
       "Mode": 1
     },
     "Radio2": {
       "SelectedPreset": "1",
+      "EnableGuard": false,
       "Mode": 1
     }
   },
   "Displays": {
     "Pilot": {
-      "LeftMPD": {},
-      "RightMPD": {},
-      "MPCD": {}
+      "LeftMPD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "RightMPD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "MPCD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      }
     },
     "WSO": {
-      "LeftMPCD": {},
-      "LeftMPD": {},
-      "RightMPD": {},
-      "RightMPCD": {}
+      "LeftMPCD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "LeftMPD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "RightMPD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      },
+      "RightMPCD": {
+        "FirstDisplay": 0,
+        "SecondDisplay": 0,
+        "ThirdDisplay": 0,
+        "FirstDisplayMode": 0,
+        "SecondDisplayMode": 0,
+        "ThirdDisplayMode": 0
+      }
     }
   },
   "SmartWeapons": {
@@ -46,9 +107,18 @@
   },
   "Misc": {
     "Bingo": 4000,
+    "BingoToBeUpdated": false,
+    "BullseyeToBeUpdated": false,
     "CARAALOW": 250,
+    "CARAALOWToBeUpdated": false,
     "TACANChannel": 1,
+    "TACANBand": 0,
+    "TACANToBeUpdated": false,
+    "TACANMode": 0,
+    "TACANState": 0,
     "ILSFrequency": 108.10,
+    "ILSToBeUpdated": false,
+    "LaserSettingsToBeUpdated": false,
     "TGPCode": 1688
   },
   "Aircraft": "F15E",

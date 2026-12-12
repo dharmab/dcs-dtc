@@ -39,12 +39,17 @@ internal static class Json
     };
 
     /// <summary>
-    /// Writes preset files. Omits null and default values to keep files short.
+    /// Writes preset files. Omits null values to keep files short.
     /// </summary>
+    /// <remarks>
+    /// Values equal to the type default, such as 0 and false, must be written. Many models set
+    /// a different default in their constructor, which loading would restore over an omitted
+    /// value.
+    /// </remarks>
     public static readonly JsonSerializerOptions PresetFileOptions = new(Options)
     {
         WriteIndented = true,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
     /// <summary>

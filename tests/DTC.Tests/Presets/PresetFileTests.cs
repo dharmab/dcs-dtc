@@ -15,33 +15,13 @@ namespace DTC.Tests.Presets;
 /// </summary>
 public class PresetFileTests
 {
-    // Loading these presets changes them, so saving them writes a different file:
-    // - F15E: see SavingDropsZeroRelativeOffsetsThatDefaultToOne.
-    // - F16C: loading fills in missing FCR settings. See ConfigurationTests.
-    private static readonly string[] PresetsChangedByLoading = { "F15E", "F16C" };
-
     public static TheoryData<string> V2Presets()
-    {
-        return PresetNames(name => !name.StartsWith("V1-", StringComparison.Ordinal));
-    }
-
-    public static TheoryData<string> V2PresetsUnchangedByLoading()
-    {
-        return PresetNames(name =>
-        {
-            var isV2 = !name.StartsWith("V1-", StringComparison.Ordinal);
-            var isUnchangedByLoading = !PresetsChangedByLoading.Contains(name);
-            return isV2 && isUnchangedByLoading;
-        });
-    }
-
-    private static TheoryData<string> PresetNames(Func<string, bool> include)
     {
         var data = new TheoryData<string>();
         foreach (var path in Directory.EnumerateFiles(Fixtures.PresetsFolder, "*.json").Order())
         {
             var name = Path.GetFileNameWithoutExtension(path);
-            if (include(name))
+            if (!name.StartsWith("V1-", StringComparison.Ordinal))
             {
                 data.Add(name);
             }
@@ -49,8 +29,10 @@ public class PresetFileTests
         return data;
     }
 
+    // Loading the F16C fixture fills in missing FCR settings (see ConfigurationTests), so the
+    // saved file contains values that the fixture doesn't.
     [Theory]
-    [MemberData(nameof(V2PresetsUnchangedByLoading))]
+    [MemberData(nameof(V2Presets))]
     public void SavingALoadedPresetWritesTheSameValues(string preset)
     {
         var cfg = Fixtures.LoadPreset(preset);
@@ -58,11 +40,37 @@ public class PresetFileTests
         var saved = Fixtures.SaveAndRead(cfg);
 
         // The fixtures were written by Newtonsoft.Json, which orders properties and formats
-        // numbers differently. Compare values, not text. JsonNode.DeepEquals compares numbers
-        // by value and ignores property order.
+        // numbers differently. Compare values, not text. The fixtures omit values equal to the
+        // type default, which DTC now writes, so the saved file may contain more values.
         var expected = JsonNode.Parse(Fixtures.ReadPreset(preset));
         var actual = JsonNode.Parse(saved);
-        Assert.True(JsonNode.DeepEquals(expected, actual), saved);
+        Assert.True(ContainsValues(expected, actual), saved);
+    }
+
+    /// <summary>
+    /// Returns whether <paramref name="actual"/> contains every value in
+    /// <paramref name="expected"/>. Objects in <paramref name="actual"/> may contain other
+    /// properties. JsonNode.DeepEquals compares numbers by value and ignores property order.
+    /// </summary>
+    private static bool ContainsValues(JsonNode? expected, JsonNode? actual)
+    {
+        if (expected is JsonObject expectedObject && actual is JsonObject actualObject)
+        {
+            return expectedObject.All(p =>
+            {
+                var actualHasProperty = actualObject.TryGetPropertyValue(p.Key, out var value);
+                return actualHasProperty && ContainsValues(p.Value, value);
+            });
+        }
+        if (expected is JsonArray expectedArray && actual is JsonArray actualArray)
+        {
+            var sameLength = expectedArray.Count == actualArray.Count;
+            return sameLength
+                && expectedArray
+                    .Zip(actualArray)
+                    .All(pair => ContainsValues(pair.First, pair.Second));
+        }
+        return JsonNode.DeepEquals(expected, actual);
     }
 
     [Theory]
@@ -78,12 +86,27 @@ public class PresetFileTests
     }
 
     [Fact]
-    public void SavingDropsZeroRelativeOffsetsThatDefaultToOne()
+    public void OmittedValuesLoadAsTheConstructorDefault()
     {
-        // FileStorage omits values equal to the type default (0), and the waypoint constructor
-        // sets RelativeLongitude to 1. The F-15E uploader also sends 1 for 0.
+        // Earlier versions omitted values equal to the type default (0), and the waypoint
+        // constructor sets RelativeLongitude to 1. The F-15E uploader also sends 1 for 0.
         var cfg = (F15EConfiguration)Fixtures.LoadPreset("F15E");
         Assert.Equal(1, cfg.RouteA.Waypoints[2].RelativeOffsetLatLong!.RelativeLongitude);
+    }
+
+    [Fact]
+    public void SavingKeepsValuesThatDifferFromTheConstructorDefault()
+    {
+        // The CMS constructor sets both bingos to 10.
+        var cfg = (F16Configuration)Fixtures.LoadPreset("F16C");
+        cfg.CMS.ChaffBingo = 0;
+        cfg.CMS.FlareBingo = 0;
+
+        var saved = Fixtures.SaveAndRead(cfg);
+        var reloaded = (F16Configuration)Configuration.FromJson(saved, typeof(F16Configuration));
+
+        Assert.Equal(0, reloaded.CMS.ChaffBingo);
+        Assert.Equal(0, reloaded.CMS.FlareBingo);
     }
 
     [Theory]
