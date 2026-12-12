@@ -16,15 +16,19 @@ public partial class F15EUploader : Base.Uploader
 
     public void Execute()
     {
-        Cmd(SaveCockpitFrontRearState());
-
         this.BuildWaypoints();
         this.BuildSmartWeapons();
         this.BuildRadios();
         this.BuildMisc();
         this.BuildDisplays();
 
-        Cmd(RestoreCockpitFrontRearState());
+        // Saves and restores the cockpit state only around other commands, so that an
+        // upload with nothing to do sends nothing.
+        if (HasCommands)
+        {
+            CmdFirst(SaveCockpitFrontRearState());
+            Cmd(RestoreCockpitFrontRearState());
+        }
 
         Send();
     }
