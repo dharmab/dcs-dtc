@@ -35,7 +35,7 @@
   DegreesMinutesHundredths: N 41°60.000’ E 041°60.000’
   DegreesMinutesThousandths: N 41°60.000’ E 041°60.000’
   DegreesMinutesTenThousandths: N 41°60.0000’ E 041°60.0000’
-  DegreesMinutesSeconds: N 41°59’60” E 041°59’60”
+  DegreesMinutesSeconds: N 42°00’00” E 042°00’00”
   DegreesMinutesSecondsHundredths: N 41°59’59.98” E 041°59’59.98”
   MGRSSixDigits: 37T GG 484 541
   MGRSTenDigits: 37T GG 48464 54130
@@ -45,7 +45,7 @@
   F-15E: N 41°60.000’ E 041°60.000’
   Hornet preplanned: N 41°59’59.98” E 041°59’59.98”
   Hornet precise: N 41°60.000’ E 041°60.000’
-  Hornet non-precise: N 41°59’60” E 041°59’60”
+  Hornet non-precise: N 42°00’00” E 042°00’00”
 0.0000000 0.0000000
   DegreesMinutesTenths: N 00°00.0’ E 000°00.0’
   DegreesMinutesHundredths: N 00°00.00’ E 000°00.00’

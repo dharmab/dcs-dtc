@@ -88,6 +88,18 @@ public class CoordinateTests
     }
 
     [Fact]
+    public void SecondsThatRoundTo60CarryIntoTheMinutes()
+    {
+        var c = Coordinate.FromDCS("69.05", "41.99999999")!;
+
+        Assert.Equal("N 69°03’00” E 042°00’00”", c.ToDegreesMinutesSeconds().ToString());
+        Assert.Equal(
+            "N 69°03’00.00” E 042°00’00.00”",
+            c.ToDegreesMinutesSecondsHundredths().ToString()
+        );
+    }
+
+    [Fact]
     public void DistanceIsInWholeNauticalMiles()
     {
         var a = Coordinate.FromDCS("41", "41")!;
