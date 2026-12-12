@@ -22,14 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v3.0.0
-
-      - name: Setup VS Dev Environment
-        uses: seanmiddleditch/gha-setup-vsdevenv@v5
-
-      - name: Setup NuGet
-        uses: NuGet/setup-nuget@v4.0
+      # vswhere is installed at a fixed path on GitHub's Windows runners.
+      # https://github.com/microsoft/vswhere/wiki/Installing
+      - name: Find Visual Studio
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          if (-not $vs) { throw "Visual Studio not found" }
+          "VS_INSTALL_PATH=$vs" >> $env:GITHUB_ENV
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v6.1.0
@@ -44,15 +44,19 @@ jobs:
         run: dotnet restore dcs-dtc/DTC.csproj
 
       - name: Disable Out of Process Building
-        run: .\DisableOutOfProcBuild.exe
-        working-directory: C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\CommonExtensions\Microsoft\VSI\DisableOutOfProcBuild
+        shell: pwsh
+        run: |
+          & "$env:VS_INSTALL_PATH\Common7\IDE\CommonExtensions\Microsoft\VSI\DisableOutOfProcBuild\DisableOutOfProcBuild.exe"
 
       - name: Build Solution
         run: |
           dotnet publish -c Release -p:PublishProfile=FolderProfile dcs-dtc\DTC.csproj
 
+      # devenv.com waits for the build and prints its output. devenv.exe returns at once.
       - name: Build the Installer
-        run: DevEnv installer/installer.vdproj /build Release
+        shell: pwsh
+        run: |
+          & "$env:VS_INSTALL_PATH\Common7\IDE\devenv.com" installer/installer.vdproj /build Release
 
       - uses: actions/upload-artifact@v7.0.2
         with:
@@ -60,12 +64,20 @@ jobs:
           path: installer/Release/dtc-setup.msi
           if-no-files-found: error
 
+      # Creates the release if the tag doesn't have one yet, as upload-release-action did.
+      # https://cli.github.com/manual/gh_release_upload
       - name: Upload binaries to release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: svenstaro/upload-release-action@2.11.5
-        with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: installer/Release/dtc-setup.msi
-          asset_name: dtc-setup-${{ github.ref_name }}.msi
-          tag: ${{ github.ref }}
-          overwrite: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:TAG --verify-tag --title $env:TAG --notes ""
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          $asset = "dtc-setup-$env:TAG.msi"
+          Copy-Item installer/Release/dtc-setup.msi $asset
+          gh release upload $env:TAG $asset --clobber
