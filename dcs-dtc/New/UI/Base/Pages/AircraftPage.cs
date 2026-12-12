@@ -155,6 +155,16 @@ public partial class AircraftPage : Page
         return null;
     }
 
+    /// <summary>
+    /// Returns the page titled <paramref name="title"/>. Use it for pages that
+    /// <see cref="GetPages"/> always returns.
+    /// </summary>
+    public AircraftSystemPage GetRequiredPageOfTitle(string title)
+    {
+        return GetPageOfTitle(title)
+            ?? throw new InvalidOperationException($"There is no {title} page.");
+    }
+
     internal void RefreshPages()
     {
         var pages = GetPages(preset.Configuration);

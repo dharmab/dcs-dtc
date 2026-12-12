@@ -62,7 +62,7 @@ public class UDPSocket
             ref epFrom,
             recv = (ar) =>
             {
-                var so = (State)ar.AsyncState;
+                var so = (State)ar.AsyncState!;
                 var bytes = socket.EndReceiveFrom(ar, ref epFrom);
                 var str = Encoding.ASCII.GetString(so.buffer, 0, bytes);
                 callback(str);

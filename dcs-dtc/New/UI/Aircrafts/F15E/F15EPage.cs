@@ -153,13 +153,13 @@ public class F15EPage : AircraftPage
 
     internal void RefreshRoutePages()
     {
-        var pageA = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Route A");
+        var pageA = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Route A");
         pageA.RefreshList();
 
-        var pageB = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Route B");
+        var pageB = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Route B");
         pageB.RefreshList();
 
-        var pageC = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Route C");
+        var pageC = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Route C");
         pageC.RefreshList();
     }
 

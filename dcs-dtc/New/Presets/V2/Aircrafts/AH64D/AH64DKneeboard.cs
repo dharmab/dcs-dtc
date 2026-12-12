@@ -22,7 +22,7 @@ public static class AH64DKneeboard
 
         var dist = 0;
         var totaldist = 0;
-        Waypoint prevWp = null;
+        Waypoint? prevWp = null;
 
         foreach (var wp in cfg.Waypoints.Waypoints)
         {

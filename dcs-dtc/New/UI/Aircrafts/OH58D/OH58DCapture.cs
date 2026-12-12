@@ -42,7 +42,8 @@ internal class OH58DCapture : WaypointCapture<Waypoint, WaypointSystem>
                 Target = d.target,
             };
 
-            WaypointSystem wptSystem = cfg.Waypoints;
+            // The aircraft page creates each missing system before a capture runs.
+            WaypointSystem wptSystem = cfg.Waypoints!;
 
             CommonAddWaypoint(wpt, cfg.WaypointsCapture, wptSystem);
         }

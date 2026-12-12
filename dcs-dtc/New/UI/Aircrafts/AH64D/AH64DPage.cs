@@ -128,13 +128,13 @@ public class AH64DPage : AircraftPage
 
     internal void RefreshRoutePages()
     {
-        var pageA = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Waypoints");
+        var pageA = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Waypoints");
         pageA.RefreshList();
 
-        var pageB = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Control Measures");
+        var pageB = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Control Measures");
         pageB.RefreshList();
 
-        var pageC = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Targets");
+        var pageC = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Targets");
         pageC.RefreshList();
     }
 

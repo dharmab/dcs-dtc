@@ -285,8 +285,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
         private void Txt_LostFocus(object? sender, EventArgs e)
         {
-            var txt = (DTCTextBox)sender;
-            var callback = (TextBoxChangedCallback)txt.Tag;
+            var txt = (DTCTextBox)sender!;
+            var callback = (TextBoxChangedCallback)txt.Tag!;
             callback(txt);
         }
     }

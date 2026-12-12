@@ -115,8 +115,7 @@ namespace DTC.UI.Base
             List<T> itemsList = (List<T>)this.Items;
 
             Type propertyType = property.PropertyType;
-            PropertyComparer<T> comparer;
-            if (!this.comparers.TryGetValue(propertyType, out comparer))
+            if (!this.comparers.TryGetValue(propertyType, out var comparer))
             {
                 comparer = new PropertyComparer<T>(property, direction);
                 this.comparers.Add(propertyType, comparer);

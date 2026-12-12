@@ -112,13 +112,14 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
             wpt.Target = d.target;
             wpt.Offset = d.isOffset;
 
+            // The aircraft page creates each missing system before a capture runs.
             WaypointSystem wptSystem;
             if (d.route == "A")
-                wptSystem = cfg.RouteA;
+                wptSystem = cfg.RouteA!;
             else if (d.route == "B")
-                wptSystem = cfg.RouteB;
+                wptSystem = cfg.RouteB!;
             else if (d.route == "C")
-                wptSystem = cfg.RouteC;
+                wptSystem = cfg.RouteC!;
             else
                 continue;
 

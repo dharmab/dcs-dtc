@@ -44,7 +44,7 @@ public partial class ImportDialog : UserControl
         if (this.gridRoutes.SelectedRows.Count > 0)
         {
             this.gridWaypoints.RefreshList(
-                ((ImportRoute)this.gridRoutes.SelectedRows[0].DataBoundItem).Waypoints
+                ((ImportRoute)this.gridRoutes.SelectedRows[0].DataBoundItem!).Waypoints
             );
             this.gridWaypoints.SelectAllRows();
         }
@@ -88,7 +88,7 @@ public partial class ImportDialog : UserControl
             var waypoints = new List<ImportWaypoint>();
             foreach (DataGridViewRow row in this.gridWaypoints.SelectedRows)
             {
-                waypoints.Add((ImportWaypoint)row.DataBoundItem);
+                waypoints.Add((ImportWaypoint)row.DataBoundItem!);
             }
             waypoints.Sort((a, b) => a.Sequence.CompareTo(b.Sequence));
             return waypoints.ToArray();

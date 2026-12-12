@@ -325,7 +325,7 @@
         private static SettingsData ReadSettings()
         {
             var json = FileStorage.LoadSettingsFile();
-            SettingsData obj = null;
+            SettingsData? obj = null;
             try
             {
                 obj = Json.Deserialize<SettingsData>(json);

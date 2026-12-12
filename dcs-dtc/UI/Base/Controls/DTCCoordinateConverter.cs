@@ -19,7 +19,7 @@ namespace DTC.UI.Base.Controls
 
         private void TextBox_Validated(object? sender, EventArgs e)
         {
-            var c = ((DTCCoordinateTextBox2)sender).Coordinate;
+            var c = ((DTCCoordinateTextBox2)sender!).Coordinate;
             UpdateCoordinate(c);
         }
 

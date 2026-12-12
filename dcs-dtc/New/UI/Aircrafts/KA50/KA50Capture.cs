@@ -42,7 +42,8 @@ internal class KA50Capture : WaypointCapture<Waypoint, WaypointSystem>
                 Target = false,
             };
 
-            WaypointSystem wptSystem = cfg.Waypoints;
+            // The aircraft page creates each missing system before a capture runs.
+            WaypointSystem wptSystem = cfg.Waypoints!;
 
             CommonAddWaypoint(wpt, cfg.WaypointsCapture, wptSystem);
         }

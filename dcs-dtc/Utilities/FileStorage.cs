@@ -105,25 +105,6 @@ public class FileStorage
         return Path.Combine(GetStorageFolder(), "Presets", ac.GetAircraftModelName());
     }
 
-    public static Dictionary<string, IConfiguration> LoadPresets(IAircraft ac)
-    {
-        var path = GetAircraftPresetsPath(ac);
-        var dic = new Dictionary<string, IConfiguration>();
-        if (Directory.Exists(path))
-        {
-            var files = Directory.EnumerateFiles(path, "*.json");
-            foreach (var file in files)
-            {
-                var json = File.ReadAllText(file);
-                var type = ac.GetAircraftConfigurationType();
-                var cfg = Json.Deserialize(json, type);
-                ((IConfiguration)cfg).AfterLoadFromJson();
-                dic.Add(Path.GetFileNameWithoutExtension(file), (IConfiguration)cfg);
-            }
-        }
-        return dic;
-    }
-
     public static void DeletePreset(IAircraft ac, IPreset preset)
     {
         var path = Path.Combine(GetAircraftPresetsPath(ac), preset.Name + ".json");
@@ -209,7 +190,7 @@ public class FileStorage
         var path = GetEmittersFilePath();
         var customPath = Path.Combine(GetStorageFolder(), "dtc-emitters.json");
         var json = File.ReadAllText(path);
-        string customJson = null;
+        string? customJson = null;
         if (File.Exists(customPath))
         {
             customJson = File.ReadAllText(customPath);

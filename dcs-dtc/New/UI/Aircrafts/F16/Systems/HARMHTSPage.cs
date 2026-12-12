@@ -129,7 +129,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void BtnReset_Click(object? sender, System.EventArgs e)
             {
-                var table = (int)((DTCButton)sender).Tag!;
+                var table = (int)((DTCButton)sender!).Tag!;
                 _harm.Tables[table] = HARMSystem.DefaultTables[table].Clone();
                 this.pnlContent.Controls.Clear();
                 ReloadControls();
@@ -142,7 +142,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             {
                 this.parent.Shown();
 
-                var table = (int)((DTCButton)sender).Tag!;
+                var table = (int)((DTCButton)sender!).Tag!;
                 this.emitterList = new EmitterList(
                     _harm.Tables[table].Emitters,
                     5,
@@ -176,7 +176,11 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void List_SelectedIndexChanged(object? sender, System.EventArgs e)
             {
-                var item = (EmitterListItem)((DTCDropDown)sender).SelectedItem;
+                // SelectedItem is null when the drop-down has no selection.
+                if (((DTCDropDown)sender!).SelectedItem is not EmitterListItem item)
+                {
+                    return;
+                }
                 _harm.Tables[item.TableIndex].Emitters[item.TableEntryIndex] =
                     item.Emitter.HARMCode;
                 this.parent.SavePreset();
@@ -448,7 +452,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void Chk_CheckedChanged(object? sender, System.EventArgs e)
             {
-                var chk = ((DTCCheckBox)sender);
+                var chk = (DTCCheckBox)sender!;
                 if (sender == chkManual)
                 {
                     _hts.ManualTableEnabled = chk.Checked;
@@ -463,7 +467,11 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void List_SelectedIndexChanged(object? sender, System.EventArgs e)
             {
-                var item = (EmitterListItem)((DTCDropDown)sender).SelectedItem;
+                // SelectedItem is null when the drop-down has no selection.
+                if (((DTCDropDown)sender!).SelectedItem is not EmitterListItem item)
+                {
+                    return;
+                }
                 if (item.Emitter != null)
                 {
                     _hts.ManualEmitters[item.EntryIndex] = item.Emitter.HARMCode;

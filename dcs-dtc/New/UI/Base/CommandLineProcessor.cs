@@ -19,7 +19,7 @@ internal class CommandLineProcessor
         }
 
         var loadedPreset = false;
-        string aircraft = null;
+        string? aircraft = null;
 
         for (int i = 0; i < args.Count; i++)
         {

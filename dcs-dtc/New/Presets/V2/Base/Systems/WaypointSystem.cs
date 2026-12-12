@@ -227,10 +227,10 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T>
         var src = this.Waypoints[from];
         var blockSource = GetSequenceBlock(from);
 
-        T tgtBefore = null;
-        T tgtAfter = null;
-        Block blockBefore = null;
-        Block blockAfter = null;
+        T? tgtBefore = null;
+        T? tgtAfter = null;
+        Block? blockBefore = null;
+        Block? blockAfter = null;
 
         if (this.Waypoints.InBounds(between1))
         {

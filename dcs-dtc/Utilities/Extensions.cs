@@ -26,7 +26,7 @@ public static class ToolStripExtensions
         List<ToolStripSeparator> keepers = new List<ToolStripSeparator>();
         List<ToolStripSeparator> gonners = new List<ToolStripSeparator>();
 
-        ToolStripSeparator lastSeparator = null;
+        ToolStripSeparator? lastSeparator = null;
 
         // Decide which separators should stay and which should go
         for (int i = 0; i < items.Count; i++)

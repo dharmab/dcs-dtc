@@ -37,7 +37,7 @@ public static class F15EKneeboard
 
         var dist = 0;
         var totaldist = 0;
-        Waypoint prevWp = null;
+        Waypoint? prevWp = null;
 
         foreach (var wp in wpts.Waypoints)
         {

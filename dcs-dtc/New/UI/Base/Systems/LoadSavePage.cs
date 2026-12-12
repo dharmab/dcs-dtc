@@ -168,7 +168,7 @@ namespace DTC.New.UI.Base.Systems
                     var cb = (DTCCheckBox)ctl;
                     if (cb.Checked)
                     {
-                        systemsToLoad.Add((ConfigurationSystem)cb.Tag);
+                        systemsToLoad.Add((ConfigurationSystem)cb.Tag!);
                     }
                 }
             }
@@ -192,7 +192,7 @@ namespace DTC.New.UI.Base.Systems
                     var cb = (DTCCheckBox)ctl;
                     if (cb.Checked)
                     {
-                        var system = (ConfigurationSystem)cb.Tag;
+                        var system = (ConfigurationSystem)cb.Tag!;
                         systemsToSave.Add(system);
                     }
                 }

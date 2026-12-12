@@ -34,7 +34,7 @@ public partial class PresetsPage : Page
     {
         if (dgPresets.SelectedRows.Count > 0)
         {
-            AddRenamePreset((Preset)dgPresets.SelectedRows[0].DataBoundItem);
+            AddRenamePreset((Preset)dgPresets.SelectedRows[0].DataBoundItem!);
         }
     }
 
@@ -42,7 +42,7 @@ public partial class PresetsPage : Page
     {
         if (dgPresets.SelectedRows.Count > 0)
         {
-            ShowPreset((Preset)dgPresets.SelectedRows[0].DataBoundItem);
+            ShowPreset((Preset)dgPresets.SelectedRows[0].DataBoundItem!);
         }
     }
 
@@ -85,7 +85,7 @@ public partial class PresetsPage : Page
         dialog.txtName.Focus();
         dialog.BringToFront();
 
-        string oldName = null;
+        string? oldName = null;
 
         if (preset != null)
         {
@@ -151,7 +151,7 @@ public partial class PresetsPage : Page
     {
         if (dgPresets.SelectedRows.Count > 0)
         {
-            ShowPreset((Preset)dgPresets.SelectedRows[0].DataBoundItem);
+            ShowPreset((Preset)dgPresets.SelectedRows[0].DataBoundItem!);
         }
     }
 
@@ -159,7 +159,7 @@ public partial class PresetsPage : Page
     {
         if (dgPresets.SelectedRows.Count > 0)
         {
-            var preset = (Preset)dgPresets.SelectedRows[0].DataBoundItem;
+            var preset = (Preset)dgPresets.SelectedRows[0].DataBoundItem!;
             var cloned = _aircraft.ClonePreset(preset);
             if (cloned != null)
             {
@@ -172,7 +172,7 @@ public partial class PresetsPage : Page
     {
         if (dgPresets.SelectedRows.Count > 0)
         {
-            var preset = (Preset)dgPresets.SelectedRows[0].DataBoundItem;
+            var preset = (Preset)dgPresets.SelectedRows[0].DataBoundItem!;
 
             if (DTCMessageBox.ShowQuestion("Do you really want to delete " + preset.Name + "?"))
             {
