@@ -1,0 +1,8 @@
+# StyLua formats the Lua scripts. Options: https://github.com/JohnnyMorganz/StyLua#options
+# DCS runs Lua 5.1. Parsing as 5.1 rejects syntax that DCS would also reject.
+syntax = "Lua51"
+column_width = 120
+indent_type = "Spaces"
+indent_width = 4
+quote_style = "AutoPreferDouble"
+call_parentheses = "Always"
