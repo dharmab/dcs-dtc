@@ -54,7 +54,10 @@ public class WaypointCaptureReceiver
             else
             {
                 var d = Json.Deserialize<WaypointCaptureData>(s);
-                DataReceived?.Invoke(d);
+                if (d != null)
+                {
+                    DataReceived?.Invoke(d);
+                }
             }
         });
 

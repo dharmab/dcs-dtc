@@ -11,7 +11,8 @@ internal class F16V1V2Loader
 {
     public static F16ConfigurationV2 GetV2(string json)
     {
-        var v1 = Json.Deserialize<F16ConfigurationV1>(json);
+        var v1 = Json.Deserialize<F16ConfigurationV1>(json)
+            ?? throw new System.Text.Json.JsonException("The preset is null.");
         var v2 = new F16ConfigurationV2();
 
         CopyUpload(v1, v2);

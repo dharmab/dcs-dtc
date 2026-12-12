@@ -232,7 +232,7 @@ public partial class AH64DUploader
         Device display,
         Device keyboard,
         string identifier,
-        string free,
+        string? free,
         int elev,
         string mgrs
     )
@@ -380,7 +380,7 @@ public partial class AH64DUploader
         string type,
         int sequence,
         string ident,
-        string free,
+        string? free,
         string coord,
         int alt
     )

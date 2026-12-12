@@ -120,7 +120,8 @@ public partial class PresetsPage : Page
                     {
                         if (IsPresetNotInUse(newName))
                         {
-                            FileStorage.RenamePresetFile(_aircraft, preset, oldName);
+                            // oldName is set whenever preset is not null.
+                            FileStorage.RenamePresetFile(_aircraft, preset, oldName!);
                         }
                     }
                 }

@@ -45,7 +45,7 @@ internal class AV8BCapture : WaypointCapture<Waypoint, WaypointSystem>
             // The aircraft page creates each missing system before a capture runs.
             WaypointSystem wptSystem = cfg.Waypoints!;
 
-            CommonAddWaypoint(wpt, cfg.WaypointsCapture, wptSystem);
+            CommonAddWaypoint(wpt, cfg.WaypointsCapture!, wptSystem);
         }
 
         cfg.Waypoints.ReorderBySequence();
@@ -91,7 +91,11 @@ internal class AV8BCapture : WaypointCapture<Waypoint, WaypointSystem>
 
         foreach (var wpt in wptsToRemove)
         {
-            cfgUpload.Waypoints.Waypoints.Remove(cfgUpload.Waypoints.GetBySequence(wpt.Sequence));
+            var match = cfgUpload.Waypoints.GetBySequence(wpt.Sequence);
+            if (match != null)
+            {
+                cfgUpload.Waypoints.Waypoints.Remove(match);
+            }
         }
     }
 }

@@ -103,10 +103,13 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 
         private void ddType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (
-                ddType.SelectedItem.ToString()
-                == PrePlannedSystem.StoreTypeToString(StationType.EMPTY)
-            )
+            // SelectedItem is null when the drop-down has no selection.
+            if (ddType.SelectedItem?.ToString() is not string selectedType)
+            {
+                return;
+            }
+
+            if (selectedType == PrePlannedSystem.StoreTypeToString(StationType.EMPTY))
             {
                 foreach (var cb in checkBoxPP.Values)
                 {
@@ -122,12 +125,9 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
                 }
             }
 
-            station.Type = PrePlannedSystem.StoreTypeFromString(ddType.SelectedItem.ToString());
+            station.Type = PrePlannedSystem.StoreTypeFromString(selectedType);
 
-            btnSTP.Visible = (
-                ddType.SelectedItem.ToString()
-                == PrePlannedSystem.StoreTypeToString(StationType.SLAMER)
-            );
+            btnSTP.Visible = selectedType == PrePlannedSystem.StoreTypeToString(StationType.SLAMER);
 
             _parent.SavePreset();
         }

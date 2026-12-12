@@ -41,7 +41,12 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
 
             cboMode.SelectedValueChanged += (s, e) =>
             {
-                cms.Mode = (CMSMode)Enum.Parse(typeof(CMSMode), cboMode.SelectedItem.ToString());
+                // SelectedItem is null when the drop-down has no selection.
+                if (cboMode.SelectedItem?.ToString() is not string selectedMode)
+                {
+                    return;
+                }
+                cms.Mode = (CMSMode)Enum.Parse(typeof(CMSMode), selectedMode);
                 if (cms.Mode == CMSMode.Unchanged)
                 {
                     cms.Mode = null;
@@ -51,7 +56,11 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
 
             cboProgram.SelectedValueChanged += (s, e) =>
             {
-                cms.SelectedProgram = int.Parse(cboProgram.SelectedItem.ToString());
+                if (cboProgram.SelectedItem?.ToString() is not string selectedProgram)
+                {
+                    return;
+                }
+                cms.SelectedProgram = int.Parse(selectedProgram);
                 this.SavePreset();
             };
 

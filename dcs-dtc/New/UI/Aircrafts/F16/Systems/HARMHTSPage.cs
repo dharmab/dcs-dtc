@@ -495,8 +495,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         {
             InitializeComponent();
 
-            this.harmControl = new HARMControl(this, parent.Configuration.HARM);
-            this.htsControl = new HTSControl(this, parent.Configuration.HTS);
+            this.harmControl = new HARMControl(this, parent.Configuration.HARM!);
+            this.htsControl = new HTSControl(this, parent.Configuration.HTS!);
         }
 
         public override void Shown()

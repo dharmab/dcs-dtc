@@ -49,7 +49,7 @@ public class KA50Page : AircraftPage
             new AircraftSystemPage.Divider(),
             new WaypointsPage<Waypoint>(
                 this,
-                Configuration.Waypoints,
+                Configuration.Waypoints!,
                 null,
                 nameof(Configuration.Waypoints),
                 "Waypoints (PVI 1-6)"

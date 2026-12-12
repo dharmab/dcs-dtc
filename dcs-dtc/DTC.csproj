@@ -21,7 +21,7 @@
     <DebugType>embedded</DebugType>
     <!-- The app was written before nullable reference types were enabled. These suppress the
          nullable warnings that the existing code raises. -->
-    <NoWarn>$(NoWarn);CS8602;CS8604;CS8618</NoWarn>
+    <NoWarn>$(NoWarn);CS8602;CS8618</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

@@ -10,7 +10,7 @@ internal class Radios6Page : Radios6PageControl
     public Radios6Page(OH58DPage parent)
         : base(
             parent,
-            parent.Configuration.Radios,
+            parent.Configuration.Radios!,
             nameof(parent.Configuration.Radios),
             new Radio6Conf { Type = RadioType.UHF, Name = "UHF" },
             new Radio6Conf { Type = RadioType.VHF, Name = "VHF" },

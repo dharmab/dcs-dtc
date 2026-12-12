@@ -123,7 +123,7 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
             else
                 continue;
 
-            CommonAddWaypoint(wpt, cfg.WaypointsCapture, wptSystem);
+            CommonAddWaypoint(wpt, cfg.WaypointsCapture!, wptSystem);
         }
 
         cfg.RouteA.ReorderBySequence();
@@ -140,9 +140,10 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
         cfgUpload.Upload = new UploadSystem();
 
         RemoveIdenticalSmartWeapons(cfgBefore, cfgAfter, cfgUpload);
-        RemoveIdenticalWpts(cfgBefore.RouteA, cfgAfter.RouteA, cfgUpload.RouteA);
-        RemoveIdenticalWpts(cfgBefore.RouteB, cfgAfter.RouteB, cfgUpload.RouteB);
-        RemoveIdenticalWpts(cfgBefore.RouteC, cfgAfter.RouteC, cfgUpload.RouteC);
+        // The configurations are clones of the preset, whose systems the aircraft page creates.
+        RemoveIdenticalWpts(cfgBefore.RouteA!, cfgAfter.RouteA!, cfgUpload.RouteA!);
+        RemoveIdenticalWpts(cfgBefore.RouteB!, cfgAfter.RouteB!, cfgUpload.RouteB!);
+        RemoveIdenticalWpts(cfgBefore.RouteC!, cfgAfter.RouteC!, cfgUpload.RouteC!);
 
         if (cfgUpload.SmartWeapons.Stations.Count > 0)
         {
@@ -236,7 +237,11 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
 
         foreach (var wpt in wptsToRemove)
         {
-            cfgUpload.Waypoints.Remove(cfgUpload.GetBySequence(wpt.Sequence));
+            var match = cfgUpload.GetBySequence(wpt.Sequence);
+            if (match != null)
+            {
+                cfgUpload.Waypoints.Remove(match);
+            }
         }
         cfgUpload.FirstAllowedWaypointNumber = newFirstWaypointNumber;
     }

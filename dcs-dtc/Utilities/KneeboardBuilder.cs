@@ -8,7 +8,7 @@ public class KneeboardBuilder
     private int lineWidth = 77;
     private int columnWidth = 37;
 
-    public void Append(string text)
+    public void Append(string? text)
     {
         text = text ?? "";
         sb.Append(text);

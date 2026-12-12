@@ -33,17 +33,17 @@ public static class ToolStripExtensions
         {
             ToolStripItem item = items[i];
 
-            if (item is ToolStripSeparator)
+            if (item is ToolStripSeparator separator)
             {
                 if (canInsertSeparator)
                 {
-                    keepers.Add(item as ToolStripSeparator);
-                    lastSeparator = item as ToolStripSeparator;
+                    keepers.Add(separator);
+                    lastSeparator = separator;
                     canInsertSeparator = false;
                 }
                 else
                 {
-                    gonners.Add(item as ToolStripSeparator);
+                    gonners.Add(separator);
                 }
             }
             else

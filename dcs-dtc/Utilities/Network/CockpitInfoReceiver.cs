@@ -25,7 +25,10 @@ public class CockpitInfoReceiver
         socket.StartReceiving("127.0.0.1", Settings.UDPReceivePort, (string s) =>
         {
             var d = Json.Deserialize<Data>(s);
-            DataReceived?.Invoke(d);
+            if (d != null)
+            {
+                DataReceived?.Invoke(d);
+            }
         });
     }
 

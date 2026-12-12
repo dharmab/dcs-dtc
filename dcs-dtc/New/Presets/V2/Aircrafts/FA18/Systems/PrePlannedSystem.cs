@@ -1,4 +1,6 @@
-﻿namespace DTC.New.Presets.V2.Aircrafts.FA18.Systems;
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 
 public class PrePlannedSystem
 {
@@ -132,6 +134,7 @@ public class PrePlannedCoordinate
         Enabled = false;
     }
 
+    [MemberNotNullWhen(true, nameof(Lat), nameof(Lon))]
     public bool CanBeEnabled()
     {
         if (!string.IsNullOrEmpty(Lat) && !string.IsNullOrEmpty(Lon) && Elev >= 0)

@@ -110,7 +110,10 @@ namespace DTC.New.UI.Base.Systems
                 if (openFileDlg.ShowDialog() == DialogResult.OK)
                 {
                     var file = FileStorage.LoadFile(openFileDlg.FileName);
-                    configToLoad = Configuration.FromJson(file, configurationType);
+                    if (file != null)
+                    {
+                        configToLoad = Configuration.FromJson(file, configurationType);
+                    }
                 }
             }
 

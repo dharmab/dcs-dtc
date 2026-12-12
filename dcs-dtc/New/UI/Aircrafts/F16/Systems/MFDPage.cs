@@ -303,7 +303,12 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             public void FCRRangeChanged(DTCDropDown cboFCRRange)
             {
-                var sel = cboFCRRange.SelectedItem.ToString();
+                // SelectedItem is null when the drop-down has no selection.
+                if (cboFCRRange.SelectedItem?.ToString() is not string sel)
+                {
+                    return;
+                }
+
                 if (sel == "AUTO")
                 {
                     this.mfd.FCRRange = -1;
@@ -410,7 +415,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 );
 
                 left += padding + chkWidth;
-                var modeName = Enum.GetName(typeof(Mode), cfg.Mode);
+                var modeName = cfg.Mode.ToString();
                 this.Controls.Add(
                     DTCLabel.Make(modeName, left, top, labelWidth, padding + rowHeight * 2)
                 );

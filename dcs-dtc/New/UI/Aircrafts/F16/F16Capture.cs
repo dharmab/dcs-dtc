@@ -44,7 +44,8 @@ internal class F16Capture : WaypointCapture<Waypoint, WaypointSystem>
                 Target = d.target,
             };
 
-            CommonAddWaypoint(wpt, cfg.WaypointsCapture, cfg.Waypoints);
+            // The aircraft page creates each missing system before a capture runs.
+            CommonAddWaypoint(wpt, cfg.WaypointsCapture!, cfg.Waypoints!);
         }
 
         cfg.Waypoints.ReorderBySequence();
@@ -90,7 +91,11 @@ internal class F16Capture : WaypointCapture<Waypoint, WaypointSystem>
 
         foreach (var wpt in wptsToRemove)
         {
-            cfgUpload.Waypoints.Waypoints.Remove(cfgUpload.Waypoints.GetBySequence(wpt.Sequence));
+            var match = cfgUpload.Waypoints.GetBySequence(wpt.Sequence);
+            if (match != null)
+            {
+                cfgUpload.Waypoints.Waypoints.Remove(match);
+            }
         }
     }
 }

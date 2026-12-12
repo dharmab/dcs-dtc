@@ -91,7 +91,8 @@ public static class F16Kneeboard
             {
                 var coord1 = Coordinate.FromString(prevWp.Latitude, prevWp.Longitude);
                 var coord2 = Coordinate.FromString(wp.Latitude, wp.Longitude);
-                dist = coord1.Distance(coord2);
+                // FromString returns null for an empty latitude or longitude.
+                dist = coord1 != null && coord2 != null ? coord1.Distance(coord2) : 0;
                 totaldist += dist;
             }
 

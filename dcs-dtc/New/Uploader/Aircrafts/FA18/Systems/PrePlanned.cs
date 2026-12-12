@@ -64,7 +64,9 @@ public partial class FA18Uploader
                 {
                     var idx = kv.Key;
                     var pp = kv.Value;
-                    if (!pp.Enabled)
+                    // The UI enables only a point with a coordinate, but a preset file can
+                    // enable one without. Typing a missing coordinate would fail the upload.
+                    if (!pp.Enabled || !pp.CanBeEnabled())
                         continue;
 
                     ICommand cmd;
@@ -128,6 +130,9 @@ public partial class FA18Uploader
         {
             if (!stp.Enabled)
                 continue;
+            // Typing a missing coordinate would fail the upload.
+            if (stp.UseCoordinate && !stp.CanBeEnabled())
+                continue;
 
             ICommand cmdStptNumber;
             if (stpProgNumber == 1)
@@ -145,7 +150,9 @@ public partial class FA18Uploader
             Cmd(LMFD.OSB11); //STP
             Cmd(cmdStptNumber);
 
-            if (stp.UseCoordinate)
+            // CanBeEnabled is true here when UseCoordinate is. It tells the compiler that
+            // Lat and Lon are set.
+            if (stp.UseCoordinate && stp.CanBeEnabled())
             {
                 Cmd(UFC.OPT3); //POSN
                 Cmd(UFC.OPT1); //LAT

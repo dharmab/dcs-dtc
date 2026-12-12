@@ -24,9 +24,9 @@ public static class F15EKneeboard
         return sb.ToString();
     }
 
-    private static void MakeRoute(KneeboardBuilder sb, WaypointSystem wpts, string route)
+    private static void MakeRoute(KneeboardBuilder sb, WaypointSystem? wpts, string route)
     {
-        if (!wpts.HasWaypoints())
+        if (wpts == null || !wpts.HasWaypoints())
         {
             return;
         }
@@ -45,7 +45,8 @@ public static class F15EKneeboard
             {
                 var coord1 = Coordinate.FromString(prevWp.Latitude, prevWp.Longitude);
                 var coord2 = Coordinate.FromString(wp.Latitude, wp.Longitude);
-                dist = coord1.Distance(coord2);
+                // FromString returns null for an empty latitude or longitude.
+                dist = coord1 != null && coord2 != null ? coord1.Distance(coord2) : 0;
                 totaldist += dist;
             }
 

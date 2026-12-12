@@ -167,7 +167,10 @@ public class FileStorage
             {
                 var json = File.ReadAllText(path);
                 list = Json.Deserialize<Theater[]>(json);
-                list = SortAirbases(list);
+                if (list != null)
+                {
+                    list = SortAirbases(list);
+                }
             }
             return list;
         }

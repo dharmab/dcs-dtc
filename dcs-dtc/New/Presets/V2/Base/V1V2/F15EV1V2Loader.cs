@@ -10,7 +10,8 @@ internal class F15EV1V2Loader
 {
     public static F15EConfigurationV2 GetV2(string json)
     {
-        var v1 = Json.Deserialize<F15EConfigurationV1>(json);
+        var v1 = Json.Deserialize<F15EConfigurationV1>(json)
+            ?? throw new System.Text.Json.JsonException("The preset is null.");
         var v2 = new F15EConfigurationV2();
 
         CopyUpload(v1, v2);

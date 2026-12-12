@@ -7,7 +7,7 @@ namespace DTC.New.UI.Aircrafts.CH47F.Systems
     internal class RadiosPage : RadiosPageControl
     {
         public RadiosPage(CH47FPage parent)
-            : base(parent, parent.Configuration.Radios, nameof(parent.Configuration.Radios)) { }
+            : base(parent, parent.Configuration.Radios!, nameof(parent.Configuration.Radios)) { }
 
         protected override void ConfigurePresetList(DTCDropDown cbo, int radio)
         {

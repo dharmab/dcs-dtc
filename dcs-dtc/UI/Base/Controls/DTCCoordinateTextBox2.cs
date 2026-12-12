@@ -15,7 +15,7 @@ public class DTCCoordinateTextBox2 : UserControl
     private bool firstClick = true;
     private Control coordinateConverterParent;
 
-    public event Action<Coordinate> CoordinateChanged;
+    public event Action<Coordinate?> CoordinateChanged;
     public event Action WillOpenConverter;
     public event Action<int> ElevationPasted;
 
