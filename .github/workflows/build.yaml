@@ -39,7 +39,7 @@ jobs:
 
       # The tests need the Windows Desktop runtime, so they run here instead of in the Check workflow.
       - name: Run Tests
-        run: dotnet test tests/DTC.Tests/DTC.Tests.csproj
+        run: dotnet test --project tests/DTC.Tests/DTC.Tests.csproj
 
       - name: Restore Packages
         run: dotnet restore dcs-dtc/DTC.csproj
