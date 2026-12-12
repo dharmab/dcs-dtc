@@ -195,7 +195,7 @@ public partial class FA18Uploader
                 wpts.Add(wpt.Sequence);
             }
         }
-        else if (seq.Mode == SequenceMode.UseRange)
+        else if (seq.Mode == SequenceMode.UseRange && seq.Waypoints?.Count > 0)
         {
             var from = seq.Waypoints[0];
             var to = -1;
