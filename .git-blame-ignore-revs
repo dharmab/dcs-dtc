@@ -1,0 +1,10 @@
+# Commits that only reformat code. git blame skips them and attributes each
+# line to the commit that last changed its content. GitHub reads this file
+# automatically. To use it locally, run:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# https://git-scm.com/docs/git-blame#Documentation/git-blame.txt---ignore-revs-fileltfilegt
+
+# Format Lua with StyLua
+a083dd5c68e358b232f029471b7c75a5e2b3324d
+# Format C# with CSharpier
+237569c125e1d7f9a7efbb16c8e398dbe9a60d5f
