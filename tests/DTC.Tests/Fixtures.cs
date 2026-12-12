@@ -43,8 +43,8 @@ internal static class Fixtures
     };
 
     /// <summary>
-    /// Creates a new instance of an aircraft. AircraftRepository fills its cache without a lock,
-    /// so tests in parallel classes must not call it.
+    /// Creates a new instance of an aircraft, instead of the shared instance that
+    /// AircraftRepository returns.
     /// </summary>
     public static Aircraft NewAircraft(string code)
     {
