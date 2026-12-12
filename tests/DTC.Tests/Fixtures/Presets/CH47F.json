@@ -1,0 +1,101 @@
+{
+  "Aircraft": "CH47F",
+  "Upload": {
+    "Waypoints": true,
+    "Route": true,
+    "Radios": true
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "LZ1",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 100
+      },
+      {
+        "Sequence": 2,
+        "Name": "LZ2",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "Elevation": 200
+      },
+      {
+        "Sequence": 3,
+        "Name": "",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 300
+      },
+      {
+        "Sequence": 4,
+        "Name": "LZ4",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "Elevation": 400
+      },
+      {
+        "Sequence": 5,
+        "Name": "LZ5",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 500
+      },
+      {
+        "Sequence": 6,
+        "Name": "LZ6",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "Elevation": 600
+      }
+    ]
+  },
+  "Route": {
+    "Route": {
+      "Mode": 2,
+      "Waypoints": [
+        6,
+        1
+      ]
+    }
+  },
+  "Radios": {
+    "Radio1": {
+      "Presets": [
+        {
+          "Number": 1,
+          "Name": "TOWER",
+          "Frequency": "251.000"
+        },
+        {
+          "Number": 7,
+          "Name": "LONGPRESETNAME",
+          "Frequency": "264.000"
+        }
+      ],
+      "SelectedFrequency": "251.000",
+      "Mode": 1
+    },
+    "Radio2": {
+      "Presets": [
+        {
+          "Number": 3,
+          "Frequency": "124.000"
+        },
+        {
+          "Number": 7,
+          "Name": "FM",
+          "Frequency": "40.000"
+        }
+      ],
+      "SelectedPreset": "7",
+      "Mode": 2
+    }
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Version": 2
+}

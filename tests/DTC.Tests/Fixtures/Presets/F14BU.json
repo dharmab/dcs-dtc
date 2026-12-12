@@ -1,0 +1,35 @@
+{
+  "Aircraft": "F14BU",
+  "Upload": {
+    "Waypoints": true
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 51,
+        "Name": "HOMEPLATE",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 30
+      },
+      {
+        "Sequence": 52,
+        "Name": "T\"Q\\",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’",
+        "Elevation": 25000
+      },
+      {
+        "Sequence": 53,
+        "Name": "",
+        "Latitude": "N 43°05.007’",
+        "Longitude": "E 040°59.990’"
+      }
+    ]
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Version": 2
+}

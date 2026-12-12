@@ -1,0 +1,311 @@
+{
+  "Aircraft": "FA18C",
+  "Upload": {},
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Waypoints": {
+    "Waypoints": []
+  },
+  "Sequences": {
+    "Seq1": {
+      "Mode": 3,
+      "Waypoints": []
+    },
+    "Seq2": {
+      "Mode": 3,
+      "Waypoints": []
+    },
+    "Seq3": {
+      "Mode": 3,
+      "Waypoints": []
+    }
+  },
+  "CMS": {
+    "Programs": [
+      {
+        "Number": 1,
+        "FlareQty": 1,
+        "ChaffQty": 1,
+        "Interval": 1.0,
+        "Repeat": 10
+      },
+      {
+        "Number": 2,
+        "FlareQty": 1,
+        "ChaffQty": 1,
+        "Interval": 0.5,
+        "Repeat": 10
+      },
+      {
+        "Number": 3,
+        "FlareQty": 2,
+        "ChaffQty": 2,
+        "Interval": 1.0,
+        "Repeat": 5
+      },
+      {
+        "Number": 4,
+        "FlareQty": 2,
+        "ChaffQty": 2,
+        "Interval": 0.5,
+        "Repeat": 10
+      },
+      {
+        "Number": 5,
+        "FlareQty": 1,
+        "ChaffQty": 1,
+        "Interval": 1.0,
+        "Repeat": 2
+      }
+    ]
+  },
+  "Radios": {
+    "Radio1": {
+      "SelectedPreset": "1",
+      "Mode": 2
+    },
+    "Radio2": {
+      "SelectedPreset": "1",
+      "Mode": 2
+    }
+  },
+  "FCR": {
+    "AMRAAMSettings": {
+      "Range": 40,
+      "Bars": 2,
+      "Azimuth": 140,
+      "PRF": 3,
+      "Aging": 4
+    },
+    "AIM9Settings": {
+      "Range": 40,
+      "Bars": 4,
+      "Azimuth": 80,
+      "PRF": 3,
+      "Aging": 8
+    },
+    "AIM7Settings": {
+      "Range": 40,
+      "Bars": 4,
+      "Azimuth": 140,
+      "PRF": 3,
+      "Aging": 8
+    },
+    "DeclutterMode": 3
+  },
+  "PrePlanned": {
+    "Stations": {
+      "2": {
+        "PP": {
+          "1": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "2": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "3": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "4": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "5": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "6": {}
+        },
+        "Steerpoints": [
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          }
+        ],
+        "Type": 2,
+        "Number": 2
+      },
+      "3": {
+        "PP": {
+          "1": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "2": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "3": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "4": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "5": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "6": {}
+        },
+        "Steerpoints": [
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          }
+        ],
+        "Type": 2,
+        "Number": 3
+      },
+      "7": {
+        "PP": {
+          "1": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "2": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "3": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "4": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "5": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "6": {}
+        },
+        "Steerpoints": [
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          }
+        ],
+        "Type": 2,
+        "Number": 7
+      },
+      "8": {
+        "PP": {
+          "1": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "2": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "3": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "4": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "5": {
+            "Lat": "",
+            "Lon": ""
+          },
+          "6": {}
+        },
+        "Steerpoints": [
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          },
+          {
+            "Lat": "",
+            "Lon": ""
+          }
+        ],
+        "Type": 2,
+        "Number": 8
+      }
+    }
+  },
+  "HMD": {
+    "RejectSettings": {}
+  },
+  "Misc": {
+    "Bingo": 2000,
+    "BaroWarn": 5000,
+    "RadarWarn": 200,
+    "RadarToBeUpdated": true,
+    "TACANChannel": 1,
+    "TGPCode": 1688,
+    "LSTCode": 1688
+  },
+  "Version": 2
+}

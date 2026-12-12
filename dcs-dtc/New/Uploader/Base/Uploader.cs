@@ -196,7 +196,13 @@ public abstract partial class Uploader
         var cmds = this.sb.ToString();
         if (string.IsNullOrEmpty(cmds))
             return;
-        PresetDataSender.Send(cmds);
+        SendScript(cmds);
+    }
+
+    // Tests override this to capture the script instead of sending it to DCS.
+    protected virtual void SendScript(string script)
+    {
+        PresetDataSender.Send(script);
     }
 
     protected string RemoveSeparators(string s)

@@ -1,0 +1,41 @@
+{
+  "Aircraft": "AH64D",
+  "Upload": {
+    "Waypoints": true,
+    "DeleteWaypoints": true,
+    "DeleteControlMeasures": true
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 2,
+        "Name": "P2",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’",
+        "Elevation": 30,
+        "PointType": "WP",
+        "Identifier": "WP",
+        "Free": ""
+      }
+    ]
+  },
+  "ControlMeasures": {
+    "Waypoints": []
+  },
+  "Targets": {
+    "Waypoints": []
+  },
+  "Routes": {
+    "Routes": []
+  },
+  "TSD": {},
+  "LaserCodes": {},
+  "Radios": {
+    "Radio": {}
+  },
+  "Version": 2
+}

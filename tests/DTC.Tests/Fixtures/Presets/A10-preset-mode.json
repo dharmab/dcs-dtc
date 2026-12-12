@@ -1,0 +1,28 @@
+{
+  "Aircraft": "A10",
+  "Upload": {
+    "Radios": true
+  },
+  "Waypoints": {
+    "Waypoints": []
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Radios": {
+    "Radio1": {
+      "Presets": [
+        {
+          "Number": 3,
+          "Name": "AAA",
+          "Frequency": "124.000"
+        }
+      ],
+      "SelectedPreset": "3",
+      "Mode": 2
+    },
+    "Radio2": {}
+  },
+  "Version": 2
+}

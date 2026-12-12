@@ -1,0 +1,45 @@
+{
+  "Aircraft": "CH47F",
+  "Upload": {
+    "Route": true,
+    "Radios": true
+  },
+  "Waypoints": {
+    "Waypoints": [
+      {
+        "Sequence": 1,
+        "Name": "A",
+        "Latitude": "N 41°36.123’",
+        "Longitude": "E 041°36.456’"
+      },
+      {
+        "Sequence": 2,
+        "Name": "B",
+        "Latitude": "N 42°10.500’",
+        "Longitude": "E 042°28.750’"
+      }
+    ]
+  },
+  "Route": {
+    "Route": {
+      "Mode": 3,
+      "Waypoints": [
+        2,
+        8,
+        1
+      ]
+    }
+  },
+  "Radios": {
+    "Radio1": {},
+    "Radio2": {
+      "SelectedFrequency": "124.500",
+      "Mode": 1
+    }
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Version": 2
+}

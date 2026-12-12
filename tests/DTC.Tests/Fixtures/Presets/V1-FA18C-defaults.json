@@ -1,0 +1,676 @@
+{
+  "Waypoints": {
+    "Waypoints": [],
+    "SteerpointStart": 0,
+    "EnableUpload": false,
+    "CaptureSettings": {
+      "AppendToWaypointList": true,
+      "OverwriteFrom": 1,
+      "OverwriteUntil": -1
+    }
+  },
+  "Sequences": {
+    "Seq1": {
+      "_seq": []
+    },
+    "Seq2": {
+      "_seq": []
+    },
+    "Seq3": {
+      "_seq": []
+    },
+    "EnableUpload": false,
+    "EnableUpload1": false,
+    "EnableUpload2": false,
+    "EnableUpload3": false
+  },
+  "PrePlanned": {
+    "Stations": {
+      "2": {
+        "PP": {
+          "1": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "2": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "3": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "4": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "5": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          }
+        },
+        "Steerpoints": [
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          }
+        ],
+        "stationType": 0,
+        "stationNumber": 2
+      },
+      "3": {
+        "PP": {
+          "1": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "2": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "3": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "4": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "5": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          }
+        },
+        "Steerpoints": [
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          }
+        ],
+        "stationType": 0,
+        "stationNumber": 3
+      },
+      "7": {
+        "PP": {
+          "1": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "2": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "3": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "4": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "5": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          }
+        },
+        "Steerpoints": [
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          }
+        ],
+        "stationType": 0,
+        "stationNumber": 7
+      },
+      "8": {
+        "PP": {
+          "1": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "2": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "3": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "4": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          "5": {
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          }
+        },
+        "Steerpoints": [
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          },
+          {
+            "useCoordinate": false,
+            "waypointNumber": 0,
+            "Lat": "",
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
+          }
+        ],
+        "stationType": 0,
+        "stationNumber": 8
+      }
+    },
+    "EnableUpload": false,
+    "Station5ToConsider": false
+  },
+  "Radios": {
+    "COM1": {
+      "Name": "COM1",
+      "Type": 1,
+      "Channels": [
+        {
+          "Type": 1,
+          "Channel": 1,
+          "Frequency": 251.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 2,
+          "Frequency": 252.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 3,
+          "Frequency": 253.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 4,
+          "Frequency": 254.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 5,
+          "Frequency": 255.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 6,
+          "Frequency": 256.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 7,
+          "Frequency": 257.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 8,
+          "Frequency": 258.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 9,
+          "Frequency": 259.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 10,
+          "Frequency": 260.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 11,
+          "Frequency": 261.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 12,
+          "Frequency": 262.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 13,
+          "Frequency": 263.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 14,
+          "Frequency": 264.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 15,
+          "Frequency": 265.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 16,
+          "Frequency": 266.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 17,
+          "Frequency": 267.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 18,
+          "Frequency": 268.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 19,
+          "Frequency": 269.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 1,
+          "Channel": 20,
+          "Frequency": 270.0,
+          "ToBeUpdated": false
+        }
+      ],
+      "SelectedChannel": {
+        "Type": 1,
+        "Channel": 1,
+        "Frequency": 251.0,
+        "ToBeUpdated": false
+      }
+    },
+    "COM2": {
+      "Name": "COM2",
+      "Type": 2,
+      "Channels": [
+        {
+          "Type": 2,
+          "Channel": 1,
+          "Frequency": 121.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 2,
+          "Frequency": 122.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 3,
+          "Frequency": 123.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 4,
+          "Frequency": 124.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 5,
+          "Frequency": 125.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 6,
+          "Frequency": 126.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 7,
+          "Frequency": 127.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 8,
+          "Frequency": 128.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 9,
+          "Frequency": 129.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 10,
+          "Frequency": 130.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 11,
+          "Frequency": 131.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 12,
+          "Frequency": 132.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 13,
+          "Frequency": 133.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 14,
+          "Frequency": 134.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 15,
+          "Frequency": 135.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 16,
+          "Frequency": 136.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 17,
+          "Frequency": 137.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 18,
+          "Frequency": 138.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 19,
+          "Frequency": 139.0,
+          "ToBeUpdated": false
+        },
+        {
+          "Type": 2,
+          "Channel": 20,
+          "Frequency": 140.0,
+          "ToBeUpdated": false
+        }
+      ],
+      "SelectedChannel": {
+        "Type": 2,
+        "Channel": 1,
+        "Frequency": 121.0,
+        "ToBeUpdated": false
+      }
+    },
+    "EnableUpload": false
+  },
+  "CMS": {
+    "Programs": [
+      {
+        "Number": 1,
+        "FlareQty": 1,
+        "ChaffQty": 1,
+        "Interval": 1.0,
+        "Repeat": 10,
+        "ToBeUpdated": false
+      },
+      {
+        "Number": 2,
+        "FlareQty": 1,
+        "ChaffQty": 1,
+        "Interval": 0.5,
+        "Repeat": 10,
+        "ToBeUpdated": false
+      },
+      {
+        "Number": 3,
+        "FlareQty": 2,
+        "ChaffQty": 2,
+        "Interval": 1.0,
+        "Repeat": 5,
+        "ToBeUpdated": false
+      },
+      {
+        "Number": 4,
+        "FlareQty": 2,
+        "ChaffQty": 2,
+        "Interval": 0.5,
+        "Repeat": 10,
+        "ToBeUpdated": false
+      },
+      {
+        "Number": 5,
+        "FlareQty": 1,
+        "ChaffQty": 1,
+        "Interval": 1.0,
+        "Repeat": 2,
+        "ToBeUpdated": false
+      }
+    ],
+    "EnableUpload": false
+  },
+  "Misc": {
+    "Bingo": 2000,
+    "BingoToBeUpdated": false,
+    "BullseyeToBeUpdated": false,
+    "BullseyeWP": 0,
+    "BaroWarn": 5000,
+    "BaroToBeUpdated": false,
+    "RadarWarn": 200,
+    "RadarToBeUpdated": true,
+    "BlimTac": false,
+    "TACANChannel": 1,
+    "TACANBand": 0,
+    "TACANToBeUpdated": false,
+    "ILSToBeUpdated": false,
+    "ILSChannel": 0,
+    "HideMapOnHSI": false,
+    "EnableUpload": false
+  },
+  "Version": 1
+}

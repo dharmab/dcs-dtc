@@ -1,0 +1,30 @@
+{
+  "Aircraft": "AH64D",
+  "Upload": {
+    "DeleteWaypoints": true,
+    "DeleteControlMeasures": true,
+    "DeleteTargets": true
+  },
+  "WaypointsCapture": {
+    "NavPointsRangeFrom": 1,
+    "TgtPointsRangeFrom": 1
+  },
+  "Waypoints": {
+    "Waypoints": []
+  },
+  "ControlMeasures": {
+    "Waypoints": []
+  },
+  "Targets": {
+    "Waypoints": []
+  },
+  "Routes": {
+    "Routes": []
+  },
+  "TSD": {},
+  "LaserCodes": {},
+  "Radios": {
+    "Radio": {}
+  },
+  "Version": 2
+}
