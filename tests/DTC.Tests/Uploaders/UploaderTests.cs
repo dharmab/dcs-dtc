@@ -1,5 +1,8 @@
 using DTC.New.Presets.V2.Aircrafts.AH64D;
+using DTC.New.Presets.V2.Aircrafts.C130;
+using DTC.New.Presets.V2.Aircrafts.CH47F;
 using DTC.New.Presets.V2.Aircrafts.OH58D;
+using DTC.New.Presets.V2.Base;
 using DTC.New.Presets.V2.Base.Systems;
 
 namespace DTC.Tests.Uploaders;
@@ -88,6 +91,31 @@ public class UploaderTests
         var script = UploadScript.Generate(withUnsupported);
 
         Assert.Equal(UploadScript.Generate(withUppercase), script);
+    }
+
+    [Theory]
+    [InlineData("C130")]
+    [InlineData("CH47F")]
+    public void WaypointWithoutANameUploadsLikeAnEmptyName(string preset)
+    {
+        var withNull = Fixtures.LoadPreset(preset);
+        Waypoints(withNull)[0].Name = null!;
+        var withEmpty = Fixtures.LoadPreset(preset);
+        Waypoints(withEmpty)[0].Name = "";
+
+        var script = UploadScript.Generate(withNull);
+
+        Assert.Equal(UploadScript.Generate(withEmpty), script);
+    }
+
+    private static List<IWaypoint> Waypoints(Configuration cfg)
+    {
+        return cfg switch
+        {
+            C130Configuration c => c.Waypoints.Waypoints.Cast<IWaypoint>().ToList(),
+            CH47FConfiguration c => c.Waypoints.Waypoints.Cast<IWaypoint>().ToList(),
+            _ => throw new ArgumentException(cfg.GetType().Name),
+        };
     }
 
     public static TheoryData<string> Aircraft => Fixtures.AircraftTheoryData();
