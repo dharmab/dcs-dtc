@@ -13,7 +13,7 @@ public partial class FA18Uploader
             return;
         }
 
-        var stationGroups = GroupStationsByPayloadType();
+        var stationGroups = GroupStationsByPayloadType(config.PrePlanned);
 
         foreach (var group in stationGroups)
         {
@@ -205,11 +205,13 @@ public partial class FA18Uploader
         }
     }
 
-    private Dictionary<StationType, List<PrePlannedStation>> GroupStationsByPayloadType()
+    private static Dictionary<StationType, List<PrePlannedStation>> GroupStationsByPayloadType(
+        PrePlannedSystem prePlanned
+    )
     {
         var result = new Dictionary<StationType, List<PrePlannedStation>>();
 
-        foreach (var sta in config.PrePlanned.Stations.Values)
+        foreach (var sta in prePlanned.Stations.Values)
         {
             if (sta.Type == StationType.EMPTY || !sta.HasAnyPPEnabled())
             {

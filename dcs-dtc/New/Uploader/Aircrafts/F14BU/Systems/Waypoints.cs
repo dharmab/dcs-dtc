@@ -41,7 +41,7 @@ public partial class F14BUUploader
 
         foreach (var wpt in config.Waypoints.Waypoints)
         {
-            var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
+            var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude);
             var mgrs = coord.ToMGRSEightDigits().Replace(" ", "");
             var waypointName = string.IsNullOrEmpty(wpt.Name)
                 ? ""

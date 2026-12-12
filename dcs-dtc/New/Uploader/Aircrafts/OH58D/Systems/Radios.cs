@@ -16,9 +16,10 @@ public partial class OH58DUploader
 {
     private void BuildRadios(bool pilot)
     {
-        if (!upload.Radios || config.Radios == null)
+        var radios = config.Radios;
+        if (!upload.Radios || radios == null)
             return;
-        BuildRadio(pilot);
+        BuildRadio(radios, pilot);
     }
 
     private void add1(Device display, Device keyboard, string? Freq, string Btn1, string Btn2)
@@ -33,9 +34,9 @@ public partial class OH58DUploader
         }
     }
 
-    private void BuildRadio(bool pilot)
+    private void BuildRadio(Presets.V2.Base.Systems.Radio6System radioSystem, bool pilot)
     {
-        var radio1 = config.Radios.Radio;
+        var radio1 = radioSystem.Radio;
         // Looks up the modes by radio number. SelectedModes omits empty modes, so its
         // positions don't match the radios.
         var modes = Enumerable.Range(1, 4).Select(radio1.GetSelectedMode).ToList();
@@ -96,17 +97,18 @@ public partial class OH58DUploader
 
         for (int i = 0; i <= 3; i++)
         {
-            if (
-                modes[i] == null
-                || (
-                    modes[i].SelectedMode == RadioMode.Frequency
-                    && (modes[i].SelectedFrequency == null || modes[i].SelectedFrequency == "")
-                )
-                || (
-                    modes[i].SelectedMode != RadioMode.Frequency
-                    && (modes[i].SelectedPreset == null || modes[i].SelectedPreset == "")
-                )
-            )
+            var mode = modes[i];
+            if (mode == null)
+            {
+                continue;
+            }
+            var frequencyIsMissing =
+                mode.SelectedMode == RadioMode.Frequency
+                && string.IsNullOrEmpty(mode.SelectedFrequency);
+            var presetIsMissing =
+                mode.SelectedMode != RadioMode.Frequency
+                && string.IsNullOrEmpty(mode.SelectedPreset);
+            if (frequencyIsMissing || presetIsMissing)
             {
                 continue;
             }
@@ -133,18 +135,23 @@ public partial class OH58DUploader
                 id = 5;
             }
 
-            if (modes[i].SelectedMode == RadioMode.Frequency)
+            // The check above skips a frequency mode without a frequency. Checking again
+            // tells the compiler that the frequency is set.
+            if (
+                mode.SelectedMode == RadioMode.Frequency
+                && !string.IsNullOrEmpty(mode.SelectedFrequency)
+            )
             {
                 Cmd(new CustomCommand("setType(" + Lua.Number(id) + ",1,0)"));
                 Cmd(Radios.ChanSelectSwitchLEFT);
-                strToCmd(modes[i].SelectedFrequency.Replace(".", ""));
+                strToCmd(mode.SelectedFrequency.Replace(".", ""));
                 Cmd(Keyboard.Enter);
             }
-            else if (!string.IsNullOrEmpty(modes[i].SelectedPreset))
+            else if (!string.IsNullOrEmpty(mode.SelectedPreset))
             {
                 Cmd(
                     new CustomCommand(
-                        "setType(" + Lua.Number(id) + ",0," + modes[i].SelectedPreset + ")"
+                        "setType(" + Lua.Number(id) + ",0," + mode.SelectedPreset + ")"
                     )
                 );
             }

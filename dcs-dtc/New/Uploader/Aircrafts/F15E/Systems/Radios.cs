@@ -158,7 +158,7 @@ public partial class F15EUploader : Base.Uploader
 
     private void BuildRadioPresets(Device ufc, Radio radio)
     {
-        foreach (var preset in radio.Presets)
+        foreach (var preset in radio.Presets ?? Enumerable.Empty<RadioPreset>())
         {
             if (!string.IsNullOrEmpty(preset.Frequency))
             {

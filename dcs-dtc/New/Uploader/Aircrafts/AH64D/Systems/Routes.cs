@@ -114,12 +114,15 @@ public partial class AH64DUploader
     private List<Waypoint> GetWaypointsFromRoute(Route route)
     {
         var wpts = new List<Waypoint>();
+        // A route refers to the preset's points, even when they are not uploaded.
+        var waypoints = config.Waypoints ?? new WaypointSystem();
+        var controlMeasures = config.ControlMeasures ?? new ControlMeasures();
         if (route.Mode == RouteMode.UseAll)
         {
             if (route.IncludeAllWaypoints || route.IncludeAllHazards)
             {
                 wpts.AddRange(
-                    config.Waypoints.Waypoints.Where(
+                    waypoints.Waypoints.Where(
                         (w) =>
                         {
                             return (
@@ -135,10 +138,10 @@ public partial class AH64DUploader
             }
             if (route.IncludeAllControlMeasures)
             {
-                wpts.AddRange(config.ControlMeasures.Waypoints);
+                wpts.AddRange(controlMeasures.Waypoints);
             }
         }
-        else if (route.Mode == RouteMode.UseRange)
+        else if (route.Mode == RouteMode.UseRange && route.Waypoints?.Count > 0)
         {
             var start = route.Waypoints[0];
             var end = -1;
@@ -148,17 +151,17 @@ public partial class AH64DUploader
             }
             if (end == -1)
             {
-                end = config.Waypoints.GetLastAllowedSequence();
+                end = waypoints.GetLastAllowedSequence();
             }
 
-            foreach (var wpt in config.Waypoints.Waypoints)
+            foreach (var wpt in waypoints.Waypoints)
             {
                 if (wpt.Sequence >= start && wpt.Sequence <= end)
                 {
                     wpts.Add(wpt);
                 }
             }
-            foreach (var wpt in config.ControlMeasures.Waypoints)
+            foreach (var wpt in controlMeasures.Waypoints)
             {
                 if (wpt.Sequence >= start && wpt.Sequence <= end)
                 {
@@ -166,13 +169,13 @@ public partial class AH64DUploader
                 }
             }
         }
-        else if (route.Mode == RouteMode.UseSpecific)
+        else if (route.Mode == RouteMode.UseSpecific && route.Waypoints != null)
         {
             foreach (var seq in route.Waypoints)
             {
-                var wpt = config.Waypoints.GetBySequence(seq);
+                var wpt = waypoints.GetBySequence(seq);
                 if (wpt == null)
-                    wpt = config.ControlMeasures.GetBySequence(seq);
+                    wpt = controlMeasures.GetBySequence(seq);
                 if (wpt == null)
                     continue;
                 wpts.Add(wpt);

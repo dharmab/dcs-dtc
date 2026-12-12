@@ -7,14 +7,15 @@ public partial class F16Uploader
 {
     public void BuildMFDs()
     {
-        if (!upload.MFDs)
+        var mfd = config.MFD;
+        if (!upload.MFDs || mfd == null)
             return;
 
         var cfgs = new List<ModeConfiguration>();
 
-        if (config.MFD.Configurations.Any(c => c.ToBeUpdated))
+        if (mfd.Configurations.Any(c => c.ToBeUpdated))
         {
-            foreach (var cfg in config.MFD.Configurations)
+            foreach (var cfg in mfd.Configurations)
             {
                 if (!cfg.ToBeUpdated)
                     continue;
@@ -25,7 +26,7 @@ public partial class F16Uploader
                 }
             }
 
-            foreach (var cfg in config.MFD.Configurations)
+            foreach (var cfg in mfd.Configurations)
             {
                 if (!cfg.ToBeUpdated)
                     continue;

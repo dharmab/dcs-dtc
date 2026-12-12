@@ -7,7 +7,8 @@ public partial class F15EUploader : Base.Uploader
 {
     private void BuildDisplays()
     {
-        if (!upload.Displays || config.Displays == null)
+        var displays = config.Displays;
+        if (!upload.Displays || displays == null)
         {
             return;
         }
@@ -24,7 +25,7 @@ public partial class F15EUploader : Base.Uploader
         StartIf(InFrontCockpit());
         {
             Cmd(GoToFrontCockpit());
-            ConfigureFrontDisplays();
+            ConfigureFrontDisplays(displays);
         }
         EndIf();
 
@@ -38,49 +39,49 @@ public partial class F15EUploader : Base.Uploader
         StartIf(InRearCockpit());
         {
             Cmd(GoToRearCockpit());
-            ConfigureRearDisplays();
+            ConfigureRearDisplays(displays);
         }
         EndIf();
     }
 
-    private void ConfigureFrontDisplays()
+    private void ConfigureFrontDisplays(DisplaySystem displays)
     {
-        if (config.Displays.Pilot.LeftMPD.FirstDisplay != Display.None)
+        if (displays.Pilot.LeftMPD.FirstDisplay != Display.None)
         {
-            BuildDisplay(FLMPD, config.Displays.Pilot.LeftMPD);
+            BuildDisplay(FLMPD, displays.Pilot.LeftMPD);
         }
 
-        if (config.Displays.Pilot.RightMPD.FirstDisplay != Display.None)
+        if (displays.Pilot.RightMPD.FirstDisplay != Display.None)
         {
-            BuildDisplay(FRMPD, config.Displays.Pilot.RightMPD);
+            BuildDisplay(FRMPD, displays.Pilot.RightMPD);
         }
 
-        if (config.Displays.Pilot.MPCD.FirstDisplay != Display.None)
+        if (displays.Pilot.MPCD.FirstDisplay != Display.None)
         {
-            BuildDisplay(FMPCD, config.Displays.Pilot.MPCD);
+            BuildDisplay(FMPCD, displays.Pilot.MPCD);
         }
     }
 
-    private void ConfigureRearDisplays()
+    private void ConfigureRearDisplays(DisplaySystem displays)
     {
-        if (config.Displays.WSO.LeftMPCD.FirstDisplay != Display.None)
+        if (displays.WSO.LeftMPCD.FirstDisplay != Display.None)
         {
-            BuildDisplay(RLMPCD, config.Displays.WSO.LeftMPCD);
+            BuildDisplay(RLMPCD, displays.WSO.LeftMPCD);
         }
 
-        if (config.Displays.WSO.LeftMPD.FirstDisplay != Display.None)
+        if (displays.WSO.LeftMPD.FirstDisplay != Display.None)
         {
-            BuildDisplay(RLMPD, config.Displays.WSO.LeftMPD);
+            BuildDisplay(RLMPD, displays.WSO.LeftMPD);
         }
 
-        if (config.Displays.WSO.RightMPD.FirstDisplay != Display.None)
+        if (displays.WSO.RightMPD.FirstDisplay != Display.None)
         {
-            BuildDisplay(RRMPD, config.Displays.WSO.RightMPD);
+            BuildDisplay(RRMPD, displays.WSO.RightMPD);
         }
 
-        if (config.Displays.WSO.RightMPCD.FirstDisplay != Display.None)
+        if (displays.WSO.RightMPCD.FirstDisplay != Display.None)
         {
-            BuildDisplay(RRMPCD, config.Displays.WSO.RightMPCD);
+            BuildDisplay(RRMPCD, displays.WSO.RightMPCD);
         }
     }
 

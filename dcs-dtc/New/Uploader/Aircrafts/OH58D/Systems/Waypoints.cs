@@ -54,7 +54,7 @@ public partial class OH58DUploader
     {
         Cmd(new CustomCommand($"ToWpPage()"));
         // return ;
-        foreach (var wpt in config.Waypoints.Waypoints)
+        foreach (var wpt in wptList.Waypoints)
         {
             Cmd(LineAddress.L1);
             Cmd(Keyboard.LineClear);
@@ -63,9 +63,7 @@ public partial class OH58DUploader
 
             Cmd(LineAddress.L2);
             Cmd(Keyboard.LineClear);
-            var coord = Coordinate
-                .FromString(wpt.Latitude, wpt.Longitude)
-                .ToDegreesMinutesSeconds();
+            var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude).ToDegreesMinutesSeconds();
             strToCmd(new string(coord.Lat.Where(char.IsLetterOrDigit).ToArray()));
             Cmd(Keyboard.Enter);
 

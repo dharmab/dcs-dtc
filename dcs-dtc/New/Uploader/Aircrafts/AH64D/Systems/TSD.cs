@@ -7,7 +7,8 @@ public partial class AH64DUploader
 {
     private void BuildTSD(bool pilot)
     {
-        if (!upload.TSD)
+        var tsd = config.TSD;
+        if (!upload.TSD || tsd == null)
         {
             return;
         }
@@ -15,72 +16,72 @@ public partial class AH64DUploader
         Device display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
 
         Cmd(display.GetCommand("TSD"));
-        ToggleButton(display, config.TSD.ShowPresentPosition, "PB4_13_b", "T4");
-        ToggleButton(display, config.TSD.ShowCentered, "PB9_21_b", "R3");
+        ToggleButton(display, tsd.ShowPresentPosition, "PB4_13_b", "T4");
+        ToggleButton(display, tsd.ShowCentered, "PB9_21_b", "R3");
 
         Cmd(display.GetCommand("B4"));
         IfNot(
-            LabelEqual(display, "PB23_15", GetMapType(config.TSD.MapType)),
+            LabelEqual(display, "PB23_15", GetMapType(tsd.MapType)),
             display.GetCommand("L2"),
-            display.GetCommand(GetMapTypeButton(config.TSD.MapType))
+            display.GetCommand(GetMapTypeButton(tsd.MapType))
         );
         IfNot(
-            LabelEqual(display, "PB11_7", GetMapOrientation(config.TSD.MapOrientation)),
+            LabelEqual(display, "PB11_7", GetMapOrientation(tsd.MapOrientation)),
             display.GetCommand("R5"),
-            display.GetCommand(GetMapOrientationButton(config.TSD.MapOrientation))
+            display.GetCommand(GetMapOrientationButton(tsd.MapOrientation))
         );
-        ToggleButton(display, config.TSD.MapShowGrid, "PB5_23_b", "T5");
+        ToggleButton(display, tsd.MapShowGrid, "PB5_23_b", "T5");
         IfNot(
-            LabelEqual(display, "PB21_31", GetMapColorBand(config.TSD.MapElevationColorBand)),
+            LabelEqual(display, "PB21_31", GetMapColorBand(tsd.MapElevationColorBand)),
             display.GetCommand("L4"),
-            display.GetCommand(GetMapColorBandButton(config.TSD.MapElevationColorBand))
+            display.GetCommand(GetMapColorBandButton(tsd.MapElevationColorBand))
         );
-        if (config.TSD.MapType == MapType.Elevation)
-            ToggleButton(display, config.TSD.MapElevationGray, "PB4_21_b", "T4");
+        if (tsd.MapType == MapType.Elevation)
+            ToggleButton(display, tsd.MapElevationGray, "PB4_21_b", "T4");
         Cmd(display.GetCommand("B4"));
 
         Cmd(display.GetCommand("T3"));
         If(LabelEqual(display, "PB17_21", "ATK"), display.GetCommand("B2"));
-        ToggleButton(display, config.TSD.NavPhaseShowWptData, "PB23_9_b", "L2");
-        ToggleButton(display, config.TSD.NavPhaseShowInactiveZones, "PB22_13_b", "L3");
-        ToggleButton(display, config.TSD.NavPhaseShowObstacles, "PB21_29_b", "L4");
-        ToggleButton(display, config.TSD.NavPhaseShowOtherStationCursor, "PB20_15_b", "L5");
-        ToggleButton(display, config.TSD.NavPhaseShowCursorInfo, "PB19_17_b", "L6");
+        ToggleButton(display, tsd.NavPhaseShowWptData, "PB23_9_b", "L2");
+        ToggleButton(display, tsd.NavPhaseShowInactiveZones, "PB22_13_b", "L3");
+        ToggleButton(display, tsd.NavPhaseShowObstacles, "PB21_29_b", "L4");
+        ToggleButton(display, tsd.NavPhaseShowOtherStationCursor, "PB20_15_b", "L5");
+        ToggleButton(display, tsd.NavPhaseShowCursorInfo, "PB19_17_b", "L6");
 
-        ToggleButton(display, config.TSD.NavPhaseShowHSI, "PB10_23_b", "R4");
-        ToggleButton(display, config.TSD.NavPhaseShowEndurance, "PB11_25_b", "R5");
-        ToggleButton(display, config.TSD.NavPhaseShowWind, "PB12_27_b", "R6");
+        ToggleButton(display, tsd.NavPhaseShowHSI, "PB10_23_b", "R4");
+        ToggleButton(display, tsd.NavPhaseShowEndurance, "PB11_25_b", "R5");
+        ToggleButton(display, tsd.NavPhaseShowWind, "PB12_27_b", "R6");
 
         Cmd(display.GetCommand("T6"));
-        ToggleButton(display, config.TSD.NavPhaseShowControlMeasures, "PB23_11_b", "L2");
-        ToggleButton(display, config.TSD.NavPhaseShowFriendlyUnits, "PB22_13_b", "L3");
-        ToggleButton(display, config.TSD.NavPhaseShowEnemyUnits, "PB21_15_b", "L4");
-        ToggleButton(display, config.TSD.NavPhaseShowTargets, "PB20_17_b", "L5");
+        ToggleButton(display, tsd.NavPhaseShowControlMeasures, "PB23_11_b", "L2");
+        ToggleButton(display, tsd.NavPhaseShowFriendlyUnits, "PB22_13_b", "L3");
+        ToggleButton(display, tsd.NavPhaseShowEnemyUnits, "PB21_15_b", "L4");
+        ToggleButton(display, tsd.NavPhaseShowTargets, "PB20_17_b", "L5");
         Cmd(display.GetCommand("T6"));
 
         If(LabelEqual(display, "PB17_21", "NAV"), display.GetCommand("B2"));
 
-        ToggleButton(display, config.TSD.AttkPhaseShowCurrentRoute, "PB23_11_b", "L2");
-        ToggleButton(display, config.TSD.AttkPhaseShowInactiveZones, "PB22_13_b", "L3");
-        ToggleButton(display, config.TSD.AttkPhaseShowObstacles, "PB21_31_b", "L4");
-        ToggleButton(display, config.TSD.AttkPhaseShowOtherStationCursor, "PB20_15_b", "L5");
-        ToggleButton(display, config.TSD.AttkPhaseShowCursorInfo, "PB19_17_b", "L6");
+        ToggleButton(display, tsd.AttkPhaseShowCurrentRoute, "PB23_11_b", "L2");
+        ToggleButton(display, tsd.AttkPhaseShowInactiveZones, "PB22_13_b", "L3");
+        ToggleButton(display, tsd.AttkPhaseShowObstacles, "PB21_31_b", "L4");
+        ToggleButton(display, tsd.AttkPhaseShowOtherStationCursor, "PB20_15_b", "L5");
+        ToggleButton(display, tsd.AttkPhaseShowCursorInfo, "PB19_17_b", "L6");
 
-        ToggleButton(display, config.TSD.AttkPhaseShowHSI, "PB10_23_b", "R4");
-        ToggleButton(display, config.TSD.AttkPhaseShowEndurance, "PB11_25_b", "R5");
-        ToggleButton(display, config.TSD.AttkPhaseShowWind, "PB12_27_b", "R6");
+        ToggleButton(display, tsd.AttkPhaseShowHSI, "PB10_23_b", "R4");
+        ToggleButton(display, tsd.AttkPhaseShowEndurance, "PB11_25_b", "R5");
+        ToggleButton(display, tsd.AttkPhaseShowWind, "PB12_27_b", "R6");
 
         Cmd(display.GetCommand("T6"));
-        ToggleButton(display, config.TSD.AttkPhaseShowControlMeasures, "PB23_11_b", "L2");
-        ToggleButton(display, config.TSD.AttkPhaseShowFriendlyUnits, "PB22_13_b", "L3");
-        ToggleButton(display, config.TSD.AttkPhaseShowEnemyUnits, "PB21_15_b", "L4");
-        ToggleButton(display, config.TSD.AttkPhaseShowTargets, "PB20_17_b", "L5");
-        ToggleButton(display, config.TSD.AttkPhaseShowShot, "PB9_23_b", "R3");
+        ToggleButton(display, tsd.AttkPhaseShowControlMeasures, "PB23_11_b", "L2");
+        ToggleButton(display, tsd.AttkPhaseShowFriendlyUnits, "PB22_13_b", "L3");
+        ToggleButton(display, tsd.AttkPhaseShowEnemyUnits, "PB21_15_b", "L4");
+        ToggleButton(display, tsd.AttkPhaseShowTargets, "PB20_17_b", "L5");
+        ToggleButton(display, tsd.AttkPhaseShowShot, "PB9_23_b", "R3");
         Cmd(display.GetCommand("T6"));
 
         Cmd(display.GetCommand("T5"));
-        ToggleButton(display, config.TSD.ShowASEThreats, "PB23_15_b", "L2");
-        ToggleButton(display, config.TSD.ShowThreatRings, "PB11_43_b", "R5");
+        ToggleButton(display, tsd.ShowASEThreats, "PB23_15_b", "L2");
+        ToggleButton(display, tsd.ShowThreatRings, "PB11_43_b", "R5");
         Cmd(display.GetCommand("T5"));
 
         Cmd(display.GetCommand("T3"));

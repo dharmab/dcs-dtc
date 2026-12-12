@@ -8,50 +8,51 @@ public partial class FA18Uploader
 {
     private void BuildMisc()
     {
-        if (!upload.Misc || config.Misc == null)
+        var misc = config.Misc;
+        if (!upload.Misc || misc == null)
         {
             return;
         }
 
-        if (config.Misc.BingoToBeUpdated)
+        if (misc.BingoToBeUpdated)
         {
-            Cmd(SetBingo(config.Misc.Bingo));
+            Cmd(SetBingo(misc.Bingo));
         }
 
-        if (config.Misc.ILSToBeUpdated && config.Misc.ILSChannel != 0)
+        if (misc.ILSToBeUpdated && misc.ILSChannel != 0)
         {
             Cmd(UFC.ILS);
-            Cmd(Digits(UFC, config.Misc.ILSChannel));
+            Cmd(Digits(UFC, misc.ILSChannel));
             Cmd(UFC.ENT);
         }
 
-        if (config.Misc.TACANToBeUpdated)
+        if (misc.TACANToBeUpdated)
         {
             Cmd(UFC.TCN);
-            Cmd(Digits(UFC, config.Misc.TACANChannel));
+            Cmd(Digits(UFC, misc.TACANChannel));
             Cmd(UFC.ENT);
-            if (config.Misc.TACANBand == TACANBands.X)
+            if (misc.TACANBand == TACANBands.X)
             {
                 Cmd(UFC.OPT4);
             }
-            else if (config.Misc.TACANBand == TACANBands.Y)
+            else if (misc.TACANBand == TACANBands.Y)
             {
                 Cmd(UFC.OPT5);
             }
         }
 
-        if (config.Misc.RadarToBeUpdated)
+        if (misc.RadarToBeUpdated)
         {
-            BuildRadarWarn();
+            BuildRadarWarn(misc);
         }
 
-        if (config.Misc.LaserSettingsToBeUpdated)
+        if (misc.LaserSettingsToBeUpdated)
         {
-            BuildLaser();
+            BuildLaser(misc);
         }
     }
 
-    private void BuildLaser()
+    private void BuildLaser(MiscSystem misc)
     {
         SetLeftMFDTac();
 
@@ -62,11 +63,11 @@ public partial class FA18Uploader
             {
                 Cmd(LMFD.OSB14);
                 Cmd(UFC.OPT1);
-                Cmd(Digits(UFC, config.Misc.TGPCode));
+                Cmd(Digits(UFC, misc.TGPCode));
                 Cmd(UFC.ENT);
 
                 Cmd(UFC.OPT2);
-                Cmd(Digits(UFC, config.Misc.LSTCode));
+                Cmd(Digits(UFC, misc.LSTCode));
                 Cmd(UFC.ENT);
                 Cmd(LMFD.OSB14);
             }
@@ -75,9 +76,9 @@ public partial class FA18Uploader
         EndIf();
     }
 
-    private void BuildRadarWarn()
+    private void BuildRadarWarn(MiscSystem misc)
     {
-        if (config.Misc.RadarWarn <= 5000)
+        if (misc.RadarWarn <= 5000)
         {
             Cmd(RADALT.DEC);
             for (var i = 0; i < 7; i++)
@@ -87,7 +88,7 @@ public partial class FA18Uploader
 
             // one line is ~5 steps
             // one line = 20ft while below 400
-            if (config.Misc.RadarWarn > 400)
+            if (misc.RadarWarn > 400)
             {
                 for (var i = 0; i < 5 * 20; i++)
                 {
@@ -97,13 +98,13 @@ public partial class FA18Uploader
             else
             {
                 var step = (20 / 5);
-                for (var i = 0; i < (config.Misc.RadarWarn / step); i++)
+                for (var i = 0; i < (misc.RadarWarn / step); i++)
                 {
                     Cmd(RADALT.INC);
                 }
             }
             // one line = 50ft while 400 < x < 1000
-            if (config.Misc.RadarWarn > 1000)
+            if (misc.RadarWarn > 1000)
             {
                 for (var i = 0; i < 5 * 12; i++)
                 {
@@ -113,16 +114,16 @@ public partial class FA18Uploader
             else
             {
                 var step = (50 / 5);
-                for (var i = 0; i < ((config.Misc.RadarWarn - 400) / step); i++)
+                for (var i = 0; i < ((misc.RadarWarn - 400) / step); i++)
                 {
                     Cmd(RADALT.INC);
                 }
             }
             // one line = 500ft while 1000 < x < 5000
-            if (config.Misc.RadarWarn > 1000)
+            if (misc.RadarWarn > 1000)
             {
                 var step = (500 / 5);
-                for (var i = 0; i < ((config.Misc.RadarWarn - 1000) / step); i++)
+                for (var i = 0; i < ((misc.RadarWarn - 1000) / step); i++)
                 {
                     Cmd(RADALT.INC);
                 }

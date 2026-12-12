@@ -6,61 +6,47 @@ namespace DTC.New.Uploader.Aircrafts.FA18;
 
 public partial class FA18Uploader
 {
-    private bool CheckWaypoints()
+    /// <summary>
+    /// Returns the waypoints to upload, or null if there are none.
+    /// </summary>
+    private WaypointSystem? WaypointsToUpload()
     {
-        if (
-            upload.Waypoints == false
-            || config.Waypoints == null
-            || config.Waypoints.Waypoints == null
-            || config.Waypoints.Waypoints.Count == 0
-        )
+        var waypoints = config.Waypoints;
+        if (!upload.Waypoints || waypoints == null || waypoints.Waypoints.Count == 0)
         {
-            return false;
+            return null;
         }
-
-        return true;
+        return waypoints;
     }
 
-    private bool CheckSequences()
+    /// <summary>
+    /// Returns the sequences to upload, or null if there are none.
+    /// </summary>
+    private SequenceSystem? SequencesToUpload()
     {
-        if (
-            !upload.Sequences
-            || config.Sequences == null
-            || !(
-                config.Sequences.EnableUpload1
-                || config.Sequences.EnableUpload2
-                || config.Sequences.EnableUpload3
-            )
-        )
+        var sequences = config.Sequences;
+        if (!upload.Sequences || sequences == null)
         {
-            return false;
+            return null;
         }
-        return true;
+        var anySequenceIsEnabled =
+            sequences.EnableUpload1 || sequences.EnableUpload2 || sequences.EnableUpload3;
+        return anySequenceIsEnabled ? sequences : null;
     }
 
     private void BuildWaypointsAndSequences()
     {
-        var doWaypoints = CheckWaypoints();
-        var doSequences = CheckSequences();
-        var doBullseye = false;
-        var hideMapHSI = false;
-        var blimTac = false;
-        var baroWarn = false;
-        var radarWarn = false;
+        var waypoints = WaypointsToUpload();
+        var sequences = SequencesToUpload();
+        var misc = upload.Misc ? config.Misc : null;
 
-        if (upload.Misc && config.Misc != null)
-        {
-            if (config.Misc.BullseyeToBeUpdated)
-                doBullseye = true;
-            if (config.Misc.HideMapOnHSI)
-                hideMapHSI = true;
-            if (config.Misc.BlimTac)
-                blimTac = true;
-            if (config.Misc.BaroToBeUpdated)
-                baroWarn = true;
-            if (config.Misc.RadarToBeUpdated)
-                radarWarn = true;
-        }
+        var doWaypoints = waypoints != null;
+        var doSequences = sequences != null;
+        var doBullseye = misc?.BullseyeToBeUpdated == true;
+        var hideMapHSI = misc?.HideMapOnHSI == true;
+        var blimTac = misc?.BlimTac == true;
+        var baroWarn = misc?.BaroToBeUpdated == true;
+        var radarWarn = misc?.RadarToBeUpdated == true;
 
         if (
             !doWaypoints
@@ -91,20 +77,20 @@ public partial class FA18Uploader
         {
             If(IsBankLimitOnNav(), RMFD.OSB04); //BLIM
         }
-        if (baroWarn)
+        if (misc is { BaroToBeUpdated: true })
         {
             Cmd(RMFD.OSB20);
-            Cmd(Digits(UFC, config.Misc.BaroWarn));
+            Cmd(Digits(UFC, misc.BaroWarn));
             Cmd(UFC.ENT);
         }
-        if (radarWarn)
+        if (misc is { RadarToBeUpdated: true })
         {
             Cmd(RMFD.OSB19);
-            Cmd(Digits(UFC, config.Misc.RadarWarn));
+            Cmd(Digits(UFC, misc.RadarWarn));
             Cmd(UFC.ENT);
         }
 
-        if (doWaypoints)
+        if (waypoints != null)
         {
             Cmd(RMFD.OSB06); //AC
             If(IsLatLongNotDecimal(), RMFD.OSB15);
@@ -112,7 +98,7 @@ public partial class FA18Uploader
             If(IsPreciseNotSelected(), RMFD.OSB19);
             Loop(SequencesDeselected(), RMFD.OSB15, Wait());
 
-            foreach (var wpt in config.Waypoints.Waypoints)
+            foreach (var wpt in waypoints.Waypoints)
             {
                 Cmd(GoToWaypoint(wpt.Sequence));
                 Cmd(RMFD.OSB05); //UFC
@@ -128,7 +114,7 @@ public partial class FA18Uploader
 
                 if (doBullseye)
                 {
-                    if (wpt.Sequence == config.Misc.BullseyeWP)
+                    if (wpt.Sequence == misc?.BullseyeWP)
                     {
                         If(IsNotBullseye(), RMFD.OSB02);
                         doBullseye = false;
@@ -137,11 +123,12 @@ public partial class FA18Uploader
             }
         }
 
-        if (doBullseye)
+        // doBullseye is true only when misc is not null.
+        if (doBullseye && misc != null)
         {
             Cmd(RMFD.OSB07); //WYPT
             Loop(SequencesDeselected(), RMFD.OSB15, Wait());
-            Cmd(GoToWaypoint(config.Misc.BullseyeWP));
+            Cmd(GoToWaypoint(misc.BullseyeWP));
             If(IsNotBullseye(), RMFD.OSB02);
         }
 
@@ -150,30 +137,30 @@ public partial class FA18Uploader
             Cmd(GoToWaypoint(1));
         }
 
-        if (doSequences)
+        if (sequences != null)
         {
             Cmd(RMFD.OSB07); //WYPT
 
-            if (config.Sequences.EnableUpload1)
+            if (sequences.EnableUpload1)
             {
                 Loop(IsSequenceSelected(1), RMFD.OSB15, Wait());
                 Cmd(RMFD.OSB01); // SEQUFC
                 ClearSequence();
-                InputSequence(config.Sequences.Seq1);
+                InputSequence(sequences.Seq1);
             }
-            if (config.Sequences.EnableUpload2)
+            if (sequences.EnableUpload2)
             {
                 Loop(IsSequenceSelected(2), RMFD.OSB15, Wait());
                 Cmd(RMFD.OSB01); // SEQUFC
                 ClearSequence();
-                InputSequence(config.Sequences.Seq2);
+                InputSequence(sequences.Seq2);
             }
-            if (config.Sequences.EnableUpload3)
+            if (sequences.EnableUpload3)
             {
                 Loop(IsSequenceSelected(3), RMFD.OSB15, Wait());
                 Cmd(RMFD.OSB01); // SEQUFC
                 ClearSequence();
-                InputSequence(config.Sequences.Seq3);
+                InputSequence(sequences.Seq3);
             }
         }
 
@@ -186,10 +173,12 @@ public partial class FA18Uploader
     private void InputSequence(Sequence seq)
     {
         var wpts = new List<int>();
+        // A sequence refers to the preset's waypoints, even when they are not uploaded.
+        var allWaypoints = config.Waypoints ?? new WaypointSystem();
 
         if (seq.Mode == SequenceMode.UseAll)
         {
-            foreach (var wpt in config.Waypoints.Waypoints)
+            foreach (var wpt in allWaypoints.Waypoints)
             {
                 wpts.Add(wpt.Sequence);
             }
@@ -202,9 +191,9 @@ public partial class FA18Uploader
             {
                 to = seq.Waypoints[1];
             }
-            if (to == -1 && config.Waypoints.Waypoints.Count > 0)
+            if (to == -1 && allWaypoints.Waypoints.Count > 0)
             {
-                var lastSequence = config.Waypoints.LastSequence();
+                var lastSequence = allWaypoints.LastSequence();
                 if (lastSequence >= from)
                 {
                     to = lastSequence;
@@ -218,7 +207,7 @@ public partial class FA18Uploader
 
             for (var i = from; i <= to; i++)
             {
-                if (config.Waypoints.IsSequenceInUse(i))
+                if (allWaypoints.IsSequenceInUse(i))
                 {
                     wpts.Add(i);
                 }

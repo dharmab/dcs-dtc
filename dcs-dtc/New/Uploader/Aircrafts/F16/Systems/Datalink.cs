@@ -23,24 +23,23 @@ public partial class F16Uploader
 
             // A callsign is two letters and two digits. The datalink page ignores a callsign
             // of any other length, which only an edited preset file can contain.
+            var ownCallsign = config.Datalink.OwnCallsign ?? "";
             var ownCallsignIsEnabled = config.Datalink.EnableOwnCallsign == true;
-            var ownCallsignIsValid = config.Datalink.OwnCallsign?.Length == 4;
+            var ownCallsignIsValid = ownCallsign.Length == 4;
             if (ownCallsignIsEnabled && ownCallsignIsValid)
             {
                 Cmd(UFC.DOWN);
                 Cmd(UFC.DOWN);
                 Cmd(UFC.DOWN);
 
-                var numbers =
-                    config.Datalink.OwnCallsign[2].ToString()
-                    + config.Datalink.OwnCallsign[3].ToString();
+                var numbers = ownCallsign[2].ToString() + ownCallsign[3].ToString();
 
                 Cmd(Digits(UFC, numbers));
                 Cmd(UFC.ENTR);
 
-                Loop(30, FirstCallSignLetter(config.Datalink.OwnCallsign[0].ToString()), UFC.INC);
+                Loop(30, FirstCallSignLetter(ownCallsign[0].ToString()), UFC.INC);
                 Cmd(UFC.ENTR);
-                Loop(30, SecondCallSignLetter(config.Datalink.OwnCallsign[1].ToString()), UFC.INC);
+                Loop(30, SecondCallSignLetter(ownCallsign[1].ToString()), UFC.INC);
                 Cmd(UFC.ENTR);
 
                 if (config.Datalink.FlightLead == true)

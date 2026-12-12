@@ -1,4 +1,5 @@
-﻿using DTC.New.Uploader.Base;
+﻿using DTC.New.Presets.V2.Aircrafts.F16.Systems;
+using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
 namespace DTC.New.Uploader.Aircrafts.F16;
@@ -7,7 +8,9 @@ public partial class F16Uploader
 {
     public void BuildHARMHTS()
     {
-        if (!upload.HARMHTS)
+        var harm = config.HARM;
+        var hts = config.HTS;
+        if (!upload.HARMHTS || harm == null || hts == null)
             return;
 
         ResetToNavMode();
@@ -16,14 +19,14 @@ public partial class F16Uploader
         Cmd(UFC.RTN);
         Cmd(UFC.AG);
 
-        BuildHARM();
-        BuildHTSManualTable();
-        BuildHTSMFD();
+        BuildHARM(harm);
+        BuildHTSManualTable(hts);
+        BuildHTSMFD(hts);
 
         ResetToNavMode();
     }
 
-    private void BuildHTSMFD()
+    private void BuildHTSMFD(HTSSystem hts)
     {
         var s =
             "{"
@@ -36,18 +39,18 @@ public partial class F16Uploader
             + $"allButtonId = {LMFD.OSB05.Id}, "
             + $"delay = {Lua.Number(Settings.ViperCommandDelayMs * LMFD.OSB20.DelayFactor)}, "
             + $"activation = {Lua.Number(LMFD.OSB20.Activation)}, "
-            + $"class1 = {ButtonIf(config.HTS.EnabledClasses[0], LMFD.OSB20)}, "
-            + $"class2 = {ButtonIf(config.HTS.EnabledClasses[1], LMFD.OSB19)}, "
-            + $"class3 = {ButtonIf(config.HTS.EnabledClasses[2], LMFD.OSB18)}, "
-            + $"class4 = {ButtonIf(config.HTS.EnabledClasses[3], LMFD.OSB17)}, "
-            + $"class5 = {ButtonIf(config.HTS.EnabledClasses[4], LMFD.OSB16)}, "
-            + $"class6 = {ButtonIf(config.HTS.EnabledClasses[5], LMFD.OSB06)}, "
-            + $"class7 = {ButtonIf(config.HTS.EnabledClasses[6], LMFD.OSB07)}, "
-            + $"class8 = {ButtonIf(config.HTS.EnabledClasses[7], LMFD.OSB08)}, "
-            + $"class9 = {ButtonIf(config.HTS.EnabledClasses[8], LMFD.OSB09)}, "
-            + $"class10 = {ButtonIf(config.HTS.EnabledClasses[9], LMFD.OSB10)}, "
-            + $"class11 = {ButtonIf(config.HTS.EnabledClasses[10], LMFD.OSB01)}, "
-            + $"manual = {ButtonIf(!config.HTS.ManualTableEnabled, LMFD.OSB02)}, "
+            + $"class1 = {ButtonIf(hts.EnabledClasses[0], LMFD.OSB20)}, "
+            + $"class2 = {ButtonIf(hts.EnabledClasses[1], LMFD.OSB19)}, "
+            + $"class3 = {ButtonIf(hts.EnabledClasses[2], LMFD.OSB18)}, "
+            + $"class4 = {ButtonIf(hts.EnabledClasses[3], LMFD.OSB17)}, "
+            + $"class5 = {ButtonIf(hts.EnabledClasses[4], LMFD.OSB16)}, "
+            + $"class6 = {ButtonIf(hts.EnabledClasses[5], LMFD.OSB06)}, "
+            + $"class7 = {ButtonIf(hts.EnabledClasses[6], LMFD.OSB07)}, "
+            + $"class8 = {ButtonIf(hts.EnabledClasses[7], LMFD.OSB08)}, "
+            + $"class9 = {ButtonIf(hts.EnabledClasses[8], LMFD.OSB09)}, "
+            + $"class10 = {ButtonIf(hts.EnabledClasses[9], LMFD.OSB10)}, "
+            + $"class11 = {ButtonIf(hts.EnabledClasses[10], LMFD.OSB01)}, "
+            + $"manual = {ButtonIf(!hts.ManualTableEnabled, LMFD.OSB02)}, "
             + "}";
         Cmd(BuildHTSMFD(s));
     }
@@ -61,16 +64,16 @@ public partial class F16Uploader
         return press ? Lua.Number(button.Id) : Lua.Bool(false);
     }
 
-    private void BuildHTSManualTable()
+    private void BuildHTSManualTable(HTSSystem hts)
     {
         var cmds = new List<ICommand>();
         cmds.Add(UFC.ENTR);
 
         for (var i = 0; i < 8; i++)
         {
-            if (config.HTS.ManualEmitters.Length > i)
+            if (hts.ManualEmitters.Length > i)
             {
-                cmds.AddRange(Digits(UFC, IntegerString(config.HTS.ManualEmitters[i])));
+                cmds.AddRange(Digits(UFC, IntegerString(hts.ManualEmitters[i])));
             }
             else
             {
@@ -86,12 +89,12 @@ public partial class F16Uploader
         Cmd(UFC.RTN);
     }
 
-    private void BuildHARM()
+    private void BuildHARM(HARMSystem harm)
     {
         var cmds = new List<ICommand>();
         cmds.Add(UFC.D0);
 
-        foreach (var table in config.HARM.Tables)
+        foreach (var table in harm.Tables)
         {
             if (!table.ToBeUpdated)
             {

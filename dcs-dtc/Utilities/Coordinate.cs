@@ -95,6 +95,16 @@ namespace DTC.Utilities
             return FromString(lat + " " + lon);
         }
 
+        /// <summary>
+        /// Parses a latitude and longitude, and throws if either is empty. The waypoint edit
+        /// dialog requires a coordinate, so only an edited preset file has an empty one.
+        /// </summary>
+        public static Coordinate Parse(string? lat, string? lon)
+        {
+            return FromString(lat, lon)
+                ?? throw new FormatException("The latitude or longitude is empty.");
+        }
+
         public static Coordinate? FromDCS(string lat, string lon)
         {
             if (string.IsNullOrWhiteSpace(lat) || string.IsNullOrWhiteSpace(lon))

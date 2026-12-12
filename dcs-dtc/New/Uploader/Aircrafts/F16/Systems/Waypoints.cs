@@ -222,8 +222,10 @@ public partial class F16Uploader
 
     private void Coord(string coord)
     {
-        var (direction, (numbers, _)) = coord.Replace("°", "").Replace("’", "").Split(' ');
-        numbers = numbers.Replace(".", "");
+        // A coordinate is a direction and numbers separated by a space, e.g. N 41°36.123’.
+        var parts = coord.Replace("°", "").Replace("’", "").Split(' ');
+        var direction = parts[0];
+        var numbers = parts[1].Replace(".", "");
 
         if (direction == "N")
         {

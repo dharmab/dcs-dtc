@@ -34,34 +34,39 @@ public partial class AH64DUploader
                 Cmd(display.GetCommand("T5"));
                 Cmd(StoreCurrentCoords(display));
 
+                // Each point type has a fixed sequence range, so a new system gives the
+                // range when the configuration lacks one.
                 if (upload.DeleteWaypoints)
                 {
+                    var waypoints = config.Waypoints ?? new WaypointSystem();
                     DeletePoints(
                         display,
                         keyboard,
                         "W",
-                        config.Waypoints.GetFirstAllowedSequence(),
-                        config.Waypoints.GetLastAllowedSequence()
+                        waypoints.GetFirstAllowedSequence(),
+                        waypoints.GetLastAllowedSequence()
                     );
                 }
                 if (upload.DeleteControlMeasures)
                 {
+                    var controlMeasures = config.ControlMeasures ?? new ControlMeasures();
                     DeletePoints(
                         display,
                         keyboard,
                         "C",
-                        config.ControlMeasures.GetFirstAllowedSequence(),
-                        config.ControlMeasures.GetLastAllowedSequence()
+                        controlMeasures.GetFirstAllowedSequence(),
+                        controlMeasures.GetLastAllowedSequence()
                     );
                 }
                 if (upload.DeleteTargets)
                 {
+                    var targets = config.Targets ?? new Targets();
                     DeletePoints(
                         display,
                         keyboard,
                         "T",
-                        config.Targets.GetFirstAllowedSequence(),
-                        config.Targets.GetLastAllowedSequence()
+                        targets.GetFirstAllowedSequence(),
+                        targets.GetLastAllowedSequence()
                     );
                 }
             }
@@ -174,9 +179,9 @@ public partial class AH64DUploader
         Cmd(display.GetCommand("B6"));
     }
 
-    private void AddWaypoint(Device display, Device keyboard, Waypoint? wpt)
+    private void AddWaypoint(Device display, Device keyboard, Waypoint wpt)
     {
-        var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
+        var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude);
         var mgrs = coord.ToMGRSEightDigits().Replace(" ", "");
         var type = wpt.GetDCSPointType();
         // Compares the text that the cockpit contains after the upload. Otherwise, a point

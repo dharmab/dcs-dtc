@@ -59,7 +59,7 @@ public partial class A10Uploader
         Cmd(new CustomCommand($"SetInputFormat()"));
 
         var maxW = 0;
-        foreach (var wpt in config.Waypoints.Waypoints)
+        foreach (var wpt in wptList.Waypoints)
         {
             if (wpt.Sequence > maxW)
             {
@@ -72,7 +72,7 @@ public partial class A10Uploader
             Cmd(new CustomCommand($"SetReqWptQty({Lua.Number(maxW)})"));
         }
 
-        foreach (var wpt in config.Waypoints.Waypoints)
+        foreach (var wpt in wptList.Waypoints)
         {
             strToCmd(wpt.Sequence.ToString(CultureInfo.InvariantCulture));
             Cmd(SYS.CDU_LSK_L3);

@@ -42,13 +42,13 @@ public partial class AV8BUploader
         Cmd(MPCD.L2);
 
         var kuris = 1;
-        foreach (var wpt in config.Waypoints.Waypoints)
+        foreach (var wpt in wptList.Waypoints)
         {
             strToCmd(kuris.ToString(CultureInfo.InvariantCulture));
             Cmd(UFC.ENTER);
             Cmd(ODU.OPT2);
 
-            var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
+            var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude);
             var k = coord.ToDegreesMinutesSeconds();
             var X = k
                 .Lat.Replace(".", "")

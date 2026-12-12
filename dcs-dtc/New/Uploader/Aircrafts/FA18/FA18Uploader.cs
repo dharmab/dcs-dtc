@@ -36,12 +36,12 @@ public partial class FA18Uploader : Base.Uploader
 
     private void Coord(string coord)
     {
-        var (direction, (numbers, _)) = coord
-            .Replace("°", "")
-            .Replace("’", "")
-            .Replace("”", "")
-            .Split(' ');
-        var (coordDegMin, (coordDecimal, _)) = numbers.Split('.');
+        // A coordinate is a direction and numbers separated by a space, e.g. N 41°36.123’.
+        var parts = coord.Replace("°", "").Replace("’", "").Replace("”", "").Split(' ');
+        var direction = parts[0];
+        var numberParts = parts[1].Split('.');
+        var coordDegMin = numberParts[0];
+        var coordDecimal = numberParts[1];
         if (coordDegMin.StartsWith('0'))
             coordDegMin = coordDegMin.Substring(1);
         if (coordDecimal.Length == 1)
