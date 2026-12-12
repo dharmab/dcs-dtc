@@ -32,13 +32,24 @@
             var parts = txt.Split(':');
             if (parts.Length < 3)
                 return false;
-            if (parts[0].Trim() == "" || int.Parse(parts[0]) > 23)
-                return false;
-            if (parts[1].Trim() == "" || int.Parse(parts[1]) > 59)
-                return false;
-            if (parts[2].Trim() == "" || int.Parse(parts[2]) > 59)
-                return false;
-            return true;
+            var hoursAreValid = IsIntegerInRange(parts[0], 23);
+            var minutesAreValid = IsIntegerInRange(parts[1], 59);
+            var secondsAreValid = IsIntegerInRange(parts[2], 59);
+            return hoursAreValid && minutesAreValid && secondsAreValid;
+        }
+
+        /// <summary>
+        /// Returns whether <paramref name="s"/> is an integer from 0 to <paramref name="max"/>.
+        /// Allows surrounding spaces, which a partly filled masked text box contains.
+        /// </summary>
+        private static bool IsIntegerInRange(string s, int max)
+        {
+            var styles =
+                System.Globalization.NumberStyles.AllowLeadingWhite
+                | System.Globalization.NumberStyles.AllowTrailingWhite;
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+            var isInteger = int.TryParse(s, styles, culture, out var value);
+            return isInteger && value <= max;
         }
 
         public static string DecimalToString(decimal value)

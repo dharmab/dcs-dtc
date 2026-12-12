@@ -13,15 +13,13 @@ public class UtilTests
     [InlineData("12:00:60", false)]
     [InlineData("12:00", false)]
     [InlineData(" :00:00", false)]
+    [InlineData(" 1:00:00", true)]
+    [InlineData("ab:00:00", false)]
+    [InlineData("12:0x:00", false)]
+    [InlineData("-1:00:00", false)]
     public void IsValidTimeChecksEachPart(string s, bool valid)
     {
         Assert.Equal(valid, Util.IsValidTime(s));
-    }
-
-    [Fact]
-    public void IsValidTimeThrowsForNonNumericParts()
-    {
-        Assert.Throws<FormatException>(() => Util.IsValidTime("ab:00:00"));
     }
 
     [Theory]
