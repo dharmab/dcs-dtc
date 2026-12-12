@@ -32,6 +32,8 @@ If you commit a change that only reformats code, such as after a formatter upgra
 
 `make check` runs the formatters in check mode, builds the solution, lints the Lua scripts, and runs the Lua tests. The C# tests need the Windows Desktop runtime, so `make check` leaves them out. Run `make test-cs` on Windows. CI runs the C# tests in the Build workflow on a Windows runner.
 
+On macOS, run `make test-cs-macos`. No test loads Windows Forms, so the target builds the tests without the Windows runtime identifier and removes the Windows Desktop runtime from their `runtimeconfig.json`. If a test starts to use Windows Forms, it will fail on macOS.
+
 ### C#
 
 `Directory.Build.props` treats compiler and analyzer warnings as errors. The analyzer rules and their severities are set in `.editorconfig`. See [Code analysis in .NET](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/overview).
@@ -48,6 +50,8 @@ Many tests compare output to a snapshot file in a `Snapshots` folder next to the
 UPDATE_SNAPSHOTS=1 make test-cs
 git diff tests/DTC.Tests
 ```
+
+On macOS, use `make test-cs-macos` instead of `make test-cs`.
 
 `xunit.runner.json` runs the tests under the invariant culture. Parts of the app format numbers with the current culture, so without it the snapshots would depend on the machine's locale.
 

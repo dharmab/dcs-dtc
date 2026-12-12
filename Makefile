@@ -2,7 +2,7 @@ LUA ?= luajit
 
 .DEFAULT_GOAL := help
 
-.PHONY: help format check test format-cs check-format-cs lint-cs test-cs format-lua check-format-lua lint-lua test-lua
+.PHONY: help format check test format-cs check-format-cs lint-cs test-cs test-cs-macos format-lua check-format-lua lint-lua test-lua
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -29,6 +29,20 @@ lint-cs: ## Build the C# projects and report warnings
 
 test-cs: ## Run the C# tests (Windows only)
 	dotnet test --project tests/DTC.Tests/DTC.Tests.csproj
+
+# The test project targets net11.0-windows, so its runtimeconfig requires the
+# Windows Desktop runtime, which only exists on Windows. No test loads Windows
+# Forms, so the tests run without it. This target builds without the win-x64
+# runtime identifier and removes Windows Desktop from the runtimeconfig.
+# jq is included in macOS 15 and later.
+TEST_CS_MACOS_DIR := tests/DTC.Tests/bin/macos
+TEST_CS_MACOS_CONFIG := $(TEST_CS_MACOS_DIR)/DTC.Tests.runtimeconfig.json
+test-cs-macos: ## Run the C# tests on macOS
+	dotnet build tests/DTC.Tests/DTC.Tests.csproj -p:RuntimeIdentifier= --output $(TEST_CS_MACOS_DIR)
+	jq '.runtimeOptions.frameworks |= map(select(.name != "Microsoft.WindowsDesktop.App"))' \
+		$(TEST_CS_MACOS_CONFIG) > $(TEST_CS_MACOS_CONFIG).tmp
+	mv $(TEST_CS_MACOS_CONFIG).tmp $(TEST_CS_MACOS_CONFIG)
+	dotnet exec $(TEST_CS_MACOS_DIR)/DTC.Tests.dll
 
 format-lua: ## Format Lua
 	stylua .
