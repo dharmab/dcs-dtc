@@ -28,6 +28,8 @@ make format
 make check
 ```
 
+If you commit a change that only reformats code, such as after a formatter upgrade, add the commit to `.git-blame-ignore-revs` after it merges. Otherwise, `git blame` attributes every reformatted line to that commit.
+
 `make check` runs the formatters in check mode, builds the solution, lints the Lua scripts, and runs the Lua tests. The C# tests need the Windows Desktop runtime, so `make check` leaves them out. Run `make test-cs` on Windows. CI runs the C# tests in the Build workflow on a Windows runner.
 
 ### C#
