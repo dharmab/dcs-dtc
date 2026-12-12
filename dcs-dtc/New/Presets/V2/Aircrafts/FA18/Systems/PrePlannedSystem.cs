@@ -107,8 +107,8 @@ public class PrePlannedStation
 
 public class PrePlannedCoordinate
 {
-    public string Lat { get; set; }
-    public string Lon { get; set; }
+    public string? Lat { get; set; }
+    public string? Lon { get; set; }
     public int Elev { get; set; }
     public bool Enabled { get; set; }
     public string Notes { get; set; }

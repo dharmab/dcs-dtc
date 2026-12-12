@@ -16,7 +16,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         public MiscPage(F16Page parent)
             : base(parent, nameof(parent.Configuration.Misc))
         {
-            _misc = parent.Configuration.Misc;
+            _misc = parent.Configuration.Misc!;
             InitializeComponent();
 
             var margin = 15;

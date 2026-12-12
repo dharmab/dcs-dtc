@@ -13,7 +13,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         {
             InitializeComponent();
 
-            upload = parent.Configuration.Upload;
+            upload = parent.Configuration.Upload!;
 
             chkWaypoints.Checked = upload.Waypoints;
             chkCMS.Checked = upload.CMS;

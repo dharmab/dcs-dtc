@@ -15,7 +15,7 @@ public class FileStorageTests
     {
         var aircraft = new TestAircraft(typeof(A10Configuration));
         var cfg = new A10Configuration();
-        cfg.Upload.Radios = true;
+        cfg.Upload!.Radios = true;
         var preset = new Preset("Strike", cfg);
 
         FileStorage.PersistPreset(aircraft, preset);
@@ -28,7 +28,7 @@ public class FileStorageTests
 
         var loaded = ConfigLoader.LoadPresets(aircraft);
         Assert.Equal(new[] { "CAS" }, loaded.Keys);
-        Assert.True(((A10Configuration)loaded["CAS"]).Upload.Radios);
+        Assert.True(((A10Configuration)loaded["CAS"]).Upload!.Radios);
 
         FileStorage.DeletePreset(aircraft, preset);
         Assert.False(FileStorage.PresetExists(aircraft, "CAS"));

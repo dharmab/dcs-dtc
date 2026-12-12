@@ -9,31 +9,31 @@ public class F15EConfiguration : Configuration
     public string Aircraft = "F15E";
 
     [System("Upload Settings")]
-    public UploadSystem Upload { get; set; } = new();
+    public UploadSystem? Upload { get; set; } = new();
 
     [System("Capture Settings")]
-    public WaypointCaptureSystem WaypointsCapture { get; set; } = new();
+    public WaypointCaptureSystem? WaypointsCapture { get; set; } = new();
 
     [System("Route A")]
-    public WaypointSystem RouteA { get; set; } = new("A");
+    public WaypointSystem? RouteA { get; set; } = new("A");
 
     [System("Route B")]
-    public WaypointSystem RouteB { get; set; } = new("B");
+    public WaypointSystem? RouteB { get; set; } = new("B");
 
     [System("Route C")]
-    public WaypointSystem RouteC { get; set; } = new("C");
+    public WaypointSystem? RouteC { get; set; } = new("C");
 
     [System("Radios")]
-    public RadioSystem Radios { get; set; } = new();
+    public RadioSystem? Radios { get; set; } = new();
 
     [System("Displays")]
-    public DisplaySystem Displays { get; set; } = new();
+    public DisplaySystem? Displays { get; set; } = new();
 
     [System("Smart Weapons")]
-    public SmartWeaponsSystem SmartWeapons { get; set; } = new();
+    public SmartWeaponsSystem? SmartWeapons { get; set; } = new();
 
     [System("Misc")]
-    public MiscSystem Misc { get; set; } = new();
+    public MiscSystem? Misc { get; set; } = new();
 
     public override void AfterLoadFromJson()
     {

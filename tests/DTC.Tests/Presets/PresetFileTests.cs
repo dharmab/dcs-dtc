@@ -91,7 +91,7 @@ public class PresetFileTests
         // Earlier versions omitted values equal to the type default (0), and the waypoint
         // constructor sets RelativeLongitude to 1. The F-15E uploader also sends 1 for 0.
         var cfg = (F15EConfiguration)Fixtures.LoadPreset("F15E");
-        Assert.Equal(1, cfg.RouteA.Waypoints[2].RelativeOffsetLatLong!.RelativeLongitude);
+        Assert.Equal(1, cfg.RouteA!.Waypoints[2].RelativeOffsetLatLong!.RelativeLongitude);
     }
 
     [Fact]
@@ -99,13 +99,13 @@ public class PresetFileTests
     {
         // The CMS constructor sets both bingos to 10.
         var cfg = (F16Configuration)Fixtures.LoadPreset("F16C");
-        cfg.CMS.ChaffBingo = 0;
+        cfg.CMS!.ChaffBingo = 0;
         cfg.CMS.FlareBingo = 0;
 
         var saved = Fixtures.SaveAndRead(cfg);
         var reloaded = Fixtures.FromJson<F16Configuration>(saved);
 
-        Assert.Equal(0, reloaded.CMS.ChaffBingo);
+        Assert.Equal(0, reloaded.CMS!.ChaffBingo);
         Assert.Equal(0, reloaded.CMS.FlareBingo);
     }
 
@@ -189,7 +189,7 @@ public class PresetFileTests
 
         var cfg = Fixtures.FromJson<A10Configuration>(json);
 
-        Assert.True(cfg.Upload.Waypoints);
+        Assert.True(cfg.Upload!.Waypoints);
     }
 
     [Theory]

@@ -17,7 +17,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
         public MiscPage(FA18Page parent)
             : base(parent, nameof(parent.Configuration.Misc))
         {
-            _misc = parent.Configuration.Misc;
+            _misc = parent.Configuration.Misc!;
             InitializeComponent();
 
             var margin = 15;

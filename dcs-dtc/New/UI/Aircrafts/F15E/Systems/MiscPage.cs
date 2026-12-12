@@ -19,7 +19,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
         {
             InitializeComponent();
 
-            this.misc = parent.Configuration.Misc;
+            this.misc = parent.Configuration.Misc!;
 
             var padding = 10;
             var rowHeight = 25;

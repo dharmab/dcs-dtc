@@ -13,7 +13,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
         {
             InitializeComponent();
 
-            upload = parent.Configuration.Upload;
+            upload = parent.Configuration.Upload!;
 
             chkWaypoints.Checked = upload.Waypoints;
             cbSequences.Checked = upload.Sequences;

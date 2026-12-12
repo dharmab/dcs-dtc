@@ -11,7 +11,7 @@ public class LaserCodesPage : AircraftSystemPage
     public LaserCodesPage(AH64DPage parent)
         : base(parent, nameof(parent.Configuration.LaserCodes))
     {
-        _laserCodes = parent.Configuration.LaserCodes;
+        _laserCodes = parent.Configuration.LaserCodes!;
 
         var rowHeight = 28;
         var leftA = 15;

@@ -480,7 +480,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
         private HARMControl harmControl;
         private HTSControl htsControl;
-        private Control emitterList;
+        private Control? emitterList;
 
         public HARMHTSPage(F16Page parent)
             : base(parent, nameof(parent.Configuration.HARM), nameof(parent.Configuration.HTS))

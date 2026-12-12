@@ -13,7 +13,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
         public CMSPage(FA18Page parent)
             : base(parent, nameof(parent.Configuration.CMS))
         {
-            cms = parent.Configuration.CMS;
+            cms = parent.Configuration.CMS!;
             InitializeComponent();
 
             foreach (var name in Enum.GetNames(typeof(CMSMode)))

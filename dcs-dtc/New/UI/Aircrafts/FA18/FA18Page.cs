@@ -44,6 +44,12 @@ public class FA18Page : AircraftPage
             cfg.HMD = new();
         if (cfg.Misc == null)
             cfg.Misc = new();
+        if (cfg.Waypoints == null)
+            cfg.Waypoints = new();
+        if (cfg.Sequences == null)
+            cfg.Sequences = new();
+        if (cfg.Radios == null)
+            cfg.Radios = new();
 
         return new AircraftSystemPage[]
         {

@@ -508,9 +508,9 @@ public class Identifier
 {
     public string Code { get; }
     public string Name { get; }
-    public string Description { get; }
+    public string? Description { get; }
 
-    public Identifier(string code, string name, string description = null)
+    public Identifier(string code, string name, string? description = null)
     {
         Code = code;
         Name = name;

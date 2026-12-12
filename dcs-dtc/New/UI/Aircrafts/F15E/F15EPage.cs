@@ -27,6 +27,26 @@ public class F15EPage : AircraftPage
 
     protected override AircraftSystemPage[] GetPages(IConfiguration configuration)
     {
+        var cfg = Configuration;
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
+        if (cfg.RouteA == null)
+            cfg.RouteA = new("A");
+        if (cfg.RouteB == null)
+            cfg.RouteB = new("B");
+        if (cfg.RouteC == null)
+            cfg.RouteC = new("C");
+        if (cfg.Radios == null)
+            cfg.Radios = new();
+        if (cfg.Displays == null)
+            cfg.Displays = new();
+        if (cfg.SmartWeapons == null)
+            cfg.SmartWeapons = new();
+        if (cfg.Misc == null)
+            cfg.Misc = new();
+
         return new AircraftSystemPage[]
         {
             new LoadSavePage(this),

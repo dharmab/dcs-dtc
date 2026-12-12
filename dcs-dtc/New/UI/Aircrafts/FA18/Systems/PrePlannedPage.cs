@@ -15,7 +15,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
             : base(parent, nameof(parent.Configuration.PrePlanned))
         {
             InitializeComponent();
-            prePlanned = parent.Configuration.PrePlanned;
+            prePlanned = parent.Configuration.PrePlanned!;
             _edit = new PrePlannedEdit(callback);
             _edit.Visible = false;
             _stpEdit = new SteerPointEdit(callback2);

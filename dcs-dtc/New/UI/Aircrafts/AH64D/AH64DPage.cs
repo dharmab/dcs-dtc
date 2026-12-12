@@ -29,10 +29,24 @@ public class AH64DPage : AircraftPage
     {
         var cfg = Configuration;
 
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
         if (cfg.Waypoints == null)
-        {
-            cfg.Waypoints = new WaypointSystem();
-        }
+            cfg.Waypoints = new();
+        if (cfg.ControlMeasures == null)
+            cfg.ControlMeasures = new();
+        if (cfg.Targets == null)
+            cfg.Targets = new();
+        if (cfg.Routes == null)
+            cfg.Routes = new();
+        if (cfg.TSD == null)
+            cfg.TSD = new();
+        if (cfg.LaserCodes == null)
+            cfg.LaserCodes = new();
+        if (cfg.Radios == null)
+            cfg.Radios = new();
 
         return new AircraftSystemPage[]
         {

@@ -16,7 +16,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
         public DisplaysPage(F15EPage parent)
             : base(parent, nameof(parent.Configuration.Displays))
         {
-            this.displaySystem = parent.Configuration.Displays;
+            this.displaySystem = parent.Configuration.Displays!;
             InitializeComponent();
 
             var left = 5;

@@ -8,7 +8,7 @@ public class WaypointEdit<T> : WaypointEditControl
 {
     private readonly Action refreshListCallback;
     private readonly IWaypointEditCustomPanel? customPanel;
-    private AirbaseSearch abSearch = null;
+    private AirbaseSearch? abSearch = null;
 
     private readonly WaypointSystem<T> waypoints;
     private readonly CoordinateFormat coordinateFormat;

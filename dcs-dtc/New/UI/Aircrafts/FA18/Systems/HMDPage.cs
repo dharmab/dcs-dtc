@@ -17,7 +17,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
         {
             InitializeComponent();
 
-            this.hmd = parent.Configuration.HMD;
+            this.hmd = parent.Configuration.HMD!;
 
             foreach (var item in Enum.GetValues(typeof(HMDRejectMode)))
             {

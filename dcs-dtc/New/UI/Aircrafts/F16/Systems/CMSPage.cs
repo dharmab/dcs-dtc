@@ -13,7 +13,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         public CMSPage(F16Page parent)
             : base(parent, nameof(parent.Configuration.CMS))
         {
-            cms = parent.Configuration.CMS;
+            cms = parent.Configuration.CMS!;
             InitializeComponent();
 
             var margin = 15;

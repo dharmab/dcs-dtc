@@ -11,7 +11,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         public DatalinkPage(F16Page parent)
             : base(parent, nameof(parent.Configuration.Datalink))
         {
-            this.datalink = parent.Configuration.Datalink;
+            this.datalink = parent.Configuration.Datalink!;
 
             InitializeComponent();
 

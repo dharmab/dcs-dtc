@@ -12,7 +12,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
         {
             InitializeComponent();
 
-            this.upload = parent.Configuration.Upload;
+            this.upload = parent.Configuration.Upload!;
 
             chkRouteA.Checked = this.upload.RouteA;
             chkRouteB.Checked = this.upload.RouteB;

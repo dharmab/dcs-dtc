@@ -10,7 +10,7 @@ public class UDPSocket
     private const int bufSize = 8 * 1024;
     private State state = new State();
     private EndPoint epFrom = new IPEndPoint(IPAddress.Any, 0);
-    private AsyncCallback recv = null;
+    private AsyncCallback? recv = null;
     private bool running = false;
     private bool stop = false;
 

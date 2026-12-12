@@ -350,7 +350,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         public MFDPage(F16Page parent)
             : base(parent, nameof(parent.Configuration.MFD))
         {
-            _mfdSystem = parent.Configuration.MFD;
+            _mfdSystem = parent.Configuration.MFD!;
             InitializeComponent();
 
             var margin = 15;

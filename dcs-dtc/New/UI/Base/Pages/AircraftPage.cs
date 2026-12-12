@@ -87,6 +87,11 @@ public partial class AircraftPage : Page
 
     protected virtual void WaypointCaptureReceived(WaypointCaptureData data) { }
 
+    /// <summary>
+    /// Returns the pages of the aircraft. Implementations first create each system that the
+    /// configuration is missing, which a preset converted from a partial V1 file can be.
+    /// The pages then read the systems with the null-forgiving operator.
+    /// </summary>
     protected virtual AircraftSystemPage[] GetPages(IConfiguration configuration)
     {
         throw new NotImplementedException();
