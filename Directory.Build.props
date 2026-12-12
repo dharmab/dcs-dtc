@@ -1,0 +1,18 @@
+<Project>
+  <!-- Applies to every project in the repository.
+       https://learn.microsoft.com/visualstudio/msbuild/customize-by-directory -->
+  <PropertyGroup>
+    <!-- Lets macOS and Linux build, format, and lint the Windows Forms projects.
+         The tests still need Windows to run. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <!-- Reports IDE code style rules from .editorconfig at build time, at the severity .editorconfig sets.
+         https://learn.microsoft.com/dotnet/fundamentals/code-analysis/overview#code-style-analysis -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- NETSDK1138: .NET 7 is out of support. Fixing it means upgrading the target framework.
+         NU1903: DTCCodeGenerator depends on a vulnerable System.Text.Json. It runs only inside the compiler. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NETSDK1138;NU1903</WarningsNotAsErrors>
+  </PropertyGroup>
+</Project>
