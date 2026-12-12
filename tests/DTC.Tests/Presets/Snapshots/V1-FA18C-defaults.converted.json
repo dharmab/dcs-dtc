@@ -1,6 +1,18 @@
 {
-  "Upload": {},
+  "Upload": {
+    "Waypoints": false,
+    "Sequences": false,
+    "CMS": false,
+    "Radios": false,
+    "PrePlanned": false,
+    "HMD": false,
+    "FCR": false,
+    "Misc": false,
+    "Kneeboard": false
+  },
   "WaypointsCapture": {
+    "NavPointsMode": 0,
+    "TgtPointsMode": 0,
     "NavPointsRangeFrom": 1,
     "TgtPointsRangeFrom": 1
   },
@@ -19,7 +31,10 @@
     "Seq3": {
       "Mode": 3,
       "Waypoints": []
-    }
+    },
+    "EnableUpload1": false,
+    "EnableUpload2": false,
+    "EnableUpload3": false
   },
   "CMS": {
     "Programs": [
@@ -28,45 +43,54 @@
         "FlareQty": 1,
         "ChaffQty": 1,
         "Interval": 1.0,
-        "Repeat": 10
+        "Repeat": 10,
+        "ToBeUpdated": false
       },
       {
         "Number": 2,
         "FlareQty": 1,
         "ChaffQty": 1,
         "Interval": 0.5,
-        "Repeat": 10
+        "Repeat": 10,
+        "ToBeUpdated": false
       },
       {
         "Number": 3,
         "FlareQty": 2,
         "ChaffQty": 2,
         "Interval": 1.0,
-        "Repeat": 5
+        "Repeat": 5,
+        "ToBeUpdated": false
       },
       {
         "Number": 4,
         "FlareQty": 2,
         "ChaffQty": 2,
         "Interval": 0.5,
-        "Repeat": 10
+        "Repeat": 10,
+        "ToBeUpdated": false
       },
       {
         "Number": 5,
         "FlareQty": 1,
         "ChaffQty": 1,
         "Interval": 1.0,
-        "Repeat": 2
+        "Repeat": 2,
+        "ToBeUpdated": false
       }
-    ]
+    ],
+    "SelectedProgram": 0,
+    "EnableHUD": false
   },
   "Radios": {
     "Radio1": {
       "SelectedPreset": "1",
+      "EnableGuard": false,
       "Mode": 2
     },
     "Radio2": {
       "SelectedPreset": "1",
+      "EnableGuard": false,
       "Mode": 2
     }
   },
@@ -92,7 +116,9 @@
       "PRF": 3,
       "Aging": 8
     },
-    "DeclutterMode": 3
+    "DeclutterMode": 3,
+    "EnableRWR": false,
+    "EnableBRA": false
   },
   "PrePlanned": {
     "Stations": {
@@ -102,46 +128,79 @@
         "PP": {
           "1": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "2": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "3": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "4": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "5": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
-          "6": {}
+          "6": {
+            "Elev": 0,
+            "Enabled": false
+          }
         },
         "Steerpoints": [
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           }
         ]
       },
@@ -151,46 +210,79 @@
         "PP": {
           "1": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "2": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "3": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "4": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "5": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
-          "6": {}
+          "6": {
+            "Elev": 0,
+            "Enabled": false
+          }
         },
         "Steerpoints": [
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           }
         ]
       },
@@ -200,46 +292,79 @@
         "PP": {
           "1": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "2": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "3": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "4": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "5": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
-          "6": {}
+          "6": {
+            "Elev": 0,
+            "Enabled": false
+          }
         },
         "Steerpoints": [
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           }
         ]
       },
@@ -249,60 +374,105 @@
         "PP": {
           "1": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "2": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "3": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "4": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           "5": {
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
-          "6": {}
+          "6": {
+            "Elev": 0,
+            "Enabled": false
+          }
         },
         "Steerpoints": [
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           },
           {
+            "UseCoordinate": false,
+            "WaypointNumber": 0,
             "Lat": "",
-            "Lon": ""
+            "Lon": "",
+            "Elev": 0,
+            "Enabled": false
           }
         ]
       }
     }
   },
   "HMD": {
+    "RejectMode": 0,
     "RejectSettings": {}
   },
   "Misc": {
     "Bingo": 2000,
+    "BingoToBeUpdated": false,
+    "BullseyeToBeUpdated": false,
+    "BullseyeWP": 0,
     "BaroWarn": 5000,
+    "BaroToBeUpdated": false,
     "RadarWarn": 200,
     "RadarToBeUpdated": true,
+    "BlimTac": false,
     "TACANChannel": 1,
+    "TACANBand": 0,
+    "TACANToBeUpdated": false,
+    "ILSToBeUpdated": false,
+    "ILSChannel": 0,
+    "HideMapOnHSI": false,
+    "LaserSettingsToBeUpdated": false,
     "TGPCode": 1688,
     "LSTCode": 1688
   },
