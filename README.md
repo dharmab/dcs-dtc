@@ -112,9 +112,9 @@ This is a Windows application that mimics the functions of a DTC (Data Cartridge
 
 # Requirements
 
-This application is written using .NET 7.0. You may want to download the latest version from the Microsoft website. Look for the .NET Desktop Runtime on the link below.
+DTC requires the .NET Desktop Runtime 11. Download it from Microsoft:
 
-https://dotnet.microsoft.com/en-us/download/dotnet/7.0
+https://dotnet.microsoft.com/download/dotnet/11.0
 
 # Installation
 

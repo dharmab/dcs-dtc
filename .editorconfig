@@ -2,6 +2,12 @@
 
 # IDE0003: Remove qualification
 dotnet_diagnostic.IDE0003.severity = none
+
+# WFO1000: Control property does not configure designer serialization.
+# The forms' Designer.cs files rely on the default serialization of the custom control
+# properties. Setting DesignerSerializationVisibility on each one would change nothing.
+# https://aka.ms/winforms-warnings/wfo1000
+dotnet_diagnostic.WFO1000.severity = none
 dotnet_style_operator_placement_when_wrapping = beginning_of_line
 tab_width = 4
 indent_size = 4

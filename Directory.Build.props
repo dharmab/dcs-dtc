@@ -11,8 +11,5 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <!-- NETSDK1138: .NET 7 is out of support. Fixing it means upgrading the target framework.
-         NU1903: DTCCodeGenerator depends on a vulnerable System.Text.Json. It runs only inside the compiler. -->
-    <WarningsNotAsErrors>$(WarningsNotAsErrors);NETSDK1138;NU1903</WarningsNotAsErrors>
   </PropertyGroup>
 </Project>
