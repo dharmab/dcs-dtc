@@ -129,7 +129,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void BtnReset_Click(object sender, System.EventArgs e)
             {
-                var table = (int)((DTCButton)sender).Tag;
+                var table = (int)((DTCButton)sender).Tag!;
                 _harm.Tables[table] = HARMSystem.DefaultTables[table].Clone();
                 this.pnlContent.Controls.Clear();
                 ReloadControls();
@@ -142,7 +142,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             {
                 this.parent.Shown();
 
-                var table = (int)((DTCButton)sender).Tag;
+                var table = (int)((DTCButton)sender).Tag!;
                 this.emitterList = new EmitterList(
                     _harm.Tables[table].Emitters,
                     5,
@@ -164,7 +164,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void EmitterListOk(EmitterList sender, int[] selected)
             {
-                var table = (int)(this.emitterList).Tag;
+                var table = (int)this.emitterList.Tag!;
                 _harm.Tables[table].Emitters = selected;
 
                 this.parent.Shown();
@@ -455,7 +455,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 }
                 else
                 {
-                    var idx = (int)chk.Tag;
+                    var idx = (int)chk.Tag!;
                     _hts.EnabledClasses[idx] = chk.Checked;
                 }
                 this.parent.SavePreset();

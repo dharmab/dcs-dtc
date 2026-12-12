@@ -87,7 +87,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 
         private void cbn_CheckedChanged(object sender, EventArgs e)
         {
-            int pp_number = (int)(((CheckBox)sender).Tag);
+            int pp_number = (int)((CheckBox)sender).Tag!;
 
             if (station.PP[pp_number].CanBeEnabled())
                 station.PP[pp_number].Enabled = checkBoxPP[pp_number].Checked;
@@ -97,7 +97,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 
         private void staPPn_Click(object sender, EventArgs e)
         {
-            int pp_number = (int)(((DTCButton)sender).Tag);
+            int pp_number = (int)((DTCButton)sender).Tag!;
             ppEditDialog.ShowDialog(station.PP[pp_number], station.Number, pp_number);
         }
 

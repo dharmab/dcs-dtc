@@ -193,16 +193,17 @@ public partial class EmitterList : UserControl
     {
         if (e.ColumnIndex == 0)
         {
-            var value = (bool)datagrid.Rows[e.RowIndex].Cells[0].Value;
+            // The grid is bound to non-nullable properties, so the cells always contain a value.
+            var value = (bool)datagrid.Rows[e.RowIndex].Cells[0].Value!;
 
             if (showHTSColumn)
             {
-                var htsTable = (int)datagrid.Rows[e.RowIndex].Cells[1].Value;
+                var htsTable = (int)datagrid.Rows[e.RowIndex].Cells[1].Value!;
 
                 for (var i = 0; i < datagrid.RowCount; i++)
                 {
                     var row = datagrid.Rows[i];
-                    if ((int)row.Cells[1].Value == htsTable)
+                    if ((int)row.Cells[1].Value! == htsTable)
                     {
                         row.Cells[0].Value = !value;
                     }
