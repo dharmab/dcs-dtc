@@ -87,7 +87,12 @@ public class MiscSystem
     {
         if (int.TryParse(txt, out int val))
         {
-            BullseyeWP = val;
+            // The waypoint numbers that WaypointSystem allows.
+            var isWaypointNumber = val >= 0 && val <= 59;
+            if (isWaypointNumber)
+            {
+                BullseyeWP = val;
+            }
         }
         return BullseyeWP.ToString();
     }
