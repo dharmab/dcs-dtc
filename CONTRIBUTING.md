@@ -14,8 +14,9 @@ DTC has two parts:
 | [StyLua](https://github.com/JohnnyMorganz/StyLua)                            | Format Lua                      |
 | [lua-language-server](https://luals.github.io/)                              | Lint and type check Lua         |
 | [LuaJIT](https://luajit.org/) or Lua 5.1                                     | Run the Lua tests               |
+| [jq](https://jqlang.org/)                                                    | Run the C# tests outside Windows |
 
-`dotnet tool restore` installs CSharpier at the version in `dotnet-tools.json`. On macOS, Homebrew installs the others: `brew install dotnet stylua lua-language-server luajit`.
+`dotnet tool restore` installs CSharpier at the version in `dotnet-tools.json`. On macOS, Homebrew installs the others: `brew install dotnet stylua lua-language-server luajit`. macOS 15 and later include jq.
 
 ## Checks
 
@@ -30,7 +31,9 @@ make check
 
 If you commit a change that only reformats code, such as after a formatter upgrade, add the commit to `.git-blame-ignore-revs` after it merges. Otherwise, `git blame` attributes every reformatted line to that commit.
 
-`make check` runs the formatters in check mode, builds the solution, lints the Lua scripts, and runs the Lua tests. The C# tests need the Windows Desktop runtime, so `make check` leaves them out. Run `make test-cs` on Windows. CI runs the C# tests in the Build workflow on a Windows runner.
+`make check` runs the formatters in check mode, builds the solution, lints the Lua scripts, and runs the C# and Lua tests.
+
+The C# test project targets Windows, so its `runtimeconfig.json` requires the Windows Desktop runtime. On macOS and Linux, `make test-cs` builds the tests without the Windows runtime identifier and removes the Windows Desktop runtime from `runtimeconfig.json` with jq. Without the Windows Desktop runtime, a test that loads Windows Forms fails. Mark such a test with `[Trait("Requires", "WindowsForms")]`, and `make test-cs` skips it outside Windows.
 
 ### C#
 
