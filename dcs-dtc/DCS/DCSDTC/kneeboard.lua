@@ -10,6 +10,9 @@ local Theme_Light = 1
 local Theme_Dark = 2
 local Theme_Auto = 3
 
+---@class DTCKneeboard
+---@field dialog Window?
+---@field callback DTCHook?
 local DTCKneeboard = {
     width = 660,
     height = 800,

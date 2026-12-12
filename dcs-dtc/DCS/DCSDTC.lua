@@ -30,6 +30,7 @@ local tcpPort = 43001
 local udpPortDTCApp = 43000
 local udpPortHook = 43001
 local processingData = false
+---@type thread?
 local currentCoroutine = nil
 
 function DTC_Net_SendData(data, port)
@@ -91,6 +92,9 @@ function DTC_ProcessActions()
 end
 
 function DTC_ProcessCoroutine()
+    if currentCoroutine == nil then
+        return
+    end
     if coroutine.status(currentCoroutine) == "dead" then
         --clean the input queue in case upload was actioned by the user
         DTC_Net_ReceiveData()

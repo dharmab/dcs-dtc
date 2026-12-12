@@ -2,6 +2,8 @@ local dxgui = require('dxgui')
 local DialogLoader = require("DialogLoader")
 local lfs = require("lfs")
 
+---@class DTCUploadInProgress
+---@field dialog Window?
 local DTCUploadInProgress = {
     width = 300,
     height = 40,

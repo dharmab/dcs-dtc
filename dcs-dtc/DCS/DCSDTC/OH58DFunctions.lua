@@ -31,8 +31,8 @@ function  DTC_OH58D_ExecCmd_setType(chanId, need_man, autoChan)
     
     if value == "M" then
         DTC_ExecCommand(42, 3069,150, 1) 
-        value = 1
-    end 
+        value = "1"
+    end
     
     if tonumber(value) == tonumber(autoChan) then
         return {plus}

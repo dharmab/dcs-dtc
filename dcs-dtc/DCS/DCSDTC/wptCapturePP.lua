@@ -2,6 +2,8 @@ local dxgui = require('dxgui')
 local DialogLoader = require("DialogLoader")
 local lfs = require("lfs")
 
+---@class DTCWptCapturePP
+---@field dialog Window?
 local DTCWptCapturePP = {
     width = 425,
     height = 170,

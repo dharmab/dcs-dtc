@@ -582,7 +582,8 @@ end
 function DTC_FA18C_ExecCmd_GoToWaypoint(desired, dev, cmdInc, cmdDec, delay, act)
     for i = 1, 70, 1 do
         local wpt = DTC_FA18C_GetCurrentWaypoint();
-        local current = 0
+        ---@type number?
+        local current
 
         if string.sub(wpt, 1, 1) == "M" then
             local id = tonumber(string.sub(wpt, 2, 2))

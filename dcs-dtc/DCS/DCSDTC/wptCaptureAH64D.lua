@@ -188,6 +188,13 @@ local pointTypes = {
   },
 }
 
+---A list box item that stores the point type or identifier it displays.
+---@class AH64DListBoxItem: Widget
+---@field pointType? table
+---@field identifier? table
+
+---@class DTCWptCaptureAH64D
+---@field dialog Window?
 local DTCWptCaptureAH64D = {
     width = 360,
     height = 140,
@@ -210,12 +217,13 @@ function DTCWptCaptureAH64D:init(eventCallback)
 
     self.dialog.btnOK:setSkin(self.buttonSkin)
     self.dialog.btnOK:addMouseUpCallback(function() 
-        local pointType = self.dialog.cboPointType:getSelectedItem()
-        local identifier = self.dialog.cboIdentifier:getSelectedItem()
+        local pointType = self.dialog.cboPointType:getSelectedItem() --[[@as AH64DListBoxItem]]
+        local identifier = self.dialog.cboIdentifier:getSelectedItem() --[[@as AH64DListBoxItem?]]
         if identifier == nil then
             return
         end
 
+        ---@type string?
         local free = self.dialog.txtFree:getText():sub(1,3):gsub("%s+", "")
         if free == "" then free = nil end
         eventCallback:addApacheCoord(pointType.pointType.Code, identifier.identifier.Code, free)
@@ -225,7 +233,7 @@ function DTCWptCaptureAH64D:init(eventCallback)
     self.dialog.btnClose:addMouseUpCallback(function() eventCallback:addButtonApache() end)
 
     for _, pointType in ipairs(pointTypes) do
-        local item = ListBoxItem.new(pointType.Name)
+        local item = ListBoxItem.new(pointType.Name) --[[@as AH64DListBoxItem]]
         item.pointType = pointType
         self.dialog.cboPointType:insertItem(item)
     end
@@ -243,7 +251,7 @@ function DTCWptCaptureAH64D:init(eventCallback)
         if pointType ~= nil then
             local count = 0
             for _, ident in ipairs(pointType.Identifiers) do
-                local item = ListBoxItem.new(ident.Code .. " - " .. ident.Name)
+                local item = ListBoxItem.new(ident.Code .. " - " .. ident.Name) --[[@as AH64DListBoxItem]]
                 item.identifier = ident
                 self.dialog.cboIdentifier:insertItem(item)
                 count = count + 1
