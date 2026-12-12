@@ -10,7 +10,7 @@ public partial class TSDPage : AircraftSystemPage
     {
         InitializeComponent();
 
-        var tsd = parent.Configuration.TSD;
+        var tsd = parent.Configuration.TSD!;
 
         cboMapType.Items.AddRange(Enum.GetValues(typeof(MapType)).Cast<object>().ToArray());
         cboMapType.SelectedItem = tsd.MapType;

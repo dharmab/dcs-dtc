@@ -64,7 +64,7 @@ public abstract class Configuration : IConfiguration
 
         foreach (var system in systems)
         {
-            var prop = GetType().GetProperty(system.PropertyName);
+            var prop = GetSystemProperty(system);
             var value = prop.GetValue(cfg);
             if (value != null)
             {
@@ -136,8 +136,21 @@ public abstract class Configuration : IConfiguration
 
     public void ClearSystem(ConfigurationSystem system)
     {
-        var prop = GetType().GetProperty(system.PropertyName);
+        var prop = GetSystemProperty(system);
         prop.SetValue(this, null);
+    }
+
+    /// <summary>
+    /// Returns the property of a system that <see cref="GetSystems"/> returns, and throws if
+    /// this configuration type has no such property.
+    /// </summary>
+    private System.Reflection.PropertyInfo GetSystemProperty(ConfigurationSystem system)
+    {
+        return GetType().GetProperty(system.PropertyName)
+            ?? throw new ArgumentException(
+                $"The configuration has no system named {system.PropertyName}.",
+                nameof(system)
+            );
     }
 
     IConfiguration IConfiguration.Clone()
@@ -183,7 +196,7 @@ public abstract class Configuration : IConfiguration
 
     private void CopySystemFrom(ConfigurationSystem system, Configuration configToLoad)
     {
-        var prop = GetType().GetProperty(system.PropertyName);
+        var prop = GetSystemProperty(system);
         var value = prop.GetValue(configToLoad);
         if (value != null)
         {

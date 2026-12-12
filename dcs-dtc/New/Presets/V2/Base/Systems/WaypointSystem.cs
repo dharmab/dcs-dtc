@@ -262,7 +262,8 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T>
             blockSource.End--;
             Renumerate(blockSource);
 
-            if (tgtAfter != null)
+            // The target and its block are set together, so both are null or neither is.
+            if (tgtAfter != null && blockAfter != null)
             {
                 this.Waypoints.InsertBefore(src, tgtAfter);
                 if (blockSource.End < blockAfter.Start)
@@ -275,7 +276,7 @@ public abstract class WaypointSystem<T> : IWaypointSystem<T>
                 }
                 Renumerate(blockAfter);
             }
-            else if (tgtBefore != null)
+            else if (tgtBefore != null && blockBefore != null)
             {
                 this.Waypoints.InsertAfter(src, tgtBefore);
                 blockBefore.Start--;

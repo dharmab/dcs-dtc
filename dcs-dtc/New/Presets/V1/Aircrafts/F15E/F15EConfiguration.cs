@@ -28,6 +28,8 @@ public class F15EConfiguration : IConfiguration
         try
         {
             var cfg = Json.Deserialize<F15EConfiguration>(s);
+            if (cfg == null)
+                return null;
             cfg.AfterLoadFromJson();
             return cfg;
         }

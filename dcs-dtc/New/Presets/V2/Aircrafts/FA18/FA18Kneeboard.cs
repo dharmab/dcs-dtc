@@ -157,7 +157,7 @@ public static class FA18Kneeboard
         var totaldist = 0;
         Waypoint? prevWp = null;
 
-        foreach (var wp in cfg.Waypoints.Waypoints)
+        foreach (var wp in cfg.Waypoints?.Waypoints ?? [])
         {
             if (prevWp != null)
             {

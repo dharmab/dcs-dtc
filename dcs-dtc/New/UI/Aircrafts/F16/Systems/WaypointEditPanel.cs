@@ -28,41 +28,49 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             this.waypoint = (Waypoint)wpt;
 
             this.chkUseOA.Checked = waypoint.UseOA;
+            // A preset file can enable an offset without one. The panel shows it as 0, and
+            // Save stores the value that the panel shows.
             if (waypoint.UseOA)
             {
-                this.txtOA1Range.Value = waypoint.OffsetAimpoint1.Range;
-                this.txtOA1Bearing.Value = waypoint.OffsetAimpoint1.Bearing;
-                this.txtOA1Elev.Value = waypoint.OffsetAimpoint1.Elevation;
+                var oa1 = waypoint.OffsetAimpoint1 ?? new Offset();
+                this.txtOA1Range.Value = oa1.Range;
+                this.txtOA1Bearing.Value = oa1.Bearing;
+                this.txtOA1Elev.Value = oa1.Elevation;
 
-                this.txtOA2Range.Value = waypoint.OffsetAimpoint2.Range;
-                this.txtOA2Bearing.Value = waypoint.OffsetAimpoint2.Bearing;
-                this.txtOA2Elev.Value = waypoint.OffsetAimpoint2.Elevation;
+                var oa2 = waypoint.OffsetAimpoint2 ?? new Offset();
+                this.txtOA2Range.Value = oa2.Range;
+                this.txtOA2Bearing.Value = oa2.Bearing;
+                this.txtOA2Elev.Value = oa2.Elevation;
             }
 
             this.chkUseVIP.Checked = waypoint.UseVIP;
 
             if (waypoint.UseVIP)
             {
-                this.txtVIPtoTGTRange.Value = waypoint.VIPtoTGT.Range;
-                this.txtVIPtoTGTBearing.Value = waypoint.VIPtoTGT.Bearing;
-                this.txtVIPtoTGTElev.Value = waypoint.VIPtoTGT.Elevation;
+                var vipToTgt = waypoint.VIPtoTGT ?? new Offset();
+                this.txtVIPtoTGTRange.Value = vipToTgt.Range;
+                this.txtVIPtoTGTBearing.Value = vipToTgt.Bearing;
+                this.txtVIPtoTGTElev.Value = vipToTgt.Elevation;
 
-                this.txtVIPtoPUPRange.Value = waypoint.VIPtoPUP.Range;
-                this.txtVIPtoPUPBearing.Value = waypoint.VIPtoPUP.Bearing;
-                this.txtVIPtoPUPElev.Value = waypoint.VIPtoPUP.Elevation;
+                var vipToPup = waypoint.VIPtoPUP ?? new Offset();
+                this.txtVIPtoPUPRange.Value = vipToPup.Range;
+                this.txtVIPtoPUPBearing.Value = vipToPup.Bearing;
+                this.txtVIPtoPUPElev.Value = vipToPup.Elevation;
             }
 
             this.chkUseVRP.Checked = waypoint.UseVRP;
 
             if (waypoint.UseVRP)
             {
-                this.txtTGTtoVRPRange.Value = waypoint.TGTtoVRP.Range;
-                this.txtTGTtoVRPBearing.Value = waypoint.TGTtoVRP.Bearing;
-                this.txtTGTtoVRPElev.Value = waypoint.TGTtoVRP.Elevation;
+                var tgtToVrp = waypoint.TGTtoVRP ?? new Offset();
+                this.txtTGTtoVRPRange.Value = tgtToVrp.Range;
+                this.txtTGTtoVRPBearing.Value = tgtToVrp.Bearing;
+                this.txtTGTtoVRPElev.Value = tgtToVrp.Elevation;
 
-                this.txtTGTtoPUPRange.Value = waypoint.TGTtoPUP.Range;
-                this.txtTGTtoPUPBearing.Value = waypoint.TGTtoPUP.Bearing;
-                this.txtTGTtoPUPElev.Value = waypoint.TGTtoPUP.Elevation;
+                var tgtToPup = waypoint.TGTtoPUP ?? new Offset();
+                this.txtTGTtoPUPRange.Value = tgtToPup.Range;
+                this.txtTGTtoPUPBearing.Value = tgtToPup.Bearing;
+                this.txtTGTtoPUPElev.Value = tgtToPup.Elevation;
             }
 
             this.UpdateOAVIPVRPPanels();

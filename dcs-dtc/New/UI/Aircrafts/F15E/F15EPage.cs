@@ -134,7 +134,7 @@ public class F15EPage : AircraftPage
         var upload = new F15EUploader((F15EAircraft)this.aircraft, cfg);
         upload.Execute();
 
-        if (cfg.Upload.Kneeboard)
+        if (cfg.Upload?.Kneeboard == true)
         {
             KneeboardSender.SendInfo(preset.Name, this.GetKneeboardInfoText());
             KneeboardSender.SendNotes(this.GetKneeboardNotesText());

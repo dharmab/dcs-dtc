@@ -83,7 +83,7 @@ public class F16Page : AircraftPage
         var upload = new F16Uploader((F16Aircraft)this.aircraft, cfg);
         upload.Execute();
 
-        if (cfg.Upload.Kneeboard)
+        if (cfg.Upload?.Kneeboard == true)
         {
             KneeboardSender.SendInfo(preset.Name, this.GetKneeboardInfoText());
             KneeboardSender.SendNotes(this.GetKneeboardNotesText());

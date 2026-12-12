@@ -65,7 +65,8 @@ public partial class RadioControl : UserControl
 
         cboPreset.SelectedIndexChanged += (sender, args) =>
         {
-            radio.SelectedPreset = cboPreset.SelectedItem.ToString();
+            // SelectedItem is null when the drop-down has no selection.
+            radio.SelectedPreset = cboPreset.SelectedItem?.ToString();
             PresetChanged?.Invoke();
         };
 

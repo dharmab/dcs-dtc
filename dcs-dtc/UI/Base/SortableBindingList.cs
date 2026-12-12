@@ -146,7 +146,7 @@ namespace DTC.UI.Base
             for (int i = 0; i < count; ++i)
             {
                 T element = this[i];
-                if (property.GetValue(element).Equals(key))
+                if (Equals(property.GetValue(element), key))
                 {
                     return i;
                 }

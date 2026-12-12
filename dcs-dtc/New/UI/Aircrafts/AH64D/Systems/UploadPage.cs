@@ -9,7 +9,7 @@ public partial class UploadPage : AircraftSystemPage
     {
         InitializeComponent();
 
-        var upload = parent.Configuration.Upload;
+        var upload = parent.Configuration.Upload!;
 
         chkRadios.Checked = upload.Radios;
         chkRadios.CheckedChanged += (s, e) =>

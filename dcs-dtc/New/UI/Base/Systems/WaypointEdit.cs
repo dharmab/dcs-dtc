@@ -193,12 +193,13 @@ public class WaypointEdit<T> : WaypointEditControl
             this.lblValidation.Text = msg;
             return false;
         }
-        if (this.txtCoordinate.Enabled)
+        // The check above returns when an enabled coordinate box has no coordinate.
+        if (this.txtCoordinate.Enabled && this.txtCoordinate.Coordinate is { } coordinate)
         {
             var c =
                 this.coordinateFormat == CoordinateFormat.DegreesMinutesTenths
-                    ? this.txtCoordinate.Coordinate.ToDegreesMinutesTenths()
-                    : this.txtCoordinate.Coordinate.ToDegreesMinutesThousandths();
+                    ? coordinate.ToDegreesMinutesTenths()
+                    : coordinate.ToDegreesMinutesThousandths();
             this.waypoint.Latitude = c.Lat;
             this.waypoint.Longitude = c.Lon;
         }

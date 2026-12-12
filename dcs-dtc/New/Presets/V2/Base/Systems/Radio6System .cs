@@ -40,7 +40,7 @@ public class Radio6
         set { selectedModes = value; }
     }
 
-    public Radio6SelectedMode? GetSelectedMode(int index)
+    public Radio6SelectedMode GetSelectedMode(int index)
     {
         return selectedModes?.FirstOrDefault(p => p.Number == index)
             ?? new Radio6SelectedMode(index)

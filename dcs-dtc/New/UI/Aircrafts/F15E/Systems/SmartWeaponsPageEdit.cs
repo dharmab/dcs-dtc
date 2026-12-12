@@ -36,13 +36,14 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (ValidateFields())
+            // A valid coordinate box has a coordinate.
+            if (ValidateFields() && txtWptLatLong.Coordinate is { } coordinate)
             {
                 if (int.TryParse(txtWptElevation.Text, out int n))
                 {
                     coord.Elevation = n;
                 }
-                var c = txtWptLatLong.Coordinate.ToF15EFormat();
+                var c = coordinate.ToF15EFormat();
 
                 coord.Latitude = c.Lat;
                 coord.Longitude = c.Lon;

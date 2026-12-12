@@ -243,7 +243,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 }
                 else
                 {
-                    var azBars = selectedItem.ToString().Split('/');
+                    var azBars = (selectedItem.ToString() ?? "").Split('/');
                     this.mfd.FCRAzimuth = int.Parse(azBars[0]);
                     this.mfd.FCRBars = int.Parse(azBars[1]);
                 }

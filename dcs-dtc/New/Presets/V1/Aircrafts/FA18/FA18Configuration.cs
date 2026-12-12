@@ -30,6 +30,8 @@ public class FA18Configuration : IConfiguration
         try
         {
             var cfg = Json.Deserialize<FA18Configuration>(s);
+            if (cfg == null)
+                return null;
             cfg.AfterLoadFromJson();
             return cfg;
         }

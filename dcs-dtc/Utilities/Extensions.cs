@@ -56,9 +56,9 @@ public static class ToolStripExtensions
             }
 
             // Recursion
-            if (includeSubmenus && item is ToolStripDropDownItem)
+            if (includeSubmenus && item is ToolStripDropDownItem dropDownItem)
             {
-                (item as ToolStripDropDownItem).DropDownItems.CleanUpSeparators(true);
+                dropDownItem.DropDownItems.CleanUpSeparators(true);
             }
         }
 

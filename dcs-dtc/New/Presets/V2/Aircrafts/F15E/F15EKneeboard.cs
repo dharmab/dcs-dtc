@@ -169,7 +169,7 @@ public static class F15EKneeboard
 
         foreach (var staName in StationNames.Ordered)
         {
-            var sta = cfg.SmartWeapons.Get(staName);
+            var sta = cfg.SmartWeapons?.Get(staName);
 
             if (sta != null)
             {

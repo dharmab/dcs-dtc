@@ -31,6 +31,8 @@ public class F16Configuration : IConfiguration
         try
         {
             var cfg = Json.Deserialize<F16Configuration>(s);
+            if (cfg == null)
+                return null;
             cfg.AfterLoadFromJson();
             return cfg;
         }

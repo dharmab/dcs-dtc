@@ -154,6 +154,7 @@ namespace DTC.UI.Base.Controls
             textBox.SelectAll();
         }
 
+        [MemberNotNull(nameof(textBox))]
         private void InitializeComponent()
         {
             this.textBox = new System.Windows.Forms.MaskedTextBox();

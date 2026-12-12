@@ -97,6 +97,6 @@ namespace DTC.New.Presets.V2.Aircrafts.FA18.Systems
 
         public HMDRejectMode RejectMode { get; set; }
 
-        public Dictionary<string, HMDRejectMode> RejectSettings = new();
+        public Dictionary<string, HMDRejectMode>? RejectSettings = new();
     }
 }

@@ -16,7 +16,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
         {
             InitializeComponent();
 
-            var fcr = parent.Configuration.FCR;
+            var fcr = parent.Configuration.FCR!;
 
             foreach (var item in Enum.GetValues(typeof(FCRDeclutterMode)))
             {

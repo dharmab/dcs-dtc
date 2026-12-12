@@ -60,20 +60,14 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             ((Waypoint)wpt).Offset = chkOffset.Checked;
             ((Waypoint)wpt).UseRelativeOffsetBearingAndRange = radioButtonRelativeDirRng.Checked;
             ((Waypoint)wpt).UseRelativeOffsetLatLong = radioButtonRelativeLatLong.Checked;
-            ((Waypoint)wpt).RelativeOffsetBearingAndRange ??= new RelativeOffsetBearingAndRange();
-            ((Waypoint)wpt).RelativeOffsetBearingAndRange.Direction = (int)(
-                txtDirection.Value ?? 0
-            );
-            ((Waypoint)wpt).RelativeOffsetBearingAndRange.Range = txtRange.Value ?? 0;
-            ((Waypoint)wpt).RelativeOffsetLatLong ??= new RelativeOffsetLatLong();
-            ((Waypoint)wpt).RelativeOffsetLatLong.LatitudeDirection = cmbLatitudeDirection.Text;
-            ((Waypoint)wpt).RelativeOffsetLatLong.RelativeLatitude = (long)(
-                txtRelativeLatitude.Value ?? 0
-            );
-            ((Waypoint)wpt).RelativeOffsetLatLong.LongitudeDirection = cmbLongitudeDirection.Text;
-            ((Waypoint)wpt).RelativeOffsetLatLong.RelativeLongitude = (long)(
-                txtRelativeLongitude.Value ?? 0
-            );
+            var bearingAndRange = ((Waypoint)wpt).RelativeOffsetBearingAndRange ??= new();
+            bearingAndRange.Direction = (int)(txtDirection.Value ?? 0);
+            bearingAndRange.Range = txtRange.Value ?? 0;
+            var latLong = ((Waypoint)wpt).RelativeOffsetLatLong ??= new();
+            latLong.LatitudeDirection = cmbLatitudeDirection.Text;
+            latLong.RelativeLatitude = (long)(txtRelativeLatitude.Value ?? 0);
+            latLong.LongitudeDirection = cmbLongitudeDirection.Text;
+            latLong.RelativeLongitude = (long)(txtRelativeLongitude.Value ?? 0);
         }
 
         public bool Validate(out string? message)

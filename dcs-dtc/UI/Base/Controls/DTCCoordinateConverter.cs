@@ -43,14 +43,14 @@ namespace DTC.UI.Base.Controls
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            this.Parent.Controls.Remove(this);
+            this.Parent?.Controls.Remove(this);
             this.Visible = false;
             this.textbox.Coordinate = this.coordinate;
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            this.Parent.Controls.Remove(this);
+            this.Parent?.Controls.Remove(this);
             this.Visible = false;
         }
     }

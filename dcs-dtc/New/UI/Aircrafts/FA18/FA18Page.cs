@@ -79,7 +79,7 @@ public class FA18Page : AircraftPage
         var upload = new FA18Uploader((FA18Aircraft)this.aircraft, cfg);
         upload.Execute();
 
-        if (cfg.Upload.Kneeboard)
+        if (cfg.Upload?.Kneeboard == true)
         {
             KneeboardSender.SendInfo(preset.Name, this.GetKneeboardInfoText());
             KneeboardSender.SendNotes(this.GetKneeboardNotesText());

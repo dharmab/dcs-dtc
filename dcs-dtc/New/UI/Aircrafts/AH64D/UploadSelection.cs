@@ -22,13 +22,13 @@ namespace DTC.New.UI.Aircrafts.AH64D
         private void btnPilot_Click(object sender, EventArgs e)
         {
             ApachePage.UploadToJet(ApachePage.Configuration, true);
-            this.Parent.Controls.Remove(this);
+            this.Parent?.Controls.Remove(this);
         }
 
         private void btnGunner_Click(object sender, EventArgs e)
         {
             ApachePage.UploadToJet(ApachePage.Configuration, false);
-            this.Parent.Controls.Remove(this);
+            this.Parent?.Controls.Remove(this);
         }
     }
 }

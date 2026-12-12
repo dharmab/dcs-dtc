@@ -37,6 +37,8 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
         {
             var top = 0;
             var left = 0;
+            // A preset file can set the reject settings to null.
+            var rejectSettings = hmd.RejectSettings ??= new();
 
             pnlContent.Controls.Clear();
             for (int i = 0; i < HMDSystem.RejectSettingsNames.Length; i++)
@@ -44,9 +46,9 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
                 left = 0;
                 var setting = HMDSystem.RejectSettingsNames[i];
                 var mode = HMDSystem.DefaultRejectSettings[i];
-                if (hmd.RejectSettings != null && hmd.RejectSettings.ContainsKey(setting))
+                if (rejectSettings.ContainsKey(setting))
                 {
-                    mode = hmd.RejectSettings[setting];
+                    mode = rejectSettings[setting];
                 }
 
                 var label = MakeLabel(setting, top, left);
@@ -75,7 +77,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
                 {
                     if (radioNorm.Checked)
                     {
-                        hmd.RejectSettings[setting] = HMDRejectMode.Normal;
+                        rejectSettings[setting] = HMDRejectMode.Normal;
                         this.SavePreset();
                     }
                 };
@@ -96,7 +98,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
                 {
                     if (radioRej1.Checked)
                     {
-                        hmd.RejectSettings[setting] = HMDRejectMode.Reject1;
+                        rejectSettings[setting] = HMDRejectMode.Reject1;
                         this.SavePreset();
                     }
                 };
@@ -117,7 +119,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
                 {
                     if (radioRej2.Checked)
                     {
-                        hmd.RejectSettings[setting] = HMDRejectMode.Reject2;
+                        rejectSettings[setting] = HMDRejectMode.Reject2;
                         this.SavePreset();
                     }
                 };
