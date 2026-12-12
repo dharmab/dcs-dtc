@@ -70,7 +70,7 @@ public partial class FA18Uploader
                     }
 
                     Cmd(SelectDispenserProgram(config.CMS.SelectedProgram));
-                    Wait();
+                    Cmd(Wait());
 
                     Cmd(LMFD.OSB09); //Return
                 }
