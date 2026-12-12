@@ -1,3 +1,4 @@
+using DTC.New.Presets.V2.Aircrafts.AH64D;
 using DTC.New.Presets.V2.Aircrafts.OH58D;
 using DTC.New.Presets.V2.Base.Systems;
 
@@ -62,6 +63,18 @@ public class UploaderTests
         Assert.NotNull(script);
         Assert.Contains("setType(3,0,1)", script);
         Assert.DoesNotContain("setType(2,", script);
+    }
+
+    [Fact]
+    public void AH64DRadioUploadWithFewerThanSixFrequencies()
+    {
+        var cfg = new AH64DConfiguration();
+        cfg.Upload.Radios = true;
+        cfg.Radios.Radio.AddPreset(new Radio6Preset(1) { Frequencies = { "251.000" } });
+
+        var script = UploadScript.Generate(cfg);
+
+        Assert.NotNull(script);
     }
 
     public static TheoryData<string> Aircraft => Fixtures.AircraftTheoryData();
