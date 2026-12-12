@@ -97,10 +97,7 @@ public class FileStorageTests
         Assert.NotEmpty(builtIn);
 
         var customPath = Path.Combine(TestEnvironment.StorageFolder, "dtc-emitters.json");
-        File.WriteAllText(
-            customPath,
-            "[" + Newtonsoft.Json.JsonConvert.SerializeObject(builtIn[0]) + "]"
-        );
+        File.WriteAllText(customPath, "[" + Json.Serialize(builtIn[0]) + "]");
         try
         {
             Assert.Equal(builtIn.Length + 1, FileStorage.LoadEmitters().Length);

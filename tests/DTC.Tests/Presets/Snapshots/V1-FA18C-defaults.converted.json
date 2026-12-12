@@ -1,5 +1,4 @@
 {
-  "Aircraft": "FA18C",
   "Upload": {},
   "WaypointsCapture": {
     "NavPointsRangeFrom": 1,
@@ -98,6 +97,8 @@
   "PrePlanned": {
     "Stations": {
       "2": {
+        "Type": 2,
+        "Number": 2,
         "PP": {
           "1": {
             "Lat": "",
@@ -142,11 +143,11 @@
             "Lat": "",
             "Lon": ""
           }
-        ],
-        "Type": 2,
-        "Number": 2
+        ]
       },
       "3": {
+        "Type": 2,
+        "Number": 3,
         "PP": {
           "1": {
             "Lat": "",
@@ -191,11 +192,11 @@
             "Lat": "",
             "Lon": ""
           }
-        ],
-        "Type": 2,
-        "Number": 3
+        ]
       },
       "7": {
+        "Type": 2,
+        "Number": 7,
         "PP": {
           "1": {
             "Lat": "",
@@ -240,11 +241,11 @@
             "Lat": "",
             "Lon": ""
           }
-        ],
-        "Type": 2,
-        "Number": 7
+        ]
       },
       "8": {
+        "Type": 2,
+        "Number": 8,
         "PP": {
           "1": {
             "Lat": "",
@@ -289,9 +290,7 @@
             "Lat": "",
             "Lon": ""
           }
-        ],
-        "Type": 2,
-        "Number": 8
+        ]
       }
     }
   },
@@ -307,5 +306,6 @@
     "TGPCode": 1688,
     "LSTCode": 1688
   },
+  "Aircraft": "FA18C",
   "Version": 2
 }

@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Base.Systems;
+﻿using System.Text.Json.Serialization;
+using DTC.New.Presets.V2.Base.Systems;
 
 namespace DTC.New.Presets.V2.Aircrafts.A10.Systems;
 
@@ -12,7 +13,7 @@ public class Waypoint : IWaypoint
     public string? TimeOverSteerpoint { get; set; }
     public bool Target { get; set; }
 
-    [Newtonsoft.Json.JsonIgnore]
+    [JsonIgnore]
     public string ExtraDescription => Target ? "TGT" : "";
 }
 

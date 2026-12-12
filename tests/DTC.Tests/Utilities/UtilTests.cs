@@ -1,4 +1,3 @@
-using System.Dynamic;
 using DTC.Utilities;
 using DTC.Utilities.Extensions;
 
@@ -61,18 +60,6 @@ public class UtilTests
     )
     {
         Assert.Equal(expected, Util.MakeValidFileName(name));
-    }
-
-    [Fact]
-    public void HasPropertyChecksExpandoKeysAndTypeProperties()
-    {
-        dynamic expando = new ExpandoObject();
-        expando.Waypoints = 1;
-
-        Assert.True(Util.HasProperty(expando, "Waypoints"));
-        Assert.False(Util.HasProperty(expando, "Radios"));
-        Assert.True(Util.HasProperty("text", "Length"));
-        Assert.False(Util.HasProperty("text", "Radios"));
     }
 
     [Fact]

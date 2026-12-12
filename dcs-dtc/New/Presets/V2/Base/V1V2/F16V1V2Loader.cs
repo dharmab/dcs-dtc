@@ -1,9 +1,7 @@
-﻿using System.Dynamic;
-using System.Globalization;
+﻿using System.Globalization;
 using DTC.New.Presets.V2.Aircrafts.F16.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.Utilities;
-using Newtonsoft.Json;
 using F16ConfigurationV1 = DTC.New.Presets.V1.Aircrafts.F16.F16Configuration;
 using F16ConfigurationV2 = DTC.New.Presets.V2.Aircrafts.F16.F16Configuration;
 
@@ -13,7 +11,7 @@ internal class F16V1V2Loader
 {
     public static F16ConfigurationV2 GetV2(string json)
     {
-        var v1 = JsonConvert.DeserializeObject<F16ConfigurationV1>(json);
+        var v1 = Json.Deserialize<F16ConfigurationV1>(json);
         var v2 = new F16ConfigurationV2();
 
         CopyUpload(v1, v2);
@@ -32,40 +30,40 @@ internal class F16V1V2Loader
 
     private static void Cleanup(F16ConfigurationV2 v2, string json)
     {
-        var originalCfg = JsonConvert.DeserializeObject<ExpandoObject>(json);
+        var originalCfg = Json.ParseObject(json);
         var anyNull = false;
 
-        if (!Util.HasProperty(originalCfg, "Waypoints"))
+        if (!originalCfg.ContainsKey("Waypoints"))
         {
             v2.Waypoints = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "Radios"))
+        if (!originalCfg.ContainsKey("Radios"))
         {
             v2.Radios = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "CMS"))
+        if (!originalCfg.ContainsKey("CMS"))
         {
             v2.CMS = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "MFD"))
+        if (!originalCfg.ContainsKey("MFD"))
         {
             v2.MFD = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "HARM"))
+        if (!originalCfg.ContainsKey("HARM"))
         {
             v2.HARM = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "HTS"))
+        if (!originalCfg.ContainsKey("HTS"))
         {
             v2.HTS = null;
             anyNull = true;
         }
-        if (!Util.HasProperty(originalCfg, "Misc"))
+        if (!originalCfg.ContainsKey("Misc"))
         {
             v2.Misc = null;
             anyNull = true;

@@ -1,4 +1,6 @@
-﻿namespace DTC.New.Presets.V1.Aircrafts.FA18;
+﻿using System.Text.Json.Serialization;
+
+namespace DTC.New.Presets.V1.Aircrafts.FA18;
 
 public class PrePlannedStation
 {
@@ -7,6 +9,12 @@ public class PrePlannedStation
     public int stationNumber { get; set; }
     public Dictionary<int, PrePlannedCoordinate> PP;
     public PrePlannedSteerpoint[] Steerpoints = new PrePlannedSteerpoint[5]; /* for SLAM-ER */
+
+    // System.Text.Json fills in the PP dictionary that the constructor creates. It can do that
+    // only with a constructor that has no parameters.
+    [JsonConstructor]
+    private PrePlannedStation()
+        : this(0) { }
 
     public PrePlannedStation(int number)
     {

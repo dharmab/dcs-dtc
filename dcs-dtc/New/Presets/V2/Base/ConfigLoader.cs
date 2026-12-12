@@ -1,6 +1,5 @@
 ﻿using DTC.New.Presets.V2.Base.V1V2;
 using DTC.Utilities;
-using Newtonsoft.Json;
 
 namespace DTC.New.Presets.V2.Base;
 
@@ -38,19 +37,25 @@ internal class ConfigLoader
 
     private static Configuration GetConfiguration(string s, Type type)
     {
-        dynamic dynCfg = JsonConvert.DeserializeObject(s);
+        var root = Json.ParseObject(s);
+        var version = root["Version"]?.GetValue<int>();
+        var versionIsV1 = version is null or 1;
+        var hasUpload = root["Upload"] is not null;
+        var isV1 = versionIsV1 && !hasUpload;
+
         Configuration cfg;
-        if ((dynCfg.Version == null || dynCfg.Version == 1) && (dynCfg.Upload == null))
+        if (isV1)
         {
             cfg = ConfigV1V2.Convert(s, type);
         }
         else
         {
-            if (dynCfg.Aircraft != null)
+            var aircraft = root["Aircraft"]?.GetValue<string>();
+            if (aircraft != null)
             {
-                type = GetTypeFromAircraft((string)dynCfg.Aircraft);
+                type = GetTypeFromAircraft(aircraft);
             }
-            cfg = (Configuration)JsonConvert.DeserializeObject(s, type);
+            cfg = (Configuration)Json.Deserialize(s, type)!;
         }
         cfg.AfterLoadFromJson();
         return cfg;

@@ -1,6 +1,4 @@
-﻿using Newtonsoft.Json;
-
-namespace DTC.Utilities;
+﻿namespace DTC.Utilities;
 
 public class FileStorage
 {
@@ -118,7 +116,7 @@ public class FileStorage
             {
                 var json = File.ReadAllText(file);
                 var type = ac.GetAircraftConfigurationType();
-                var cfg = JsonConvert.DeserializeObject(json, type);
+                var cfg = Json.Deserialize(json, type);
                 ((IConfiguration)cfg).AfterLoadFromJson();
                 dic.Add(Path.GetFileNameWithoutExtension(file), (IConfiguration)cfg);
             }
@@ -139,15 +137,7 @@ public class FileStorage
     {
         var path = GetAircraftPresetsPath(ac);
         Directory.CreateDirectory(path);
-        var json = JsonConvert.SerializeObject(
-            preset.Configuration,
-            Formatting.Indented,
-            new JsonSerializerSettings
-            {
-                NullValueHandling = NullValueHandling.Ignore,
-                DefaultValueHandling = DefaultValueHandling.Ignore,
-            }
-        );
+        var json = Json.Serialize(preset.Configuration, Json.PresetFileOptions);
         WriteFile(Path.Combine(path, preset.Name + ".json"), json);
     }
 
@@ -195,7 +185,7 @@ public class FileStorage
             if (File.Exists(path))
             {
                 var json = File.ReadAllText(path);
-                list = JsonConvert.DeserializeObject<Theater[]>(json);
+                list = Json.Deserialize<Theater[]>(json);
                 list = SortAirbases(list);
             }
             return list;
@@ -224,10 +214,10 @@ public class FileStorage
         {
             customJson = File.ReadAllText(customPath);
         }
-        var arr = JsonConvert.DeserializeObject<Emitter[]>(json);
+        var arr = Json.Deserialize<Emitter[]>(json);
         if (customJson != null)
         {
-            var customArr = JsonConvert.DeserializeObject<Emitter[]>(customJson);
+            var customArr = Json.Deserialize<Emitter[]>(customJson);
             if (customArr != null)
             {
                 var list = arr.ToList();

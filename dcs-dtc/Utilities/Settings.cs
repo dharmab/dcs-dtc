@@ -1,6 +1,4 @@
-﻿using Newtonsoft.Json;
-
-namespace DTC.Utilities
+﻿namespace DTC.Utilities
 {
     public static class Settings
     {
@@ -294,7 +292,7 @@ namespace DTC.Utilities
 
         private static void SaveSettings()
         {
-            var json = JsonConvert.SerializeObject(currentSettings);
+            var json = Json.Serialize(currentSettings);
             FileStorage.PersistSettingsFile(json);
         }
 
@@ -309,7 +307,7 @@ namespace DTC.Utilities
             SettingsData obj = null;
             try
             {
-                obj = JsonConvert.DeserializeObject<SettingsData>(json);
+                obj = Json.Deserialize<SettingsData>(json);
             }
             catch { }
 

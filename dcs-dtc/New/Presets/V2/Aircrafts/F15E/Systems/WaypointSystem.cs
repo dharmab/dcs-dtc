@@ -1,6 +1,4 @@
-﻿using System.Diagnostics;
-using System.Diagnostics.Eventing.Reader;
-using System.Runtime.Serialization;
+﻿using System.Text.Json.Serialization;
 using DTC.New.Presets.V2.Base.Systems;
 
 namespace DTC.New.Presets.V2.Aircrafts.F15E.Systems;
@@ -42,30 +40,30 @@ public class Waypoint : IWaypoint
     public bool UseRelativeOffsetLatLong { get; set; }
     public RelativeOffsetLatLong? RelativeOffsetLatLong { get; set; } = new();
 
-    [Newtonsoft.Json.JsonIgnore]
+    [JsonIgnore]
     public WaypointIdentifier Identifier { get; set; } = new();
 
-    [Newtonsoft.Json.JsonIgnore]
+    [JsonIgnore]
     public string DisplayName => Name + " (" + Identifier.WaypointId + ")";
 
-    [Newtonsoft.Json.JsonIgnore]
+    [JsonIgnore]
     public string DisplayLatitude =>
         Offset && UseRelativeOffsetBearingAndRange ? ""
         : Offset && UseRelativeOffsetLatLong
             ? $"{RelativeOffsetLatLong?.LatitudeDirection}{RelativeOffsetLatLong?.RelativeLatitude}"
         : Latitude;
 
-    [Newtonsoft.Json.JsonIgnore]
+    [JsonIgnore]
     public string DisplayLongitude =>
         Offset && UseRelativeOffsetBearingAndRange ? ""
         : Offset && UseRelativeOffsetLatLong
             ? $"{RelativeOffsetLatLong?.LongitudeDirection}{RelativeOffsetLatLong?.RelativeLongitude}"
         : Longitude;
 
-    [Newtonsoft.Json.JsonIgnore]
+    [JsonIgnore]
     public String Route { get; set; } = "";
 
-    [Newtonsoft.Json.JsonIgnore]
+    [JsonIgnore]
     public string ExtraDescription
     {
         get
@@ -82,17 +80,20 @@ public class Waypoint : IWaypoint
     }
 }
 
-public class WaypointSystem : WaypointSystem<Waypoint>
+public class WaypointSystem : WaypointSystem<Waypoint>, IJsonOnDeserialized
 {
-    String route;
+    private readonly string route;
 
-    public WaypointSystem(String route = "")
+    [JsonConstructor]
+    public WaypointSystem()
+        : this("") { }
+
+    public WaypointSystem(string route)
     {
         this.route = route;
     }
 
-    [OnDeserialized]
-    internal void OnDeserializedMethod(StreamingContext context)
+    void IJsonOnDeserialized.OnDeserialized()
     {
         this.RecalculateWaypointsProperties();
     }

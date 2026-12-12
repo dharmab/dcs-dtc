@@ -1,5 +1,4 @@
 {
-  "Aircraft": "OH58D",
   "Upload": {
     "Waypoints": false,
     "Radios": false
@@ -19,6 +18,7 @@
     "NavPointsRangeFrom": 1,
     "TgtPointsRangeFrom": 1
   },
+  "Aircraft": "OH58D",
   "Version": 2,
   "KneeboardNotes": null
 }

@@ -1,5 +1,4 @@
 {
-  "Aircraft": "F15E",
   "Upload": {
     "DisplayUploadMode": 1
   },
@@ -52,5 +51,6 @@
     "ILSFrequency": 108.10,
     "TGPCode": 1688
   },
+  "Aircraft": "F15E",
   "Version": 2
 }
