@@ -127,8 +127,9 @@ public class ValidationTests
     {
         var misc = new FA18.MiscSystem();
 
-        // The bullseye waypoint is not range checked.
-        Assert.Equal("500", misc.SetBullseyeWP("500"));
+        Assert.Equal("0", misc.SetBullseyeWP("0"));
+        Assert.Equal("0", misc.SetBullseyeWP("60"));
+        Assert.Equal("0", misc.SetBullseyeWP("-1"));
         Assert.Equal("126", misc.SetTacanChannel("126"));
         Assert.Equal("126", misc.SetTacanChannel("127"));
         Assert.Equal("99999", misc.SetBingo("99999"));
