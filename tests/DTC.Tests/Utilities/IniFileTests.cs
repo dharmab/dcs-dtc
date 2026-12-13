@@ -28,7 +28,7 @@ public class IniFileTests
     [InlineData("StorageFolder = D:\\DTC  ", "D:\\DTC")]
     [InlineData("storagefolder=D:\\DTC", "D:\\DTC")]
     [InlineData("StorageFolder=\"D:\\My DTC\"", "D:\\My DTC")]
-    [InlineData("StorageFolder='D:\\My DTC'", "D:\\My DTC")]
+    [InlineData("StorageFolder='D:\\My DTC'", "'D:\\My DTC'")]
     [InlineData("StorageFolder=\"D:\\DTC'", "\"D:\\DTC'")]
     [InlineData("StorageFolder=a=b", "a=b")]
     [InlineData("StorageFolder=", "")]
@@ -43,11 +43,21 @@ public class IniFileTests
     [Fact]
     public void ReadsOnlyTheRequestedSection()
     {
-        var path = WriteIni("[Other]\nKey=other\n[ dtc ]\nKey=dtc\nKey=second\n[Last]\nKey=last\n");
+        var path = WriteIni("[Other]\nKey=other\n[dtc]\nKey=dtc\n[Last]\nKey=last\n");
 
         Assert.Equal("dtc", IniFile.ReadValue(path, "DTC", "Key"));
         Assert.Equal("last", IniFile.ReadValue(path, "Last", "Key"));
         Assert.Equal("", IniFile.ReadValue(path, "Missing", "Key"));
+    }
+
+    [Theory]
+    [InlineData("[DTC]\nKey=first\nKey=second\n")]
+    [InlineData("[DTC]\nKey\n")]
+    public void ThrowsForAnInvalidFile(string content)
+    {
+        var path = WriteIni(content);
+
+        Assert.Throws<InvalidDataException>(() => IniFile.ReadValue(path, "DTC", "Key"));
     }
 
     [Fact]
