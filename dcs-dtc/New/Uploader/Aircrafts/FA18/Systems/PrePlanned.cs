@@ -258,7 +258,7 @@ public partial class FA18Uploader
         var b3 = LMFD.OSB08.Id;
         var b4 = LMFD.OSB09.Id;
         var b5 = LMFD.OSB10.Id;
-        var delay = Lua.Number(Settings.HornetCommandDelayMs * LMFD.OSB06.DelayFactor);
+        var delay = Lua.Number(BaseDelay * LMFD.OSB06.DelayFactor);
         var act = Lua.Number(LMFD.OSB06.Activation);
 
         return new CustomCommand(

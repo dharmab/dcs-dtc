@@ -283,7 +283,7 @@ public partial class FA18Uploader
 
     private CustomCommand GoToWaypoint(int sequence)
     {
-        var delay = Lua.Number(Settings.HornetCommandDelayMs * 2);
+        var delay = Lua.Number(BaseDelay * 2);
         return new CustomCommand(
             $"GoToWaypoint({Lua.Number(sequence)}, '{this.RMFD.Id}', '{this.RMFD.OSB12.Id}', '{this.RMFD.OSB13.Id}', {delay}, {Lua.Number(this.RMFD.OSB12.Activation)})"
         );

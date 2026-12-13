@@ -82,8 +82,8 @@ public partial class FA18Uploader
         var device = RMFD.Id;
         var down = RMFD.OSB04.Id;
         var right = RMFD.OSB07.Id;
-        var delay = Lua.Number(Settings.HornetCommandDelayMs * RMFD.OSB04.DelayFactor);
-        var post = Lua.Number(Settings.HornetCommandDelayMs * RMFD.OSB04.PostDelayFactor);
+        var delay = Lua.Number(BaseDelay * RMFD.OSB04.DelayFactor);
+        var post = Lua.Number(BaseDelay * RMFD.OSB04.PostDelayFactor);
         var act = Lua.Number(RMFD.OSB04.Activation);
 
         return new CustomCommand(

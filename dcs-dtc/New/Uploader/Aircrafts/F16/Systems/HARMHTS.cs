@@ -37,7 +37,7 @@ public partial class F16Uploader
             + $"rightMFDDeviceID = {RMFD.Id}, "
             + $"threatButtonId = {LMFD.OSB04.Id}, "
             + $"allButtonId = {LMFD.OSB05.Id}, "
-            + $"delay = {Lua.Number(Settings.ViperCommandDelayMs * LMFD.OSB20.DelayFactor)}, "
+            + $"delay = {Lua.Number(BaseDelay * LMFD.OSB20.DelayFactor)}, "
             + $"activation = {Lua.Number(LMFD.OSB20.Activation)}, "
             + $"class1 = {ButtonIf(hts.EnabledClasses[0], LMFD.OSB20)}, "
             + $"class2 = {ButtonIf(hts.EnabledClasses[1], LMFD.OSB19)}, "
@@ -146,7 +146,7 @@ public partial class F16Uploader
             + $"leftMFDDeviceID = {LMFD.Id}, "
             + $"rightMFDDeviceID = {RMFD.Id}, "
             + $"weaponStep = {LMFD.OSB06.Id}, "
-            + $"delay = {Lua.Number(Settings.ViperCommandDelayMs * LMFD.OSB06.DelayFactor)}, "
+            + $"delay = {Lua.Number(BaseDelay * LMFD.OSB06.DelayFactor)}, "
             + $"activation = {Lua.Number(LMFD.OSB06.Activation)}"
             + "}";
 
