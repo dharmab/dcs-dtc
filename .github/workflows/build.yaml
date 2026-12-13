@@ -36,7 +36,7 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
-      # The tests need the Windows Desktop runtime, so they run here instead of in the Check workflow.
+      # The Check workflow runs the tests on Linux, which skips tests that need Windows Forms. This step runs every test.
       - name: Run Tests
         run: dotnet test --project tests/DTC.Tests/DTC.Tests.csproj
 
