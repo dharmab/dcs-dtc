@@ -1,7 +1,28 @@
 ﻿namespace DTC.Utilities
 {
-    public static class Settings
+    /// <summary>
+    /// The app's settings, read from and saved to dtc-settings.json in a storage folder. Each
+    /// setter saves the file.
+    /// </summary>
+    public class Settings
     {
+        // Lazy runs the constructor once, even on concurrent first use.
+        private static readonly Lazy<Settings> defaultSettings = new(() =>
+            new Settings(FileStorage.Default)
+        );
+
+        /// <summary>
+        /// The settings in FileStorage.Default.
+        /// </summary>
+        public static Settings Default => defaultSettings.Value;
+
+        private readonly FileStorage storage;
+
+        public Settings(FileStorage storage)
+        {
+            this.storage = storage;
+        }
+
         private class SettingsData
         {
             public int TCPSendPort;
@@ -26,9 +47,9 @@
 
         // volatile, so that a thread that reads it outside the lock in LoadSettings sees the
         // settings only after they are fully read.
-        private static volatile SettingsData? currentSettings;
+        private volatile SettingsData? currentSettings;
 
-        public static bool LuaInstallStable
+        public bool LuaInstallStable
         {
             get
             {
@@ -46,7 +67,7 @@
             }
         }
 
-        public static bool LuaInstallOpenBeta
+        public bool LuaInstallOpenBeta
         {
             get
             {
@@ -64,7 +85,7 @@
             }
         }
 
-        public static string? LuaInstallFolderStable
+        public string? LuaInstallFolderStable
         {
             get { return Current.LuaInstallFolderStable; }
             set
@@ -74,7 +95,7 @@
             }
         }
 
-        public static string? LuaInstallFolderOpenBeta
+        public string? LuaInstallFolderOpenBeta
         {
             get { return Current.LuaInstallFolderOpenBeta; }
             set
@@ -84,7 +105,7 @@
             }
         }
 
-        public static bool AlwaysOnTop
+        public bool AlwaysOnTop
         {
             get { return Current.AlwaysOnTop; }
             set
@@ -94,7 +115,7 @@
             }
         }
 
-        public static bool SkipDCSInstallCheck
+        public bool SkipDCSInstallCheck
         {
             get { return Current.SkipDCSInstallCheck; }
             set
@@ -104,7 +125,7 @@
             }
         }
 
-        public static int TCPSendPort
+        public int TCPSendPort
         {
             get { return Current.TCPSendPort; }
             set
@@ -114,7 +135,7 @@
             }
         }
 
-        public static int UDPReceivePort
+        public int UDPReceivePort
         {
             get { return Current.UDPReceivePort; }
             set
@@ -124,7 +145,7 @@
             }
         }
 
-        public static int StrikeEagleCommandDelayMs
+        public int StrikeEagleCommandDelayMs
         {
             get { return Current.StrikeEagleCommandDelayMs; }
             set
@@ -134,7 +155,7 @@
             }
         }
 
-        public static int ViperCommandDelayMs
+        public int ViperCommandDelayMs
         {
             get { return Current.ViperCommandDelayMs; }
             set
@@ -144,7 +165,7 @@
             }
         }
 
-        public static int ApacheCommandDelayMs
+        public int ApacheCommandDelayMs
         {
             get { return Current.ApacheCommandDelayMs; }
             set
@@ -154,7 +175,7 @@
             }
         }
 
-        public static int HornetCommandDelayMs
+        public int HornetCommandDelayMs
         {
             get { return Current.HornetCommandDelayMs; }
             set
@@ -164,7 +185,7 @@
             }
         }
 
-        public static int C130CommandDelayMs
+        public int C130CommandDelayMs
         {
             get { return Current.C130CommandDelayMs; }
             set
@@ -174,7 +195,7 @@
             }
         }
 
-        public static int A10CommandDelayMs
+        public int A10CommandDelayMs
         {
             get { return Current.A10CommandDelayMs; }
             set
@@ -184,7 +205,7 @@
             }
         }
 
-        public static string? CaptureDialogShortcut
+        public string? CaptureDialogShortcut
         {
             get { return Current.CaptureDialogShortcut; }
             set
@@ -194,7 +215,7 @@
             }
         }
 
-        public static string? KneeboardDialogShortcut
+        public string? KneeboardDialogShortcut
         {
             get { return Current.KneeboardDialogShortcut; }
             set
@@ -204,7 +225,7 @@
             }
         }
 
-        public static int MainWindowX
+        public int MainWindowX
         {
             get { return Current.MainWindowX; }
             set
@@ -214,7 +235,7 @@
             }
         }
 
-        public static int MainWindowY
+        public int MainWindowY
         {
             get { return Current.MainWindowY; }
             set
@@ -224,22 +245,22 @@
             }
         }
 
-        private static void SaveSettings()
+        private void SaveSettings()
         {
             var json = Json.Serialize(Current);
-            FileStorage.PersistSettingsFile(json);
+            storage.PersistSettingsFile(json);
         }
 
         // The named pipe import reads settings from another thread than the UI. Without the
-        // lock, two threads that load settings first can both copy the default settings file,
-        // and the second copy throws.
-        private static readonly object loadLock = new();
+        // lock, two threads that load the settings first can both copy the default settings
+        // file, and the second copy throws.
+        private readonly object loadLock = new();
 
         /// <summary>
         /// Returns the settings, and reads them from the settings file on first use. Both the
         /// getters and the setters use it, so a setter that runs first does not find null.
         /// </summary>
-        private static SettingsData Current
+        private SettingsData Current
         {
             get
             {
@@ -265,9 +286,9 @@
             }
         }
 
-        private static SettingsData ReadSettings()
+        private SettingsData ReadSettings()
         {
-            var json = FileStorage.LoadSettingsFile();
+            var json = storage.LoadSettingsFile();
             SettingsData? obj = null;
             try
             {

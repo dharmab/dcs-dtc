@@ -9,7 +9,7 @@ public partial class AH64DUploader : Base.Uploader
     private readonly Presets.V2.Aircrafts.AH64D.Systems.UploadSystem upload;
 
     public AH64DUploader(AH64DAircraft ac, AH64DConfiguration cfg)
-        : base(ac, Settings.ApacheCommandDelayMs)
+        : base(ac, Settings.Default.ApacheCommandDelayMs)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

@@ -10,7 +10,7 @@ public partial class F16Uploader : Base.Uploader
     private readonly Presets.V2.Aircrafts.F16.Systems.UploadSystem upload;
 
     public F16Uploader(F16Aircraft ac, F16Configuration cfg)
-        : base(ac, Settings.ViperCommandDelayMs)
+        : base(ac, Settings.Default.ViperCommandDelayMs)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

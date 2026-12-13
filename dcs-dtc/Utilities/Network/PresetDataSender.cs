@@ -8,7 +8,7 @@ internal class PresetDataSender
     {
         try
         {
-            using (var tcpClient = new TcpClient("127.0.0.1", Settings.TCPSendPort))
+            using (var tcpClient = new TcpClient("127.0.0.1", Settings.Default.TCPSendPort))
             using (var ns = tcpClient.GetStream())
             using (var sw = new StreamWriter(ns))
             {

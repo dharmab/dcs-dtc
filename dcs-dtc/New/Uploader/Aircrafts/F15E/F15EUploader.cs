@@ -10,7 +10,7 @@ public partial class F15EUploader : Base.Uploader
     private readonly Presets.V2.Aircrafts.F15E.Systems.UploadSystem upload;
 
     public F15EUploader(F15EAircraft ac, F15EConfiguration cfg)
-        : base(ac, Settings.StrikeEagleCommandDelayMs)
+        : base(ac, Settings.Default.StrikeEagleCommandDelayMs)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

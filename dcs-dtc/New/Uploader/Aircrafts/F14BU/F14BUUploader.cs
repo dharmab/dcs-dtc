@@ -9,7 +9,7 @@ public partial class F14BUUploader : Base.Uploader
     private readonly Presets.V2.Aircrafts.F14BU.Systems.UploadSystem upload;
 
     public F14BUUploader(F14BUAircraft ac, F14BUConfiguration cfg)
-        : base(ac, Settings.C130CommandDelayMs)
+        : base(ac, Settings.Default.C130CommandDelayMs)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

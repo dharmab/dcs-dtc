@@ -121,7 +121,7 @@ public partial class PresetsPage : Page
                         if (IsPresetNotInUse(newName))
                         {
                             // oldName is set whenever preset is not null.
-                            FileStorage.RenamePresetFile(_aircraft, preset, oldName!);
+                            FileStorage.Default.RenamePresetFile(_aircraft, preset, oldName!);
                         }
                     }
                 }
@@ -139,7 +139,7 @@ public partial class PresetsPage : Page
 
     private bool IsPresetNotInUse(string name)
     {
-        if (FileStorage.PresetExists(_aircraft, name))
+        if (FileStorage.Default.PresetExists(_aircraft, name))
         {
             return DTCMessageBox.ShowQuestion(
                 $"Preset with name {name} already exists. Do you want to overwrite it?"

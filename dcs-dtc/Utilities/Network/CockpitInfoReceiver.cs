@@ -22,7 +22,7 @@ public class CockpitInfoReceiver
 
     public static void Start()
     {
-        socket.StartReceiving("127.0.0.1", Settings.UDPReceivePort, (string s) =>
+        socket.StartReceiving("127.0.0.1", Settings.Default.UDPReceivePort, (string s) =>
         {
             var d = Json.Deserialize<Data>(s);
             if (d != null)

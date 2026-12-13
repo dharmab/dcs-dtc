@@ -56,18 +56,18 @@ public abstract class Aircraft : IAircraft
     {
         var p = preset.Clone();
         Presets.Add(p);
-        FileStorage.PersistPreset(this, p);
+        FileStorage.Default.PersistPreset(this, p);
         return p;
     }
 
     public void PersistPreset(IPreset preset)
     {
-        FileStorage.PersistPreset(this, preset);
+        FileStorage.Default.PersistPreset(this, preset);
     }
 
     internal void DeletePreset(IPreset preset)
     {
         Presets.Remove(preset);
-        FileStorage.DeletePreset(this, preset);
+        FileStorage.Default.DeletePreset(this, preset);
     }
 }

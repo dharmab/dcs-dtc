@@ -1,4 +1,3 @@
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using DTC.Utilities;
 
@@ -12,7 +11,16 @@ internal static class TestEnvironment
     public static string StorageFolder { get; } =
         Path.Combine(Path.GetTempPath(), "DTC.Tests", Guid.NewGuid().ToString("N"));
 
-    // FileStorage reads and writes Documents\DCS-DTC by default. Without this, the tests
+    /// <summary>
+    /// Creates storage in a new subfolder of StorageFolder, for a test that needs its own
+    /// settings or custom emitters.
+    /// </summary>
+    public static FileStorage NewStorage()
+    {
+        return new FileStorage(Path.Combine(StorageFolder, Guid.NewGuid().ToString("N")));
+    }
+
+    // FileStorage.Default reads and writes Documents\DCS-DTC by default. Without this, the tests
     // would overwrite the settings and presets of whoever runs them.
     // The module initializer runs before any test touches FileStorage.
     // https://learn.microsoft.com/dotnet/csharp/language-reference/attributes/general#moduleinitializer-attribute
@@ -21,17 +29,6 @@ internal static class TestEnvironment
 #pragma warning restore CA2255
     internal static void Initialize()
     {
-        Directory.CreateDirectory(StorageFolder);
-        var field = typeof(FileStorage).GetField(
-            "storageFolder",
-            BindingFlags.NonPublic | BindingFlags.Static
-        );
-        if (field == null)
-        {
-            throw new InvalidOperationException(
-                "FileStorage.storageFolder not found. Update TestEnvironment to isolate the tests from the user's storage folder."
-            );
-        }
-        field.SetValue(null, StorageFolder);
+        FileStorage.Default = new FileStorage(StorageFolder);
     }
 }

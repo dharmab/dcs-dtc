@@ -10,7 +10,7 @@
             {
                 if (emitters == null)
                 {
-                    emitters = FileStorage.LoadEmitters();
+                    emitters = FileStorage.Default.LoadEmitters();
                 }
                 return emitters;
             }

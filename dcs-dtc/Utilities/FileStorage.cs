@@ -1,50 +1,79 @@
 ﻿namespace DTC.Utilities;
 
+/// <summary>
+/// Reads and writes settings, presets, and custom emitters in a storage folder, and reads the
+/// files that ship with the app from the app folder.
+/// </summary>
 public class FileStorage
 {
-    private static string? storageFolder;
+    private static FileStorage? defaultStorage;
+
+    /// <summary>
+    /// The storage that the app uses, in the folder that dtc.ini sets. Tests replace it with
+    /// storage in a temporary folder, so they don't overwrite the user's settings and presets.
+    /// Set it before the app reads any settings or presets.
+    /// </summary>
+    public static FileStorage Default
+    {
+        // EnsureInitialized can run the factory more than once on concurrent first use. Each run
+        // creates the same folder, and only one instance is kept.
+        // https://learn.microsoft.com/dotnet/api/system.threading.lazyinitializer.ensureinitialized
+        get => LazyInitializer.EnsureInitialized(ref defaultStorage, FromIniFile);
+        set => defaultStorage = value;
+    }
+
+    public string StorageFolder { get; }
+
+    /// <summary>
+    /// Creates storage in the given folder, and creates the folder if it doesn't exist.
+    /// </summary>
+    public FileStorage(string storageFolder)
+    {
+        try
+        {
+            Directory.CreateDirectory(storageFolder);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(
+                $"Unable to create storage folder: {storageFolder}. Check if the path is correct and that you have appropriate permissions.",
+                ex
+            );
+        }
+        StorageFolder = storageFolder;
+    }
 
     public static string GetCurrentFolder()
     {
         return System.AppContext.BaseDirectory;
     }
 
-    private static string GetStorageFolder()
+    /// <summary>
+    /// Creates storage in the StorageFolder that dtc.ini in the app folder sets, or in
+    /// Documents\DCS-DTC if dtc.ini doesn't set one.
+    /// </summary>
+    private static FileStorage FromIniFile()
     {
-        if (storageFolder == null)
+        string? storageFolder = null;
+        try
         {
-            try
-            {
-                storageFolder = IniFile.ReadValue(
-                    Path.Combine(GetCurrentFolder(), "dtc.ini"),
-                    "DTC",
-                    "StorageFolder"
-                );
-            }
-            catch { }
+            storageFolder = IniFile.ReadValue(
+                Path.Combine(GetCurrentFolder(), "dtc.ini"),
+                "DTC",
+                "StorageFolder"
+            );
+        }
+        catch { }
 
-            if (string.IsNullOrEmpty(storageFolder))
-            {
-                storageFolder = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                    "DCS-DTC"
-                );
-            }
-
-            try
-            {
-                Directory.CreateDirectory(storageFolder);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(
-                    $"Unable to create storage folder: {storageFolder}. Check if the path is correct and that you have appropriate permissions.",
-                    ex
-                );
-            }
+        if (string.IsNullOrEmpty(storageFolder))
+        {
+            storageFolder = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                "DCS-DTC"
+            );
         }
 
-        return storageFolder;
+        return new FileStorage(storageFolder);
     }
 
     private static void CopyDefaultSettingsFile(string path)
@@ -53,10 +82,9 @@ public class FileStorage
         File.Copy(defaultSettings, path);
     }
 
-    private static string GetSettingsFilePath()
+    private string GetSettingsFilePath()
     {
-        var path = GetStorageFolder();
-        return Path.Combine(path, "dtc-settings.json");
+        return Path.Combine(StorageFolder, "dtc-settings.json");
     }
 
     private static string GetAirbasesFilePath()
@@ -95,17 +123,17 @@ public class FileStorage
         }
     }
 
-    public static void PersistSettingsFile(string json)
+    public void PersistSettingsFile(string json)
     {
         WriteFile(GetSettingsFilePath(), json);
     }
 
-    public static string GetAircraftPresetsPath(IAircraft ac)
+    public string GetAircraftPresetsPath(IAircraft ac)
     {
-        return Path.Combine(GetStorageFolder(), "Presets", ac.GetAircraftModelName());
+        return Path.Combine(StorageFolder, "Presets", ac.GetAircraftModelName());
     }
 
-    public static void DeletePreset(IAircraft ac, IPreset preset)
+    public void DeletePreset(IAircraft ac, IPreset preset)
     {
         var path = Path.Combine(GetAircraftPresetsPath(ac), preset.Name + ".json");
         if (File.Exists(path))
@@ -114,7 +142,7 @@ public class FileStorage
         }
     }
 
-    public static void PersistPreset(IAircraft ac, IPreset preset)
+    public void PersistPreset(IAircraft ac, IPreset preset)
     {
         var path = GetAircraftPresetsPath(ac);
         Directory.CreateDirectory(path);
@@ -122,13 +150,13 @@ public class FileStorage
         WriteFile(Path.Combine(path, preset.Name + ".json"), json);
     }
 
-    public static bool PresetExists(IAircraft ac, string name)
+    public bool PresetExists(IAircraft ac, string name)
     {
         var path = GetAircraftPresetsPath(ac);
         return File.Exists(Path.Combine(path, name + ".json"));
     }
 
-    public static void RenamePresetFile(IAircraft aircraft, IPreset preset, string oldName)
+    public void RenamePresetFile(IAircraft aircraft, IPreset preset, string oldName)
     {
         var path = GetAircraftPresetsPath(aircraft);
         if (Directory.Exists(path))
@@ -147,7 +175,7 @@ public class FileStorage
         return null;
     }
 
-    public static string LoadSettingsFile()
+    public string LoadSettingsFile()
     {
         var path = GetSettingsFilePath();
         if (!File.Exists(path))
@@ -188,10 +216,10 @@ public class FileStorage
         return list;
     }
 
-    public static Emitter[] LoadEmitters()
+    public Emitter[] LoadEmitters()
     {
         var path = GetEmittersFilePath();
-        var customPath = Path.Combine(GetStorageFolder(), "dtc-emitters.json");
+        var customPath = Path.Combine(StorageFolder, "dtc-emitters.json");
         var json = File.ReadAllText(path);
         string? customJson = null;
         if (File.Exists(customPath))

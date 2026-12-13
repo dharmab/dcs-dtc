@@ -1,36 +1,21 @@
 using System.Collections.Concurrent;
-using System.Reflection;
 using DTC.Utilities;
 
 namespace DTC.Tests.Utilities;
 
-/// <summary>
-/// Runs tests that reset the app's global settings. xUnit runs this collection after the
-/// parallel tests, so that no other test reads the settings while they are reset.
-/// https://xunit.net/docs/running-tests-in-parallel
-/// </summary>
-[CollectionDefinition(DisableParallelization = true)]
-public class GlobalSettingsCollection { }
-
-[Collection(typeof(GlobalSettingsCollection))]
 public class SettingsTests
 {
     [Fact]
     public void LoadingSettingsOnManyThreadsAtOnceDoesNotThrow()
     {
-        var field = typeof(Settings).GetField(
-            "currentSettings",
-            BindingFlags.NonPublic | BindingFlags.Static
-        )!;
-        var settingsFile = Path.Combine(TestEnvironment.StorageFolder, "dtc-settings.json");
         const int threadCount = 16;
         var errors = new ConcurrentQueue<Exception>();
 
-        // The race doesn't occur on every run, so the test repeats it.
+        // The race doesn't occur on every run, so the test repeats it. Each attempt uses new
+        // settings in a new folder, so the first read copies the default settings file.
         for (var attempt = 0; attempt < 20; attempt++)
         {
-            field.SetValue(null, null);
-            File.Delete(settingsFile);
+            var settings = new Settings(TestEnvironment.NewStorage());
             using var start = new Barrier(threadCount);
 
             var threads = Enumerable
@@ -40,7 +25,7 @@ public class SettingsTests
                     start.SignalAndWait();
                     try
                     {
-                        _ = Settings.ViperCommandDelayMs;
+                        _ = settings.ViperCommandDelayMs;
                     }
                     catch (Exception e)
                     {
@@ -54,5 +39,35 @@ public class SettingsTests
         }
 
         Assert.Empty(errors);
+    }
+
+    [Fact]
+    public void SettersSaveTheSettingsFile()
+    {
+        var storage = TestEnvironment.NewStorage();
+
+        new Settings(storage).ViperCommandDelayMs = 300;
+
+        Assert.Equal(300, new Settings(storage).ViperCommandDelayMs);
+    }
+
+    [Fact]
+    public void SettingsHaveDefaultsAndMinimumDelays()
+    {
+        var storage = TestEnvironment.NewStorage();
+        var settings = new Settings(storage);
+
+        // The settings file is copied from dtc-settings.json, which sets only the ports.
+        Assert.Equal(43001, settings.TCPSendPort);
+        Assert.Equal(43000, settings.UDPReceivePort);
+        Assert.Equal(70, settings.StrikeEagleCommandDelayMs);
+        Assert.Equal(220, settings.ViperCommandDelayMs);
+        Assert.Equal(220, settings.HornetCommandDelayMs);
+        Assert.Equal(100, settings.ApacheCommandDelayMs);
+        Assert.Equal(150, settings.C130CommandDelayMs);
+        Assert.Equal(150, settings.A10CommandDelayMs);
+        Assert.Equal("Ctrl+Shift+d", settings.CaptureDialogShortcut);
+        Assert.Equal("Ctrl+Shift+k", settings.KneeboardDialogShortcut);
+        Assert.True(File.Exists(Path.Combine(storage.StorageFolder, "dtc-settings.json")));
     }
 }
