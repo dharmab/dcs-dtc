@@ -1,4 +1,5 @@
-﻿using DTC.New.Presets.V2.Base;
+﻿using System.Net.Sockets;
+using DTC.New.Presets.V2.Base;
 using DTC.New.UI.Base.Systems;
 using DTC.UI.Base.Controls;
 using DTC.Utilities;
@@ -27,11 +28,14 @@ public partial class AircraftPage : Page
         get { return aircraft; }
     }
 
-    public AircraftPage(Aircraft aircraft, Preset preset)
+    public AppServices Services { get; }
+
+    public AircraftPage(Aircraft aircraft, Preset preset, AppServices services)
     {
         InitializeComponent();
         this.aircraft = aircraft;
         this.preset = preset;
+        this.Services = services;
 
         RefreshPages();
 
@@ -221,6 +225,23 @@ public partial class AircraftPage : Page
     public virtual void UploadToJet(bool pilot, bool cpg)
     {
         throw new NotImplementedException();
+    }
+
+    /// <summary>
+    /// Runs an upload, and shows an error if DCS is not listening.
+    /// </summary>
+    protected static void RunUpload(Action upload)
+    {
+        try
+        {
+            upload();
+        }
+        catch (SocketException)
+        {
+            DTCMessageBox.ShowError(
+                "Error connecting to DCS. Make sure DTC is installed correctly, DCS is running and you are in the cockpit."
+            );
+        }
     }
 
     internal virtual bool AllowCopyFromClipboard(

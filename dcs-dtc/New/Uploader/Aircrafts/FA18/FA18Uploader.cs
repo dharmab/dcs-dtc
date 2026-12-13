@@ -2,6 +2,7 @@
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
 using DTC.Utilities.Extensions;
+using DTC.Utilities.Network;
 
 namespace DTC.New.Uploader.Aircrafts.FA18;
 
@@ -10,8 +11,13 @@ public partial class FA18Uploader : Base.Uploader
     private FA18Configuration config;
     private readonly Presets.V2.Aircrafts.FA18.Systems.UploadSystem upload;
 
-    public FA18Uploader(FA18Aircraft ac, FA18Configuration cfg)
-        : base(ac, Settings.Default.HornetCommandDelayMs)
+    public FA18Uploader(
+        FA18Aircraft ac,
+        FA18Configuration cfg,
+        Settings settings,
+        IScriptSender sender
+    )
+        : base(ac, settings.HornetCommandDelayMs, sender)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

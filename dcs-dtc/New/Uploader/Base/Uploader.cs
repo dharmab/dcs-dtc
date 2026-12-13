@@ -26,6 +26,7 @@ public abstract partial class Uploader
     private StringBuilder sb = new();
     private string aircraftModel;
     private readonly decimal baseDelay;
+    private readonly IScriptSender sender;
 
     /// <summary>
     /// The command delay in milliseconds from the aircraft's settings. Commands multiply it by
@@ -33,10 +34,11 @@ public abstract partial class Uploader
     /// </summary>
     protected decimal BaseDelay => this.baseDelay;
 
-    public Uploader(Aircraft aircraft, decimal baseDelay)
+    public Uploader(Aircraft aircraft, decimal baseDelay, IScriptSender sender)
     {
         this.aircraftModel = aircraft.GetAircraftModelName();
         this.baseDelay = baseDelay;
+        this.sender = sender;
     }
 
     protected void Cmd(ICommand cmd)
@@ -222,13 +224,7 @@ public abstract partial class Uploader
         var cmds = this.sb.ToString();
         if (string.IsNullOrEmpty(cmds))
             return;
-        SendScript(cmds);
-    }
-
-    // Tests override this to capture the script instead of sending it to DCS.
-    protected virtual void SendScript(string script)
-    {
-        PresetDataSender.Send(script);
+        sender.Send(cmds);
     }
 
     protected string RemoveSeparators(string s)

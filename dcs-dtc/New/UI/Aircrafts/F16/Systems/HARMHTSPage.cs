@@ -117,7 +117,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private string GetEmitterDescription(int code)
             {
-                foreach (var emitter in Emitters.EmittersList)
+                foreach (var emitter in this.parent.Emitters)
                 {
                     if (emitter.HARMCode == code)
                     {
@@ -142,6 +142,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
                 var table = (int)((DTCButton)sender!).Tag!;
                 var emitterList = new EmitterList(
+                    this.parent.Emitters,
                     _harm.Tables[table].Emitters,
                     5,
                     false,
@@ -315,7 +316,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     var enabled = _hts.EnabledClasses[i];
                     if (enabled)
                     {
-                        foreach (var emitter in Emitters.EmittersList)
+                        foreach (var emitter in this.parent.Emitters)
                         {
                             if (emitter.HTSTable == i + 1)
                             {
@@ -326,6 +327,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 }
 
                 var emitterList = new EmitterList(
+                    this.parent.Emitters,
                     emitterCodes.ToArray(),
                     8,
                     true,
@@ -351,7 +353,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
                 foreach (var emitterCode in selected)
                 {
-                    foreach (var emitter in Emitters.EmittersList)
+                    foreach (var emitter in this.parent.Emitters)
                     {
                         if (emitter.HARMCode == emitterCode)
                         {
@@ -370,6 +372,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             private void BtnManualEmittersEdit_Click(object? sender, System.EventArgs e)
             {
                 var emitterList = new EmitterList(
+                    this.parent.Emitters,
                     _hts.ManualEmitters,
                     8,
                     false,
@@ -402,7 +405,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 {
                     return "<None>";
                 }
-                foreach (var emitter in Emitters.EmittersList)
+                foreach (var emitter in this.parent.Emitters)
                 {
                     if (emitter.HARMCode == code)
                     {
@@ -486,6 +489,8 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         private HARMControl harmControl;
         private HTSControl htsControl;
         private Control? emitterList;
+
+        private Emitter[] Emitters => this.parent.Services.Emitters;
 
         public HARMHTSPage(F16Page parent)
             : base(parent, nameof(parent.Configuration.HARM), nameof(parent.Configuration.HTS))

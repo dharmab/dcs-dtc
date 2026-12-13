@@ -14,8 +14,8 @@ public class AH64DPage : AircraftPage
 {
     private AH64DCapture capture;
 
-    public AH64DPage(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public AH64DPage(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         this.capture = new(this, this.Configuration);
     }
@@ -111,8 +111,13 @@ public class AH64DPage : AircraftPage
 
     public void UploadToJet(AH64DConfiguration cfg, bool pilot)
     {
-        var upload = new AH64DUploader((AH64DAircraft)this.aircraft, cfg);
-        upload.Execute(pilot);
+        var upload = new AH64DUploader(
+            (AH64DAircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute(pilot));
 
         if (cfg.Upload?.Kneeboard == true)
         {

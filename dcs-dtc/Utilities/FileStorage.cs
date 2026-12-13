@@ -6,22 +6,6 @@
 /// </summary>
 public class FileStorage
 {
-    private static FileStorage? defaultStorage;
-
-    /// <summary>
-    /// The storage that the app uses, in the folder that dtc.ini sets. Tests replace it with
-    /// storage in a temporary folder, so they don't overwrite the user's settings and presets.
-    /// Set it before the app reads any settings or presets.
-    /// </summary>
-    public static FileStorage Default
-    {
-        // EnsureInitialized can run the factory more than once on concurrent first use. Each run
-        // creates the same folder, and only one instance is kept.
-        // https://learn.microsoft.com/dotnet/api/system.threading.lazyinitializer.ensureinitialized
-        get => LazyInitializer.EnsureInitialized(ref defaultStorage, FromIniFile);
-        set => defaultStorage = value;
-    }
-
     public string StorageFolder { get; }
 
     /// <summary>
@@ -52,7 +36,7 @@ public class FileStorage
     /// Creates storage in the StorageFolder that dtc.ini in the app folder sets, or in
     /// Documents\DCS-DTC if dtc.ini doesn't set one.
     /// </summary>
-    private static FileStorage FromIniFile()
+    public static FileStorage FromIniFile()
     {
         string? storageFolder = null;
         try

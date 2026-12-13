@@ -1,8 +1,9 @@
 ﻿using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.F16;
 
-public class F16Aircraft : Aircraft
+public class F16Aircraft(FileStorage storage) : Aircraft(storage)
 {
     public override string Name => "F-16C";
 

@@ -1,6 +1,7 @@
 ﻿using DTC.New.Presets.V2.Aircrafts.F16;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
+using DTC.Utilities.Network;
 
 namespace DTC.New.Uploader.Aircrafts.F16;
 
@@ -9,8 +10,13 @@ public partial class F16Uploader : Base.Uploader
     private F16Configuration config;
     private readonly Presets.V2.Aircrafts.F16.Systems.UploadSystem upload;
 
-    public F16Uploader(F16Aircraft ac, F16Configuration cfg)
-        : base(ac, Settings.Default.ViperCommandDelayMs)
+    public F16Uploader(
+        F16Aircraft ac,
+        F16Configuration cfg,
+        Settings settings,
+        IScriptSender sender
+    )
+        : base(ac, settings.ViperCommandDelayMs, sender)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

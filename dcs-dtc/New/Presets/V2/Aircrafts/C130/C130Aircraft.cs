@@ -1,8 +1,9 @@
 using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.C130;
 
-public class C130Aircraft : Aircraft
+public class C130Aircraft(FileStorage storage) : Aircraft(storage)
 {
     public override string Name => "C-130";
 

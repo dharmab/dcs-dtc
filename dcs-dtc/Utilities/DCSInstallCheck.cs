@@ -2,7 +2,7 @@
 
 namespace DTC.Utilities
 {
-    internal static class DCSInstallCheck
+    internal class DCSInstallCheck
     {
         [DllImport(
             "shell32.dll",
@@ -20,9 +20,16 @@ namespace DTC.Utilities
 
         public static string MAIN_LUA_FILE = "DCSDTC.lua";
 
-        public static bool Check()
+        private readonly Settings settings;
+
+        public DCSInstallCheck(Settings settings)
         {
-            if (Settings.Default.SkipDCSInstallCheck)
+            this.settings = settings;
+        }
+
+        public bool Check()
+        {
+            if (settings.SkipDCSInstallCheck)
                 return true;
 
             var savedGamesPath = SHGetKnownFolderPath(SavedGamesFolderGuid, 0);
@@ -32,28 +39,28 @@ namespace DTC.Utilities
                 return false;
             }
 
-            if (!Settings.Default.LuaInstallStable && !Settings.Default.LuaInstallOpenBeta)
+            if (!settings.LuaInstallStable && !settings.LuaInstallOpenBeta)
             {
-                Settings.Default.LuaInstallStable = true;
-                Settings.Default.LuaInstallOpenBeta = true;
+                settings.LuaInstallStable = true;
+                settings.LuaInstallOpenBeta = true;
             }
 
             var dcsStablePathExists = false;
             var dcsOpenBetaPathExists = false;
 
-            if (Settings.Default.LuaInstallStable)
+            if (settings.LuaInstallStable)
             {
-                if (string.IsNullOrEmpty(Settings.Default.LuaInstallFolderStable))
+                if (string.IsNullOrEmpty(settings.LuaInstallFolderStable))
                 {
                     var dcsStablePath = Path.Combine(savedGamesPath, "DCS");
                     dcsStablePathExists = Directory.Exists(dcsStablePath);
                     if (dcsStablePathExists)
                     {
-                        Settings.Default.LuaInstallFolderStable = dcsStablePath;
+                        settings.LuaInstallFolderStable = dcsStablePath;
                     }
                     else
                     {
-                        Settings.Default.LuaInstallStable = false;
+                        settings.LuaInstallStable = false;
                     }
                 }
                 else
@@ -62,19 +69,19 @@ namespace DTC.Utilities
                 }
             }
 
-            if (Settings.Default.LuaInstallOpenBeta)
+            if (settings.LuaInstallOpenBeta)
             {
-                if (string.IsNullOrEmpty(Settings.Default.LuaInstallFolderOpenBeta))
+                if (string.IsNullOrEmpty(settings.LuaInstallFolderOpenBeta))
                 {
                     var dcsOpenBetaPath = Path.Combine(savedGamesPath, "DCS.openbeta");
                     dcsOpenBetaPathExists = Directory.Exists(dcsOpenBetaPath);
                     if (dcsOpenBetaPathExists)
                     {
-                        Settings.Default.LuaInstallFolderOpenBeta = dcsOpenBetaPath;
+                        settings.LuaInstallFolderOpenBeta = dcsOpenBetaPath;
                     }
                     else
                     {
-                        Settings.Default.LuaInstallOpenBeta = false;
+                        settings.LuaInstallOpenBeta = false;
                     }
                 }
                 else
@@ -91,20 +98,16 @@ namespace DTC.Utilities
                 return false;
             }
 
-            if (Settings.Default.LuaInstallStable)
+            if (settings.LuaInstallStable)
             {
-                Settings.Default.LuaInstallStable = CheckAndInstall(
-                    Settings.Default.LuaInstallFolderStable
-                );
+                settings.LuaInstallStable = CheckAndInstall(settings.LuaInstallFolderStable);
             }
-            if (Settings.Default.LuaInstallOpenBeta)
+            if (settings.LuaInstallOpenBeta)
             {
-                Settings.Default.LuaInstallOpenBeta = CheckAndInstall(
-                    Settings.Default.LuaInstallFolderOpenBeta
-                );
+                settings.LuaInstallOpenBeta = CheckAndInstall(settings.LuaInstallFolderOpenBeta);
             }
 
-            if (!Settings.Default.LuaInstallStable && !Settings.Default.LuaInstallOpenBeta)
+            if (!settings.LuaInstallStable && !settings.LuaInstallOpenBeta)
             {
                 DTCMessageBox.ShowError(
                     "Cannot continue since DTC is not installed on either DCS or DCS.openbeta folder under Saved Games."
@@ -115,7 +118,7 @@ namespace DTC.Utilities
             return true;
         }
 
-        private static bool CheckAndInstall(string? path)
+        private bool CheckAndInstall(string? path)
         {
             // The checks above turn off the install when the folder is unknown, so the path
             // is set here. The check is for the compiler.
@@ -210,14 +213,14 @@ namespace DTC.Utilities
             return true;
         }
 
-        private static bool CopyDCSDTCFolder(string folderToCopy, string scriptsFolder)
+        private bool CopyDCSDTCFolder(string folderToCopy, string scriptsFolder)
         {
             var localFolderPath = Path.Combine(FileStorage.GetCurrentFolder(), "DCS", folderToCopy);
             var remoteFolderPath = Path.Combine(scriptsFolder, folderToCopy);
             return CompareAndCopyFolder(localFolderPath, remoteFolderPath);
         }
 
-        private static bool CompareAndCopyFolder(string localFolderPath, string remoteFolderPath)
+        private bool CompareAndCopyFolder(string localFolderPath, string remoteFolderPath)
         {
             var changed = false;
 
@@ -247,7 +250,7 @@ namespace DTC.Utilities
             return changed;
         }
 
-        private static bool CompareAndCopyFile(string localFilePath, string remoteFolderPath)
+        private bool CompareAndCopyFile(string localFilePath, string remoteFolderPath)
         {
             var fileName = Path.GetFileName(localFilePath);
             var remoteFilePath = Path.Combine(remoteFolderPath, fileName);
@@ -272,13 +275,13 @@ namespace DTC.Utilities
             return false;
         }
 
-        private static string CheckSpecialFileContents(string fileName, string localFileContent)
+        private string CheckSpecialFileContents(string fileName, string localFileContent)
         {
             if (fileName == "wptCapture.lua")
             {
                 localFileContent = localFileContent.Replace(
                     "Ctrl+Shift+d",
-                    Settings.Default.CaptureDialogShortcut
+                    settings.CaptureDialogShortcut
                 );
             }
 
@@ -286,7 +289,7 @@ namespace DTC.Utilities
             {
                 localFileContent = localFileContent.Replace(
                     "Ctrl+Shift+k",
-                    Settings.Default.KneeboardDialogShortcut
+                    settings.KneeboardDialogShortcut
                 );
             }
 

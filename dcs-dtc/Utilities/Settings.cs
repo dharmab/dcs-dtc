@@ -6,16 +6,6 @@
     /// </summary>
     public class Settings
     {
-        // Lazy runs the constructor once, even on concurrent first use.
-        private static readonly Lazy<Settings> defaultSettings = new(() =>
-            new Settings(FileStorage.Default)
-        );
-
-        /// <summary>
-        /// The settings in FileStorage.Default.
-        /// </summary>
-        public static Settings Default => defaultSettings.Value;
-
         private readonly FileStorage storage;
 
         public Settings(FileStorage storage)
@@ -251,8 +241,8 @@
             storage.PersistSettingsFile(json);
         }
 
-        // The named pipe import reads settings from another thread than the UI. Without the
-        // lock, two threads that load the settings first can both copy the default settings
+        // An upload started from the cockpit reads settings on the UDP receive thread, not the UI
+        // thread. Without the lock, two threads that load the settings first can both copy the default settings
         // file, and the second copy throws.
         private readonly object loadLock = new();
 

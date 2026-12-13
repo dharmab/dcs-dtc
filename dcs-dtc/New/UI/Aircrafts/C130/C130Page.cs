@@ -14,8 +14,8 @@ public class C130Page : AircraftPage
 {
     private readonly C130Capture capture;
 
-    public C130Page(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public C130Page(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         capture = new(this, this.Configuration);
     }
@@ -66,8 +66,13 @@ public class C130Page : AircraftPage
 
     public void UploadToJet(C130Configuration cfg, bool pilot)
     {
-        var upload = new C130Uploader((C130Aircraft)this.aircraft, cfg);
-        upload.Execute(pilot);
+        var upload = new C130Uploader(
+            (C130Aircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute(pilot));
     }
 
     protected override void WaypointCaptureReceived(WaypointCaptureData data)

@@ -14,8 +14,8 @@ public class CH47FPage : AircraftPage
 {
     private readonly CH47FCapture capture;
 
-    public CH47FPage(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public CH47FPage(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         capture = new(this, this.Configuration);
     }
@@ -66,8 +66,13 @@ public class CH47FPage : AircraftPage
 
     public void UploadToJet(CH47FConfiguration cfg, bool pilot)
     {
-        var upload = new CH47FUploader((CH47FAircraft)this.aircraft, cfg);
-        upload.Execute(pilot);
+        var upload = new CH47FUploader(
+            (CH47FAircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute(pilot));
     }
 
     protected override void WaypointCaptureReceived(WaypointCaptureData data)

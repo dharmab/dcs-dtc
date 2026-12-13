@@ -2,22 +2,25 @@
 using DTC.New.Presets.V2.Aircrafts.F15E;
 using DTC.New.Presets.V2.Aircrafts.F16;
 using DTC.New.Presets.V2.Aircrafts.FA18;
-using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
 
 namespace DTC.New.UI.Base.Pages;
 
 public partial class MainPage : Page
 {
-    public MainPage()
+    private readonly AppServices services;
+
+    public MainPage(AppServices services)
     {
         InitializeComponent();
+        this.services = services;
     }
 
     public override string PageTitle => "Home";
 
     public PresetsPage NavigateTo(string aircraft)
     {
-        var p = new PresetsPage(AircraftRepository.GetAircraft(aircraft));
+        var p = new PresetsPage(services.Aircraft.GetAircraft(aircraft), services);
         MainForm.AddPage(p);
         return p;
     }

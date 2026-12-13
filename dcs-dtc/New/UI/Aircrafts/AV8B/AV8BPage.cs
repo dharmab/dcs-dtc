@@ -14,8 +14,8 @@ public class AV8BPage : AircraftPage
 {
     private readonly AV8BCapture capture;
 
-    public AV8BPage(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public AV8BPage(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         capture = new(this, this.Configuration);
     }
@@ -60,8 +60,13 @@ public class AV8BPage : AircraftPage
 
     public void UploadToJet(AV8BConfiguration cfg, bool pilot)
     {
-        var upload = new AV8BUploader((AV8BAircraft)this.aircraft, cfg);
-        upload.Execute(pilot);
+        var upload = new AV8BUploader(
+            (AV8BAircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute(pilot));
     }
 
     protected override void WaypointCaptureReceived(WaypointCaptureData data)

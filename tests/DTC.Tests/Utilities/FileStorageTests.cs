@@ -5,8 +5,8 @@ using DTC.Utilities;
 namespace DTC.Tests.Utilities;
 
 /// <summary>
-/// Tests reading and writing files. TestEnvironment points FileStorage.Default at a temporary
-/// folder, and each test uses a TestAircraft with its own presets folder.
+/// Tests reading and writing files in TestEnvironment.Storage, a temporary folder. Each test
+/// uses a TestAircraft with its own presets folder.
 /// </summary>
 public class FileStorageTests
 {
@@ -18,21 +18,21 @@ public class FileStorageTests
         cfg.Upload!.Radios = true;
         var preset = new Preset("Strike", cfg);
 
-        FileStorage.Default.PersistPreset(aircraft, preset);
-        Assert.True(FileStorage.Default.PresetExists(aircraft, "Strike"));
+        TestEnvironment.Storage.PersistPreset(aircraft, preset);
+        Assert.True(TestEnvironment.Storage.PresetExists(aircraft, "Strike"));
 
         preset.Name = "CAS";
-        FileStorage.Default.RenamePresetFile(aircraft, preset, "Strike");
-        Assert.False(FileStorage.Default.PresetExists(aircraft, "Strike"));
-        Assert.True(FileStorage.Default.PresetExists(aircraft, "CAS"));
+        TestEnvironment.Storage.RenamePresetFile(aircraft, preset, "Strike");
+        Assert.False(TestEnvironment.Storage.PresetExists(aircraft, "Strike"));
+        Assert.True(TestEnvironment.Storage.PresetExists(aircraft, "CAS"));
 
-        var loaded = ConfigLoader.LoadPresets(aircraft);
+        var loaded = ConfigLoader.LoadPresets(TestEnvironment.Storage, aircraft);
         Assert.Equal(new[] { "CAS" }, loaded.Keys);
         Assert.True(((A10Configuration)loaded["CAS"]).Upload!.Radios);
 
-        FileStorage.Default.DeletePreset(aircraft, preset);
-        Assert.False(FileStorage.Default.PresetExists(aircraft, "CAS"));
-        Assert.Empty(ConfigLoader.LoadPresets(aircraft));
+        TestEnvironment.Storage.DeletePreset(aircraft, preset);
+        Assert.False(TestEnvironment.Storage.PresetExists(aircraft, "CAS"));
+        Assert.Empty(ConfigLoader.LoadPresets(TestEnvironment.Storage, aircraft));
     }
 
     [Fact]
@@ -40,7 +40,7 @@ public class FileStorageTests
     {
         var aircraft = new TestAircraft(typeof(A10Configuration));
 
-        var path = FileStorage.Default.GetAircraftPresetsPath(aircraft);
+        var path = TestEnvironment.Storage.GetAircraftPresetsPath(aircraft);
 
         Assert.Equal(
             Path.Combine(TestEnvironment.StorageFolder, "Presets", aircraft.GetAircraftModelName()),
@@ -52,11 +52,11 @@ public class FileStorageTests
     public void LoadPresetsReadsV1Files()
     {
         var aircraft = new TestAircraft(typeof(New.Presets.V2.Aircrafts.F16.F16Configuration));
-        var folder = FileStorage.Default.GetAircraftPresetsPath(aircraft);
+        var folder = TestEnvironment.Storage.GetAircraftPresetsPath(aircraft);
         Directory.CreateDirectory(folder);
         File.WriteAllText(Path.Combine(folder, "Old.json"), Fixtures.ReadPreset("V1-F16C"));
 
-        var loaded = ConfigLoader.LoadPresets(aircraft);
+        var loaded = ConfigLoader.LoadPresets(TestEnvironment.Storage, aircraft);
 
         Assert.IsType<New.Presets.V2.Aircrafts.F16.F16Configuration>(loaded["Old"]);
     }
@@ -65,12 +65,15 @@ public class FileStorageTests
     public void LoadPresetsSkipsInvalidFiles()
     {
         var aircraft = new TestAircraft(typeof(A10Configuration));
-        var folder = FileStorage.Default.GetAircraftPresetsPath(aircraft);
+        var folder = TestEnvironment.Storage.GetAircraftPresetsPath(aircraft);
         Directory.CreateDirectory(folder);
         File.WriteAllText(Path.Combine(folder, "Invalid.json"), "not json");
-        FileStorage.Default.PersistPreset(aircraft, new Preset("Valid", new A10Configuration()));
+        TestEnvironment.Storage.PersistPreset(
+            aircraft,
+            new Preset("Valid", new A10Configuration())
+        );
 
-        var loaded = ConfigLoader.LoadPresets(aircraft);
+        var loaded = ConfigLoader.LoadPresets(TestEnvironment.Storage, aircraft);
 
         Assert.Equal(new[] { "Valid" }, loaded.Keys);
     }

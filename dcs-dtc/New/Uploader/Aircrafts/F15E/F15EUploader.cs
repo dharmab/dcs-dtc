@@ -1,6 +1,7 @@
 ﻿using DTC.New.Presets.V2.Aircrafts.F15E;
 using DTC.New.Uploader.Base;
 using DTC.Utilities;
+using DTC.Utilities.Network;
 
 namespace DTC.New.Uploader.Aircrafts.F15E;
 
@@ -9,8 +10,13 @@ public partial class F15EUploader : Base.Uploader
     private F15EConfiguration config;
     private readonly Presets.V2.Aircrafts.F15E.Systems.UploadSystem upload;
 
-    public F15EUploader(F15EAircraft ac, F15EConfiguration cfg)
-        : base(ac, Settings.Default.StrikeEagleCommandDelayMs)
+    public F15EUploader(
+        F15EAircraft ac,
+        F15EConfiguration cfg,
+        Settings settings,
+        IScriptSender sender
+    )
+        : base(ac, settings.StrikeEagleCommandDelayMs, sender)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

@@ -14,8 +14,8 @@ public class KA50Page : AircraftPage
 {
     private readonly KA50Capture capture;
 
-    public KA50Page(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public KA50Page(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         capture = new(this, this.Configuration);
     }
@@ -64,8 +64,13 @@ public class KA50Page : AircraftPage
 
     public void UploadToJet(KA50Configuration cfg, bool pilot)
     {
-        var upload = new KA50Uploader((KA50Aircraft)this.aircraft, cfg);
-        upload.Execute(pilot);
+        var upload = new KA50Uploader(
+            (KA50Aircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute(pilot));
     }
 
     protected override void WaypointCaptureReceived(WaypointCaptureData data)

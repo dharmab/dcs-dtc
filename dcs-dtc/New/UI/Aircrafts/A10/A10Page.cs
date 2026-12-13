@@ -14,8 +14,8 @@ public class A10Page : AircraftPage
 {
     private readonly A10Capture capture;
 
-    public A10Page(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public A10Page(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         capture = new(this, this.Configuration);
     }
@@ -62,8 +62,13 @@ public class A10Page : AircraftPage
 
     public void UploadToJet(A10Configuration cfg, bool pilot)
     {
-        var upload = new A10Uploader((A10Aircraft)this.aircraft, cfg);
-        upload.Execute(pilot);
+        var upload = new A10Uploader(
+            (A10Aircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute(pilot));
     }
 
     protected override void WaypointCaptureReceived(WaypointCaptureData data)

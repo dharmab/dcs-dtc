@@ -3,7 +3,7 @@ using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.KA50;
 
-public class KA50Aircraft : Aircraft
+public class KA50Aircraft(FileStorage storage) : Aircraft(storage)
 {
     public override string Name => "Ka-50 III";
 

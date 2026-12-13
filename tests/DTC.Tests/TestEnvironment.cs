@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using DTC.Utilities;
 
 namespace DTC.Tests;
@@ -12,23 +11,21 @@ internal static class TestEnvironment
         Path.Combine(Path.GetTempPath(), "DTC.Tests", Guid.NewGuid().ToString("N"));
 
     /// <summary>
+    /// Storage in StorageFolder, shared by tests that don't need their own.
+    /// </summary>
+    public static FileStorage Storage { get; } = new(StorageFolder);
+
+    /// <summary>
+    /// Settings in Storage, with the defaults from dtc-settings.json.
+    /// </summary>
+    public static Settings Settings { get; } = new(Storage);
+
+    /// <summary>
     /// Creates storage in a new subfolder of StorageFolder, for a test that needs its own
     /// settings or custom emitters.
     /// </summary>
     public static FileStorage NewStorage()
     {
         return new FileStorage(Path.Combine(StorageFolder, Guid.NewGuid().ToString("N")));
-    }
-
-    // FileStorage.Default reads and writes Documents\DCS-DTC by default. Without this, the tests
-    // would overwrite the settings and presets of whoever runs them.
-    // The module initializer runs before any test touches FileStorage.
-    // https://learn.microsoft.com/dotnet/csharp/language-reference/attributes/general#moduleinitializer-attribute
-#pragma warning disable CA2255 // The initializer is in a test assembly, not a library.
-    [ModuleInitializer]
-#pragma warning restore CA2255
-    internal static void Initialize()
-    {
-        FileStorage.Default = new FileStorage(StorageFolder);
     }
 }

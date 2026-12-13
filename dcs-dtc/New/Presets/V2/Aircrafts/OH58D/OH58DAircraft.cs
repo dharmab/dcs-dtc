@@ -1,8 +1,9 @@
 using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.OH58D;
 
-public class OH58DAircraft : Aircraft
+public class OH58DAircraft(FileStorage storage) : Aircraft(storage)
 {
     public override string Name => "OH-58D Kiowa";
 
