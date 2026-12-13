@@ -19,8 +19,9 @@ partial class MainForm
         {
             components.Dispose();
         }
-        DTC.Utilities.Network.CockpitInfoReceiver.DataReceived -= DataReceiver_DataReceived;
-        DTC.Utilities.Network.CockpitInfoReceiver.Stop();
+        _services.CockpitInfo.DataReceived -= DataReceiver_DataReceived;
+        _services.CockpitInfo.Stop();
+        _services.WaypointCapture.Stop();
         presetNamedPipeImport.Stop();
         base.Dispose(disposing);
     }

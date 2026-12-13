@@ -4,21 +4,23 @@ namespace DTC.Utilities;
 
 internal class CockpitUploadHelper : IDisposable
 {
+    private readonly CockpitInfoReceiver receiver;
     private Action<bool, bool> callback;
     private bool pressed;
     private long uploadPressedTimestamp = 0;
     private bool pilot = false;
     private bool cpg = false;
 
-    public CockpitUploadHelper(Action<bool, bool> callback)
+    public CockpitUploadHelper(CockpitInfoReceiver receiver, Action<bool, bool> callback)
     {
+        this.receiver = receiver;
         this.callback = callback;
-        CockpitInfoReceiver.DataReceived += this.DataReceiver_DataReceived;
+        receiver.DataReceived += this.DataReceiver_DataReceived;
     }
 
     public void Dispose()
     {
-        CockpitInfoReceiver.DataReceived -= this.DataReceiver_DataReceived;
+        receiver.DataReceived -= this.DataReceiver_DataReceived;
     }
 
     private void DataReceiver_DataReceived(CockpitInfoReceiver.Data d)

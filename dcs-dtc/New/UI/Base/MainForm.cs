@@ -32,8 +32,8 @@ public partial class MainForm : Form
         ResetToPage(_mainPage);
         SetTopMost(_services.Settings.AlwaysOnTop);
 
-        CockpitInfoReceiver.DataReceived += DataReceiver_DataReceived;
-        CockpitInfoReceiver.Start(_services.Settings.UDPReceivePort);
+        _services.CockpitInfo.DataReceived += DataReceiver_DataReceived;
+        _services.CockpitInfo.Start(_services.Settings.UDPReceivePort);
 
         presetNamedPipeImport = new(_services.Aircraft);
         presetNamedPipeImport.Start();

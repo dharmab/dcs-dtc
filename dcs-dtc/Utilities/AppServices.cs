@@ -4,7 +4,7 @@ using DTC.Utilities.Network;
 namespace DTC.Utilities;
 
 /// <summary>
-/// The storage, settings and connection to DCS that the app's pages share. Program.Main creates
+/// The storage, settings and connections to DCS that the app's pages share. Program.Main creates
 /// one instance and passes it to the main form, which passes it to each page.
 /// </summary>
 public class AppServices
@@ -27,6 +27,17 @@ public class AppServices
     public IScriptSender Sender { get; }
 
     public AircraftRepository Aircraft { get; }
+
+    /// <summary>
+    /// Receives cockpit state from DCS. The main form starts it.
+    /// </summary>
+    public CockpitInfoReceiver CockpitInfo { get; } = new();
+
+    /// <summary>
+    /// Receives captured waypoints and kneeboard notes from DCS. The first aircraft page
+    /// starts it.
+    /// </summary>
+    public WaypointCaptureReceiver WaypointCapture { get; } = new();
 
     /// <summary>
     /// The emitters that ship with the app, followed by the custom emitters in the storage
