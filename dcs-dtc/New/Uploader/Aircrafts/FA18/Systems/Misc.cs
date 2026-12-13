@@ -145,8 +145,8 @@ public partial class FA18Uploader
     {
         var inc = IFEI.UP;
         var dec = IFEI.DOWN;
-        var delay = Lua.Number(Settings.HornetCommandDelayMs * inc.DelayFactor);
-        var postDelay = Lua.Number(Settings.HornetCommandDelayMs * inc.PostDelayFactor);
+        var delay = Lua.Number(BaseDelay * inc.DelayFactor);
+        var postDelay = Lua.Number(BaseDelay * inc.PostDelayFactor);
         return new CustomCommand(
             $"SetBingo({Lua.Number(bingo)}, {IFEI.Id}, {inc.Id}, {dec.Id}, {delay}, {Lua.Number(inc.Activation)}, {postDelay})"
         );

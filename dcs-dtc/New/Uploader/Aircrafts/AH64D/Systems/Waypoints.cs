@@ -402,7 +402,7 @@ public partial class AH64DUploader
             + $"next = {MFD_PLT_RIGHT.B3.Id}, "
             + $"T1 = {MFD_PLT_RIGHT.T1.Id}, "
             + $"T2 = {MFD_PLT_RIGHT.T2.Id}, "
-            + $"delay = {Lua.Number(Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.B3.DelayFactor)}, "
+            + $"delay = {Lua.Number(BaseDelay * MFD_PLT_RIGHT.B3.DelayFactor)}, "
             + $"action = {Lua.Number(MFD_PLT_RIGHT.B3.Activation)}"
             + "}";
         return new CustomCommand($"StoreCurrentCoords('{mfd.Name}', {s})");
@@ -417,7 +417,7 @@ public partial class AH64DUploader
             + $"R4 = {MFD_PLT_RIGHT.R4.Id}, "
             + $"R3 = {MFD_PLT_RIGHT.R3.Id}, "
             + $"R2 = {MFD_PLT_RIGHT.R2.Id}, "
-            + $"delay = {Lua.Number(Settings.ApacheCommandDelayMs * MFD_PLT_RIGHT.R2.DelayFactor)}, "
+            + $"delay = {Lua.Number(BaseDelay * MFD_PLT_RIGHT.R2.DelayFactor)}, "
             + $"action = {Lua.Number(MFD_PLT_RIGHT.R2.Activation)}"
             + "}";
         return new CustomCommand($"ClickEnd('{mfd.Name}', {s})");

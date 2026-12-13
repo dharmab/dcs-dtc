@@ -118,7 +118,7 @@ public partial class F16Uploader
                 + $"leftMFDDeviceID = {LMFD.Id}, "
                 + $"rightMFDDeviceID = {RMFD.Id}, "
                 + $"xmitButtonId = {LMFD.OSB06.Id}, "
-                + $"delay = {Lua.Number(Settings.ViperCommandDelayMs * LMFD.OSB06.DelayFactor)}, "
+                + $"delay = {Lua.Number(BaseDelay * LMFD.OSB06.DelayFactor)}, "
                 + $"activation = {Lua.Number(LMFD.OSB06.Activation)}, "
                 + $"expected = '{mode}'"
                 + "}";

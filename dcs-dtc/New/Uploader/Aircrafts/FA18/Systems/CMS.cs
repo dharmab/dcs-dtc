@@ -119,8 +119,8 @@ public partial class FA18Uploader
     private CustomCommand SelectDispenserProgram(int program)
     {
         var btn = LMFD.OSB20;
-        var delay = Lua.Number(Settings.HornetCommandDelayMs * btn.DelayFactor);
-        var postDelay = Lua.Number(Settings.HornetCommandDelayMs * btn.PostDelayFactor);
+        var delay = Lua.Number(BaseDelay * btn.DelayFactor);
+        var postDelay = Lua.Number(BaseDelay * btn.PostDelayFactor);
         return new CustomCommand(
             $"SelectDispenserProgram({Lua.Number(program)}, {LMFD.Id}, {btn.Id}, {delay}, {Lua.Number(btn.Activation)}, {postDelay})"
         );
@@ -131,8 +131,8 @@ public partial class FA18Uploader
         var qtyStr = Lua.Number(qty);
         var inc = LMFD.OSB12;
         var dec = LMFD.OSB13;
-        var delay = Lua.Number(Settings.HornetCommandDelayMs * inc.DelayFactor);
-        var postDelay = Lua.Number(Settings.HornetCommandDelayMs * inc.PostDelayFactor);
+        var delay = Lua.Number(BaseDelay * inc.DelayFactor);
+        var postDelay = Lua.Number(BaseDelay * inc.PostDelayFactor);
         return new CustomCommand(
             $"SetDispenser('{type}', {qtyStr}, {LMFD.Id}, {selectBtn.Id}, {inc.Id}, {dec.Id}, {delay}, {Lua.Number(inc.Activation)}, {postDelay})"
         );

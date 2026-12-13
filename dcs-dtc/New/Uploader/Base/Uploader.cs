@@ -27,6 +27,12 @@ public abstract partial class Uploader
     private string aircraftModel;
     private readonly decimal baseDelay;
 
+    /// <summary>
+    /// The command delay in milliseconds from the aircraft's settings. Commands multiply it by
+    /// their delay factors.
+    /// </summary>
+    protected decimal BaseDelay => this.baseDelay;
+
     public Uploader(Aircraft aircraft, decimal baseDelay)
     {
         this.aircraftModel = aircraft.GetAircraftModelName();
