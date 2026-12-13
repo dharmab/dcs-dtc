@@ -9,7 +9,7 @@ public partial class KA50Uploader : Base.Uploader
     private readonly Presets.V2.Aircrafts.KA50.Systems.UploadSystem upload;
 
     public KA50Uploader(KA50Aircraft ac, KA50Configuration cfg)
-        : base(ac, Settings.C130CommandDelayMs)
+        : base(ac, Settings.Default.C130CommandDelayMs)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

@@ -9,7 +9,7 @@ public partial class OH58DUploader : Base.Uploader
     private readonly Presets.V2.Aircrafts.OH58D.Systems.UploadSystem upload;
 
     public OH58DUploader(OH58DAircraft ac, OH58DConfiguration cfg)
-        : base(ac, Settings.C130CommandDelayMs)
+        : base(ac, Settings.Default.C130CommandDelayMs)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

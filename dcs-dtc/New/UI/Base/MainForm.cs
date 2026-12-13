@@ -27,7 +27,7 @@ public partial class MainForm : Form
         lblVersion.Text = "Version " + Util.GetAppVersion();
 
         ResetToPage(_mainPage);
-        SetTopMost(Settings.AlwaysOnTop);
+        SetTopMost(Settings.Default.AlwaysOnTop);
 
         CockpitInfoReceiver.DataReceived += DataReceiver_DataReceived;
         CockpitInfoReceiver.Start();
@@ -37,12 +37,12 @@ public partial class MainForm : Form
 
         commandLineProcessor = new(this);
 
-        var position = new Point(Settings.MainWindowX, Settings.MainWindowY);
+        var position = new Point(Settings.Default.MainWindowX, Settings.Default.MainWindowY);
         if (!IsVisibleOnAnyScreen(new Rectangle(position, this.Size)))
         {
             position = new Point(
-                Math.Max(Settings.MainWindowX, 0),
-                Math.Max(Settings.MainWindowY, 0)
+                Math.Max(Settings.Default.MainWindowX, 0),
+                Math.Max(Settings.Default.MainWindowY, 0)
             );
         }
 
@@ -65,8 +65,8 @@ public partial class MainForm : Form
 
     private void MainForm_Move(object? sender, EventArgs e)
     {
-        Settings.MainWindowX = Location.X;
-        Settings.MainWindowY = Location.Y;
+        Settings.Default.MainWindowX = Location.X;
+        Settings.Default.MainWindowY = Location.Y;
     }
 
     protected override bool ShowWithoutActivation
@@ -236,7 +236,7 @@ public partial class MainForm : Form
     public void SetTopMost(bool topMost)
     {
         this.TopMost = topMost;
-        Settings.AlwaysOnTop = topMost;
+        Settings.Default.AlwaysOnTop = topMost;
         lblPin.Image = topMost ? Properties.Resources.redpin : Properties.Resources.pin;
     }
 

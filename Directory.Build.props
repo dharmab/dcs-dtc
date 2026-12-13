@@ -3,7 +3,7 @@
        https://learn.microsoft.com/visualstudio/msbuild/customize-by-directory -->
   <PropertyGroup>
     <!-- Lets macOS and Linux build, format, and lint the Windows Forms projects.
-         The tests still need Windows to run. -->
+         make test-cs runs the tests without the Windows Desktop runtime. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
 
     <!-- Reports IDE code style rules from .editorconfig at build time, at the severity .editorconfig sets.

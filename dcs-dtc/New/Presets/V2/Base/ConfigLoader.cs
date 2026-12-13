@@ -7,7 +7,7 @@ internal class ConfigLoader
 {
     public static Dictionary<string, IConfiguration> LoadPresets(IAircraft ac)
     {
-        var path = FileStorage.GetAircraftPresetsPath(ac);
+        var path = FileStorage.Default.GetAircraftPresetsPath(ac);
         var dic = new Dictionary<string, IConfiguration>();
         if (Directory.Exists(path))
         {

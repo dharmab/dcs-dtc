@@ -22,7 +22,7 @@ namespace DTC.Utilities
 
         public static bool Check()
         {
-            if (Settings.SkipDCSInstallCheck)
+            if (Settings.Default.SkipDCSInstallCheck)
                 return true;
 
             var savedGamesPath = SHGetKnownFolderPath(SavedGamesFolderGuid, 0);
@@ -32,28 +32,28 @@ namespace DTC.Utilities
                 return false;
             }
 
-            if (!Settings.LuaInstallStable && !Settings.LuaInstallOpenBeta)
+            if (!Settings.Default.LuaInstallStable && !Settings.Default.LuaInstallOpenBeta)
             {
-                Settings.LuaInstallStable = true;
-                Settings.LuaInstallOpenBeta = true;
+                Settings.Default.LuaInstallStable = true;
+                Settings.Default.LuaInstallOpenBeta = true;
             }
 
             var dcsStablePathExists = false;
             var dcsOpenBetaPathExists = false;
 
-            if (Settings.LuaInstallStable)
+            if (Settings.Default.LuaInstallStable)
             {
-                if (string.IsNullOrEmpty(Settings.LuaInstallFolderStable))
+                if (string.IsNullOrEmpty(Settings.Default.LuaInstallFolderStable))
                 {
                     var dcsStablePath = Path.Combine(savedGamesPath, "DCS");
                     dcsStablePathExists = Directory.Exists(dcsStablePath);
                     if (dcsStablePathExists)
                     {
-                        Settings.LuaInstallFolderStable = dcsStablePath;
+                        Settings.Default.LuaInstallFolderStable = dcsStablePath;
                     }
                     else
                     {
-                        Settings.LuaInstallStable = false;
+                        Settings.Default.LuaInstallStable = false;
                     }
                 }
                 else
@@ -62,19 +62,19 @@ namespace DTC.Utilities
                 }
             }
 
-            if (Settings.LuaInstallOpenBeta)
+            if (Settings.Default.LuaInstallOpenBeta)
             {
-                if (string.IsNullOrEmpty(Settings.LuaInstallFolderOpenBeta))
+                if (string.IsNullOrEmpty(Settings.Default.LuaInstallFolderOpenBeta))
                 {
                     var dcsOpenBetaPath = Path.Combine(savedGamesPath, "DCS.openbeta");
                     dcsOpenBetaPathExists = Directory.Exists(dcsOpenBetaPath);
                     if (dcsOpenBetaPathExists)
                     {
-                        Settings.LuaInstallFolderOpenBeta = dcsOpenBetaPath;
+                        Settings.Default.LuaInstallFolderOpenBeta = dcsOpenBetaPath;
                     }
                     else
                     {
-                        Settings.LuaInstallOpenBeta = false;
+                        Settings.Default.LuaInstallOpenBeta = false;
                     }
                 }
                 else
@@ -91,16 +91,20 @@ namespace DTC.Utilities
                 return false;
             }
 
-            if (Settings.LuaInstallStable)
+            if (Settings.Default.LuaInstallStable)
             {
-                Settings.LuaInstallStable = CheckAndInstall(Settings.LuaInstallFolderStable);
+                Settings.Default.LuaInstallStable = CheckAndInstall(
+                    Settings.Default.LuaInstallFolderStable
+                );
             }
-            if (Settings.LuaInstallOpenBeta)
+            if (Settings.Default.LuaInstallOpenBeta)
             {
-                Settings.LuaInstallOpenBeta = CheckAndInstall(Settings.LuaInstallFolderOpenBeta);
+                Settings.Default.LuaInstallOpenBeta = CheckAndInstall(
+                    Settings.Default.LuaInstallFolderOpenBeta
+                );
             }
 
-            if (!Settings.LuaInstallStable && !Settings.LuaInstallOpenBeta)
+            if (!Settings.Default.LuaInstallStable && !Settings.Default.LuaInstallOpenBeta)
             {
                 DTCMessageBox.ShowError(
                     "Cannot continue since DTC is not installed on either DCS or DCS.openbeta folder under Saved Games."
@@ -274,7 +278,7 @@ namespace DTC.Utilities
             {
                 localFileContent = localFileContent.Replace(
                     "Ctrl+Shift+d",
-                    Settings.CaptureDialogShortcut
+                    Settings.Default.CaptureDialogShortcut
                 );
             }
 
@@ -282,7 +286,7 @@ namespace DTC.Utilities
             {
                 localFileContent = localFileContent.Replace(
                     "Ctrl+Shift+k",
-                    Settings.KneeboardDialogShortcut
+                    Settings.Default.KneeboardDialogShortcut
                 );
             }
 

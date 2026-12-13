@@ -9,7 +9,7 @@ public partial class AV8BUploader : Base.Uploader
     private readonly Presets.V2.Aircrafts.AV8B.Systems.UploadSystem upload;
 
     public AV8BUploader(AV8BAircraft ac, AV8BConfiguration cfg)
-        : base(ac, Settings.C130CommandDelayMs)
+        : base(ac, Settings.Default.C130CommandDelayMs)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

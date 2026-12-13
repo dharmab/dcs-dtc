@@ -86,14 +86,17 @@ internal static class Fixtures
     }
 
     /// <summary>
-    /// Saves a configuration with FileStorage.PersistPreset and returns the file contents.
+    /// Saves a configuration with FileStorage.Default.PersistPreset and returns the file contents.
     /// </summary>
     public static string SaveAndRead(Configuration cfg)
     {
         var aircraft = new TestAircraft(cfg.GetType());
         var preset = new Preset("preset", cfg);
-        FileStorage.PersistPreset(aircraft, preset);
-        var path = Path.Combine(FileStorage.GetAircraftPresetsPath(aircraft), "preset.json");
+        FileStorage.Default.PersistPreset(aircraft, preset);
+        var path = Path.Combine(
+            FileStorage.Default.GetAircraftPresetsPath(aircraft),
+            "preset.json"
+        );
         return File.ReadAllText(path);
     }
 }
