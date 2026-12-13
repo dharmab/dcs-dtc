@@ -12,7 +12,7 @@ namespace DTC.UI.Base.Controls
 
         public delegate void Reorder(int indexFrom, int indexTo);
 
-        public Reorder ReorderCallback;
+        public Reorder? ReorderCallback;
 
         public DTCDataGrid()
         {

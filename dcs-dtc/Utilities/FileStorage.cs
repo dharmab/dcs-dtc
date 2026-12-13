@@ -2,7 +2,7 @@
 
 public class FileStorage
 {
-    private static string storageFolder;
+    private static string? storageFolder;
 
     public static string GetCurrentFolder()
     {

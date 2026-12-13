@@ -9,17 +9,17 @@ public class DTCCoordinateTextBox2 : UserControl
     private CoordinateFormat format;
     private DTCMaskedTextBox textBox;
     private DTCLabel label;
-    private DTCCoordinateConverter converter;
+    private DTCCoordinateConverter? converter;
     private Coordinate? coordinate;
     public bool valid = false;
     private bool firstClick = true;
-    private Control coordinateConverterParent;
+    private Control? coordinateConverterParent;
 
-    public event Action<Coordinate?> CoordinateChanged;
-    public event Action WillOpenConverter;
-    public event Action<int> ElevationPasted;
+    public event Action<Coordinate?>? CoordinateChanged;
+    public event Action? WillOpenConverter;
+    public event Action<int>? ElevationPasted;
 
-    public Control CoordinateConverterParent
+    public Control? CoordinateConverterParent
     {
         get => this.coordinateConverterParent;
         set => this.coordinateConverterParent = value;

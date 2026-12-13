@@ -75,7 +75,7 @@ public class RadioPreset
 {
     public int Number { get; set; }
     public string? Name { get; set; }
-    public string Frequency { get; set; }
+    public string Frequency { get; set; } = "";
 
     public RadioPreset(int number)
     {

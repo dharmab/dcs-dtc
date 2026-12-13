@@ -19,23 +19,23 @@ public partial class EmitterList : UserControl
         }
 
         public bool Checked { get; set; }
-        public string Country
+        public string? Country
         {
             get => Emitter.Country;
         }
-        public string F16RWR
+        public string? F16RWR
         {
             get => Emitter.F16RWR;
         }
-        public string Type
+        public string? Type
         {
             get => Emitter.Type;
         }
-        public string Name
+        public string? Name
         {
             get => Emitter.Name;
         }
-        public string NATO
+        public string? NATO
         {
             get => Emitter.NATO;
         }

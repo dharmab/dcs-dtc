@@ -11,10 +11,12 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             private Mode mode;
             private MFDConfiguration mfd;
             private DTCDropDown[] pagesDropDown = new DTCDropDown[3];
-            private DTCDropDown selectedPageDropDown;
-            private DTCDropDown fcrModeDropDown;
-            private DTCDropDown fcrAzBarsDropDown;
-            private DTCDropDown fcrRangeDropDown;
+
+            // The page calls the Setup methods, which set these, right after it creates a row.
+            private DTCDropDown selectedPageDropDown = null!;
+            private DTCDropDown fcrModeDropDown = null!;
+            private DTCDropDown fcrAzBarsDropDown = null!;
+            private DTCDropDown fcrRangeDropDown = null!;
             private MFDPage parent;
 
             public Row(MFDPage parent, Mode mode, MFDConfiguration mfd)

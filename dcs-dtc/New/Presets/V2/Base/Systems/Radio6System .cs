@@ -137,7 +137,7 @@ public class Radio6Conf
 {
     public int Number { get; set; }
     public RadioType Type { get; set; } = RadioType.UHF;
-    public string Name { get; set; }
+    public string Name { get; set; } = "";
     public bool Visible { get; set; } = true;
     public bool VisibleMode { get; set; } = true;
 

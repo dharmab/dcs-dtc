@@ -7,7 +7,9 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
     public partial class WaypointEditPanel : UserControl, IWaypointEditCustomPanel
     {
         private readonly WaypointSystem waypointSystem;
-        private Waypoint waypoint;
+
+        // LoadWaypoint sets this before the panel is shown.
+        private Waypoint waypoint = null!;
         private Action<bool>? coordinateInputEnabledCallback;
         private Action<bool>? timeOverSteerpointEnabledCallback;
 

@@ -8,7 +8,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
     {
         private PrePlannedSystem prePlanned;
         private PrePlannedEdit _edit;
-        private PrePlannedOverview _overview;
+        private PrePlannedOverview? _overview;
         private SteerPointEdit _stpEdit;
 
         public PrePlannedPage(FA18Page parent)

@@ -13,7 +13,7 @@ public class CMSystem
 
     public CMSystem()
     {
-        Programs = new Program[5];
+        programs = new Program[5];
         Programs[0] = new Program(1, 1, 1, (decimal)1.0, 10, false);
         Programs[1] = new Program(2, 1, 1, (decimal)0.5, 10, false);
         Programs[2] = new Program(3, 2, 2, (decimal)1.0, 5, false);

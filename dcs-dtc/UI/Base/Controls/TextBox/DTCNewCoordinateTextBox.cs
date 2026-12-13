@@ -8,7 +8,7 @@ namespace DTC.UI.Base.Controls.TextBox
 {
     internal class DTCNewCoordinateTextBox : DTCNewTextBox
     {
-        private Label label;
+        private Label? label;
 
         protected override int GetLabelWidth()
         {

@@ -7,7 +7,7 @@ namespace DTC.New.UI.Aircrafts.AH64D.Systems
     public partial class WaypointEditPanel : UserControl, IWaypointEditCustomPanel
     {
         private readonly PointType[] allowedPointTypes;
-        private Identifier[] idents;
+        private Identifier[] idents = [];
 
         public WaypointEditPanel(params PointType[] allowedPointTypes)
         {

@@ -49,11 +49,12 @@ internal class AH64DCapture
             wpt.Longitude = coord.Lon;
             wpt.Elevation = int.Parse(d.elevation);
             wpt.Target = d.target;
-            wpt.PointType = d.pointType;
-            wpt.Identifier = d.identifier;
+            wpt.PointType = d.pointType ?? "";
+            wpt.Identifier = d.identifier ?? "";
             wpt.Free = d.free?.ToUpper();
 
-            if (wpt.PointType == null)
+            // Captures from other aircraft send no point type.
+            if (d.pointType == null)
             {
                 if (!wpt.Target)
                 {

@@ -136,14 +136,12 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 this.parent.SavePreset();
             }
 
-            private EmitterList emitterList;
-
             private void BtnEdit_Click(object? sender, System.EventArgs e)
             {
                 this.parent.Shown();
 
                 var table = (int)((DTCButton)sender!).Tag!;
-                this.emitterList = new EmitterList(
+                var emitterList = new EmitterList(
                     _harm.Tables[table].Emitters,
                     5,
                     false,
@@ -152,9 +150,9 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     true,
                     false
                 );
-                this.emitterList.Tag = table;
+                emitterList.Tag = table;
 
-                this.parent.ShowEmitterList(this.emitterList);
+                this.parent.ShowEmitterList(emitterList);
             }
 
             private void EmitterListCancel(EmitterList sender)
@@ -164,7 +162,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void EmitterListOk(EmitterList sender, int[] selected)
             {
-                var table = (int)this.emitterList.Tag!;
+                var table = (int)sender.Tag!;
                 _harm.Tables[table].Emitters = selected;
 
                 this.parent.Shown();
@@ -226,6 +224,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 ReloadControls();
             }
 
+            [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(chkManual))]
             private void ReloadControls()
             {
                 var margin = 15;
@@ -307,11 +306,9 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 }
             }
 
-            private EmitterList emitterList;
-
             private void BtnClassesEdit_Click(object? sender, System.EventArgs e)
             {
-                var emitterList = new List<int>();
+                var emitterCodes = new List<int>();
 
                 for (var i = 0; i < _hts.EnabledClasses.Length; i++)
                 {
@@ -322,14 +319,14 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                         {
                             if (emitter.HTSTable == i + 1)
                             {
-                                emitterList.Add(emitter.HARMCode);
+                                emitterCodes.Add(emitter.HARMCode);
                             }
                         }
                     }
                 }
 
-                this.emitterList = new EmitterList(
-                    emitterList.ToArray(),
+                var emitterList = new EmitterList(
+                    emitterCodes.ToArray(),
                     8,
                     true,
                     HTSClassesOk,
@@ -337,7 +334,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     false,
                     true
                 );
-                this.parent.ShowEmitterList(this.emitterList);
+                this.parent.ShowEmitterList(emitterList);
             }
 
             private void HTSClassesCancel(EmitterList sender)
@@ -372,7 +369,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void BtnManualEmittersEdit_Click(object? sender, System.EventArgs e)
             {
-                this.emitterList = new EmitterList(
+                var emitterList = new EmitterList(
                     _hts.ManualEmitters,
                     8,
                     false,
@@ -381,7 +378,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     true,
                     false
                 );
-                this.parent.ShowEmitterList(this.emitterList);
+                this.parent.ShowEmitterList(emitterList);
             }
 
             private void ManualEmitterListCancel(EmitterList sender)

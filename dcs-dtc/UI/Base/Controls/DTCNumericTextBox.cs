@@ -17,7 +17,7 @@ namespace DTC.UI.Base.Controls
             Octal,
         }
 
-        public event TextBoxChangedCallback TextBoxChanged;
+        public event TextBoxChangedCallback? TextBoxChanged;
 
         private System.Windows.Forms.TextBox textBox;
         private DTCLabel label;
@@ -251,6 +251,7 @@ namespace DTC.UI.Base.Controls
             textBox.SelectAll();
         }
 
+        [MemberNotNull(nameof(textBox), nameof(label))]
         private void InitializeComponent()
         {
             this.textBox = new System.Windows.Forms.TextBox();

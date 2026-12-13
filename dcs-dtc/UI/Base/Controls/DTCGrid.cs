@@ -9,16 +9,16 @@ public class DTCGridShowContextMenuArgs : EventArgs
 
 public class DTCGrid : UserControl
 {
-    private DTCGridColumn[] columns;
+    private DTCGridColumn[] columns = [];
 
     private DTCGridReorder grid = new();
     private BindingSource dataSource = new BindingSource();
     private bool suppressSelectionChangeEvents;
 
-    public event Action<DTCGridReorderArgs> Reorder;
-    public event Action<DTCGridShowContextMenuArgs> ShowContextMenu;
-    public event EventHandler SelectionChanged;
-    public event Action<DataGridViewRow> RowFormatting;
+    public event Action<DTCGridReorderArgs>? Reorder;
+    public event Action<DTCGridShowContextMenuArgs>? ShowContextMenu;
+    public event EventHandler? SelectionChanged;
+    public event Action<DataGridViewRow>? RowFormatting;
 
     public bool Multiselect
     {

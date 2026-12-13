@@ -19,7 +19,15 @@ namespace DTC.New.UI.Base.Systems
         protected readonly AircraftPage parent;
         private readonly List<ConfigurationSystem> systems;
 
-        public AircraftSystemPage() { }
+        /// <summary>
+        /// Creates a page without a parent, for the designer and for <see cref="Divider"/>,
+        /// which never read the parent or the systems.
+        /// </summary>
+        public AircraftSystemPage()
+        {
+            this.parent = null!;
+            this.systems = [];
+        }
 
         public AircraftSystemPage(AircraftPage parent, params string[] systemNames)
             : base()

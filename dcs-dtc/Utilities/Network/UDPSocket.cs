@@ -6,7 +6,7 @@ namespace DTC.Utilities.Network;
 
 public class UDPSocket
 {
-    private Socket socket;
+    private Socket? socket;
     private const int bufSize = 8 * 1024;
     private State state = new State();
     private EndPoint epFrom = new IPEndPoint(IPAddress.Any, 0);
@@ -29,7 +29,7 @@ public class UDPSocket
             socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
             socket.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.ReuseAddress, true);
             socket.Bind(new IPEndPoint(IPAddress.Parse(address), port));
-            Receive(callback);
+            Receive(socket, callback);
         }
     }
 
@@ -52,7 +52,7 @@ public class UDPSocket
         stop = true;
     }
 
-    private void Receive(ReceiveCallback callback)
+    private void Receive(Socket socket, ReceiveCallback callback)
     {
         socket.BeginReceiveFrom(
             state.buffer,

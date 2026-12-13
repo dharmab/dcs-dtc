@@ -9,7 +9,9 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
     {
         private readonly WaypointSystem waypointSystem;
         private readonly F16Page parent;
-        private Waypoint waypoint;
+
+        // LoadWaypoint sets this before the panel is shown.
+        private Waypoint waypoint = null!;
 
         public WaypointEditPanel(WaypointSystem waypointSystem, F16Page parent)
         {

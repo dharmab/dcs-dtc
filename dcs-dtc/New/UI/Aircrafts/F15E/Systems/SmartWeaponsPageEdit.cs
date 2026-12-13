@@ -11,8 +11,10 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
         );
 
         private readonly PrePlannedEditCallback _callback;
-        private SmartWeaponSetting coord;
-        private SmartWeaponsStation station;
+
+        // ShowDialog sets these before the dialog is shown.
+        private SmartWeaponSetting coord = null!;
+        private SmartWeaponsStation station = null!;
 
         public SmartWeaponsPageEdit(PrePlannedEditCallback callback)
         {

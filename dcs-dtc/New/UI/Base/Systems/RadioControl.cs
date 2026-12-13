@@ -5,7 +5,8 @@ namespace DTC.New.UI.Base.Systems;
 
 public partial class RadioControl : UserControl
 {
-    private Radio radio;
+    // Initialize sets this before the control is shown.
+    private Radio radio = null!;
 
     public RadioControl()
     {
@@ -25,9 +26,9 @@ public partial class RadioControl : UserControl
         }
     }
 
-    public event Action PresetChanged;
-    public event Action<DTCRadioTextBox> ConfigureFreqTextBox;
-    public event Action<DTCDropDown> ConfigurePresetList;
+    public event Action? PresetChanged;
+    public event Action<DTCRadioTextBox>? ConfigureFreqTextBox;
+    public event Action<DTCDropDown>? ConfigurePresetList;
 
     private void InitMode()
     {

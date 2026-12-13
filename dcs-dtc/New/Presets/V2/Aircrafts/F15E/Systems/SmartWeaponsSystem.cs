@@ -65,7 +65,7 @@ public class StationNames
 
 public class SmartWeaponsStation
 {
-    public string Name { get; set; }
+    public string Name { get; set; } = "";
     public SmartWeaponSetting[]? Settings { get; set; }
 
     public SmartWeaponSetting? GetFirst()
@@ -80,9 +80,9 @@ public class SmartWeaponsStation
 
 public class SmartWeaponSetting
 {
-    public string Latitude { get; set; }
-    public string Longitude { get; set; }
+    public string Latitude { get; set; } = "";
+    public string Longitude { get; set; } = "";
     public int Elevation { get; set; }
 
-    public string Notes { get; set; }
+    public string? Notes { get; set; }
 }

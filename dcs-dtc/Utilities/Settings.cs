@@ -14,36 +14,34 @@
             public int ApacheCommandDelayMs;
             public bool AlwaysOnTop;
             public bool SkipDCSInstallCheck;
-            public string LuaInstallFolderStable;
-            public string LuaInstallStable;
-            public string LuaInstallFolderOpenBeta;
-            public string LuaInstallOpenBeta;
-            public string CaptureDialogShortcut;
-            public string KneeboardDialogShortcut;
+            public string? LuaInstallFolderStable;
+            public string? LuaInstallStable;
+            public string? LuaInstallFolderOpenBeta;
+            public string? LuaInstallOpenBeta;
+            public string? CaptureDialogShortcut;
+            public string? KneeboardDialogShortcut;
             public int MainWindowX;
             public int MainWindowY;
         }
 
         // volatile, so that a thread that reads it outside the lock in LoadSettings sees the
         // settings only after they are fully read.
-        private static volatile SettingsData currentSettings;
+        private static volatile SettingsData? currentSettings;
 
         public static bool LuaInstallStable
         {
             get
             {
-                LoadSettings();
-
-                if (string.IsNullOrEmpty(currentSettings.LuaInstallStable))
+                if (string.IsNullOrEmpty(Current.LuaInstallStable))
                 {
                     return true;
                 }
 
-                return bool.Parse(currentSettings.LuaInstallStable);
+                return bool.Parse(Current.LuaInstallStable);
             }
             set
             {
-                currentSettings.LuaInstallStable = value.ToString();
+                Current.LuaInstallStable = value.ToString();
                 SaveSettings();
             }
         }
@@ -52,249 +50,183 @@
         {
             get
             {
-                LoadSettings();
-
-                if (string.IsNullOrEmpty(currentSettings.LuaInstallOpenBeta))
+                if (string.IsNullOrEmpty(Current.LuaInstallOpenBeta))
                 {
                     return true;
                 }
 
-                return bool.Parse(currentSettings.LuaInstallOpenBeta);
+                return bool.Parse(Current.LuaInstallOpenBeta);
             }
             set
             {
-                currentSettings.LuaInstallOpenBeta = value.ToString();
+                Current.LuaInstallOpenBeta = value.ToString();
                 SaveSettings();
             }
         }
 
-        public static string LuaInstallFolderStable
+        public static string? LuaInstallFolderStable
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.LuaInstallFolderStable;
-            }
+            get { return Current.LuaInstallFolderStable; }
             set
             {
-                currentSettings.LuaInstallFolderStable = value;
+                Current.LuaInstallFolderStable = value;
                 SaveSettings();
             }
         }
 
-        public static string LuaInstallFolderOpenBeta
+        public static string? LuaInstallFolderOpenBeta
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.LuaInstallFolderOpenBeta;
-            }
+            get { return Current.LuaInstallFolderOpenBeta; }
             set
             {
-                currentSettings.LuaInstallFolderOpenBeta = value;
+                Current.LuaInstallFolderOpenBeta = value;
                 SaveSettings();
             }
         }
 
         public static bool AlwaysOnTop
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.AlwaysOnTop;
-            }
+            get { return Current.AlwaysOnTop; }
             set
             {
-                currentSettings.AlwaysOnTop = value;
+                Current.AlwaysOnTop = value;
                 SaveSettings();
             }
         }
 
         public static bool SkipDCSInstallCheck
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.SkipDCSInstallCheck;
-            }
+            get { return Current.SkipDCSInstallCheck; }
             set
             {
-                currentSettings.SkipDCSInstallCheck = value;
+                Current.SkipDCSInstallCheck = value;
                 SaveSettings();
             }
         }
 
         public static int TCPSendPort
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.TCPSendPort;
-            }
+            get { return Current.TCPSendPort; }
             set
             {
-                currentSettings.TCPSendPort = value;
+                Current.TCPSendPort = value;
                 SaveSettings();
             }
         }
 
         public static int UDPReceivePort
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.UDPReceivePort;
-            }
+            get { return Current.UDPReceivePort; }
             set
             {
-                currentSettings.UDPReceivePort = value;
+                Current.UDPReceivePort = value;
                 SaveSettings();
             }
         }
 
         public static int StrikeEagleCommandDelayMs
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.StrikeEagleCommandDelayMs;
-            }
+            get { return Current.StrikeEagleCommandDelayMs; }
             set
             {
-                currentSettings.StrikeEagleCommandDelayMs = value;
+                Current.StrikeEagleCommandDelayMs = value;
                 SaveSettings();
             }
         }
 
         public static int ViperCommandDelayMs
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.ViperCommandDelayMs;
-            }
+            get { return Current.ViperCommandDelayMs; }
             set
             {
-                currentSettings.ViperCommandDelayMs = value;
+                Current.ViperCommandDelayMs = value;
                 SaveSettings();
             }
         }
 
         public static int ApacheCommandDelayMs
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.ApacheCommandDelayMs;
-            }
+            get { return Current.ApacheCommandDelayMs; }
             set
             {
-                currentSettings.ApacheCommandDelayMs = value;
+                Current.ApacheCommandDelayMs = value;
                 SaveSettings();
             }
         }
 
         public static int HornetCommandDelayMs
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.HornetCommandDelayMs;
-            }
+            get { return Current.HornetCommandDelayMs; }
             set
             {
-                currentSettings.HornetCommandDelayMs = value;
+                Current.HornetCommandDelayMs = value;
                 SaveSettings();
             }
         }
 
         public static int C130CommandDelayMs
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.C130CommandDelayMs;
-            }
+            get { return Current.C130CommandDelayMs; }
             set
             {
-                currentSettings.C130CommandDelayMs = value;
+                Current.C130CommandDelayMs = value;
                 SaveSettings();
             }
         }
 
         public static int A10CommandDelayMs
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.A10CommandDelayMs;
-            }
+            get { return Current.A10CommandDelayMs; }
             set
             {
-                currentSettings.A10CommandDelayMs = value;
+                Current.A10CommandDelayMs = value;
                 SaveSettings();
             }
         }
 
-        public static string CaptureDialogShortcut
+        public static string? CaptureDialogShortcut
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.CaptureDialogShortcut;
-            }
+            get { return Current.CaptureDialogShortcut; }
             set
             {
-                currentSettings.CaptureDialogShortcut = value;
+                Current.CaptureDialogShortcut = value;
                 SaveSettings();
             }
         }
 
-        public static string KneeboardDialogShortcut
+        public static string? KneeboardDialogShortcut
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.KneeboardDialogShortcut;
-            }
+            get { return Current.KneeboardDialogShortcut; }
             set
             {
-                currentSettings.KneeboardDialogShortcut = value;
+                Current.KneeboardDialogShortcut = value;
                 SaveSettings();
             }
         }
 
         public static int MainWindowX
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.MainWindowX;
-            }
+            get { return Current.MainWindowX; }
             set
             {
-                currentSettings.MainWindowX = value;
+                Current.MainWindowX = value;
                 SaveSettings();
             }
         }
 
         public static int MainWindowY
         {
-            get
-            {
-                LoadSettings();
-                return currentSettings.MainWindowY;
-            }
+            get { return Current.MainWindowY; }
             set
             {
-                currentSettings.MainWindowY = value;
+                Current.MainWindowY = value;
                 SaveSettings();
             }
         }
 
         private static void SaveSettings()
         {
-            var json = Json.Serialize(currentSettings);
+            var json = Json.Serialize(Current);
             FileStorage.PersistSettingsFile(json);
         }
 
@@ -303,22 +235,33 @@
         // and the second copy throws.
         private static readonly object loadLock = new();
 
-        private static void LoadSettings()
+        /// <summary>
+        /// Returns the settings, and reads them from the settings file on first use. Both the
+        /// getters and the setters use it, so a setter that runs first does not find null.
+        /// </summary>
+        private static SettingsData Current
         {
-            if (currentSettings != null)
+            get
             {
-                return;
-            }
-
-            lock (loadLock)
-            {
-                if (currentSettings != null)
+                var settings = currentSettings;
+                if (settings != null)
                 {
-                    return;
+                    return settings;
                 }
 
-                currentSettings = ReadSettings();
-                SaveSettings();
+                lock (loadLock)
+                {
+                    settings = currentSettings;
+                    if (settings != null)
+                    {
+                        return settings;
+                    }
+
+                    settings = ReadSettings();
+                    currentSettings = settings;
+                    SaveSettings();
+                    return settings;
+                }
             }
         }
 

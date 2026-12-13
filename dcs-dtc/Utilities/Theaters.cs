@@ -11,7 +11,7 @@
             Airbases = airbases;
         }
 
-        private static AirbaseListItem[] airbaseListItems;
+        private static AirbaseListItem[]? airbaseListItems;
 
         public static AirbaseListItem[] GetAirbaseListItems()
         {

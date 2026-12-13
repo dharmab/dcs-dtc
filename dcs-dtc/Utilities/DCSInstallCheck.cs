@@ -111,8 +111,15 @@ namespace DTC.Utilities
             return true;
         }
 
-        private static bool CheckAndInstall(string path)
+        private static bool CheckAndInstall(string? path)
         {
+            // The checks above turn off the install when the folder is unknown, so the path
+            // is set here. The check is for the compiler.
+            if (string.IsNullOrEmpty(path))
+            {
+                return false;
+            }
+
             var userAsked = false;
             var dtcLuaInstalled = false;
             var dtcLuaUpdated = false;

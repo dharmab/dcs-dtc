@@ -77,7 +77,7 @@ public partial class AircraftPage : Page
 
     protected virtual string GetKneeboardNotesText()
     {
-        return this.Configuration.KneeboardNotes;
+        return this.Configuration.KneeboardNotes ?? "";
     }
 
     private void DataReceiver2_DataReceived(WaypointCaptureData obj)

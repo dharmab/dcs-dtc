@@ -4,8 +4,8 @@ namespace DTC.New.Presets.V2.Base;
 
 public class ConfigurationSystem
 {
-    public string PropertyName { get; set; }
-    public string SystemName { get; set; }
+    public string PropertyName { get; set; } = "";
+    public string SystemName { get; set; } = "";
     public bool IgnoreForLoadSave { get; set; }
 }
 
@@ -13,7 +13,7 @@ public abstract class Configuration : IConfiguration
 {
     public int Version { get; } = 2;
 
-    public string KneeboardNotes { get; set; }
+    public string? KneeboardNotes { get; set; }
 
     public abstract string GetAircraftName();
 
@@ -75,7 +75,7 @@ public abstract class Configuration : IConfiguration
 
     public virtual void AfterLoadFromJson() { }
 
-    private List<ConfigurationSystem> systems;
+    private List<ConfigurationSystem>? systems;
 
     public List<ConfigurationSystem> GetSystems()
     {

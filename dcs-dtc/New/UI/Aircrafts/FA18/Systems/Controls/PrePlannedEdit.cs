@@ -12,7 +12,9 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
         );
 
         private readonly PrePlannedEditCallback _callback;
-        private PrePlannedCoordinate ppCoordinate;
+
+        // ShowDialog sets this before the dialog is shown.
+        private PrePlannedCoordinate ppCoordinate = null!;
         private int station;
         private int ppNumber;
 

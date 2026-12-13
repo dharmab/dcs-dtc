@@ -268,7 +268,7 @@ internal class F16V1V2Loader
         return wpt;
     }
 
-    private static Offset? CopyOffset(V1.Aircrafts.F16.Offset offset)
+    private static Offset? CopyOffset(V1.Aircrafts.F16.Offset? offset)
     {
         if (offset != null)
         {

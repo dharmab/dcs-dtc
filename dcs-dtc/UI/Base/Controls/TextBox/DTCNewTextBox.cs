@@ -12,6 +12,7 @@ internal class DTCNewTextBox : Control
         this.InitializeComponent();
     }
 
+    [MemberNotNull(nameof(textBox))]
     private void InitializeComponent()
     {
         this.SuspendLayout();

@@ -6,10 +6,11 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 {
     public partial class PrePlannedStationControl : UserControl
     {
-        private PrePlannedStation station;
-        private AircraftPage _parent;
-        private PrePlannedEdit ppEditDialog;
-        SteerPointEdit stpEditDialog;
+        // Connect sets these before the control is shown.
+        private PrePlannedStation station = null!;
+        private AircraftPage _parent = null!;
+        private PrePlannedEdit ppEditDialog = null!;
+        SteerPointEdit stpEditDialog = null!;
         private Dictionary<int, CheckBox> checkBoxPP;
         private Dictionary<int, Button> buttonPP;
 

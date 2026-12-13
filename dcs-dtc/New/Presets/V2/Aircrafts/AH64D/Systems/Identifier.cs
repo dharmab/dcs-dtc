@@ -2,17 +2,18 @@
 
 public class Identifiers
 {
-    public Identifier[] Waypoints;
-    public Identifier[] Hazards;
-    public Identifier[] GeneralControlMeasures;
-    public Identifier[] FriendlyControlMeasures;
-    public Identifier[] EnemyControlMeasures;
-    public Identifier[] Targets;
-    public Identifier[] Threats;
+    public Identifier[] Waypoints = [];
+    public Identifier[] Hazards = [];
+    public Identifier[] GeneralControlMeasures = [];
+    public Identifier[] FriendlyControlMeasures = [];
+    public Identifier[] EnemyControlMeasures = [];
+    public Identifier[] Targets = [];
+    public Identifier[] Threats = [];
 
     private static bool loaded = false;
 
-    private static Identifiers singleton;
+    // LoadLists replaces this on first use.
+    private static Identifiers singleton = new();
 
     public static Identifier[] GetIdentifiers(PointType type)
     {

@@ -10,7 +10,7 @@ namespace DTC.UI.Base.Controls
         {
             public decimal Min { get; set; }
             public decimal Max { get; set; }
-            public string Name { get; set; }
+            public string Name { get; set; } = "";
         }
 
         private System.Windows.Forms.TextBox textBox;
@@ -283,6 +283,7 @@ namespace DTC.UI.Base.Controls
             textBox.SelectAll();
         }
 
+        [MemberNotNull(nameof(textBox), nameof(label))]
         private void InitializeComponent()
         {
             /*
