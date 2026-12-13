@@ -93,8 +93,8 @@ public class UploaderTests
     public void OH58DRadioUploadWithSomeModesAndFrequencies()
     {
         var cfg = new OH58DConfiguration();
-        cfg.Upload.Radios = true;
-        var radio = cfg.Radios.Radio;
+        cfg.Upload!.Radios = true;
+        var radio = cfg.Radios!.Radio;
         // Only the VHF radio (2) has a mode, and the preset has only a UHF frequency.
         radio.SetSelectedMode(2, RadioMode.Preset);
         radio.SetSelectedPreset(2, "1");
@@ -111,8 +111,8 @@ public class UploaderTests
     public void AH64DRadioUploadWithFewerThanSixFrequencies()
     {
         var cfg = new AH64DConfiguration();
-        cfg.Upload.Radios = true;
-        cfg.Radios.Radio.AddPreset(new Radio6Preset(1) { Frequencies = { "251.000" } });
+        cfg.Upload!.Radios = true;
+        cfg.Radios!.Radio.AddPreset(new Radio6Preset(1) { Frequencies = { "251.000" } });
 
         var script = UploadScript.Generate(cfg);
 
@@ -123,9 +123,9 @@ public class UploaderTests
     public void AH64DKeyboardTypesLowercaseAsUppercaseAndSkipsCharactersWithoutAKey()
     {
         var withUnsupported = (AH64DConfiguration)Fixtures.LoadPreset("AH64D");
-        withUnsupported.Waypoints.Waypoints[0].Free = "a_b";
+        withUnsupported.Waypoints!.Waypoints[0].Free = "a_b";
         var withUppercase = (AH64DConfiguration)Fixtures.LoadPreset("AH64D");
-        withUppercase.Waypoints.Waypoints[0].Free = "AB";
+        withUppercase.Waypoints!.Waypoints[0].Free = "AB";
 
         var script = UploadScript.Generate(withUnsupported);
 
@@ -151,8 +151,8 @@ public class UploaderTests
     {
         return cfg switch
         {
-            C130Configuration c => c.Waypoints.Waypoints.Cast<IWaypoint>().ToList(),
-            CH47FConfiguration c => c.Waypoints.Waypoints.Cast<IWaypoint>().ToList(),
+            C130Configuration c => c.Waypoints!.Waypoints.Cast<IWaypoint>().ToList(),
+            CH47FConfiguration c => c.Waypoints!.Waypoints.Cast<IWaypoint>().ToList(),
             _ => throw new ArgumentException(cfg.GetType().Name),
         };
     }
@@ -161,9 +161,9 @@ public class UploaderTests
     public void FA18SequenceInRangeModeWithoutARangeEntersNoWaypoints()
     {
         var withoutRange = (FA18Configuration)Fixtures.LoadPreset("FA18C");
-        withoutRange.Sequences.Seq2.Waypoints = new();
+        withoutRange.Sequences!.Seq2.Waypoints = new();
         var withEmptyRange = (FA18Configuration)Fixtures.LoadPreset("FA18C");
-        withEmptyRange.Sequences.Seq2.Mode = SequenceMode.UseSpecific;
+        withEmptyRange.Sequences!.Seq2.Mode = SequenceMode.UseSpecific;
         withEmptyRange.Sequences.Seq2.Waypoints = new();
 
         var script = UploadScript.Generate(withoutRange);
@@ -177,9 +177,9 @@ public class UploaderTests
     public void F16DatalinkSkipsACallsignThatIsNotFourCharacters(string callsign)
     {
         var withInvalid = (F16Configuration)Fixtures.LoadPreset("F16C");
-        withInvalid.Datalink.OwnCallsign = callsign;
+        withInvalid.Datalink!.OwnCallsign = callsign;
         var withoutCallsign = (F16Configuration)Fixtures.LoadPreset("F16C");
-        withoutCallsign.Datalink.EnableOwnCallsign = false;
+        withoutCallsign.Datalink!.EnableOwnCallsign = false;
 
         var script = UploadScript.Generate(withInvalid);
 

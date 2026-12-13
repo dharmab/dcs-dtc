@@ -11,7 +11,8 @@ internal class FA18V1V2Loader
 {
     public static FA18ConfigurationV2 GetV2(string json)
     {
-        var v1 = Json.Deserialize<FA18ConfigurationV1>(json);
+        var v1 = Json.Deserialize<FA18ConfigurationV1>(json)
+            ?? throw new System.Text.Json.JsonException("The preset is null.");
         var v2 = new FA18ConfigurationV2();
 
         CopyUpload(v1, v2);
@@ -77,21 +78,23 @@ internal class FA18V1V2Loader
         if (v1.Misc == null)
             return;
 
-        v2.Misc.Bingo = v1.Misc.Bingo;
-        v2.Misc.BingoToBeUpdated = v1.Misc.BingoToBeUpdated;
-        v2.Misc.BullseyeToBeUpdated = v1.Misc.BullseyeToBeUpdated;
-        v2.Misc.BullseyeWP = v1.Misc.BullseyeWP;
-        v2.Misc.BaroWarn = v1.Misc.BaroWarn;
-        v2.Misc.BaroToBeUpdated = v1.Misc.BaroToBeUpdated;
-        v2.Misc.RadarWarn = v1.Misc.RadarWarn;
-        v2.Misc.RadarToBeUpdated = v1.Misc.RadarToBeUpdated;
-        v2.Misc.BlimTac = v1.Misc.BlimTac;
-        v2.Misc.TACANChannel = v1.Misc.TACANChannel;
-        v2.Misc.TACANBand = (TACANBands)v1.Misc.TACANBand;
-        v2.Misc.TACANToBeUpdated = v1.Misc.TACANToBeUpdated;
-        v2.Misc.ILSToBeUpdated = v1.Misc.ILSToBeUpdated;
-        v2.Misc.ILSChannel = v1.Misc.ILSChannel;
-        v2.Misc.HideMapOnHSI = v1.Misc.HideMapOnHSI;
+        // The V2 configuration is new, so ??= returns its system.
+        var misc = v2.Misc ??= new();
+        misc.Bingo = v1.Misc.Bingo;
+        misc.BingoToBeUpdated = v1.Misc.BingoToBeUpdated;
+        misc.BullseyeToBeUpdated = v1.Misc.BullseyeToBeUpdated;
+        misc.BullseyeWP = v1.Misc.BullseyeWP;
+        misc.BaroWarn = v1.Misc.BaroWarn;
+        misc.BaroToBeUpdated = v1.Misc.BaroToBeUpdated;
+        misc.RadarWarn = v1.Misc.RadarWarn;
+        misc.RadarToBeUpdated = v1.Misc.RadarToBeUpdated;
+        misc.BlimTac = v1.Misc.BlimTac;
+        misc.TACANChannel = v1.Misc.TACANChannel;
+        misc.TACANBand = (TACANBands)v1.Misc.TACANBand;
+        misc.TACANToBeUpdated = v1.Misc.TACANToBeUpdated;
+        misc.ILSToBeUpdated = v1.Misc.ILSToBeUpdated;
+        misc.ILSChannel = v1.Misc.ILSChannel;
+        misc.HideMapOnHSI = v1.Misc.HideMapOnHSI;
     }
 
     private static void CopyCMS(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
@@ -99,17 +102,18 @@ internal class FA18V1V2Loader
         if (v1.CMS == null)
             return;
 
+        var cms = v2.CMS ??= new();
         for (var i = 0; i < v1.CMS.Programs.Length; i++)
         {
             var program = v1.CMS.Programs[i];
             if (program.ToBeUpdated)
             {
-                v2.CMS.Programs[i].Number = program.Number;
-                v2.CMS.Programs[i].FlareQty = program.FlareQty;
-                v2.CMS.Programs[i].ChaffQty = program.ChaffQty;
-                v2.CMS.Programs[i].Interval = program.Interval;
-                v2.CMS.Programs[i].Repeat = program.Repeat;
-                v2.CMS.Programs[i].ToBeUpdated = program.ToBeUpdated;
+                cms.Programs[i].Number = program.Number;
+                cms.Programs[i].FlareQty = program.FlareQty;
+                cms.Programs[i].ChaffQty = program.ChaffQty;
+                cms.Programs[i].Interval = program.Interval;
+                cms.Programs[i].Repeat = program.Repeat;
+                cms.Programs[i].ToBeUpdated = program.ToBeUpdated;
             }
         }
     }
@@ -119,8 +123,9 @@ internal class FA18V1V2Loader
         if (v1.Radios == null)
             return;
 
-        CopyRadio(v1.Radios.COM1, v2.Radios.Radio1);
-        CopyRadio(v1.Radios.COM2, v2.Radios.Radio2);
+        var radios = v2.Radios ??= new();
+        CopyRadio(v1.Radios.COM1, radios.Radio1);
+        CopyRadio(v1.Radios.COM2, radios.Radio2);
     }
 
     private static void CopyRadio(V1.Aircrafts.FA18.Radio radioV1, Radio radioV2)
@@ -154,10 +159,11 @@ internal class FA18V1V2Loader
         if (v1.PrePlanned == null)
             return;
 
+        var prePlanned = v2.PrePlanned ??= new();
         foreach (var kv in v1.PrePlanned.Stations)
         {
             var v1Station = v1.PrePlanned.Stations[kv.Key];
-            var v2Station = v2.PrePlanned.Stations[kv.Key];
+            var v2Station = prePlanned.Stations[kv.Key];
 
             StationType type;
             switch (kv.Value.stationType)
@@ -220,27 +226,29 @@ internal class FA18V1V2Loader
     {
         if (v1.Sequences == null)
             return;
-        v2.Sequences.EnableUpload1 = v1.Sequences.EnableUpload1;
-        v2.Sequences.EnableUpload2 = v1.Sequences.EnableUpload2;
-        v2.Sequences.EnableUpload3 = v1.Sequences.EnableUpload3;
-        v2.Sequences.Seq1.Mode = SequenceMode.UseSpecific;
-        v2.Sequences.Seq2.Mode = SequenceMode.UseSpecific;
-        v2.Sequences.Seq3.Mode = SequenceMode.UseSpecific;
-        v2.Sequences.Seq1.Waypoints = new List<int>(v1.Sequences.Seq1._seq);
-        v2.Sequences.Seq2.Waypoints = new List<int>(v1.Sequences.Seq2._seq);
-        v2.Sequences.Seq3.Waypoints = new List<int>(v1.Sequences.Seq3._seq);
+        var sequences = v2.Sequences ??= new();
+        sequences.EnableUpload1 = v1.Sequences.EnableUpload1;
+        sequences.EnableUpload2 = v1.Sequences.EnableUpload2;
+        sequences.EnableUpload3 = v1.Sequences.EnableUpload3;
+        sequences.Seq1.Mode = SequenceMode.UseSpecific;
+        sequences.Seq2.Mode = SequenceMode.UseSpecific;
+        sequences.Seq3.Mode = SequenceMode.UseSpecific;
+        sequences.Seq1.Waypoints = new List<int>(v1.Sequences.Seq1._seq);
+        sequences.Seq2.Waypoints = new List<int>(v1.Sequences.Seq2._seq);
+        sequences.Seq3.Waypoints = new List<int>(v1.Sequences.Seq3._seq);
     }
 
     private static void CopyWaypoints(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
     {
         if (v1.Waypoints == null)
             return;
-        v2.Waypoints.Waypoints.AddRange(v1.Waypoints.Waypoints.Select(CopyWaypoint));
+        var waypoints = v2.Waypoints ??= new();
+        waypoints.Waypoints.AddRange(v1.Waypoints.Waypoints.Select(CopyWaypoint));
     }
 
     private static Waypoint CopyWaypoint(V1.Aircrafts.FA18.Waypoint w)
     {
-        var coord = Coordinate.FromString(w.Latitude, w.Longitude);
+        var coord = Coordinate.Parse(w.Latitude, w.Longitude);
         var latlon = coord.ToHornetPreciseSteerpointFormat();
         var wpt = new Waypoint()
         {
@@ -256,17 +264,18 @@ internal class FA18V1V2Loader
 
     private static void CopyUpload(FA18ConfigurationV1 v1, FA18ConfigurationV2 v2)
     {
+        var upload = v2.Upload ??= new();
         if (v1.Waypoints != null)
-            v2.Upload.Waypoints = v1.Waypoints.EnableUpload;
+            upload.Waypoints = v1.Waypoints.EnableUpload;
         if (v1.Sequences != null)
-            v2.Upload.Sequences = v1.Sequences.EnableUpload;
+            upload.Sequences = v1.Sequences.EnableUpload;
         if (v1.PrePlanned != null)
-            v2.Upload.PrePlanned = v1.PrePlanned.EnableUpload;
+            upload.PrePlanned = v1.PrePlanned.EnableUpload;
         if (v1.Radios != null)
-            v2.Upload.Radios = v1.Radios.EnableUpload;
+            upload.Radios = v1.Radios.EnableUpload;
         if (v1.CMS != null)
-            v2.Upload.CMS = v1.CMS.EnableUpload;
+            upload.CMS = v1.CMS.EnableUpload;
         if (v1.Misc != null)
-            v2.Upload.Misc = v1.Misc.EnableUpload;
+            upload.Misc = v1.Misc.EnableUpload;
     }
 }

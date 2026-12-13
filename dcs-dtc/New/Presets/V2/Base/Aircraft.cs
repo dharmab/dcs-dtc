@@ -41,7 +41,7 @@ public abstract class Aircraft : IAircraft
         }
     }
 
-    public Preset CreatePreset(string name, Configuration cfg = null)
+    public Preset CreatePreset(string name, Configuration? cfg = null)
     {
         if (cfg == null)
         {

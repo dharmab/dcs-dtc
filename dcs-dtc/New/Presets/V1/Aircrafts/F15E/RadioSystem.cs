@@ -9,7 +9,7 @@ public enum RadioMode
 public class Radio
 {
     public string[] Frequencies = new string[20];
-    public string SelectedFrequency;
+    public string? SelectedFrequency;
     public string SelectedPreset = "1";
     public bool EnableGuard = false;
     public RadioMode Mode = RadioMode.Frequency;

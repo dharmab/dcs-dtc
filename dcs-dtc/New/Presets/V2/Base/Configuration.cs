@@ -4,8 +4,8 @@ namespace DTC.New.Presets.V2.Base;
 
 public class ConfigurationSystem
 {
-    public string PropertyName { get; set; }
-    public string SystemName { get; set; }
+    public string PropertyName { get; set; } = "";
+    public string SystemName { get; set; } = "";
     public bool IgnoreForLoadSave { get; set; }
 }
 
@@ -13,16 +13,16 @@ public abstract class Configuration : IConfiguration
 {
     public int Version { get; } = 2;
 
-    public string KneeboardNotes { get; set; }
+    public string? KneeboardNotes { get; set; }
 
     public abstract string GetAircraftName();
 
-    public static Configuration FromJson(string s, Type type)
+    public static Configuration? FromJson(string s, Type type)
     {
         return ConfigLoader.FromJson(s, type);
     }
 
-    public static Configuration FromCompressedString(string s, Type type)
+    public static Configuration? FromCompressedString(string s, Type type)
     {
         try
         {
@@ -52,7 +52,8 @@ public abstract class Configuration : IConfiguration
     public Configuration Clone()
     {
         var json = ToJson();
-        var cfg = FromJson(json, GetConfigurationType());
+        var cfg = FromJson(json, GetConfigurationType())
+            ?? throw new InvalidOperationException("The configuration could not be cloned.");
         return cfg;
     }
 
@@ -63,7 +64,7 @@ public abstract class Configuration : IConfiguration
 
         foreach (var system in systems)
         {
-            var prop = GetType().GetProperty(system.PropertyName);
+            var prop = GetSystemProperty(system);
             var value = prop.GetValue(cfg);
             if (value != null)
             {
@@ -74,7 +75,7 @@ public abstract class Configuration : IConfiguration
 
     public virtual void AfterLoadFromJson() { }
 
-    private List<ConfigurationSystem> systems;
+    private List<ConfigurationSystem>? systems;
 
     public List<ConfigurationSystem> GetSystems()
     {
@@ -135,8 +136,21 @@ public abstract class Configuration : IConfiguration
 
     public void ClearSystem(ConfigurationSystem system)
     {
-        var prop = GetType().GetProperty(system.PropertyName);
+        var prop = GetSystemProperty(system);
         prop.SetValue(this, null);
+    }
+
+    /// <summary>
+    /// Returns the property of a system that <see cref="GetSystems"/> returns, and throws if
+    /// this configuration type has no such property.
+    /// </summary>
+    private System.Reflection.PropertyInfo GetSystemProperty(ConfigurationSystem system)
+    {
+        return GetType().GetProperty(system.PropertyName)
+            ?? throw new ArgumentException(
+                $"The configuration has no system named {system.PropertyName}.",
+                nameof(system)
+            );
     }
 
     IConfiguration IConfiguration.Clone()
@@ -182,7 +196,7 @@ public abstract class Configuration : IConfiguration
 
     private void CopySystemFrom(ConfigurationSystem system, Configuration configToLoad)
     {
-        var prop = GetType().GetProperty(system.PropertyName);
+        var prop = GetSystemProperty(system);
         var value = prop.GetValue(configToLoad);
         if (value != null)
         {
@@ -190,7 +204,7 @@ public abstract class Configuration : IConfiguration
         }
     }
 
-    internal Configuration LoadFromClipboard(Type type)
+    internal Configuration? LoadFromClipboard(Type type)
     {
         var txt = Clipboard.GetText();
         return FromCompressedString(txt, type);

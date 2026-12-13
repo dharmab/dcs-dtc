@@ -8,7 +8,7 @@ public class WaypointEdit<T> : WaypointEditControl
 {
     private readonly Action refreshListCallback;
     private readonly IWaypointEditCustomPanel? customPanel;
-    private AirbaseSearch abSearch = null;
+    private AirbaseSearch? abSearch = null;
 
     private readonly WaypointSystem<T> waypoints;
     private readonly CoordinateFormat coordinateFormat;
@@ -135,7 +135,7 @@ public class WaypointEdit<T> : WaypointEditControl
             this.waypoint.Longitude
         );
         this.txtElevation.Value = this.waypoint.Elevation;
-        this.txtTimeOverSteerpoint.Text = this.waypoint.TimeOverSteerpoint ?? "";
+        this.txtTimeOverSteerpoint.Time = this.waypoint.TimeOverSteerpoint;
         this.chkTarget.Checked = this.waypoint.Target;
         this.customPanel?.LoadWaypoint(this.waypoint);
         this.txtCoordinate.Enabled = this.customPanel?.GenericCoordinateInputEnabled ?? true;
@@ -193,19 +193,20 @@ public class WaypointEdit<T> : WaypointEditControl
             this.lblValidation.Text = msg;
             return false;
         }
-        if (this.txtCoordinate.Enabled)
+        // The check above returns when an enabled coordinate box has no coordinate.
+        if (this.txtCoordinate.Enabled && this.txtCoordinate.Coordinate is { } coordinate)
         {
             var c =
                 this.coordinateFormat == CoordinateFormat.DegreesMinutesTenths
-                    ? this.txtCoordinate.Coordinate.ToDegreesMinutesTenths()
-                    : this.txtCoordinate.Coordinate.ToDegreesMinutesThousandths();
+                    ? coordinate.ToDegreesMinutesTenths()
+                    : coordinate.ToDegreesMinutesThousandths();
             this.waypoint.Latitude = c.Lat;
             this.waypoint.Longitude = c.Lon;
         }
         this.waypoint.Name = this.txtName.Text;
         this.waypoint.Elevation = (int)this.txtElevation.Value;
         this.waypoint.Sequence = (int)this.txtSequence.Value;
-        this.waypoint.TimeOverSteerpoint = txtTimeOverSteerpoint.Text;
+        this.waypoint.TimeOverSteerpoint = txtTimeOverSteerpoint.Time;
         this.waypoint.Target = this.chkTarget.Checked;
 
         this.customPanel?.Save(this.waypoint);

@@ -4,7 +4,7 @@ namespace DTC.New.UI.Aircrafts.AH64D.Systems;
 
 public partial class RouteControl : UserControl
 {
-    private Action saveCallback;
+    private Action? saveCallback;
     private bool loading = false;
 
     public RouteControl()
@@ -88,7 +88,7 @@ public partial class RouteControl : UserControl
         route.IncludeAllHazards = chkHazards.Checked;
         route.IncludeAllControlMeasures = chkCM.Checked;
 
-        this.saveCallback();
+        this.saveCallback?.Invoke();
 
         this.InternalLoad(route);
     }

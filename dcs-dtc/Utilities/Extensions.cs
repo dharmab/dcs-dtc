@@ -1,4 +1,6 @@
-﻿namespace DTC.Utilities.Extensions;
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace DTC.Utilities.Extensions;
 
 public static class ToolStripExtensions
 {
@@ -24,24 +26,24 @@ public static class ToolStripExtensions
         List<ToolStripSeparator> keepers = new List<ToolStripSeparator>();
         List<ToolStripSeparator> gonners = new List<ToolStripSeparator>();
 
-        ToolStripSeparator lastSeparator = null;
+        ToolStripSeparator? lastSeparator = null;
 
         // Decide which separators should stay and which should go
         for (int i = 0; i < items.Count; i++)
         {
             ToolStripItem item = items[i];
 
-            if (item is ToolStripSeparator)
+            if (item is ToolStripSeparator separator)
             {
                 if (canInsertSeparator)
                 {
-                    keepers.Add(item as ToolStripSeparator);
-                    lastSeparator = item as ToolStripSeparator;
+                    keepers.Add(separator);
+                    lastSeparator = separator;
                     canInsertSeparator = false;
                 }
                 else
                 {
-                    gonners.Add(item as ToolStripSeparator);
+                    gonners.Add(separator);
                 }
             }
             else
@@ -54,9 +56,9 @@ public static class ToolStripExtensions
             }
 
             // Recursion
-            if (includeSubmenus && item is ToolStripDropDownItem)
+            if (includeSubmenus && item is ToolStripDropDownItem dropDownItem)
             {
-                (item as ToolStripDropDownItem).DropDownItems.CleanUpSeparators(true);
+                dropDownItem.DropDownItems.CleanUpSeparators(true);
             }
         }
 
@@ -84,7 +86,11 @@ public static class ToolStripExtensions
 
 public static class Extension
 {
-    public static void Deconstruct<T>(this IList<T> list, out T first, out IList<T> rest)
+    public static void Deconstruct<T>(
+        this IList<T> list,
+        [MaybeNull] out T first,
+        out IList<T> rest
+    )
     {
         first = list.Count > 0 ? list[0] : default(T); // or throw
         rest = list.Skip(1).ToList();
@@ -92,8 +98,8 @@ public static class Extension
 
     public static void Deconstruct<T>(
         this IList<T> list,
-        out T first,
-        out T second,
+        [MaybeNull] out T first,
+        [MaybeNull] out T second,
         out IList<T> rest
     )
     {

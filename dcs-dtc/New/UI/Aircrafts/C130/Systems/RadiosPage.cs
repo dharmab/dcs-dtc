@@ -7,7 +7,7 @@ namespace DTC.New.UI.Aircrafts.C130.Systems
     internal class RadiosPage : RadiosPageControl
     {
         public RadiosPage(C130Page parent)
-            : base(parent, parent.Configuration.Radios, nameof(parent.Configuration.Radios)) { }
+            : base(parent, parent.Configuration.Radios!, nameof(parent.Configuration.Radios)) { }
 
         protected override void ConfigurePresetList(DTCDropDown cbo, int radio)
         {

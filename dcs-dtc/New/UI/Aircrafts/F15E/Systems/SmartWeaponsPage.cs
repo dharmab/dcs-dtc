@@ -13,7 +13,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
             : base(parent, nameof(parent.Configuration.SmartWeapons))
         {
             InitializeComponent();
-            this.swsystem = parent.Configuration.SmartWeapons;
+            this.swsystem = parent.Configuration.SmartWeapons!;
 
             btnLeftWing.Click += (s, e) => Edit(StationNames.LWING);
             btnCenter.Click += (s, e) => Edit(StationNames.CENTERLINE);

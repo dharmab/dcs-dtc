@@ -9,7 +9,7 @@ public partial class UploadPage : AircraftSystemPage
     {
         InitializeComponent();
 
-        var upload = parent.Configuration.Upload;
+        var upload = parent.Configuration.Upload!;
 
         chkWaypoints.Checked = upload.Waypoints;
         chkRoute.Checked = upload.Route;

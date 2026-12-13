@@ -17,7 +17,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
         public MiscPage(FA18Page parent)
             : base(parent, nameof(parent.Configuration.Misc))
         {
-            _misc = parent.Configuration.Misc;
+            _misc = parent.Configuration.Misc!;
             InitializeComponent();
 
             var margin = 15;
@@ -345,10 +345,9 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
                 cboIls.SelectedItem = _misc.ILSChannel == 0 ? "" : _misc.ILSChannel.ToString();
                 cboIls.SelectedIndexChanged += (sender, args) =>
                 {
-                    _misc.ILSChannel =
-                        cboIls.SelectedItem.ToString() != ""
-                            ? int.Parse(cboIls.SelectedItem.ToString())
-                            : 0;
+                    // SelectedItem is null when the drop-down has no selection.
+                    var selectedChannel = cboIls.SelectedItem?.ToString() ?? "";
+                    _misc.ILSChannel = selectedChannel != "" ? int.Parse(selectedChannel) : 0;
                     this.SavePreset();
                 };
                 this.Controls.Add(cboIls);

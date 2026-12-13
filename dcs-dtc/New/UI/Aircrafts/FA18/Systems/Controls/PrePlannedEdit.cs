@@ -12,7 +12,9 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
         );
 
         private readonly PrePlannedEditCallback _callback;
-        private PrePlannedCoordinate ppCoordinate;
+
+        // ShowDialog sets this before the dialog is shown.
+        private PrePlannedCoordinate ppCoordinate = null!;
         private int station;
         private int ppNumber;
 
@@ -39,13 +41,14 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (ValidateFields())
+            // A valid coordinate box has a coordinate.
+            if (ValidateFields() && txtWptLatLong.Coordinate is { } coordinate)
             {
                 if (int.TryParse(txtWptElevation.Text, out int n))
                 {
                     ppCoordinate.Elev = n;
                 }
-                var c = txtWptLatLong.Coordinate.ToHornetPreplannedFormat();
+                var c = coordinate.ToHornetPreplannedFormat();
 
                 ppCoordinate.Lat = c.Lat;
                 ppCoordinate.Lon = c.Lon;

@@ -12,7 +12,7 @@ public partial class SequencePage : AircraftSystemPage
     {
         InitializeComponent();
 
-        this.system = parent.Configuration.Sequences;
+        this.system = parent.Configuration.Sequences!;
 
         this.chkSeq1.Checked = system.EnableUpload1;
         this.chkSeq2.Checked = system.EnableUpload2;

@@ -18,6 +18,7 @@ namespace DTC.UI.Base
             Type comparerForPropertyType = typeof(Comparer<>).MakeGenericType(
                 property.PropertyType
             );
+            // Comparer<T>.Default is never null.
             this.comparer = (IComparer)
                 comparerForPropertyType.InvokeMember(
                     "Default",
@@ -25,13 +26,13 @@ namespace DTC.UI.Base
                     null,
                     null,
                     null
-                );
+                )!;
             this.SetListSortDirection(direction);
         }
 
         #region IComparer<T> Members
 
-        public int Compare(T x, T y)
+        public int Compare(T? x, T? y)
         {
             return this.reverse
                 * this.comparer.Compare(
@@ -67,7 +68,7 @@ namespace DTC.UI.Base
         private readonly Dictionary<Type, PropertyComparer<T>> comparers;
         private bool isSorted;
         private ListSortDirection listSortDirection;
-        private PropertyDescriptor propertyDescriptor;
+        private PropertyDescriptor? propertyDescriptor;
 
         public SortableBindingList()
             : base(new List<T>())
@@ -91,7 +92,7 @@ namespace DTC.UI.Base
             get { return this.isSorted; }
         }
 
-        protected override PropertyDescriptor SortPropertyCore
+        protected override PropertyDescriptor? SortPropertyCore
         {
             get { return this.propertyDescriptor; }
         }
@@ -114,8 +115,7 @@ namespace DTC.UI.Base
             List<T> itemsList = (List<T>)this.Items;
 
             Type propertyType = property.PropertyType;
-            PropertyComparer<T> comparer;
-            if (!this.comparers.TryGetValue(propertyType, out comparer))
+            if (!this.comparers.TryGetValue(propertyType, out var comparer))
             {
                 comparer = new PropertyComparer<T>(property, direction);
                 this.comparers.Add(propertyType, comparer);
@@ -146,7 +146,7 @@ namespace DTC.UI.Base
             for (int i = 0; i < count; ++i)
             {
                 T element = this[i];
-                if (property.GetValue(element).Equals(key))
+                if (Equals(property.GetValue(element), key))
                 {
                     return i;
                 }

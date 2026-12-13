@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 
 namespace DTC.UI.Base.Controls;
@@ -15,13 +16,24 @@ public class DTCTimeTextBox : UserControl
         get => this.valid;
     }
 
+    [AllowNull]
     public override string Text
+    {
+        get => GetText() ?? "";
+        set => SetText(value);
+    }
+
+    /// <summary>
+    /// The time in <c>HH:MM:SS</c> format, or null if the box is empty.
+    /// </summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public string? Time
     {
         get => GetText();
         set => SetText(value);
     }
 
-    private string GetText()
+    private string? GetText()
     {
         if (this.textBox.Text == "  :  :")
         {
@@ -30,7 +42,7 @@ public class DTCTimeTextBox : UserControl
         return this.textBox.Text;
     }
 
-    private void SetText(string text)
+    private void SetText(string? text)
     {
         if (string.IsNullOrEmpty(text) || !TimeRegex.IsMatch(text))
         {
@@ -94,7 +106,7 @@ public class DTCTimeTextBox : UserControl
         }
     }
 
-    private void TextBox_Click(object sender, EventArgs e)
+    private void TextBox_Click(object? sender, EventArgs e)
     {
         if (this.firstClick)
         {
@@ -103,7 +115,7 @@ public class DTCTimeTextBox : UserControl
         }
     }
 
-    private void TextBox_KeyDown(object sender, KeyEventArgs e)
+    private void TextBox_KeyDown(object? sender, KeyEventArgs e)
     {
         if (e.KeyCode == Keys.Back)
         {
@@ -112,13 +124,13 @@ public class DTCTimeTextBox : UserControl
         this.OnKeyDown(e);
     }
 
-    private void TextBox_GotFocus(object sender, EventArgs e)
+    private void TextBox_GotFocus(object? sender, EventArgs e)
     {
         this.SelectAll();
         this.OnGotFocus(e);
     }
 
-    private void TextBox_LostFocus(object sender, EventArgs e)
+    private void TextBox_LostFocus(object? sender, EventArgs e)
     {
         this.firstClick = true;
         this.OnLostFocus(e);

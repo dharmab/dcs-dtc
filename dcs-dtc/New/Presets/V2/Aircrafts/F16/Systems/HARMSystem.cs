@@ -25,7 +25,7 @@ public class HARMTable
     public int TableNumber;
     public bool ToBeUpdated { get; set; }
 
-    public int[] Emitters { get; set; }
+    public int[] Emitters { get; set; } = [];
 
     public HARMTable() { }
 

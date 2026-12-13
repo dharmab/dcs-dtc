@@ -8,7 +8,7 @@ public partial class FA18Uploader
 {
     private void BuildCMS()
     {
-        if (!config.Upload.CMS || config.CMS == null)
+        if (!upload.CMS || config.CMS == null)
         {
             return;
         }
@@ -48,7 +48,7 @@ public partial class FA18Uploader
                 Loop(InDispenserMode(mode), LMFD.OSB19, Wait());
             }
 
-            if (AnyProgramToBeUpdated())
+            if (AnyProgramToBeUpdated(config.CMS))
             {
                 StartIf(InDispenserMode("MAN "));
                 {
@@ -79,9 +79,9 @@ public partial class FA18Uploader
         EndIf();
     }
 
-    private bool AnyProgramToBeUpdated()
+    private static bool AnyProgramToBeUpdated(CMSystem cms)
     {
-        foreach (var program in config.CMS.Programs)
+        foreach (var program in cms.Programs)
         {
             if (program.ToBeUpdated)
             {

@@ -7,7 +7,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
     internal class RadiosPage : RadiosPageControl
     {
         public RadiosPage(FA18Page parent)
-            : base(parent, parent.Configuration.Radios, nameof(parent.Configuration.Radios)) { }
+            : base(parent, parent.Configuration.Radios!, nameof(parent.Configuration.Radios)) { }
 
         protected override void ConfigurePresetList(DTCDropDown cbo, int radio)
         {

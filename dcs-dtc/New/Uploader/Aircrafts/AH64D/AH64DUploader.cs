@@ -6,11 +6,18 @@ namespace DTC.New.Uploader.Aircrafts.AH64D;
 public partial class AH64DUploader : Base.Uploader
 {
     private AH64DConfiguration config;
+    private readonly Presets.V2.Aircrafts.AH64D.Systems.UploadSystem upload;
 
     public AH64DUploader(AH64DAircraft ac, AH64DConfiguration cfg)
         : base(ac, Settings.ApacheCommandDelayMs)
     {
         this.config = cfg;
+        // Only a partial configuration lacks upload settings, and the app never uploads one.
+        this.upload = cfg.Upload
+            ?? throw new ArgumentException(
+                "The configuration has no upload settings.",
+                nameof(cfg)
+            );
     }
 
     public void Execute(bool pilot)

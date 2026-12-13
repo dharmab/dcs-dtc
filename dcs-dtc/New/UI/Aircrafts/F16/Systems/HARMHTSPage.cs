@@ -127,23 +127,21 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 return "";
             }
 
-            private void BtnReset_Click(object sender, System.EventArgs e)
+            private void BtnReset_Click(object? sender, System.EventArgs e)
             {
-                var table = (int)((DTCButton)sender).Tag;
+                var table = (int)((DTCButton)sender!).Tag!;
                 _harm.Tables[table] = HARMSystem.DefaultTables[table].Clone();
                 this.pnlContent.Controls.Clear();
                 ReloadControls();
                 this.parent.SavePreset();
             }
 
-            private EmitterList emitterList;
-
-            private void BtnEdit_Click(object sender, System.EventArgs e)
+            private void BtnEdit_Click(object? sender, System.EventArgs e)
             {
                 this.parent.Shown();
 
-                var table = (int)((DTCButton)sender).Tag;
-                this.emitterList = new EmitterList(
+                var table = (int)((DTCButton)sender!).Tag!;
+                var emitterList = new EmitterList(
                     _harm.Tables[table].Emitters,
                     5,
                     false,
@@ -152,9 +150,9 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     true,
                     false
                 );
-                this.emitterList.Tag = table;
+                emitterList.Tag = table;
 
-                this.parent.ShowEmitterList(this.emitterList);
+                this.parent.ShowEmitterList(emitterList);
             }
 
             private void EmitterListCancel(EmitterList sender)
@@ -164,7 +162,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void EmitterListOk(EmitterList sender, int[] selected)
             {
-                var table = (int)(this.emitterList).Tag;
+                var table = (int)sender.Tag!;
                 _harm.Tables[table].Emitters = selected;
 
                 this.parent.Shown();
@@ -174,9 +172,13 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 this.parent.SavePreset();
             }
 
-            private void List_SelectedIndexChanged(object sender, System.EventArgs e)
+            private void List_SelectedIndexChanged(object? sender, System.EventArgs e)
             {
-                var item = (EmitterListItem)((DTCDropDown)sender).SelectedItem;
+                // SelectedItem is null when the drop-down has no selection.
+                if (((DTCDropDown)sender!).SelectedItem is not EmitterListItem item)
+                {
+                    return;
+                }
                 _harm.Tables[item.TableIndex].Emitters[item.TableEntryIndex] =
                     item.Emitter.HARMCode;
                 this.parent.SavePreset();
@@ -222,6 +224,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 ReloadControls();
             }
 
+            [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(chkManual))]
             private void ReloadControls()
             {
                 var margin = 15;
@@ -303,11 +306,9 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 }
             }
 
-            private EmitterList emitterList;
-
-            private void BtnClassesEdit_Click(object sender, System.EventArgs e)
+            private void BtnClassesEdit_Click(object? sender, System.EventArgs e)
             {
-                var emitterList = new List<int>();
+                var emitterCodes = new List<int>();
 
                 for (var i = 0; i < _hts.EnabledClasses.Length; i++)
                 {
@@ -318,14 +319,14 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                         {
                             if (emitter.HTSTable == i + 1)
                             {
-                                emitterList.Add(emitter.HARMCode);
+                                emitterCodes.Add(emitter.HARMCode);
                             }
                         }
                     }
                 }
 
-                this.emitterList = new EmitterList(
-                    emitterList.ToArray(),
+                var emitterList = new EmitterList(
+                    emitterCodes.ToArray(),
                     8,
                     true,
                     HTSClassesOk,
@@ -333,7 +334,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     false,
                     true
                 );
-                this.parent.ShowEmitterList(this.emitterList);
+                this.parent.ShowEmitterList(emitterList);
             }
 
             private void HTSClassesCancel(EmitterList sender)
@@ -366,9 +367,9 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 this.parent.SavePreset();
             }
 
-            private void BtnManualEmittersEdit_Click(object sender, System.EventArgs e)
+            private void BtnManualEmittersEdit_Click(object? sender, System.EventArgs e)
             {
-                this.emitterList = new EmitterList(
+                var emitterList = new EmitterList(
                     _hts.ManualEmitters,
                     8,
                     false,
@@ -377,7 +378,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     true,
                     false
                 );
-                this.parent.ShowEmitterList(this.emitterList);
+                this.parent.ShowEmitterList(emitterList);
             }
 
             private void ManualEmitterListCancel(EmitterList sender)
@@ -446,24 +447,28 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 return chk;
             }
 
-            private void Chk_CheckedChanged(object sender, System.EventArgs e)
+            private void Chk_CheckedChanged(object? sender, System.EventArgs e)
             {
-                var chk = ((DTCCheckBox)sender);
+                var chk = (DTCCheckBox)sender!;
                 if (sender == chkManual)
                 {
                     _hts.ManualTableEnabled = chk.Checked;
                 }
                 else
                 {
-                    var idx = (int)chk.Tag;
+                    var idx = (int)chk.Tag!;
                     _hts.EnabledClasses[idx] = chk.Checked;
                 }
                 this.parent.SavePreset();
             }
 
-            private void List_SelectedIndexChanged(object sender, System.EventArgs e)
+            private void List_SelectedIndexChanged(object? sender, System.EventArgs e)
             {
-                var item = (EmitterListItem)((DTCDropDown)sender).SelectedItem;
+                // SelectedItem is null when the drop-down has no selection.
+                if (((DTCDropDown)sender!).SelectedItem is not EmitterListItem item)
+                {
+                    return;
+                }
                 if (item.Emitter != null)
                 {
                     _hts.ManualEmitters[item.EntryIndex] = item.Emitter.HARMCode;
@@ -480,15 +485,15 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
         private HARMControl harmControl;
         private HTSControl htsControl;
-        private Control emitterList;
+        private Control? emitterList;
 
         public HARMHTSPage(F16Page parent)
             : base(parent, nameof(parent.Configuration.HARM), nameof(parent.Configuration.HTS))
         {
             InitializeComponent();
 
-            this.harmControl = new HARMControl(this, parent.Configuration.HARM);
-            this.htsControl = new HTSControl(this, parent.Configuration.HTS);
+            this.harmControl = new HARMControl(this, parent.Configuration.HARM!);
+            this.htsControl = new HTSControl(this, parent.Configuration.HTS!);
         }
 
         public override void Shown()

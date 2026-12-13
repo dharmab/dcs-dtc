@@ -11,6 +11,7 @@ public class RadioSystem
         ResetToDefaults();
     }
 
+    [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(COM1), nameof(COM2))]
     public void ResetToDefaults()
     {
         var uhfChannels = new List<RadioChannel>();

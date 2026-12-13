@@ -8,7 +8,7 @@ public class KneeboardBuilder
     private int lineWidth = 77;
     private int columnWidth = 37;
 
-    public void Append(string text)
+    public void Append(string? text)
     {
         text = text ?? "";
         sb.Append(text);
@@ -29,14 +29,14 @@ public class KneeboardBuilder
         AppendJustifyRight(number.ToString(), size, c);
     }
 
-    public void AppendJustifyLeft(string text, int size, char c = ' ')
+    public void AppendJustifyLeft(string? text, int size, char c = ' ')
     {
         text = text ?? "";
         var l = Math.Min(text.Length, size);
         sb.Append(text.Substring(0, l).PadRight(size, c));
     }
 
-    public void AppendJustifyRight(string text, int size, char c = ' ')
+    public void AppendJustifyRight(string? text, int size, char c = ' ')
     {
         text = text ?? "";
         var l = Math.Min(text.Length, size);

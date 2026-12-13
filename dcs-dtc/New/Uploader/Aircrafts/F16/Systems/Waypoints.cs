@@ -9,7 +9,7 @@ public partial class F16Uploader
     public void BuildWaypoints()
     {
         if (
-            !config.Upload.Waypoints
+            !upload.Waypoints
             || config.Waypoints == null
             || config.Waypoints.Waypoints == null
             || config.Waypoints.Waypoints.Count == 0
@@ -62,8 +62,10 @@ public partial class F16Uploader
 
             if (wpt.UseOA)
             {
-                BuildOA(wpt, wpt.OffsetAimpoint1);
-                BuildOA(wpt, wpt.OffsetAimpoint2);
+                // A preset file can enable an offset without one. The edit panel enters
+                // a missing value as 0, so the uploader does too.
+                BuildOA(wpt, wpt.OffsetAimpoint1 ?? new Offset());
+                BuildOA(wpt, wpt.OffsetAimpoint2 ?? new Offset());
                 Cmd(UFC.SEQ);
                 Cmd(UFC.SEQ);
             }
@@ -123,12 +125,12 @@ public partial class F16Uploader
         If(IsVIPtoTGTNotSelected(), UFC.SEQ);
         If(IsVIPtoTGTNotHighlighted(), UFC.D0);
 
-        BuildVIPDetail(wpt, wpt.VIPtoTGT);
+        BuildVIPDetail(wpt, wpt.VIPtoTGT ?? new Offset());
         Cmd(UFC.SEQ);
 
         If(IsVIPtoPUPNotHighlighted(), UFC.D0);
 
-        BuildVIPDetail(wpt, wpt.VIPtoPUP);
+        BuildVIPDetail(wpt, wpt.VIPtoPUP ?? new Offset());
         Cmd(UFC.SEQ);
         Cmd(UFC.RTN);
     }
@@ -182,12 +184,12 @@ public partial class F16Uploader
         If(IsTGTtoVRPNotSelected(), UFC.SEQ);
         If(IsTGTtoVRPNotHighlighted(), UFC.D0);
 
-        BuildVRPDetail(wpt, wpt.TGTtoVRP);
+        BuildVRPDetail(wpt, wpt.TGTtoVRP ?? new Offset());
         Cmd(UFC.SEQ);
 
         If(IsTGTtoPUPNotHighlighted(), UFC.D0);
 
-        BuildVRPDetail(wpt, wpt.TGTtoPUP);
+        BuildVRPDetail(wpt, wpt.TGTtoPUP ?? new Offset());
         Cmd(UFC.SEQ);
         Cmd(UFC.RTN);
     }
@@ -220,8 +222,10 @@ public partial class F16Uploader
 
     private void Coord(string coord)
     {
-        var (direction, (numbers, _)) = coord.Replace("°", "").Replace("’", "").Split(' ');
-        numbers = numbers.Replace(".", "");
+        // A coordinate is a direction and numbers separated by a space, e.g. N 41°36.123’.
+        var parts = coord.Replace("°", "").Replace("’", "").Split(' ');
+        var direction = parts[0];
+        var numbers = parts[1].Replace(".", "");
 
         if (direction == "N")
         {

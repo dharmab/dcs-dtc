@@ -2,7 +2,7 @@
 
 public class FileStorage
 {
-    private static string storageFolder;
+    private static string? storageFolder;
 
     public static string GetCurrentFolder()
     {
@@ -105,25 +105,6 @@ public class FileStorage
         return Path.Combine(GetStorageFolder(), "Presets", ac.GetAircraftModelName());
     }
 
-    public static Dictionary<string, IConfiguration> LoadPresets(IAircraft ac)
-    {
-        var path = GetAircraftPresetsPath(ac);
-        var dic = new Dictionary<string, IConfiguration>();
-        if (Directory.Exists(path))
-        {
-            var files = Directory.EnumerateFiles(path, "*.json");
-            foreach (var file in files)
-            {
-                var json = File.ReadAllText(file);
-                var type = ac.GetAircraftConfigurationType();
-                var cfg = Json.Deserialize(json, type);
-                ((IConfiguration)cfg).AfterLoadFromJson();
-                dic.Add(Path.GetFileNameWithoutExtension(file), (IConfiguration)cfg);
-            }
-        }
-        return dic;
-    }
-
     public static void DeletePreset(IAircraft ac, IPreset preset)
     {
         var path = Path.Combine(GetAircraftPresetsPath(ac), preset.Name + ".json");
@@ -157,7 +138,7 @@ public class FileStorage
         }
     }
 
-    public static string LoadFile(string path)
+    public static string? LoadFile(string path)
     {
         if (File.Exists(path))
         {
@@ -176,17 +157,20 @@ public class FileStorage
         return File.ReadAllText(path);
     }
 
-    public static Theater[] LoadAirbases()
+    public static Theater[]? LoadAirbases()
     {
         try
         {
-            Theater[] list = null;
+            Theater[]? list = null;
             var path = GetAirbasesFilePath();
             if (File.Exists(path))
             {
                 var json = File.ReadAllText(path);
                 list = Json.Deserialize<Theater[]>(json);
-                list = SortAirbases(list);
+                if (list != null)
+                {
+                    list = SortAirbases(list);
+                }
             }
             return list;
         }
@@ -209,12 +193,13 @@ public class FileStorage
         var path = GetEmittersFilePath();
         var customPath = Path.Combine(GetStorageFolder(), "dtc-emitters.json");
         var json = File.ReadAllText(path);
-        string customJson = null;
+        string? customJson = null;
         if (File.Exists(customPath))
         {
             customJson = File.ReadAllText(customPath);
         }
-        var arr = Json.Deserialize<Emitter[]>(json);
+        // Deserialize returns null when the file contains the JSON literal null.
+        var arr = Json.Deserialize<Emitter[]>(json) ?? [];
         if (customJson != null)
         {
             var customArr = Json.Deserialize<Emitter[]>(customJson);

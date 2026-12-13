@@ -7,7 +7,9 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
         public delegate void SteerpointEditCallback();
 
         SteerPointEditControl[] stpEditCtrls = new SteerPointEditControl[5];
-        private PrePlannedStation _station;
+
+        // ShowDialog sets this before the dialog is shown.
+        private PrePlannedStation _station = null!;
         private readonly SteerpointEditCallback _callback;
 
         public SteerPointEdit(SteerpointEditCallback callback)

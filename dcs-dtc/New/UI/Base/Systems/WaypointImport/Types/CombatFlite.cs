@@ -99,7 +99,7 @@ public class CombatFlite
                                     Coordinate = Coordinate.FromDCS(
                                         w.Descendants(XName.Get("Lat")).First().Value,
                                         w.Descendants(XName.Get("Lon")).First().Value
-                                    ),
+                                    ) ?? throw new XmlException("A waypoint has no position."),
                                     Elevation = (int)
                                         decimal.Parse(
                                             w.Descendants(XName.Get("Altitude")).First().Value,

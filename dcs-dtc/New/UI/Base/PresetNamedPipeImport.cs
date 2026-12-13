@@ -10,7 +10,7 @@ namespace DTC.New.UI.Base
 {
     internal class PresetNamedPipeImport
     {
-        NamedPipeServer namedPipeServer;
+        NamedPipeServer? namedPipeServer;
 
         public void Start()
         {
@@ -22,7 +22,7 @@ namespace DTC.New.UI.Base
 
         public void Stop()
         {
-            namedPipeServer.Stop();
+            namedPipeServer?.Stop();
             namedPipeServer = null;
         }
 
@@ -33,7 +33,12 @@ namespace DTC.New.UI.Base
             {
                 //var json = StringCompressor.DecompressString(message);
                 var json = message;
-                var cfg = ConfigLoader.FromJson(json, null);
+                // V2 presets name their aircraft, so the loader reads the type from the file.
+                var cfg = ConfigLoader.FromJson(json, typeof(Configuration));
+                if (cfg == null)
+                {
+                    return;
+                }
                 var ac = AircraftRepository.GetAircraft(cfg.GetAircraftName());
                 var date = DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss");
                 var p = ac.CreatePreset("Imported " + date, cfg);

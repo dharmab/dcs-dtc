@@ -11,7 +11,7 @@
             Airbases = airbases;
         }
 
-        private static AirbaseListItem[] airbaseListItems;
+        private static AirbaseListItem[]? airbaseListItems;
 
         public static AirbaseListItem[] GetAirbaseListItems()
         {
@@ -37,7 +37,7 @@
             return airbaseListItems;
         }
 
-        private static Theater[] _theaters;
+        private static Theater[]? _theaters;
 
         public static Theater[] Theaters
         {

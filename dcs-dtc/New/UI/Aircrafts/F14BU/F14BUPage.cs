@@ -45,7 +45,7 @@ public class F14BUPage : AircraftPage
             new AircraftSystemPage.Divider(),
             new WaypointsPage<Waypoint>(
                 this,
-                Configuration.Waypoints,
+                Configuration.Waypoints!,
                 null,
                 nameof(Configuration.Waypoints),
                 "Waypoints"
@@ -71,6 +71,6 @@ public class F14BUPage : AircraftPage
 
     public WaypointsPage<Waypoint> GetWaypointsPage()
     {
-        return (WaypointsPage<Waypoint>)this.GetPageOfType<WaypointsPage<Waypoint>>();
+        return this.GetRequiredPageOfType<WaypointsPage<Waypoint>>();
     }
 }

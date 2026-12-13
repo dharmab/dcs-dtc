@@ -13,7 +13,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         public CMSPage(F16Page parent)
             : base(parent, nameof(parent.Configuration.CMS))
         {
-            cms = parent.Configuration.CMS;
+            cms = parent.Configuration.CMS!;
             InitializeComponent();
 
             var margin = 15;
@@ -283,10 +283,10 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             return txt;
         }
 
-        private void Txt_LostFocus(object sender, EventArgs e)
+        private void Txt_LostFocus(object? sender, EventArgs e)
         {
-            var txt = (DTCTextBox)sender;
-            var callback = (TextBoxChangedCallback)txt.Tag;
+            var txt = (DTCTextBox)sender!;
+            var callback = (TextBoxChangedCallback)txt.Tag!;
             callback(txt);
         }
     }

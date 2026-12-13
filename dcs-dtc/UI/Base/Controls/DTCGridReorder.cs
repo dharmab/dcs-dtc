@@ -24,7 +24,7 @@ public class DTCGridReorder : DataGridView
 
     private System.Windows.Forms.Timer dragTimer = new();
 
-    public event Action<DTCGridReorderArgs> Reorder;
+    public event Action<DTCGridReorderArgs>? Reorder;
 
     public bool EnableReorder { get; set; } = false;
 

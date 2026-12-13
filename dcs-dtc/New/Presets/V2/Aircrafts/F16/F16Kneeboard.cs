@@ -83,15 +83,16 @@ public static class F16Kneeboard
 
         var dist = 0;
         var totaldist = 0;
-        Waypoint prevWp = null;
+        Waypoint? prevWp = null;
 
-        foreach (var wp in cfg.Waypoints.Waypoints)
+        foreach (var wp in cfg.Waypoints?.Waypoints ?? [])
         {
             if (prevWp != null)
             {
                 var coord1 = Coordinate.FromString(prevWp.Latitude, prevWp.Longitude);
                 var coord2 = Coordinate.FromString(wp.Latitude, wp.Longitude);
-                dist = coord1.Distance(coord2);
+                // FromString returns null for an empty latitude or longitude.
+                dist = coord1 != null && coord2 != null ? coord1.Distance(coord2) : 0;
                 totaldist += dist;
             }
 

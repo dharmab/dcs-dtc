@@ -3,7 +3,7 @@
 public class DTCGridColumn
 {
     private int width;
-    private string name;
+    private string name = "";
 
     public string Name
     {
@@ -18,7 +18,7 @@ public class DTCGridColumn
         }
     }
 
-    public string DataBindName { get; set; }
+    public string DataBindName { get; set; } = "";
 
     public DataGridViewAutoSizeColumnMode AutoSizeMode { get; set; } =
         DataGridViewAutoSizeColumnMode.Fill;

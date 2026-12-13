@@ -47,7 +47,7 @@ public class OH58DPage : AircraftPage
             new AircraftSystemPage.Divider(),
             new WaypointsPage<Waypoint>(
                 this,
-                Configuration.Waypoints,
+                Configuration.Waypoints!,
                 null,
                 nameof(Configuration.Waypoints),
                 "Waypoints"
@@ -74,6 +74,6 @@ public class OH58DPage : AircraftPage
 
     public WaypointsPage<Waypoint> GetWaypointsPage()
     {
-        return (WaypointsPage<Waypoint>)this.GetPageOfType<WaypointsPage<Waypoint>>();
+        return this.GetRequiredPageOfType<WaypointsPage<Waypoint>>();
     }
 }

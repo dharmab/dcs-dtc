@@ -13,7 +13,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
         public CMSPage(FA18Page parent)
             : base(parent, nameof(parent.Configuration.CMS))
         {
-            cms = parent.Configuration.CMS;
+            cms = parent.Configuration.CMS!;
             InitializeComponent();
 
             foreach (var name in Enum.GetNames(typeof(CMSMode)))
@@ -41,7 +41,12 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
 
             cboMode.SelectedValueChanged += (s, e) =>
             {
-                cms.Mode = (CMSMode)Enum.Parse(typeof(CMSMode), cboMode.SelectedItem.ToString());
+                // SelectedItem is null when the drop-down has no selection.
+                if (cboMode.SelectedItem?.ToString() is not string selectedMode)
+                {
+                    return;
+                }
+                cms.Mode = (CMSMode)Enum.Parse(typeof(CMSMode), selectedMode);
                 if (cms.Mode == CMSMode.Unchanged)
                 {
                     cms.Mode = null;
@@ -51,7 +56,11 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
 
             cboProgram.SelectedValueChanged += (s, e) =>
             {
-                cms.SelectedProgram = int.Parse(cboProgram.SelectedItem.ToString());
+                if (cboProgram.SelectedItem?.ToString() is not string selectedProgram)
+                {
+                    return;
+                }
+                cms.SelectedProgram = int.Parse(selectedProgram);
                 this.SavePreset();
             };
 
@@ -192,10 +201,10 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
             return txt;
         }
 
-        private void Txt_LostFocus(object sender, EventArgs e)
+        private void Txt_LostFocus(object? sender, EventArgs e)
         {
-            var txt = (DTCTextBox)sender;
-            var callback = (TextBoxChangedCallback)txt.Tag;
+            var txt = (DTCTextBox)sender!;
+            var callback = (TextBoxChangedCallback)txt.Tag!;
             callback(txt);
         }
     }

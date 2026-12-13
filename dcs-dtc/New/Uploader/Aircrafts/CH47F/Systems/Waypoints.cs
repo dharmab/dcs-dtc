@@ -12,14 +12,14 @@ public partial class CH47FUploader
         {
             return;
         }
-        if (config.Upload.Waypoints)
+        if (upload.Waypoints)
         {
             UploadPointsAcp(config.Waypoints.Waypoints, true);
         }
 
-        if (config.Upload.Route)
+        if (upload.Route)
         {
-            var wptsToUpload = GetRouteWaypoints();
+            var wptsToUpload = GetRouteWaypoints(config.Waypoints.Waypoints);
             if (wptsToUpload.Count > 0)
             {
                 UploadPointsFpln(wptsToUpload, true);
@@ -157,11 +157,9 @@ public partial class CH47FUploader
         }
     }
 
-    private List<Waypoint> GetRouteWaypoints()
+    private List<Waypoint> GetRouteWaypoints(List<Waypoint> source)
     {
-        var source = config.Waypoints.Waypoints;
-
-        if (!config.Upload.Route || config.Route == null || config.Route.Route == null)
+        if (!upload.Route || config.Route == null || config.Route.Route == null)
         {
             return source.ToList();
         }
@@ -196,7 +194,7 @@ public partial class CH47FUploader
             var list = new List<Waypoint>();
             foreach (var seq in route.Waypoints)
             {
-                var wpt = config.Waypoints.GetBySequence(seq);
+                var wpt = source.FirstOrDefault(w => w.Sequence == seq);
                 if (wpt != null)
                 {
                     list.Add(wpt);

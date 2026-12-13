@@ -7,7 +7,7 @@ public partial class FA18Uploader
 {
     private void BuildRadios()
     {
-        if (!config.Upload.Radios || config.Radios == null)
+        if (!upload.Radios || config.Radios == null)
         {
             return;
         }

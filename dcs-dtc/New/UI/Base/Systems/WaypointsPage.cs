@@ -52,7 +52,7 @@ public partial class WaypointsPage<T> : WaypointsPageControl
     {
         if (this.dgWaypoints.SelectedRows.Count > 0)
         {
-            ShowEditDialog((T)this.dgWaypoints.SelectedRows[0].DataBoundItem);
+            ShowEditDialog((T)this.dgWaypoints.SelectedRows[0].DataBoundItem!);
         }
     }
 
@@ -138,7 +138,7 @@ public partial class WaypointsPage<T> : WaypointsPageControl
 
         foreach (DataGridViewRow row in this.dgWaypoints.SelectedRows)
         {
-            var wpt = (T)row.DataBoundItem;
+            var wpt = (T)row.DataBoundItem!;
             wptsToDelete.Add(wpt);
         }
 

@@ -24,9 +24,8 @@ public class ConfigurationTests
 
         cfg.CopyToFile(selected, path);
 
-        var saved = (F16Configuration)
-            Configuration.FromJson(File.ReadAllText(path), typeof(F16Configuration));
-        Assert.Equal(cfg.Radios.Radio1.SelectedPreset, saved.Radios.Radio1.SelectedPreset);
+        var saved = Fixtures.FromJson<F16Configuration>(File.ReadAllText(path));
+        Assert.Equal(cfg.Radios!.Radio1.SelectedPreset, saved.Radios!.Radio1.SelectedPreset);
         Assert.Null(saved.Waypoints);
     }
 
@@ -40,10 +39,9 @@ public class ConfigurationTests
 
         cfg.CopyToFile(selected, path);
 
-        var saved = (F16Configuration)
-            Configuration.FromJson(File.ReadAllText(path), typeof(F16Configuration));
-        Assert.Equal(cfg.Waypoints.Waypoints.Count, saved.Waypoints.Waypoints.Count);
-        Assert.Equal(cfg.Radios.Radio1.SelectedPreset, saved.Radios.Radio1.SelectedPreset);
+        var saved = Fixtures.FromJson<F16Configuration>(File.ReadAllText(path));
+        Assert.Equal(cfg.Waypoints!.Waypoints.Count, saved.Waypoints!.Waypoints.Count);
+        Assert.Equal(cfg.Radios!.Radio1.SelectedPreset, saved.Radios!.Radio1.SelectedPreset);
         Assert.Null(saved.CMS);
         Assert.Null(saved.Misc);
         Assert.Null(saved.Upload);
@@ -106,9 +104,9 @@ public class ConfigurationTests
               "Waypoints": { "Waypoints": [ { "Sequence": 1, "Latitude": "N 41.36.123", "Longitude": "E 041.36.456" } ] } }
             """;
 
-        var cfg = (F16Configuration)Configuration.FromJson(json, typeof(F16Configuration));
+        var cfg = Fixtures.FromJson<F16Configuration>(json);
 
-        Assert.Equal("N 41°36.123’", cfg.Waypoints.Waypoints[0].Latitude);
+        Assert.Equal("N 41°36.123’", cfg.Waypoints!.Waypoints[0].Latitude);
         Assert.Equal("E 041°36.456’", cfg.Waypoints.Waypoints[0].Longitude);
     }
 
@@ -124,9 +122,9 @@ public class ConfigurationTests
         var json =
             $$"""{ "Version": 2, "Aircraft": "F16C", "CMS": { "Programs": [ {{programs}} ] } }""";
 
-        var cfg = (F16Configuration)Configuration.FromJson(json, typeof(F16Configuration));
+        var cfg = Fixtures.FromJson<F16Configuration>(json);
 
-        Assert.Equal(6, cfg.CMS.Programs.Length);
+        Assert.Equal(6, cfg.CMS!.Programs.Length);
         Assert.Equal(9, cfg.CMS.Programs[4].ChaffBurstQty);
         Assert.Equal(6, cfg.CMS.Programs[5].Number);
         Assert.False(cfg.CMS.Programs[5].ToBeUpdated);
@@ -143,9 +141,9 @@ public class ConfigurationTests
                           "Radio2": { "SelectedFrequency": "127.5", "Presets": [ { "Number": 1, "Frequency": "30.000" } ] } } }
             """;
 
-        var cfg = (F16Configuration)Configuration.FromJson(json, typeof(F16Configuration));
+        var cfg = Fixtures.FromJson<F16Configuration>(json);
 
-        Assert.Equal("251.250", cfg.Radios.Radio1.SelectedFrequency);
+        Assert.Equal("251.250", cfg.Radios!.Radio1.SelectedFrequency);
         Assert.Equal("127.500", cfg.Radios.Radio1.Presets![0].Frequency);
         Assert.Equal("127.5", cfg.Radios.Radio2.SelectedFrequency);
         Assert.Equal("30.000", cfg.Radios.Radio2.Presets![0].Frequency);
@@ -163,9 +161,9 @@ public class ConfigurationTests
               ] } }
             """;
 
-        var cfg = (F16Configuration)Configuration.FromJson(json, typeof(F16Configuration));
+        var cfg = Fixtures.FromJson<F16Configuration>(json);
 
-        var nav = cfg.MFD.Configurations[0];
+        var nav = cfg.MFD!.Configurations[0];
         Assert.Equal(
             (FCRMode.RWS, 6, 4, 40),
             (nav.LeftMFD.FCRMode, nav.LeftMFD.FCRAzimuth, nav.LeftMFD.FCRBars, nav.LeftMFD.FCRRange)
@@ -189,9 +187,9 @@ public class ConfigurationTests
                           "Radio2": { "Presets": [ { "Number": 1, "Frequency": "133.000" } ] } } }
             """;
 
-        var cfg = (F15EConfiguration)Configuration.FromJson(json, typeof(F15EConfiguration));
+        var cfg = Fixtures.FromJson<F15EConfiguration>(json);
 
-        Assert.Equal(new[] { 1, 2 }, cfg.Radios.Radio1.Presets!.Select(p => p.Number));
+        Assert.Equal(new[] { 1, 2 }, cfg.Radios!.Radio1.Presets!.Select(p => p.Number));
         Assert.Equal(new[] { 1 }, cfg.Radios.Radio2.Presets!.Select(p => p.Number));
     }
 
@@ -201,9 +199,9 @@ public class ConfigurationTests
         var json =
             """{ "Version": 2, "Aircraft": "F15E", "Displays": { "WSO": { "LeftMPD": null } } }""";
 
-        var cfg = (F15EConfiguration)Configuration.FromJson(json, typeof(F15EConfiguration));
+        var cfg = Fixtures.FromJson<F15EConfiguration>(json);
 
-        Assert.NotNull(cfg.Displays.WSO.LeftMPCD);
+        Assert.NotNull(cfg.Displays!.WSO.LeftMPCD);
         Assert.NotNull(cfg.Displays.WSO.LeftMPD);
         Assert.NotNull(cfg.Displays.WSO.RightMPD);
         Assert.NotNull(cfg.Displays.WSO.RightMPCD);
@@ -214,10 +212,10 @@ public class ConfigurationTests
     {
         var cfg = (F15EConfiguration)Fixtures.LoadPreset("F15E");
 
-        var ids = cfg.RouteA.Waypoints.Select(w => w.Identifier.WaypointId);
+        var ids = cfg.RouteA!.Waypoints.Select(w => w.Identifier.WaypointId);
 
         Assert.Equal(new[] { "1.A", "1.01A", "1.02A", "2A" }, ids);
-        Assert.Equal("1B", cfg.RouteB.Waypoints[0].Identifier.WaypointId);
+        Assert.Equal("1B", cfg.RouteB!.Waypoints[0].Identifier.WaypointId);
         Assert.Equal("1.1B", cfg.RouteB.Waypoints[1].Identifier.WaypointId);
     }
 
@@ -229,9 +227,9 @@ public class ConfigurationTests
               "Radios": { "Radio": { "Presets": [ { "Number": 1, "Frequency": "251.000" }, { "Number": 2, "Frequency": "" } ] } } }
             """;
 
-        var cfg = (OH58DConfiguration)Configuration.FromJson(json, typeof(OH58DConfiguration));
+        var cfg = Fixtures.FromJson<OH58DConfiguration>(json);
 
-        Assert.Equal(new[] { "251.000" }, cfg.Radios.Radio.Presets![0].Frequencies);
+        Assert.Equal(new[] { "251.000" }, cfg.Radios!.Radio.Presets![0].Frequencies);
         Assert.Empty(cfg.Radios.Radio.Presets[1].Frequencies);
     }
 

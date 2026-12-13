@@ -12,23 +12,23 @@ namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 public class Waypoint : IWaypoint
 {
     public int Sequence { get; set; }
-    public string Name { get; set; }
-    public string Latitude { get; set; }
-    public string Longitude { get; set; }
+    public string Name { get; set; } = "";
+    public string Latitude { get; set; } = "";
+    public string Longitude { get; set; } = "";
     public int Elevation { get; set; }
     public string? TimeOverSteerpoint { get; set; }
     public bool Target { get; set; }
 
-    public string PointType { get; set; }
-    public string Identifier { get; set; }
-    public string Free { get; set; }
+    public string PointType { get; set; } = "";
+    public string Identifier { get; set; } = "";
+    public string? Free { get; set; }
 
     [JsonIgnore]
     public string ExtraDescription
     {
         get
         {
-            var str = new string[] { Target ? "TGT" : "", Identifier, Free };
+            var str = new string?[] { Target ? "TGT" : "", Identifier, Free };
             return string.Join(", ", str.Where(s => !string.IsNullOrEmpty(s)));
         }
     }

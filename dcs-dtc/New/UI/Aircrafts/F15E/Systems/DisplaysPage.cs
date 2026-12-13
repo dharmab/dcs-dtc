@@ -16,7 +16,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
         public DisplaysPage(F15EPage parent)
             : base(parent, nameof(parent.Configuration.Displays))
         {
-            this.displaySystem = parent.Configuration.Displays;
+            this.displaySystem = parent.Configuration.Displays!;
             InitializeComponent();
 
             var left = 5;
@@ -144,12 +144,12 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 {
                     continue;
                 }
-                displayOptions.Add(item.ToString());
+                displayOptions.Add(item.ToString()!);
             }
             var modeOptions = new List<string>();
             foreach (var item in Enum.GetValues(typeof(DisplayMode)))
             {
-                modeOptions.Add(item.ToString());
+                modeOptions.Add(item.ToString()!);
             }
 
             PopulateCombo(disp1, displayOptions);
@@ -170,7 +170,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 else
                 {
                     display.FirstDisplay = (Display)
-                        Enum.Parse(typeof(Display), disp1.SelectedItem.ToString());
+                        Enum.Parse(typeof(Display), disp1.SelectedItem.ToString()!);
                     this.SavePreset();
 
                     disp1Mode.Enabled = true;
@@ -196,7 +196,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 else
                 {
                     display.SecondDisplay = (Display)
-                        Enum.Parse(typeof(Display), disp2.SelectedItem.ToString());
+                        Enum.Parse(typeof(Display), disp2.SelectedItem.ToString()!);
                     this.SavePreset();
 
                     disp2Mode.Enabled = true;
@@ -223,7 +223,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 else
                 {
                     display.ThirdDisplay = (Display)
-                        Enum.Parse(typeof(Display), disp3.SelectedItem.ToString());
+                        Enum.Parse(typeof(Display), disp3.SelectedItem.ToString()!);
                     this.SavePreset();
 
                     disp3Mode.Enabled = true;
@@ -247,7 +247,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 else
                 {
                     display.FirstDisplayMode = (DisplayMode)
-                        Enum.Parse(typeof(DisplayMode), disp1Mode.SelectedItem.ToString());
+                        Enum.Parse(typeof(DisplayMode), disp1Mode.SelectedItem.ToString()!);
                     this.SavePreset();
 
                     PopulateCombo(disp2Mode, modeOptions, new[] { disp1Mode.SelectedItem });
@@ -266,7 +266,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 else
                 {
                     display.SecondDisplayMode = (DisplayMode)
-                        Enum.Parse(typeof(DisplayMode), disp2Mode.SelectedItem.ToString());
+                        Enum.Parse(typeof(DisplayMode), disp2Mode.SelectedItem.ToString()!);
                     this.SavePreset();
 
                     PopulateCombo(
@@ -287,7 +287,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 else
                 {
                     display.ThirdDisplayMode = (DisplayMode)
-                        Enum.Parse(typeof(DisplayMode), disp3Mode.SelectedItem.ToString());
+                        Enum.Parse(typeof(DisplayMode), disp3Mode.SelectedItem.ToString()!);
                     this.SavePreset();
                 }
             };

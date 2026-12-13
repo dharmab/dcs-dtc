@@ -2,7 +2,7 @@
 
 public partial class PresetName : UserControl
 {
-    public Action<DialogResult> DialogResultCallback;
+    public Action<DialogResult>? DialogResultCallback;
 
     public PresetName()
     {
@@ -40,6 +40,6 @@ public partial class PresetName : UserControl
     private void CallCallback(DialogResult result)
     {
         txtName.Text = Util.MakeValidFileName(txtName.Text);
-        DialogResultCallback(result);
+        DialogResultCallback?.Invoke(result);
     }
 }

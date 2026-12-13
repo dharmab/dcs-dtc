@@ -6,7 +6,7 @@ public partial class F16Uploader
 {
     public void BuildCMS()
     {
-        if (!config.Upload.CMS || config.CMS == null)
+        if (!upload.CMS || config.CMS == null)
             return;
 
         Cmd(UFC.RTN);

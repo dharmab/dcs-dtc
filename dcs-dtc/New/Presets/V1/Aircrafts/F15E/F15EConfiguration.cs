@@ -23,11 +23,13 @@ public class F15EConfiguration : IConfiguration
         return StringCompressor.CompressString(json);
     }
 
-    public static F15EConfiguration FromJson(string s)
+    public static F15EConfiguration? FromJson(string s)
     {
         try
         {
             var cfg = Json.Deserialize<F15EConfiguration>(s);
+            if (cfg == null)
+                return null;
             cfg.AfterLoadFromJson();
             return cfg;
         }
@@ -55,7 +57,7 @@ public class F15EConfiguration : IConfiguration
         }
     }
 
-    public static F15EConfiguration FromCompressedString(string s)
+    public static F15EConfiguration? FromCompressedString(string s)
     {
         try
         {
@@ -72,7 +74,8 @@ public class F15EConfiguration : IConfiguration
     public F15EConfiguration Clone()
     {
         var json = ToJson();
-        var cfg = FromJson(json);
+        var cfg = FromJson(json)
+            ?? throw new InvalidOperationException("The configuration could not be cloned.");
         return cfg;
     }
 

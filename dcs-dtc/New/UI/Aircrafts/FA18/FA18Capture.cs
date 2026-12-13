@@ -42,20 +42,28 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
         FA18Configuration cfgBefore
     )
     {
+        // The aircraft page creates each missing system before a capture runs.
+        var prePlanned = cfg.PrePlanned!;
+        var prePlannedBefore = cfgBefore.PrePlanned!;
+
         foreach (var d in data)
         {
             if (!d.pp)
                 continue;
-            var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToHornetPreplannedFormat();
+            // FromDCS returns null when DCS sends an empty coordinate.
+            var dcsCoordinate = Coordinate.FromDCS(d.latitude, d.longitude);
+            if (dcsCoordinate == null)
+                continue;
+            var coord = dcsCoordinate.ToHornetPreplannedFormat();
             var elevation = int.Parse(d.elevation);
-            cfg.PrePlanned.Stations[d.ppStation].PP[d.ppNumber] = new PrePlannedCoordinate()
+            prePlanned.Stations[d.ppStation].PP[d.ppNumber] = new PrePlannedCoordinate()
             {
                 Lat = coord.Lat,
                 Lon = coord.Lon,
                 Elev = elevation,
                 Enabled = true,
             };
-            cfgBefore.PrePlanned.Stations[d.ppStation].PP[d.ppNumber] = new PrePlannedCoordinate();
+            prePlannedBefore.Stations[d.ppStation].PP[d.ppNumber] = new PrePlannedCoordinate();
         }
 
         page.SavePreset();
@@ -68,7 +76,11 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
         {
             if (d.pp)
                 continue;
-            var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToF15EFormat();
+            // FromDCS returns null when DCS sends an empty coordinate.
+            var dcsCoordinate = Coordinate.FromDCS(d.latitude, d.longitude);
+            if (dcsCoordinate == null)
+                continue;
+            var coord = dcsCoordinate.ToF15EFormat();
             var wpt = new Waypoint
             {
                 Latitude = coord.Lat,
@@ -77,10 +89,11 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
                 Target = d.target,
             };
 
-            CommonAddWaypoint(wpt, cfg.WaypointsCapture, cfg.Waypoints);
+            // The aircraft page creates each missing system before a capture runs.
+            CommonAddWaypoint(wpt, cfg.WaypointsCapture!, cfg.Waypoints!);
         }
 
-        cfg.Waypoints.ReorderBySequence();
+        cfg.Waypoints!.ReorderBySequence();
 
         page.SavePreset();
         page.GetWaypointsPage().RefreshList();
@@ -94,12 +107,13 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
         RemoveIdenticalPrePlanned(cfgBefore, cfgAfter, cfgUpload);
         RemoveIdenticalSteerpoints(cfgBefore, cfgAfter, cfgUpload);
 
-        if (cfgUpload.PrePlanned.HasAnyPPEnabled())
+        // The configurations are clones of the preset, whose systems the aircraft page creates.
+        if (cfgUpload.PrePlanned!.HasAnyPPEnabled())
         {
             cfgUpload.Upload.PrePlanned = true;
         }
 
-        if (cfgUpload.Waypoints.Waypoints.Count > 0)
+        if (cfgUpload.Waypoints!.Waypoints.Count > 0)
         {
             cfgUpload.Upload.Waypoints = true;
         }
@@ -113,18 +127,22 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
         FA18Configuration cfgUpload
     )
     {
-        foreach (var stationKV in cfgAfter.PrePlanned.Stations)
+        var stationsBefore = cfgBefore.PrePlanned!.Stations;
+        var stationsAfter = cfgAfter.PrePlanned!.Stations;
+        var stationsToUpload = cfgUpload.PrePlanned!.Stations;
+
+        foreach (var stationKV in stationsAfter)
         {
             var stationAfter = stationKV.Value;
             foreach (var ppKV in stationAfter.PP)
             {
                 var ppAfter = ppKV.Value;
-                var ppBefore = cfgBefore.PrePlanned.Stations[stationKV.Key].PP[ppKV.Key];
+                var ppBefore = stationsBefore[stationKV.Key].PP[ppKV.Key];
                 if (ppBefore != null)
                 {
                     if (ppBefore.IsEqual(ppAfter))
                     {
-                        cfgUpload.PrePlanned.Stations[stationKV.Key].PP[ppKV.Key].Enabled = false;
+                        stationsToUpload[stationKV.Key].PP[ppKV.Key].Enabled = false;
                     }
                 }
             }
@@ -139,9 +157,9 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
     {
         var wptsToRemove = new List<Waypoint>();
 
-        foreach (var wptAfter in cfgAfter.Waypoints.Waypoints)
+        foreach (var wptAfter in cfgAfter.Waypoints!.Waypoints)
         {
-            var wptBefore = cfgBefore.Waypoints.GetBySequence(wptAfter.Sequence);
+            var wptBefore = cfgBefore.Waypoints!.GetBySequence(wptAfter.Sequence);
             if (wptBefore != null)
             {
                 if (cfgAfter.Waypoints.IsEqual(wptBefore, wptAfter))
@@ -153,7 +171,11 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
 
         foreach (var wpt in wptsToRemove)
         {
-            cfgUpload.Waypoints.Waypoints.Remove(cfgUpload.Waypoints.GetBySequence(wpt.Sequence));
+            var match = cfgUpload.Waypoints!.GetBySequence(wpt.Sequence);
+            if (match != null)
+            {
+                cfgUpload.Waypoints.Waypoints.Remove(match);
+            }
         }
     }
 }

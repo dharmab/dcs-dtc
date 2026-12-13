@@ -10,7 +10,8 @@ internal class F15EV1V2Loader
 {
     public static F15EConfigurationV2 GetV2(string json)
     {
-        var v1 = Json.Deserialize<F15EConfigurationV1>(json);
+        var v1 = Json.Deserialize<F15EConfigurationV1>(json)
+            ?? throw new System.Text.Json.JsonException("The preset is null.");
         var v2 = new F15EConfigurationV2();
 
         CopyUpload(v1, v2);
@@ -66,8 +67,10 @@ internal class F15EV1V2Loader
         if (v1.Radios == null)
             return;
 
-        CopyRadio(v1.Radios.Radio1, v2.Radios.Radio1);
-        CopyRadio(v1.Radios.Radio2, v2.Radios.Radio2);
+        // The V2 configuration is new, so ??= returns its system.
+        var radios = v2.Radios ??= new();
+        CopyRadio(v1.Radios.Radio1, radios.Radio1);
+        CopyRadio(v1.Radios.Radio2, radios.Radio2);
     }
 
     private static void CopyMisc(F15EConfigurationV1 v1, F15EConfigurationV2 v2)
@@ -75,15 +78,16 @@ internal class F15EV1V2Loader
         if (v1.Misc == null)
             return;
 
-        v2.Misc.Bingo = v1.Misc.Bingo;
-        v2.Misc.BingoToBeUpdated = v1.Misc.BingoToBeUpdated;
-        v2.Misc.CARAALOW = v1.Misc.CARAALOW;
-        v2.Misc.CARAALOWToBeUpdated = v1.Misc.CARAALOWToBeUpdated;
-        v2.Misc.TACANChannel = v1.Misc.TACANChannel;
-        v2.Misc.TACANBand = (TACANBands)v1.Misc.TACANBand;
-        v2.Misc.TACANToBeUpdated = v1.Misc.TACANToBeUpdated;
-        v2.Misc.ILSFrequency = v1.Misc.ILSFrequency;
-        v2.Misc.ILSToBeUpdated = v1.Misc.ILSToBeUpdated;
+        var misc = v2.Misc ??= new();
+        misc.Bingo = v1.Misc.Bingo;
+        misc.BingoToBeUpdated = v1.Misc.BingoToBeUpdated;
+        misc.CARAALOW = v1.Misc.CARAALOW;
+        misc.CARAALOWToBeUpdated = v1.Misc.CARAALOWToBeUpdated;
+        misc.TACANChannel = v1.Misc.TACANChannel;
+        misc.TACANBand = (TACANBands)v1.Misc.TACANBand;
+        misc.TACANToBeUpdated = v1.Misc.TACANToBeUpdated;
+        misc.ILSFrequency = v1.Misc.ILSFrequency;
+        misc.ILSToBeUpdated = v1.Misc.ILSToBeUpdated;
     }
 
     private static void CopyDisplays(F15EConfigurationV1 v1, F15EConfigurationV2 v2)
@@ -91,13 +95,14 @@ internal class F15EV1V2Loader
         if (v1.Displays == null)
             return;
 
-        CopyDisplay(v1.Displays.Pilot.LeftMPD, v2.Displays.Pilot.LeftMPD);
-        CopyDisplay(v1.Displays.Pilot.RightMPD, v2.Displays.Pilot.RightMPD);
-        CopyDisplay(v1.Displays.Pilot.MPCD, v2.Displays.Pilot.MPCD);
-        CopyDisplay(v1.Displays.WSO.LeftMPCD, v2.Displays.WSO.LeftMPCD);
-        CopyDisplay(v1.Displays.WSO.LeftMPD, v2.Displays.WSO.LeftMPD);
-        CopyDisplay(v1.Displays.WSO.RightMPD, v2.Displays.WSO.RightMPD);
-        CopyDisplay(v1.Displays.WSO.RightMPCD, v2.Displays.WSO.RightMPCD);
+        var displays = v2.Displays ??= new();
+        CopyDisplay(v1.Displays.Pilot.LeftMPD, displays.Pilot.LeftMPD);
+        CopyDisplay(v1.Displays.Pilot.RightMPD, displays.Pilot.RightMPD);
+        CopyDisplay(v1.Displays.Pilot.MPCD, displays.Pilot.MPCD);
+        CopyDisplay(v1.Displays.WSO.LeftMPCD, displays.WSO.LeftMPCD);
+        CopyDisplay(v1.Displays.WSO.LeftMPD, displays.WSO.LeftMPD);
+        CopyDisplay(v1.Displays.WSO.RightMPD, displays.WSO.RightMPD);
+        CopyDisplay(v1.Displays.WSO.RightMPCD, displays.WSO.RightMPCD);
     }
 
     private static void CopyWaypoints(F15EConfigurationV1 v1, F15EConfigurationV2 v2)
@@ -105,7 +110,8 @@ internal class F15EV1V2Loader
         if (v1.Waypoints == null)
             return;
 
-        v2.RouteA.Waypoints.AddRange(
+        var routeA = v2.RouteA ??= new("A");
+        routeA.Waypoints.AddRange(
             v1.Waypoints.Waypoints.Select(
                 (w) =>
                     new Waypoint()
@@ -123,14 +129,15 @@ internal class F15EV1V2Loader
 
     private static void CopyUpload(F15EConfigurationV1 v1, F15EConfigurationV2 v2)
     {
+        var upload = v2.Upload ??= new();
         if (v1.Waypoints != null)
-            v2.Upload.RouteA = v1.Waypoints.EnableUpload;
+            upload.RouteA = v1.Waypoints.EnableUpload;
         if (v1.Radios != null)
-            v2.Upload.Radios = v1.Radios.EnableUpload;
+            upload.Radios = v1.Radios.EnableUpload;
         if (v1.Displays != null)
-            v2.Upload.Displays = v1.Displays.EnableUpload;
+            upload.Displays = v1.Displays.EnableUpload;
         if (v1.Misc != null)
-            v2.Upload.Misc = v1.Misc.EnableUpload;
+            upload.Misc = v1.Misc.EnableUpload;
     }
 
     private static void CopyDisplay(V1.Aircrafts.F15E.DisplayConfig dispV1, DisplayConfig dispV2)

@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 using DTC.New.Presets.V2.Base.Systems;
 using DTC.New.Uploader.Base;
@@ -14,27 +15,16 @@ public partial class AH64DUploader
         Device keyboard = pilot ? KU_PILOT : KU_CPG;
 
         var deletesAnyPoints =
-            config.Upload.DeleteWaypoints
-            || config.Upload.DeleteControlMeasures
-            || config.Upload.DeleteTargets;
-        var uploadsAnyPoints =
-            config.Upload.Waypoints || config.Upload.ControlMeasures || config.Upload.Targets;
+            upload.DeleteWaypoints || upload.DeleteControlMeasures || upload.DeleteTargets;
+        var uploadsAnyPoints = upload.Waypoints || upload.ControlMeasures || upload.Targets;
         if (!deletesAnyPoints && !uploadsAnyPoints)
         {
             return;
         }
 
-        if (
-            config.Upload.DeleteWaypoints
-            || config.Upload.DeleteControlMeasures
-            || config.Upload.DeleteTargets
-        )
+        if (upload.DeleteWaypoints || upload.DeleteControlMeasures || upload.DeleteTargets)
         {
-            if (
-                config.Upload.DeleteWaypoints
-                && config.Upload.DeleteControlMeasures
-                && config.Upload.DeleteTargets
-            )
+            if (upload.DeleteWaypoints && upload.DeleteControlMeasures && upload.DeleteTargets)
             {
                 DeletePoints(display);
             }
@@ -44,34 +34,39 @@ public partial class AH64DUploader
                 Cmd(display.GetCommand("T5"));
                 Cmd(StoreCurrentCoords(display));
 
-                if (config.Upload.DeleteWaypoints)
+                // Each point type has a fixed sequence range, so a new system gives the
+                // range when the configuration lacks one.
+                if (upload.DeleteWaypoints)
                 {
+                    var waypoints = config.Waypoints ?? new WaypointSystem();
                     DeletePoints(
                         display,
                         keyboard,
                         "W",
-                        config.Waypoints.GetFirstAllowedSequence(),
-                        config.Waypoints.GetLastAllowedSequence()
+                        waypoints.GetFirstAllowedSequence(),
+                        waypoints.GetLastAllowedSequence()
                     );
                 }
-                if (config.Upload.DeleteControlMeasures)
+                if (upload.DeleteControlMeasures)
                 {
+                    var controlMeasures = config.ControlMeasures ?? new ControlMeasures();
                     DeletePoints(
                         display,
                         keyboard,
                         "C",
-                        config.ControlMeasures.GetFirstAllowedSequence(),
-                        config.ControlMeasures.GetLastAllowedSequence()
+                        controlMeasures.GetFirstAllowedSequence(),
+                        controlMeasures.GetLastAllowedSequence()
                     );
                 }
-                if (config.Upload.DeleteTargets)
+                if (upload.DeleteTargets)
                 {
+                    var targets = config.Targets ?? new Targets();
                     DeletePoints(
                         display,
                         keyboard,
                         "T",
-                        config.Targets.GetFirstAllowedSequence(),
-                        config.Targets.GetLastAllowedSequence()
+                        targets.GetFirstAllowedSequence(),
+                        targets.GetLastAllowedSequence()
                     );
                 }
             }
@@ -79,7 +74,7 @@ public partial class AH64DUploader
 
         Cmd(display.GetCommand("TSD"));
 
-        if (!config.Upload.Waypoints && !config.Upload.ControlMeasures && !config.Upload.Targets)
+        if (!upload.Waypoints && !upload.ControlMeasures && !upload.Targets)
         {
             return;
         }
@@ -87,19 +82,19 @@ public partial class AH64DUploader
         Cmd(display.GetCommand("T5"));
         Cmd(StoreCurrentCoords(display));
 
-        if (config.Upload.Waypoints && config.Waypoints != null && config.Waypoints.HasWaypoints())
+        if (upload.Waypoints && config.Waypoints != null && config.Waypoints.HasWaypoints())
         {
             UploadPoints(config.Waypoints, "W", display, keyboard, true);
         }
         if (
-            config.Upload.ControlMeasures
+            upload.ControlMeasures
             && config.ControlMeasures != null
             && config.ControlMeasures.HasWaypoints()
         )
         {
             UploadPoints(config.ControlMeasures, "C", display, keyboard, false);
         }
-        if (config.Upload.Targets && config.Targets != null && config.Targets.HasWaypoints())
+        if (upload.Targets && config.Targets != null && config.Targets.HasWaypoints())
         {
             UploadPoints(config.Targets, "T", display, keyboard, false);
         }
@@ -184,9 +179,9 @@ public partial class AH64DUploader
         Cmd(display.GetCommand("B6"));
     }
 
-    private void AddWaypoint(Device display, Device keyboard, Waypoint? wpt)
+    private void AddWaypoint(Device display, Device keyboard, Waypoint wpt)
     {
-        var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
+        var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude);
         var mgrs = coord.ToMGRSEightDigits().Replace(" ", "");
         var type = wpt.GetDCSPointType();
         // Compares the text that the cockpit contains after the upload. Otherwise, a point
@@ -231,7 +226,7 @@ public partial class AH64DUploader
         Device display,
         Device keyboard,
         string identifier,
-        string free,
+        string? free,
         int elev,
         string mgrs
     )
@@ -307,7 +302,8 @@ public partial class AH64DUploader
     /// Returns the text that the keyboard unit can type: letters in uppercase, without
     /// characters that have no key, such as '_'.
     /// </summary>
-    private static string KeyboardText(Device d, string? text)
+    [return: NotNullIfNotNull(nameof(text))]
+    private static string? KeyboardText(Device d, string? text)
     {
         if (text == null)
         {
@@ -378,7 +374,7 @@ public partial class AH64DUploader
         string type,
         int sequence,
         string ident,
-        string free,
+        string? free,
         string coord,
         int alt
     )

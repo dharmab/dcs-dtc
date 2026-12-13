@@ -7,7 +7,7 @@ namespace DTC.New.UI.Aircrafts.AH64D.Systems
     public partial class WaypointEditPanel : UserControl, IWaypointEditCustomPanel
     {
         private readonly PointType[] allowedPointTypes;
-        private Identifier[] idents;
+        private Identifier[] idents = [];
 
         public WaypointEditPanel(params PointType[] allowedPointTypes)
         {
@@ -44,9 +44,10 @@ namespace DTC.New.UI.Aircrafts.AH64D.Systems
 
         public void Save(IWaypoint wpt)
         {
+            // Validate checks that both drop-downs have a selection before Save runs.
             var w = (Waypoint)wpt;
-            w.PointType = ((PointType)cboPointTypes.SelectedItem).Code;
-            w.Identifier = ((Identifier)cboIdentifier.SelectedItem).Code;
+            w.PointType = ((PointType)cboPointTypes.SelectedItem!).Code;
+            w.Identifier = ((Identifier)cboIdentifier.SelectedItem!).Code;
             w.Free = txtFree.Text.ToUpper();
         }
 

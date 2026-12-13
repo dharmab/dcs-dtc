@@ -27,6 +27,16 @@ internal static class Fixtures
         return cfg;
     }
 
+    /// <summary>
+    /// Loads a configuration of type <typeparamref name="T"/> from JSON, and fails the test
+    /// if the JSON does not load.
+    /// </summary>
+    public static T FromJson<T>(string json)
+        where T : Configuration
+    {
+        return Assert.IsAssignableFrom<T>(Configuration.FromJson(json, typeof(T)));
+    }
+
     public static readonly string[] AircraftCodes =
     {
         "A10",

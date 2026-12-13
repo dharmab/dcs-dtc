@@ -125,6 +125,7 @@ public class MFDSystem
         ResetToDefault();
     }
 
+    [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(Configurations))]
     private void ResetToDefault()
     {
         Configurations = new ModeConfiguration[]

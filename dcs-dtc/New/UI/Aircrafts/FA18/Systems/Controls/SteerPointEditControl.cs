@@ -5,8 +5,9 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems.Controls
 {
     public partial class SteerPointEditControl : UserControl
     {
-        private PrePlannedSteerpoint _stp;
-        SteerPointEditControl[] _STPEdControls;
+        // Connect sets these before the control is shown.
+        private PrePlannedSteerpoint _stp = null!;
+        SteerPointEditControl[] _STPEdControls = [];
 
         public SteerPointEditControl()
         {

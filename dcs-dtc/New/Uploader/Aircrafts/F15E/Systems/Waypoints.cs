@@ -8,68 +8,87 @@ public partial class F15EUploader : Base.Uploader
 {
     private void BuildWaypoints()
     {
-        var hasRouteA =
-            config.Upload.RouteA && config.RouteA != null && config.RouteA.Waypoints.Count > 0;
-        var hasRouteB =
-            config.Upload.RouteB && config.RouteB != null && config.RouteB.Waypoints.Count > 0;
-        var hasRouteC =
-            config.Upload.RouteC && config.RouteC != null && config.RouteC.Waypoints.Count > 0;
+        var routeA = WaypointsToUpload(upload.RouteA, config.RouteA);
+        var routeB = WaypointsToUpload(upload.RouteB, config.RouteB);
+        var routeC = WaypointsToUpload(upload.RouteC, config.RouteC);
 
-        if (!hasRouteA && !hasRouteB && !hasRouteC)
+        if (routeA == null && routeB == null && routeC == null)
         {
             return;
         }
 
         StartIf(InFrontCockpit());
         {
-            BuildRoutes(UFC_PILOT, hasRouteA, hasRouteB, hasRouteC);
+            BuildRoutes(UFC_PILOT, routeA, routeB, routeC);
         }
         EndIf();
         StartIf(InRearCockpit());
         {
-            BuildRoutes(UFC_WSO, hasRouteA, hasRouteB, hasRouteC);
+            BuildRoutes(UFC_WSO, routeA, routeB, routeC);
         }
         EndIf();
     }
 
-    private void BuildRoutes(Device ufc, bool hasRouteA, bool hasRouteB, bool hasRouteC)
+    /// <summary>
+    /// Returns the waypoints of the route, or null if the route is not uploaded.
+    /// </summary>
+    private static List<Waypoint>? WaypointsToUpload(bool uploadRoute, WaypointSystem? route)
     {
-        if (hasRouteA)
+        if (!uploadRoute || route == null || route.Waypoints.Count == 0)
         {
-            BuildWaypoints(ufc, config.RouteA.Waypoints, "A");
+            return null;
         }
-
-        if (hasRouteB)
-        {
-            BuildWaypoints(ufc, config.RouteB.Waypoints, "B");
-        }
-
-        if (hasRouteC)
-        {
-            BuildWaypoints(ufc, config.RouteC.Waypoints, "C");
-        }
-
-        InputFirstWP(ufc, hasRouteA, hasRouteB, hasRouteC);
+        return route.Waypoints;
     }
 
-    private void InputFirstWP(Device ufc, bool hasRouteA, bool hasRouteB, bool hasRouteC)
+    private void BuildRoutes(
+        Device ufc,
+        List<Waypoint>? routeA,
+        List<Waypoint>? routeB,
+        List<Waypoint>? routeC
+    )
+    {
+        if (routeA != null)
+        {
+            BuildWaypoints(ufc, routeA, "A");
+        }
+
+        if (routeB != null)
+        {
+            BuildWaypoints(ufc, routeB, "B");
+        }
+
+        if (routeC != null)
+        {
+            BuildWaypoints(ufc, routeC, "C");
+        }
+
+        InputFirstWP(ufc, routeA, routeB, routeC);
+    }
+
+    private void InputFirstWP(
+        Device ufc,
+        List<Waypoint>? routeA,
+        List<Waypoint>? routeB,
+        List<Waypoint>? routeC
+    )
     {
         Waypoint wpt;
         string route;
 
-        if (hasRouteA)
+        if (routeA != null)
         {
-            wpt = config.RouteA.Waypoints[0];
+            wpt = routeA[0];
             route = "A";
         }
-        else if (hasRouteB)
+        else if (routeB != null)
         {
-            wpt = config.RouteB.Waypoints[0];
+            wpt = routeB[0];
             route = "B";
         }
-        else if (hasRouteC)
+        else if (routeC != null)
         {
-            wpt = config.RouteC.Waypoints[0];
+            wpt = routeC[0];
             route = "C";
         }
         else
@@ -266,39 +285,35 @@ public partial class F15EUploader : Base.Uploader
 
             if (wpt.Offset && wpt.UseRelativeOffsetBearingAndRange)
             {
+                // A preset file can enable an offset that it sets to null. The uploader
+                // enters the defaults that a new waypoint has.
+                var bearingAndRange = wpt.RelativeOffsetBearingAndRange ?? new();
                 Cmd(ufc.GetCommand("PB04"));
                 Cmd(ufc.GetCommand("PB04"));
                 InputDecimalDigits(
                     ufc,
-                    wpt.RelativeOffsetBearingAndRange.Range.ToString(CultureInfo.InvariantCulture)
+                    bearingAndRange.Range.ToString(CultureInfo.InvariantCulture)
                 );
                 Cmd(ufc.GetCommand("PB02"));
-                Cmd(Digits(ufc, wpt.RelativeOffsetBearingAndRange.Direction));
+                Cmd(Digits(ufc, bearingAndRange.Direction));
                 Cmd(ufc.GetCommand("PB03"));
             }
             else if (wpt.Offset && wpt.UseRelativeOffsetLatLong)
             {
+                var latLong = wpt.RelativeOffsetLatLong ?? new();
                 Cmd(ufc.GetCommand("PB04"));
                 Cmd(ufc.GetCommand("PB04"));
                 Cmd(ufc.GetCommand("PB04"));
                 InputCoordinate(
                     ufc,
-                    wpt.RelativeOffsetLatLong.LatitudeDirection
-                        + (
-                            wpt.RelativeOffsetLatLong.RelativeLatitude != 0
-                                ? wpt.RelativeOffsetLatLong.RelativeLatitude
-                                : 1
-                        )
+                    latLong.LatitudeDirection
+                        + (latLong.RelativeLatitude != 0 ? latLong.RelativeLatitude : 1)
                 );
                 Cmd(ufc.GetCommand("PB02"));
                 InputCoordinate(
                     ufc,
-                    wpt.RelativeOffsetLatLong.LongitudeDirection
-                        + (
-                            wpt.RelativeOffsetLatLong.RelativeLongitude != 0
-                                ? wpt.RelativeOffsetLatLong.RelativeLongitude
-                                : 1
-                        )
+                    latLong.LongitudeDirection
+                        + (latLong.RelativeLongitude != 0 ? latLong.RelativeLongitude : 1)
                 );
                 Cmd(ufc.GetCommand("PB03"));
             }

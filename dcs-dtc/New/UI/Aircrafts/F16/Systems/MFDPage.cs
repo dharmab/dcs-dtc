@@ -11,10 +11,12 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             private Mode mode;
             private MFDConfiguration mfd;
             private DTCDropDown[] pagesDropDown = new DTCDropDown[3];
-            private DTCDropDown selectedPageDropDown;
-            private DTCDropDown fcrModeDropDown;
-            private DTCDropDown fcrAzBarsDropDown;
-            private DTCDropDown fcrRangeDropDown;
+
+            // The page calls the Setup methods, which set these, right after it creates a row.
+            private DTCDropDown selectedPageDropDown = null!;
+            private DTCDropDown fcrModeDropDown = null!;
+            private DTCDropDown fcrAzBarsDropDown = null!;
+            private DTCDropDown fcrRangeDropDown = null!;
             private MFDPage parent;
 
             public Row(MFDPage parent, Mode mode, MFDConfiguration mfd)
@@ -71,12 +73,18 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
             {
                 var pageNumber = (int)cboPage.Tag!;
 
-                if ((Page)cboPage.SelectedItem == this.mfd.GetPage(pageNumber))
+                // SelectedItem is null when the drop-down has no selection.
+                if (cboPage.SelectedItem is not Page selectedPage)
                 {
                     return;
                 }
 
-                this.mfd.SetPage(pageNumber, (Page)cboPage.SelectedItem);
+                if (selectedPage == this.mfd.GetPage(pageNumber))
+                {
+                    return;
+                }
+
+                this.mfd.SetPage(pageNumber, selectedPage);
                 this.CheckFCRVisibility();
                 this.CheckSelectedPageAvailability();
 
@@ -126,7 +134,13 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             public void SelectedPageChanged(DTCDropDown cboSelectedPage)
             {
-                mfd.SelectedPage = (int)cboSelectedPage.SelectedItem;
+                // SelectedItem is null when the drop-down has no selection.
+                if (cboSelectedPage.SelectedItem is not int selectedPage)
+                {
+                    return;
+                }
+
+                mfd.SelectedPage = selectedPage;
                 this.parent.SavePreset();
             }
 
@@ -156,7 +170,13 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             public void FCRModeChanged(DTCDropDown cboFCRMode)
             {
-                this.mfd.FCRMode = (FCRMode)cboFCRMode.SelectedItem;
+                // SelectedItem is null when the drop-down has no selection.
+                if (cboFCRMode.SelectedItem is not FCRMode selectedMode)
+                {
+                    return;
+                }
+
+                this.mfd.FCRMode = selectedMode;
                 PopulateFCRRange(this.fcrRangeDropDown);
                 PopulateFCRAzBars(this.fcrAzBarsDropDown);
                 this.parent.SavePreset();
@@ -208,17 +228,24 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             public void FCRAzBarsChanged(DTCDropDown cboFCRAzBars)
             {
+                // SelectedItem is null when the drop-down has no selection.
+                var selectedItem = cboFCRAzBars.SelectedItem;
+                if (selectedItem == null)
+                {
+                    return;
+                }
+
                 if (
                     this.mfd.FCRMode == FCRMode.GM
                     || this.mfd.FCRMode == FCRMode.GMT
                     || this.mfd.FCRMode == FCRMode.SEA
                 )
                 {
-                    this.mfd.FCRAzimuth = (int)cboFCRAzBars.SelectedItem;
+                    this.mfd.FCRAzimuth = (int)selectedItem;
                 }
                 else
                 {
-                    var azBars = cboFCRAzBars.SelectedItem.ToString().Split('/');
+                    var azBars = (selectedItem.ToString() ?? "").Split('/');
                     this.mfd.FCRAzimuth = int.Parse(azBars[0]);
                     this.mfd.FCRBars = int.Parse(azBars[1]);
                 }
@@ -278,7 +305,12 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             public void FCRRangeChanged(DTCDropDown cboFCRRange)
             {
-                var sel = cboFCRRange.SelectedItem.ToString();
+                // SelectedItem is null when the drop-down has no selection.
+                if (cboFCRRange.SelectedItem?.ToString() is not string sel)
+                {
+                    return;
+                }
+
                 if (sel == "AUTO")
                 {
                     this.mfd.FCRRange = -1;
@@ -325,7 +357,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
         public MFDPage(F16Page parent)
             : base(parent, nameof(parent.Configuration.MFD))
         {
-            _mfdSystem = parent.Configuration.MFD;
+            _mfdSystem = parent.Configuration.MFD!;
             InitializeComponent();
 
             var margin = 15;
@@ -385,7 +417,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                 );
 
                 left += padding + chkWidth;
-                var modeName = Enum.GetName(typeof(Mode), cfg.Mode);
+                var modeName = cfg.Mode.ToString();
                 this.Controls.Add(
                     DTCLabel.Make(modeName, left, top, labelWidth, padding + rowHeight * 2)
                 );

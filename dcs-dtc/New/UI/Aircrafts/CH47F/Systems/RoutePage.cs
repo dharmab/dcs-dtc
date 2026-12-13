@@ -17,7 +17,7 @@ internal class RoutePage : AircraftSystemPage
     public RoutePage(CH47FPage parent)
         : base(parent, nameof(parent.Configuration.Route))
     {
-        route = parent.Configuration.Route.Route;
+        route = parent.Configuration.Route!.Route;
         route.Mode = route.Mode == 0 ? RouteMode.UseAll : route.Mode;
 
         BackColor = Color.PaleGoldenrod;

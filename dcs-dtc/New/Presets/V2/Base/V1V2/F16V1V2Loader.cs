@@ -11,7 +11,8 @@ internal class F16V1V2Loader
 {
     public static F16ConfigurationV2 GetV2(string json)
     {
-        var v1 = Json.Deserialize<F16ConfigurationV1>(json);
+        var v1 = Json.Deserialize<F16ConfigurationV1>(json)
+            ?? throw new System.Text.Json.JsonException("The preset is null.");
         var v2 = new F16ConfigurationV2();
 
         CopyUpload(v1, v2);
@@ -82,24 +83,26 @@ internal class F16V1V2Loader
         if (v1.Misc == null)
             return;
 
-        v2.Misc.Bingo = v1.Misc.Bingo;
-        v2.Misc.BingoToBeUpdated = v1.Misc.BingoToBeUpdated;
-        v2.Misc.BullseyeToBeUpdated = v1.Misc.BullseyeToBeUpdated;
-        v2.Misc.BullseyeWP = v1.Misc.BullseyeWP;
-        v2.Misc.CARAALOW = v1.Misc.CARAALOW;
-        v2.Misc.CARAALOWToBeUpdated = v1.Misc.CARAALOWToBeUpdated;
-        v2.Misc.MSLFloor = v1.Misc.MSLFloor;
-        v2.Misc.MSLFloorToBeUpdated = v1.Misc.MSLFloorToBeUpdated;
-        v2.Misc.LaserSettingsToBeUpdated = v1.Misc.LaserSettingsToBeUpdated;
-        v2.Misc.TGPCode = v1.Misc.TGPCode;
-        v2.Misc.LSTCode = v1.Misc.LSTCode;
-        v2.Misc.LaserStartTime = v1.Misc.LaserStartTime;
-        v2.Misc.TACANChannel = v1.Misc.TACANChannel;
-        v2.Misc.TACANBand = (TACANBands)v1.Misc.TACANBand;
-        v2.Misc.TACANToBeUpdated = v1.Misc.TACANToBeUpdated;
-        v2.Misc.ILSFrequency = v1.Misc.ILSFrequency;
-        v2.Misc.ILSCourse = v1.Misc.ILSCourse;
-        v2.Misc.ILSToBeUpdated = v1.Misc.ILSToBeUpdated;
+        // The V2 configuration is new, so ??= returns its system.
+        var misc = v2.Misc ??= new();
+        misc.Bingo = v1.Misc.Bingo;
+        misc.BingoToBeUpdated = v1.Misc.BingoToBeUpdated;
+        misc.BullseyeToBeUpdated = v1.Misc.BullseyeToBeUpdated;
+        misc.BullseyeWP = v1.Misc.BullseyeWP;
+        misc.CARAALOW = v1.Misc.CARAALOW;
+        misc.CARAALOWToBeUpdated = v1.Misc.CARAALOWToBeUpdated;
+        misc.MSLFloor = v1.Misc.MSLFloor;
+        misc.MSLFloorToBeUpdated = v1.Misc.MSLFloorToBeUpdated;
+        misc.LaserSettingsToBeUpdated = v1.Misc.LaserSettingsToBeUpdated;
+        misc.TGPCode = v1.Misc.TGPCode;
+        misc.LSTCode = v1.Misc.LSTCode;
+        misc.LaserStartTime = v1.Misc.LaserStartTime;
+        misc.TACANChannel = v1.Misc.TACANChannel;
+        misc.TACANBand = (TACANBands)v1.Misc.TACANBand;
+        misc.TACANToBeUpdated = v1.Misc.TACANToBeUpdated;
+        misc.ILSFrequency = v1.Misc.ILSFrequency;
+        misc.ILSCourse = v1.Misc.ILSCourse;
+        misc.ILSToBeUpdated = v1.Misc.ILSToBeUpdated;
     }
 
     private static void CopyHTS(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
@@ -107,11 +110,12 @@ internal class F16V1V2Loader
         if (v1.HTS == null)
             return;
 
-        v2.HTS.ManualEmitters = v1.HTS.ManualEmitters;
-        v2.HTS.ManualEmittersToBeUpdated = v1.HTS.ManualEmittersToBeUpdated;
-        v2.HTS.EnabledClasses = v1.HTS.EnabledClasses;
-        v2.HTS.ManualTableEnabledToBeUpdated = v1.HTS.ManualTableEnabledToBeUpdated;
-        v2.HTS.ManualTableEnabled = v1.HTS.ManualTableEnabled;
+        var hts = v2.HTS ??= new();
+        hts.ManualEmitters = v1.HTS.ManualEmitters;
+        hts.ManualEmittersToBeUpdated = v1.HTS.ManualEmittersToBeUpdated;
+        hts.EnabledClasses = v1.HTS.EnabledClasses;
+        hts.ManualTableEnabledToBeUpdated = v1.HTS.ManualTableEnabledToBeUpdated;
+        hts.ManualTableEnabled = v1.HTS.ManualTableEnabled;
     }
 
     private static void CopyHARM(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
@@ -119,10 +123,11 @@ internal class F16V1V2Loader
         if (v1.HARM == null)
             return;
 
+        var harm = v2.HARM ??= new();
         for (var i = 0; i < v1.HARM.Tables.Length; i++)
         {
             var tableV1 = v1.HARM.Tables[i];
-            var tableV2 = v2.HARM.Tables[i];
+            var tableV2 = harm.Tables[i];
             tableV2.ToBeUpdated = tableV1.ToBeUpdated;
             tableV2.TableNumber = tableV1.TableNumber;
             tableV2.Emitters = tableV1.Emitters;
@@ -134,10 +139,11 @@ internal class F16V1V2Loader
         if (v1.MFD == null)
             return;
 
+        var mfd = v2.MFD ??= new();
         for (var i = 0; i < v1.MFD.Configurations.Length; i++)
         {
             var cfgV1 = v1.MFD.Configurations[i];
-            var cfgV2 = v2.MFD.Configurations[i];
+            var cfgV2 = mfd.Configurations[i];
             cfgV2.Mode = (Mode)cfgV1.Mode;
             cfgV2.ToBeUpdated = cfgV1.ToBeUpdated;
             cfgV2.LeftMFD.SelectedPage = cfgV1.LeftMFD.SelectedPage;
@@ -152,8 +158,9 @@ internal class F16V1V2Loader
         if (v1.Radios == null)
             return;
 
-        CopyRadio(v1.Radios.COM1, v2.Radios.Radio1);
-        CopyRadio(v1.Radios.COM2, v2.Radios.Radio2);
+        var radios = v2.Radios ??= new();
+        CopyRadio(v1.Radios.COM1, radios.Radio1);
+        CopyRadio(v1.Radios.COM2, radios.Radio2);
     }
 
     private static void CopyCMS(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
@@ -161,24 +168,25 @@ internal class F16V1V2Loader
         if (v1.CMS == null)
             return;
 
-        v2.CMS.ChaffBingo = v1.CMS.ChaffBingo;
-        v2.CMS.FlareBingo = v1.CMS.FlareBingo;
+        var cms = v2.CMS ??= new();
+        cms.ChaffBingo = v1.CMS.ChaffBingo;
+        cms.FlareBingo = v1.CMS.FlareBingo;
 
         for (var i = 0; i < v1.CMS.Programs.Length; i++)
         {
             var program = v1.CMS.Programs[i];
             if (program.ToBeUpdated)
             {
-                v2.CMS.Programs[i].Number = program.Number;
-                v2.CMS.Programs[i].FlareBurstQty = program.FlareBurstQty;
-                v2.CMS.Programs[i].FlareBurstInterval = program.FlareBurstInterval;
-                v2.CMS.Programs[i].FlareSalvoQty = program.FlareSalvoQty;
-                v2.CMS.Programs[i].FlareSalvoInterval = program.FlareSalvoInterval;
-                v2.CMS.Programs[i].ChaffBurstQty = program.ChaffBurstQty;
-                v2.CMS.Programs[i].ChaffBurstInterval = program.ChaffBurstInterval;
-                v2.CMS.Programs[i].ChaffSalvoQty = program.ChaffSalvoQty;
-                v2.CMS.Programs[i].ChaffSalvoInterval = program.ChaffSalvoInterval;
-                v2.CMS.Programs[i].ToBeUpdated = program.ToBeUpdated;
+                cms.Programs[i].Number = program.Number;
+                cms.Programs[i].FlareBurstQty = program.FlareBurstQty;
+                cms.Programs[i].FlareBurstInterval = program.FlareBurstInterval;
+                cms.Programs[i].FlareSalvoQty = program.FlareSalvoQty;
+                cms.Programs[i].FlareSalvoInterval = program.FlareSalvoInterval;
+                cms.Programs[i].ChaffBurstQty = program.ChaffBurstQty;
+                cms.Programs[i].ChaffBurstInterval = program.ChaffBurstInterval;
+                cms.Programs[i].ChaffSalvoQty = program.ChaffSalvoQty;
+                cms.Programs[i].ChaffSalvoInterval = program.ChaffSalvoInterval;
+                cms.Programs[i].ToBeUpdated = program.ToBeUpdated;
             }
         }
     }
@@ -188,21 +196,23 @@ internal class F16V1V2Loader
         if (v1.Waypoints == null)
             return;
 
-        v2.Waypoints.Waypoints.AddRange(v1.Waypoints.Waypoints.Select(CopyWaypoint));
+        var waypoints = v2.Waypoints ??= new();
+        waypoints.Waypoints.AddRange(v1.Waypoints.Waypoints.Select(CopyWaypoint));
     }
 
     private static void CopyUpload(F16ConfigurationV1 v1, F16ConfigurationV2 v2)
     {
+        var upload = v2.Upload ??= new();
         if (v1.Waypoints != null)
-            v2.Upload.Waypoints = v1.Waypoints.EnableUpload;
+            upload.Waypoints = v1.Waypoints.EnableUpload;
         if (v1.CMS != null)
-            v2.Upload.CMS = v1.CMS.EnableUpload;
+            upload.CMS = v1.CMS.EnableUpload;
         if (v1.Radios != null)
-            v2.Upload.Radios = v1.Radios.EnableUpload;
+            upload.Radios = v1.Radios.EnableUpload;
         if (v1.MFD != null)
-            v2.Upload.MFDs = v1.MFD.EnableUpload;
+            upload.MFDs = v1.MFD.EnableUpload;
         if (v1.Misc != null)
-            v2.Upload.Misc = v1.Misc.EnableUpload;
+            upload.Misc = v1.Misc.EnableUpload;
 
         var harmUpload = false;
         var htsUpload = false;
@@ -210,7 +220,7 @@ internal class F16V1V2Loader
             harmUpload = v1.HARM.EnableUpload;
         if (v1.HTS != null)
             htsUpload = v1.HTS.EnableUpload;
-        v2.Upload.HARMHTS = harmUpload || htsUpload;
+        upload.HARMHTS = harmUpload || htsUpload;
     }
 
     private static void CopyRadio(V1.Aircrafts.F16.Radio radioV1, Radio radioV2)
@@ -258,7 +268,7 @@ internal class F16V1V2Loader
         return wpt;
     }
 
-    private static Offset? CopyOffset(V1.Aircrafts.F16.Offset offset)
+    private static Offset? CopyOffset(V1.Aircrafts.F16.Offset? offset)
     {
         if (offset != null)
         {

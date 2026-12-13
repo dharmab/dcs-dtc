@@ -15,9 +15,10 @@ public partial class AH64DUploader
 {
     private void BuildRadios(bool pilot)
     {
-        if (!config.Upload.Radios || config.Radios == null)
+        var radios = config.Radios;
+        if (!upload.Radios || radios == null)
             return;
-        BuildRadio(pilot);
+        BuildRadio(radios, pilot);
     }
 
     private string mapPresetNoToBtn(int no)
@@ -58,9 +59,9 @@ public partial class AH64DUploader
         }
     }
 
-    private void BuildRadio(bool pilot)
+    private void BuildRadio(Presets.V2.Base.Systems.Radio6System radioSystem, bool pilot)
     {
-        var radio1 = config.Radios.Radio;
+        var radio1 = radioSystem.Radio;
 
         Device display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
         Device keyboard = pilot ? KU_PILOT : KU_CPG;

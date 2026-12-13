@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Media;
 
 namespace DTC.UI.Base.Controls
@@ -16,13 +17,14 @@ namespace DTC.UI.Base.Controls
             Octal,
         }
 
-        public event TextBoxChangedCallback TextBoxChanged;
+        public event TextBoxChangedCallback? TextBoxChanged;
 
         private System.Windows.Forms.TextBox textBox;
         private DTCLabel label;
         private UnitEnum unit;
         private decimal? currentValue;
 
+        [AllowNull]
         public override string Text
         {
             get { return textBox.Text; }
@@ -89,7 +91,7 @@ namespace DTC.UI.Base.Controls
             InitializeComponent();
         }
 
-        private void TextBox_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        private void TextBox_Validating(object? sender, System.ComponentModel.CancelEventArgs e)
         {
             if (!ValidateValue())
             {
@@ -157,7 +159,7 @@ namespace DTC.UI.Base.Controls
 
         private char[] allowedChars = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' };
 
-        private void TextBox_KeyPress(object sender, KeyPressEventArgs e)
+        private void TextBox_KeyPress(object? sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == (char)Keys.Back)
                 return;
@@ -190,7 +192,7 @@ namespace DTC.UI.Base.Controls
 
         bool suppressTextChanged = false;
 
-        private void TextBox_TextChanged(object sender, EventArgs e)
+        private void TextBox_TextChanged(object? sender, EventArgs e)
         {
             if (suppressTextChanged)
                 return;
@@ -217,7 +219,7 @@ namespace DTC.UI.Base.Controls
 
         private bool _firstClick = true;
 
-        private void TextBox_Click(object sender, EventArgs e)
+        private void TextBox_Click(object? sender, EventArgs e)
         {
             if (_firstClick)
             {
@@ -226,18 +228,18 @@ namespace DTC.UI.Base.Controls
             }
         }
 
-        private void TextBox_KeyDown(object sender, KeyEventArgs e)
+        private void TextBox_KeyDown(object? sender, KeyEventArgs e)
         {
             OnKeyDown(e);
         }
 
-        private void TextBox_GotFocus(object sender, EventArgs e)
+        private void TextBox_GotFocus(object? sender, EventArgs e)
         {
             this.SelectAll();
             OnGotFocus(e);
         }
 
-        private void TextBox_LostFocus(object sender, EventArgs e)
+        private void TextBox_LostFocus(object? sender, EventArgs e)
         {
             _firstClick = true;
             ValidateValue();
@@ -249,6 +251,7 @@ namespace DTC.UI.Base.Controls
             textBox.SelectAll();
         }
 
+        [MemberNotNull(nameof(textBox), nameof(label))]
         private void InitializeComponent()
         {
             this.textBox = new System.Windows.Forms.TextBox();

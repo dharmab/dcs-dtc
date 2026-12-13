@@ -29,10 +29,24 @@ public class AH64DPage : AircraftPage
     {
         var cfg = Configuration;
 
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
         if (cfg.Waypoints == null)
-        {
-            cfg.Waypoints = new WaypointSystem();
-        }
+            cfg.Waypoints = new();
+        if (cfg.ControlMeasures == null)
+            cfg.ControlMeasures = new();
+        if (cfg.Targets == null)
+            cfg.Targets = new();
+        if (cfg.Routes == null)
+            cfg.Routes = new();
+        if (cfg.TSD == null)
+            cfg.TSD = new();
+        if (cfg.LaserCodes == null)
+            cfg.LaserCodes = new();
+        if (cfg.Radios == null)
+            cfg.Radios = new();
 
         return new AircraftSystemPage[]
         {
@@ -100,7 +114,7 @@ public class AH64DPage : AircraftPage
         var upload = new AH64DUploader((AH64DAircraft)this.aircraft, cfg);
         upload.Execute(pilot);
 
-        if (cfg.Upload.Kneeboard)
+        if (cfg.Upload?.Kneeboard == true)
         {
             KneeboardSender.SendInfo(preset.Name, this.GetKneeboardInfoText());
             KneeboardSender.SendNotes(this.GetKneeboardNotesText());
@@ -114,13 +128,13 @@ public class AH64DPage : AircraftPage
 
     internal void RefreshRoutePages()
     {
-        var pageA = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Waypoints");
+        var pageA = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Waypoints");
         pageA.RefreshList();
 
-        var pageB = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Control Measures");
+        var pageB = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Control Measures");
         pageB.RefreshList();
 
-        var pageC = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Targets");
+        var pageC = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Targets");
         pageC.RefreshList();
     }
 
@@ -156,7 +170,7 @@ public class AH64DPage : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(
+    internal override Configuration? ConvertConfigFromClipboard(
         Configuration cfg,
         List<ConfigurationSystem> systems
     )
@@ -166,7 +180,7 @@ public class AH64DPage : AircraftPage
 
         var cfgResult = new AH64DConfiguration();
         cfgResult.ClearAllSystems();
-        WaypointSystem wptSystem = null;
+        WaypointSystem? wptSystem = null;
 
         if (isToWpts)
             wptSystem = cfgResult.Waypoints = new WaypointSystem();

@@ -8,14 +8,14 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems
     {
         private PrePlannedSystem prePlanned;
         private PrePlannedEdit _edit;
-        private PrePlannedOverview _overview;
+        private PrePlannedOverview? _overview;
         private SteerPointEdit _stpEdit;
 
         public PrePlannedPage(FA18Page parent)
             : base(parent, nameof(parent.Configuration.PrePlanned))
         {
             InitializeComponent();
-            prePlanned = parent.Configuration.PrePlanned;
+            prePlanned = parent.Configuration.PrePlanned!;
             _edit = new PrePlannedEdit(callback);
             _edit.Visible = false;
             _stpEdit = new SteerPointEdit(callback2);

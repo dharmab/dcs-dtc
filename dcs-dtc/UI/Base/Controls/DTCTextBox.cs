@@ -1,4 +1,6 @@
-﻿namespace DTC.UI.Base.Controls
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace DTC.UI.Base.Controls
 {
     public class DTCTextBox : UserControl
     {
@@ -41,12 +43,14 @@
 
         private MaskedTextBox textBox;
 
+        [AllowNull]
         public override string Text
         {
             get { return textBox.Text; }
             set { textBox.Text = value; }
         }
 
+        [AllowNull]
         public override Font Font
         {
             get { return textBox.Font; }
@@ -83,7 +87,7 @@
             set { textBox.PromptChar = value; }
         }
 
-        public Type ValidatingType
+        public Type? ValidatingType
         {
             get { return textBox.ValidatingType; }
             set { textBox.ValidatingType = value; }
@@ -119,7 +123,7 @@
             base.OnEnabledChanged(e);
         }
 
-        private void TextBox_Click(object sender, EventArgs e)
+        private void TextBox_Click(object? sender, EventArgs e)
         {
             if (_firstClick)
             {
@@ -128,18 +132,18 @@
             }
         }
 
-        private void TextBox_KeyDown(object sender, KeyEventArgs e)
+        private void TextBox_KeyDown(object? sender, KeyEventArgs e)
         {
             OnKeyDown(e);
         }
 
-        private void TextBox_GotFocus(object sender, EventArgs e)
+        private void TextBox_GotFocus(object? sender, EventArgs e)
         {
             this.SelectAll();
             OnGotFocus(e);
         }
 
-        private void TextBox_LostFocus(object sender, EventArgs e)
+        private void TextBox_LostFocus(object? sender, EventArgs e)
         {
             _firstClick = true;
             OnLostFocus(e);
@@ -150,6 +154,7 @@
             textBox.SelectAll();
         }
 
+        [MemberNotNull(nameof(textBox))]
         private void InitializeComponent()
         {
             this.textBox = new System.Windows.Forms.MaskedTextBox();

@@ -14,12 +14,12 @@ public partial class C130Uploader
             return;
         }
 
-        if (config.Upload.Waypoints)
+        if (upload.Waypoints)
         {
             UploadPoints(config.Waypoints, true);
         }
 
-        if (config.Upload.Route)
+        if (upload.Route)
         {
             BuildRoute(config.Waypoints.Waypoints);
         }
@@ -73,7 +73,7 @@ public partial class C130Uploader
             strToCmd(nm);
             Cmd(CNI.LSK_L1);
 
-            var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
+            var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude);
             var mgrs = coord.ToMGRSEightDigits().Replace(" ", "");
             strToCmd(mgrs);
 

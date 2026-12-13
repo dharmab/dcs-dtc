@@ -42,11 +42,19 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
         F15EConfiguration cfgBefore
     )
     {
+        // The aircraft page creates each missing system before a capture runs.
+        var smartWeapons = cfg.SmartWeapons!;
+        var smartWeaponsBefore = cfgBefore.SmartWeapons!;
+
         foreach (var d in data)
         {
             if (!d.smart)
                 continue;
-            var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToF15EFormat();
+            // FromDCS returns null when DCS sends an empty coordinate.
+            var dcsCoordinate = Coordinate.FromDCS(d.latitude, d.longitude);
+            if (dcsCoordinate == null)
+                continue;
+            var coord = dcsCoordinate.ToF15EFormat();
             var elevation = int.Parse(d.elevation);
             string station;
 
@@ -90,8 +98,8 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
                 Elevation = elevation,
             };
 
-            cfg.SmartWeapons.Set(station, c);
-            cfgBefore.SmartWeapons.Stations.Remove(station);
+            smartWeapons.Set(station, c);
+            smartWeaponsBefore.Stations.Remove(station);
         }
 
         page.SavePreset();
@@ -104,7 +112,11 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
         {
             if (d.smart)
                 continue;
-            var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToF15EFormat();
+            // FromDCS returns null when DCS sends an empty coordinate.
+            var dcsCoordinate = Coordinate.FromDCS(d.latitude, d.longitude);
+            if (dcsCoordinate == null)
+                continue;
+            var coord = dcsCoordinate.ToF15EFormat();
             var wpt = new Waypoint();
             wpt.Latitude = coord.Lat;
             wpt.Longitude = coord.Lon;
@@ -112,22 +124,23 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
             wpt.Target = d.target;
             wpt.Offset = d.isOffset;
 
+            // The aircraft page creates each missing system before a capture runs.
             WaypointSystem wptSystem;
             if (d.route == "A")
-                wptSystem = cfg.RouteA;
+                wptSystem = cfg.RouteA!;
             else if (d.route == "B")
-                wptSystem = cfg.RouteB;
+                wptSystem = cfg.RouteB!;
             else if (d.route == "C")
-                wptSystem = cfg.RouteC;
+                wptSystem = cfg.RouteC!;
             else
                 continue;
 
-            CommonAddWaypoint(wpt, cfg.WaypointsCapture, wptSystem);
+            CommonAddWaypoint(wpt, cfg.WaypointsCapture!, wptSystem);
         }
 
-        cfg.RouteA.ReorderBySequence();
-        cfg.RouteB.ReorderBySequence();
-        cfg.RouteC.ReorderBySequence();
+        cfg.RouteA!.ReorderBySequence();
+        cfg.RouteB!.ReorderBySequence();
+        cfg.RouteC!.ReorderBySequence();
 
         page.SavePreset();
         page.RefreshRoutePages();
@@ -139,18 +152,19 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
         cfgUpload.Upload = new UploadSystem();
 
         RemoveIdenticalSmartWeapons(cfgBefore, cfgAfter, cfgUpload);
-        RemoveIdenticalWpts(cfgBefore.RouteA, cfgAfter.RouteA, cfgUpload.RouteA);
-        RemoveIdenticalWpts(cfgBefore.RouteB, cfgAfter.RouteB, cfgUpload.RouteB);
-        RemoveIdenticalWpts(cfgBefore.RouteC, cfgAfter.RouteC, cfgUpload.RouteC);
+        // The configurations are clones of the preset, whose systems the aircraft page creates.
+        RemoveIdenticalWpts(cfgBefore.RouteA!, cfgAfter.RouteA!, cfgUpload.RouteA!);
+        RemoveIdenticalWpts(cfgBefore.RouteB!, cfgAfter.RouteB!, cfgUpload.RouteB!);
+        RemoveIdenticalWpts(cfgBefore.RouteC!, cfgAfter.RouteC!, cfgUpload.RouteC!);
 
-        if (cfgUpload.SmartWeapons.Stations.Count > 0)
+        if (cfgUpload.SmartWeapons!.Stations.Count > 0)
         {
             cfgUpload.Upload.SmartWeapons = true;
         }
 
-        cfgUpload.Upload.RouteA = cfgUpload.RouteA.Waypoints.Count > 0;
-        cfgUpload.Upload.RouteB = cfgUpload.RouteB.Waypoints.Count > 0;
-        cfgUpload.Upload.RouteC = cfgUpload.RouteC.Waypoints.Count > 0;
+        cfgUpload.Upload.RouteA = cfgUpload.RouteA!.Waypoints.Count > 0;
+        cfgUpload.Upload.RouteB = cfgUpload.RouteB!.Waypoints.Count > 0;
+        cfgUpload.Upload.RouteC = cfgUpload.RouteC!.Waypoints.Count > 0;
 
         page.UploadToJet(cfgUpload);
     }
@@ -161,11 +175,15 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
         F15EConfiguration cfgUpload
     )
     {
-        foreach (var kv in cfgAfter.SmartWeapons.Stations)
+        var stationsBefore = cfgBefore.SmartWeapons!.Stations;
+        var stationsAfter = cfgAfter.SmartWeapons!.Stations;
+        var stationsToUpload = cfgUpload.SmartWeapons!.Stations;
+
+        foreach (var kv in stationsAfter)
         {
-            if (cfgBefore.SmartWeapons.Stations.ContainsKey(kv.Key))
+            if (stationsBefore.ContainsKey(kv.Key))
             {
-                var stationBefore = cfgBefore.SmartWeapons.Stations[kv.Key];
+                var stationBefore = stationsBefore[kv.Key];
                 var stationAfter = kv.Value;
                 var diff = false;
 
@@ -198,7 +216,7 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
 
                 if (!diff)
                 {
-                    cfgUpload.SmartWeapons.Stations.Remove(kv.Key);
+                    stationsToUpload.Remove(kv.Key);
                 }
             }
         }
@@ -235,7 +253,11 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
 
         foreach (var wpt in wptsToRemove)
         {
-            cfgUpload.Waypoints.Remove(cfgUpload.GetBySequence(wpt.Sequence));
+            var match = cfgUpload.GetBySequence(wpt.Sequence);
+            if (match != null)
+            {
+                cfgUpload.Waypoints.Remove(match);
+            }
         }
         cfgUpload.FirstAllowedWaypointNumber = newFirstWaypointNumber;
     }

@@ -8,11 +8,18 @@ namespace DTC.New.Uploader.Aircrafts.FA18;
 public partial class FA18Uploader : Base.Uploader
 {
     private FA18Configuration config;
+    private readonly Presets.V2.Aircrafts.FA18.Systems.UploadSystem upload;
 
     public FA18Uploader(FA18Aircraft ac, FA18Configuration cfg)
         : base(ac, Settings.HornetCommandDelayMs)
     {
         this.config = cfg;
+        // Only a partial configuration lacks upload settings, and the app never uploads one.
+        this.upload = cfg.Upload
+            ?? throw new ArgumentException(
+                "The configuration has no upload settings.",
+                nameof(cfg)
+            );
     }
 
     public void Execute()
@@ -29,12 +36,12 @@ public partial class FA18Uploader : Base.Uploader
 
     private void Coord(string coord)
     {
-        var (direction, (numbers, _)) = coord
-            .Replace("°", "")
-            .Replace("’", "")
-            .Replace("”", "")
-            .Split(' ');
-        var (coordDegMin, (coordDecimal, _)) = numbers.Split('.');
+        // A coordinate is a direction and numbers separated by a space, e.g. N 41°36.123’.
+        var parts = coord.Replace("°", "").Replace("’", "").Replace("”", "").Split(' ');
+        var direction = parts[0];
+        var numberParts = parts[1].Split('.');
+        var coordDegMin = numberParts[0];
+        var coordDecimal = numberParts[1];
         if (coordDegMin.StartsWith('0'))
             coordDegMin = coordDegMin.Substring(1);
         if (coordDecimal.Length == 1)

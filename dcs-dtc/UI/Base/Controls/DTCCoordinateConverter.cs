@@ -4,7 +4,7 @@ namespace DTC.UI.Base.Controls
 {
     public partial class DTCCoordinateConverter : UserControl
     {
-        private DTCCoordinateTextBox2 textbox;
+        private DTCCoordinateTextBox2? textbox;
         private Coordinate? coordinate;
 
         public DTCCoordinateConverter()
@@ -19,7 +19,7 @@ namespace DTC.UI.Base.Controls
 
         private void TextBox_Validated(object? sender, EventArgs e)
         {
-            var c = ((DTCCoordinateTextBox2)sender).Coordinate;
+            var c = ((DTCCoordinateTextBox2)sender!).Coordinate;
             UpdateCoordinate(c);
         }
 
@@ -43,14 +43,18 @@ namespace DTC.UI.Base.Controls
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            this.Parent.Controls.Remove(this);
+            this.Parent?.Controls.Remove(this);
             this.Visible = false;
-            this.textbox.Coordinate = this.coordinate;
+            // ShowConverter sets the text box before the user can click OK.
+            if (this.textbox != null)
+            {
+                this.textbox.Coordinate = this.coordinate;
+            }
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            this.Parent.Controls.Remove(this);
+            this.Parent?.Controls.Remove(this);
             this.Visible = false;
         }
     }

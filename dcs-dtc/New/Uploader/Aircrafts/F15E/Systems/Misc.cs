@@ -8,101 +8,102 @@ public partial class F15EUploader : Base.Uploader
 {
     private void BuildMisc()
     {
-        if (!config.Upload.Misc || config.Misc == null)
+        var misc = config.Misc;
+        if (!upload.Misc || misc == null)
         {
             return;
         }
 
-        if (config.Misc.BingoToBeUpdated)
+        if (misc.BingoToBeUpdated)
         {
-            BuildBingo();
+            BuildBingo(misc);
         }
 
-        if (config.Misc.BullseyeToBeUpdated)
+        if (misc.BullseyeToBeUpdated)
         {
             StartIf(InFrontCockpit());
             {
-                BuildBullseye(UFC_PILOT);
+                BuildBullseye(misc, UFC_PILOT);
             }
             EndIf();
             StartIf(InRearCockpit());
             {
-                BuildBullseye(UFC_WSO);
+                BuildBullseye(misc, UFC_WSO);
             }
             EndIf();
         }
 
-        if (config.Misc.CARAALOWToBeUpdated)
+        if (misc.CARAALOWToBeUpdated)
         {
             StartIf(InFrontCockpit());
             {
-                BuildCARA(UFC_PILOT);
+                BuildCARA(misc, UFC_PILOT);
             }
             EndIf();
             StartIf(InRearCockpit());
             {
-                BuildCARA(UFC_WSO);
+                BuildCARA(misc, UFC_WSO);
             }
             EndIf();
         }
 
-        if (config.Misc.TACANToBeUpdated)
+        if (misc.TACANToBeUpdated)
         {
             StartIf(InFrontCockpit());
             {
-                BuildTACAN(UFC_PILOT);
+                BuildTACAN(misc, UFC_PILOT);
             }
             EndIf();
             StartIf(InRearCockpit());
             {
-                BuildTACAN(UFC_WSO);
+                BuildTACAN(misc, UFC_WSO);
             }
             EndIf();
         }
 
-        if (config.Misc.ILSToBeUpdated)
+        if (misc.ILSToBeUpdated)
         {
             StartIf(InFrontCockpit());
             {
-                BuildILS(UFC_PILOT);
+                BuildILS(misc, UFC_PILOT);
             }
             EndIf();
             StartIf(InRearCockpit());
             {
-                BuildILS(UFC_WSO);
+                BuildILS(misc, UFC_WSO);
             }
             EndIf();
         }
 
-        if (config.Misc.LaserSettingsToBeUpdated)
+        if (misc.LaserSettingsToBeUpdated)
         {
             StartIf(InFrontCockpit());
             {
-                BuildTGPCode(UFC_PILOT, FLMPD);
+                BuildTGPCode(misc, UFC_PILOT, FLMPD);
             }
             EndIf();
             StartIf(InRearCockpit());
             {
-                BuildTGPCode(UFC_WSO, RLMPD);
+                BuildTGPCode(misc, UFC_WSO, RLMPD);
             }
             EndIf();
         }
     }
 
-    private void BuildTGPCode(Device ufc, Device display)
+    private void BuildTGPCode(MiscSystem misc, Device ufc, Device display)
     {
         NavigateToMainMenu(display);
         Cmd(display.GetCommand("PB12"));
         Cmd(ufc.GetCommand("CLR"));
         Cmd(ufc.GetCommand("CLR"));
         Cmd(ufc.GetCommand("MENU"));
-        Cmd(Digits(ufc, config.Misc.TGPCode));
+        Cmd(Digits(ufc, misc.TGPCode));
         Cmd(display.GetCommand("PB19"));
     }
 
-    private void BuildBullseye(Device ufc)
+    private void BuildBullseye(MiscSystem misc, Device ufc)
     {
-        var c = Coordinate.FromString(config.Misc.BullseyeCoord);
+        var c = Coordinate.FromString(misc.BullseyeCoord);
         if (c == null)
         {
             return;
@@ -129,30 +130,30 @@ public partial class F15EUploader : Base.Uploader
         Cmd(ufc.GetCommand("MENU"));
     }
 
-    private void BuildBingo()
+    private void BuildBingo(MiscSystem misc)
     {
         for (int i = 0; i < 140; i++)
         {
             Cmd(FLTINST.BINGO_DEC);
         }
 
-        for (int i = 0; i < config.Misc.Bingo / 100; i++)
+        for (int i = 0; i < misc.Bingo / 100; i++)
         {
             Cmd(FLTINST.BINGO_INC);
         }
     }
 
-    private void BuildCARA(Device ufc)
+    private void BuildCARA(MiscSystem misc, Device ufc)
     {
         Cmd(ufc.GetCommand("CLR"));
         Cmd(ufc.GetCommand("CLR"));
         Cmd(ufc.GetCommand("MENU"));
 
-        Cmd(Digits(ufc, config.Misc.CARAALOW));
+        Cmd(Digits(ufc, misc.CARAALOW));
         Cmd(ufc.GetCommand("PB01"));
     }
 
-    private void BuildTACAN(Device ufc)
+    private void BuildTACAN(MiscSystem misc, Device ufc)
     {
         Cmd(ufc.GetCommand("CLR"));
         Cmd(ufc.GetCommand("CLR"));
@@ -160,10 +161,10 @@ public partial class F15EUploader : Base.Uploader
 
         Cmd(ufc.GetCommand("PB02"));
 
-        Cmd(Digits(ufc, config.Misc.TACANChannel));
+        Cmd(Digits(ufc, misc.TACANChannel));
         Cmd(ufc.GetCommand("PB01"));
 
-        if (config.Misc.TACANBand == TACANBands.X)
+        if (misc.TACANBand == TACANBands.X)
         {
             If(IsTACANBand(ufc, "Y"), ufc.GetCommand("PB01"));
         }
@@ -172,7 +173,7 @@ public partial class F15EUploader : Base.Uploader
             If(IsTACANBand(ufc, "X"), ufc.GetCommand("PB01"));
         }
 
-        if (config.Misc.TACANMode == TACANModes.TR)
+        if (misc.TACANMode == TACANModes.TR)
         {
             Cmd(ufc.GetCommand("PB03"));
         }
@@ -180,7 +181,7 @@ public partial class F15EUploader : Base.Uploader
         {
             Cmd(ufc.GetCommand("PB02"));
         }
-        if (config.Misc.TACANState == TACANStates.ON)
+        if (misc.TACANState == TACANStates.ON)
         {
             If(IsTACANOff(ufc), ufc.GetCommand("PB10"));
         }
@@ -192,7 +193,7 @@ public partial class F15EUploader : Base.Uploader
         Cmd(ufc.GetCommand("MENU"));
     }
 
-    private void BuildILS(Device ufc)
+    private void BuildILS(MiscSystem misc, Device ufc)
     {
         Cmd(ufc.GetCommand("CLR"));
         Cmd(ufc.GetCommand("CLR"));
@@ -201,7 +202,7 @@ public partial class F15EUploader : Base.Uploader
 
         Cmd(ufc.GetCommand("PB03"));
 
-        Cmd(Digits(ufc, RemoveSeparators(config.Misc.GetILSFrequency())));
+        Cmd(Digits(ufc, RemoveSeparators(misc.GetILSFrequency())));
         Cmd(ufc.GetCommand("PB03"));
 
         Cmd(ufc.GetCommand("MENU"));

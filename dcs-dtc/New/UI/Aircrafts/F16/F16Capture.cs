@@ -35,7 +35,11 @@ internal class F16Capture : WaypointCapture<Waypoint, WaypointSystem>
         {
             if (d.smart)
                 continue;
-            var coord = Coordinate.FromDCS(d.latitude, d.longitude).ToF15EFormat();
+            // FromDCS returns null when DCS sends an empty coordinate.
+            var dcsCoordinate = Coordinate.FromDCS(d.latitude, d.longitude);
+            if (dcsCoordinate == null)
+                continue;
+            var coord = dcsCoordinate.ToF15EFormat();
             var wpt = new Waypoint
             {
                 Latitude = coord.Lat,
@@ -44,10 +48,11 @@ internal class F16Capture : WaypointCapture<Waypoint, WaypointSystem>
                 Target = d.target,
             };
 
-            CommonAddWaypoint(wpt, cfg.WaypointsCapture, cfg.Waypoints);
+            // The aircraft page creates each missing system before a capture runs.
+            CommonAddWaypoint(wpt, cfg.WaypointsCapture!, cfg.Waypoints!);
         }
 
-        cfg.Waypoints.ReorderBySequence();
+        cfg.Waypoints!.ReorderBySequence();
 
         page.SavePreset();
         page.GetWaypointsPage().RefreshList();
@@ -60,7 +65,8 @@ internal class F16Capture : WaypointCapture<Waypoint, WaypointSystem>
 
         RemoveIdenticalSteerpoints(cfgBefore, cfgAfter, cfgUpload);
 
-        if (cfgUpload.Waypoints.Waypoints.Count > 0)
+        // The configurations are clones of the preset, whose systems the aircraft page creates.
+        if (cfgUpload.Waypoints!.Waypoints.Count > 0)
         {
             cfgUpload.Upload.Waypoints = true;
         }
@@ -76,9 +82,9 @@ internal class F16Capture : WaypointCapture<Waypoint, WaypointSystem>
     {
         var wptsToRemove = new List<Waypoint>();
 
-        foreach (var wptAfter in cfgAfter.Waypoints.Waypoints)
+        foreach (var wptAfter in cfgAfter.Waypoints!.Waypoints)
         {
-            var wptBefore = cfgBefore.Waypoints.GetBySequence(wptAfter.Sequence);
+            var wptBefore = cfgBefore.Waypoints!.GetBySequence(wptAfter.Sequence);
             if (wptBefore != null)
             {
                 if (cfgAfter.Waypoints.IsEqual(wptBefore, wptAfter))
@@ -90,7 +96,11 @@ internal class F16Capture : WaypointCapture<Waypoint, WaypointSystem>
 
         foreach (var wpt in wptsToRemove)
         {
-            cfgUpload.Waypoints.Waypoints.Remove(cfgUpload.Waypoints.GetBySequence(wpt.Sequence));
+            var match = cfgUpload.Waypoints!.GetBySequence(wpt.Sequence);
+            if (match != null)
+            {
+                cfgUpload.Waypoints.Waypoints.Remove(match);
+            }
         }
     }
 }

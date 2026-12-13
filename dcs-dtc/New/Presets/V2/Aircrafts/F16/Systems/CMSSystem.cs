@@ -226,7 +226,7 @@ public class CMSSystem
 
     public CMSSystem()
     {
-        Programs = new Program[6];
+        programs = new Program[6];
         Programs[0] = new Program(1, 1, 0.02M, 10, 1M, 1, 0.02M, 10, 1M, false);
         Programs[1] = new Program(2, 1, 0.02M, 10, 0.5M, 1, 0.02M, 10, 0.5M, false);
         Programs[2] = new Program(3, 2, 0.1M, 5, 1M, 2, 0.1M, 5, 1M, false);

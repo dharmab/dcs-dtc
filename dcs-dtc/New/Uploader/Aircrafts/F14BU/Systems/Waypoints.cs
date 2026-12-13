@@ -9,7 +9,7 @@ public partial class F14BUUploader
 {
     private void BuildWaypoints(bool pilot)
     {
-        if (config.Upload.Waypoints && config.Waypoints != null && config.Waypoints.HasWaypoints())
+        if (upload.Waypoints && config.Waypoints != null && config.Waypoints.HasWaypoints())
         {
             UploadPoints(config.Waypoints, true);
         }
@@ -41,7 +41,7 @@ public partial class F14BUUploader
 
         foreach (var wpt in config.Waypoints.Waypoints)
         {
-            var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
+            var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude);
             var mgrs = coord.ToMGRSEightDigits().Replace(" ", "");
             var waypointName = string.IsNullOrEmpty(wpt.Name)
                 ? ""

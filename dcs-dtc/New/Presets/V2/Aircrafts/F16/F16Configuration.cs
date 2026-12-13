@@ -9,34 +9,34 @@ public class F16Configuration : Configuration
     public string Aircraft = "F16C";
 
     [System("Upload Settings")]
-    public UploadSystem Upload { get; set; } = new();
+    public UploadSystem? Upload { get; set; } = new();
 
     [System("Capture Settings")]
-    public WaypointCaptureSystem WaypointsCapture { get; set; } = new();
+    public WaypointCaptureSystem? WaypointsCapture { get; set; } = new();
 
     [System("Steerpoints")]
-    public WaypointSystem Waypoints { get; set; } = new();
+    public WaypointSystem? Waypoints { get; set; } = new();
 
     [System("CMS")]
-    public CMSSystem CMS { get; set; } = new();
+    public CMSSystem? CMS { get; set; } = new();
 
     [System("Radios")]
-    public Base.Systems.RadioSystem Radios { get; set; } = new();
+    public Base.Systems.RadioSystem? Radios { get; set; } = new();
 
     [System("MFDs")]
-    public MFDSystem MFD { get; set; } = new();
+    public MFDSystem? MFD { get; set; } = new();
 
     [System("HARM")]
-    public HARMSystem HARM { get; set; } = new();
+    public HARMSystem? HARM { get; set; } = new();
 
     [System("HTS")]
-    public HTSSystem HTS { get; set; } = new();
+    public HTSSystem? HTS { get; set; } = new();
 
     [System("Datalink")]
-    public DatalinkSystem Datalink { get; set; } = new();
+    public DatalinkSystem? Datalink { get; set; } = new();
 
     [System("Misc")]
-    public MiscSystem Misc { get; set; } = new();
+    public MiscSystem? Misc { get; set; } = new();
 
     public override void AfterLoadFromJson()
     {

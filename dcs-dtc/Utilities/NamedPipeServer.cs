@@ -6,12 +6,12 @@ public class NamedPipeServer
 {
     public class MessageReceivedEventArgs
     {
-        public string Message { get; set; }
+        public string Message { get; set; } = "";
         public bool Success { get; set; }
     }
 
     private readonly string _pipeName;
-    private NamedPipeServerStream _pipeServer;
+    private NamedPipeServerStream? _pipeServer;
     private bool _isRunning;
 
     public event Action<MessageReceivedEventArgs>? OnMessageReceived;
@@ -49,12 +49,14 @@ public class NamedPipeServer
         if (!_isRunning)
             return;
 
+        // WaitForClientAsync passes the pipe as the state.
+        var pipeServer = (NamedPipeServerStream)ar.AsyncState!;
         try
         {
-            _pipeServer.EndWaitForConnection(ar);
+            pipeServer.EndWaitForConnection(ar);
 
-            using (StreamReader reader = new StreamReader(_pipeServer))
-            using (StreamWriter writer = new StreamWriter(_pipeServer) { AutoFlush = true })
+            using (StreamReader reader = new StreamReader(pipeServer))
+            using (StreamWriter writer = new StreamWriter(pipeServer) { AutoFlush = true })
             {
                 string? message = reader.ReadLine();
                 if (message != null)
@@ -71,7 +73,7 @@ public class NamedPipeServer
         catch (Exception) { }
         finally
         {
-            _pipeServer.Dispose();
+            pipeServer.Dispose();
             WaitForClientAsync();
         }
     }

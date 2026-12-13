@@ -4,7 +4,7 @@ namespace DTC.New.UI.Aircrafts.FA18.Systems;
 
 public partial class SequenceControl : UserControl
 {
-    private Action saveCallback;
+    private Action? saveCallback;
     private bool loading = false;
 
     public SequenceControl()
@@ -80,7 +80,7 @@ public partial class SequenceControl : UserControl
             }
         }
 
-        this.saveCallback();
+        this.saveCallback?.Invoke();
 
         this.InternalLoad(seq);
     }

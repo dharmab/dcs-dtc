@@ -11,7 +11,7 @@ public partial class RoutePage : AircraftSystemPage
     {
         InitializeComponent();
 
-        var routeCfg = parent.Configuration.Routes;
+        var routeCfg = parent.Configuration.Routes!;
 
         var routeList = Enum.GetValues(typeof(RouteCode)).Cast<RouteCode>();
 

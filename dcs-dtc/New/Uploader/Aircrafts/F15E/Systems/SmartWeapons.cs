@@ -7,14 +7,12 @@ public partial class F15EUploader : Base.Uploader
 {
     private void BuildSmartWeapons()
     {
+        var stations = config.SmartWeapons?.Stations;
         if (
-            !config.Upload.SmartWeapons
-            || config.SmartWeapons == null
-            || config.SmartWeapons.Stations == null
-            || config.SmartWeapons.Stations.Count == 0
-            || !config.SmartWeapons.Stations.Any(
-                (kv) => kv.Value.Settings != null && kv.Value.Settings.Length > 0
-            )
+            !upload.SmartWeapons
+            || stations == null
+            || stations.Count == 0
+            || !stations.Any((kv) => kv.Value.Settings != null && kv.Value.Settings.Length > 0)
         )
         {
             return;
@@ -22,17 +20,21 @@ public partial class F15EUploader : Base.Uploader
 
         StartIf(InFrontCockpit());
         {
-            BuildSmartWeapons(FRMPD, UFC_PILOT);
+            BuildSmartWeapons(stations, FRMPD, UFC_PILOT);
         }
         EndIf();
         StartIf(InRearCockpit());
         {
-            BuildSmartWeapons(RRMPCD, UFC_WSO);
+            BuildSmartWeapons(stations, RRMPCD, UFC_WSO);
         }
         EndIf();
     }
 
-    private void BuildSmartWeapons(Device display, Device devUFC)
+    private void BuildSmartWeapons(
+        Dictionary<string, SmartWeaponsStation> stations,
+        Device display,
+        Device devUFC
+    )
     {
         NavigateToMainMenu(display);
 
@@ -42,12 +44,12 @@ public partial class F15EUploader : Base.Uploader
 
         foreach (var stationKey in StationNames.Ordered)
         {
-            if (!config.SmartWeapons.Stations.ContainsKey(stationKey))
+            if (!stations.ContainsKey(stationKey))
             {
                 continue;
             }
 
-            var smartStation = config.SmartWeapons.Stations[stationKey];
+            var smartStation = stations[stationKey];
             if (smartStation.Settings == null || smartStation.Settings.Length == 0)
             {
                 continue;

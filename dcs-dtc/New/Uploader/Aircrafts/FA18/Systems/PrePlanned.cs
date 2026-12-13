@@ -8,16 +8,12 @@ public partial class FA18Uploader
 {
     private void BuildPrePlanned()
     {
-        if (
-            !config.Upload.PrePlanned
-            || config.PrePlanned == null
-            || !config.PrePlanned.HasAnyPPEnabled()
-        )
+        if (!upload.PrePlanned || config.PrePlanned == null || !config.PrePlanned.HasAnyPPEnabled())
         {
             return;
         }
 
-        var stationGroups = GroupStationsByPayloadType();
+        var stationGroups = GroupStationsByPayloadType(config.PrePlanned);
 
         foreach (var group in stationGroups)
         {
@@ -64,7 +60,9 @@ public partial class FA18Uploader
                 {
                     var idx = kv.Key;
                     var pp = kv.Value;
-                    if (!pp.Enabled)
+                    // The UI enables only a point with a coordinate, but a preset file can
+                    // enable one without. Typing a missing coordinate would fail the upload.
+                    if (!pp.Enabled || !pp.CanBeEnabled())
                         continue;
 
                     ICommand cmd;
@@ -128,6 +126,9 @@ public partial class FA18Uploader
         {
             if (!stp.Enabled)
                 continue;
+            // Typing a missing coordinate would fail the upload.
+            if (stp.UseCoordinate && !stp.CanBeEnabled())
+                continue;
 
             ICommand cmdStptNumber;
             if (stpProgNumber == 1)
@@ -145,7 +146,9 @@ public partial class FA18Uploader
             Cmd(LMFD.OSB11); //STP
             Cmd(cmdStptNumber);
 
-            if (stp.UseCoordinate)
+            // CanBeEnabled is true here when UseCoordinate is. It tells the compiler that
+            // Lat and Lon are set.
+            if (stp.UseCoordinate && stp.CanBeEnabled())
             {
                 Cmd(UFC.OPT3); //POSN
                 Cmd(UFC.OPT1); //LAT
@@ -202,11 +205,13 @@ public partial class FA18Uploader
         }
     }
 
-    private Dictionary<StationType, List<PrePlannedStation>> GroupStationsByPayloadType()
+    private static Dictionary<StationType, List<PrePlannedStation>> GroupStationsByPayloadType(
+        PrePlannedSystem prePlanned
+    )
     {
         var result = new Dictionary<StationType, List<PrePlannedStation>>();
 
-        foreach (var sta in config.PrePlanned.Stations.Values)
+        foreach (var sta in prePlanned.Stations.Values)
         {
             if (sta.Type == StationType.EMPTY || !sta.HasAnyPPEnabled())
             {

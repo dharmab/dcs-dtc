@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace DTC.New.Presets.V2.Base.Systems;
@@ -23,7 +24,8 @@ public class RadioSystem
         }
     }
 
-    private string FixFrequency(string s)
+    [return: NotNullIfNotNull(nameof(s))]
+    private string? FixFrequency(string? s)
     {
         if (string.IsNullOrEmpty(s))
             return s;
@@ -73,7 +75,7 @@ public class RadioPreset
 {
     public int Number { get; set; }
     public string? Name { get; set; }
-    public string Frequency { get; set; }
+    public string Frequency { get; set; } = "";
 
     public RadioPreset(int number)
     {

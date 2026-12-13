@@ -27,46 +27,66 @@ public class F15EPage : AircraftPage
 
     protected override AircraftSystemPage[] GetPages(IConfiguration configuration)
     {
+        var cfg = Configuration;
+        if (cfg.Upload == null)
+            cfg.Upload = new();
+        if (cfg.WaypointsCapture == null)
+            cfg.WaypointsCapture = new();
+        if (cfg.RouteA == null)
+            cfg.RouteA = new("A");
+        if (cfg.RouteB == null)
+            cfg.RouteB = new("B");
+        if (cfg.RouteC == null)
+            cfg.RouteC = new("C");
+        if (cfg.Radios == null)
+            cfg.Radios = new();
+        if (cfg.Displays == null)
+            cfg.Displays = new();
+        if (cfg.SmartWeapons == null)
+            cfg.SmartWeapons = new();
+        if (cfg.Misc == null)
+            cfg.Misc = new();
+
         return new AircraftSystemPage[]
         {
             new LoadSavePage(this),
             new AircraftSystemPage.Divider(),
             new UploadPage(this),
-            new WaypointCapturePage(this, Configuration.WaypointsCapture),
+            new WaypointCapturePage(this, cfg.WaypointsCapture),
             new AircraftSystemPage.Divider(),
             new WaypointsPage<Waypoint>(
                 this,
-                Configuration.RouteA,
-                new WaypointEditPanel(Configuration.RouteA),
-                nameof(Configuration.RouteA),
+                cfg.RouteA,
+                new WaypointEditPanel(cfg.RouteA),
+                nameof(cfg.RouteA),
                 "Route A",
                 FormatWaypointRow,
                 nameof(Waypoint.DisplayName),
-                waypoint => ConfirmWaypointDelete(waypoint, Configuration.RouteA),
+                waypoint => ConfirmWaypointDelete(waypoint, cfg.RouteA!),
                 nameof(Waypoint.DisplayLatitude),
                 nameof(Waypoint.DisplayLongitude)
             ),
             new WaypointsPage<Waypoint>(
                 this,
-                Configuration.RouteB,
-                new WaypointEditPanel(Configuration.RouteB),
-                nameof(Configuration.RouteB),
+                cfg.RouteB,
+                new WaypointEditPanel(cfg.RouteB),
+                nameof(cfg.RouteB),
                 "Route B",
                 FormatWaypointRow,
                 nameof(Waypoint.DisplayName),
-                waypoint => ConfirmWaypointDelete(waypoint, Configuration.RouteB),
+                waypoint => ConfirmWaypointDelete(waypoint, cfg.RouteB!),
                 nameof(Waypoint.DisplayLatitude),
                 nameof(Waypoint.DisplayLongitude)
             ),
             new WaypointsPage<Waypoint>(
                 this,
-                Configuration.RouteC,
-                new WaypointEditPanel(Configuration.RouteC),
-                nameof(Configuration.RouteC),
+                cfg.RouteC,
+                new WaypointEditPanel(cfg.RouteC),
+                nameof(cfg.RouteC),
                 "Route C",
                 FormatWaypointRow,
                 nameof(Waypoint.DisplayName),
-                waypoint => ConfirmWaypointDelete(waypoint, Configuration.RouteC),
+                waypoint => ConfirmWaypointDelete(waypoint, cfg.RouteC!),
                 nameof(Waypoint.DisplayLatitude),
                 nameof(Waypoint.DisplayLongitude)
             ),
@@ -114,7 +134,7 @@ public class F15EPage : AircraftPage
         var upload = new F15EUploader((F15EAircraft)this.aircraft, cfg);
         upload.Execute();
 
-        if (cfg.Upload.Kneeboard)
+        if (cfg.Upload?.Kneeboard == true)
         {
             KneeboardSender.SendInfo(preset.Name, this.GetKneeboardInfoText());
             KneeboardSender.SendNotes(this.GetKneeboardNotesText());
@@ -128,18 +148,18 @@ public class F15EPage : AircraftPage
 
     public SmartWeaponsPage GetSmartWeaponsPage()
     {
-        return (SmartWeaponsPage)this.GetPageOfType<SmartWeaponsPage>();
+        return this.GetRequiredPageOfType<SmartWeaponsPage>();
     }
 
     internal void RefreshRoutePages()
     {
-        var pageA = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Route A");
+        var pageA = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Route A");
         pageA.RefreshList();
 
-        var pageB = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Route B");
+        var pageB = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Route B");
         pageB.RefreshList();
 
-        var pageC = (WaypointsPage<Waypoint>)this.GetPageOfTitle("Route C");
+        var pageC = (WaypointsPage<Waypoint>)this.GetRequiredPageOfTitle("Route C");
         pageC.RefreshList();
     }
 
@@ -180,7 +200,7 @@ public class F15EPage : AircraftPage
         return false;
     }
 
-    internal override Configuration ConvertConfigFromClipboard(
+    internal override Configuration? ConvertConfigFromClipboard(
         Configuration cfg,
         List<ConfigurationSystem> systems
     )
@@ -194,7 +214,7 @@ public class F15EPage : AircraftPage
 
         var cfgResult = new F15EConfiguration();
         cfgResult.ClearAllSystems();
-        WaypointSystem wptSystem = null;
+        WaypointSystem? wptSystem = null;
 
         if (isToRouteA)
             wptSystem = cfgResult.RouteA = new WaypointSystem();

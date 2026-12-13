@@ -7,7 +7,7 @@ public partial class F16Uploader
 {
     public void BuildRadios()
     {
-        if (!config.Upload.Radios || config.Radios == null)
+        if (!upload.Radios || config.Radios == null)
             return;
 
         Cmd(UFC.RTN);

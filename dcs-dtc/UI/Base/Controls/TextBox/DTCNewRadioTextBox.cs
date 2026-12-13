@@ -4,7 +4,7 @@ namespace DTC.UI.Base.Controls.TextBox;
 
 internal class DTCNewRadioTextBox : DTCNewTextBox
 {
-    private Label freqLabel;
+    private Label? freqLabel;
 
     public DTCNewRadioTextBox() { }
 

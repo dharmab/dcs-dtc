@@ -7,50 +7,51 @@ public partial class F16Uploader
 {
     public void BuildMisc()
     {
-        if (!config.Upload.Misc || config.Misc == null)
+        var misc = config.Misc;
+        if (!upload.Misc || misc == null)
             return;
 
         Cmd(UFC.RTN);
         Cmd(UFC.RTN);
 
-        if (config.Misc.BingoToBeUpdated)
-            BuildBingo();
-        if (config.Misc.CARAALOWToBeUpdated)
-            BuildCARA();
-        if (config.Misc.MSLFloorToBeUpdated)
-            BuildMSLFloor();
-        if (config.Misc.LaserSettingsToBeUpdated)
-            BuildLaserSettings();
-        if (config.Misc.BullseyeToBeUpdated)
-            BuildBullseye();
-        if (config.Misc.TACANToBeUpdated)
-            BuildTACAN();
-        if (config.Misc.ILSToBeUpdated)
-            BuildILS();
+        if (misc.BingoToBeUpdated)
+            BuildBingo(misc);
+        if (misc.CARAALOWToBeUpdated)
+            BuildCARA(misc);
+        if (misc.MSLFloorToBeUpdated)
+            BuildMSLFloor(misc);
+        if (misc.LaserSettingsToBeUpdated)
+            BuildLaserSettings(misc);
+        if (misc.BullseyeToBeUpdated)
+            BuildBullseye(misc);
+        if (misc.TACANToBeUpdated)
+            BuildTACAN(misc);
+        if (misc.ILSToBeUpdated)
+            BuildILS(misc);
     }
 
-    private void BuildBingo()
+    private void BuildBingo(MiscSystem misc)
     {
         Cmd(UFC.LIST);
         Cmd(UFC.D2);
-        Cmd(Digits(UFC, IntegerString(config.Misc.Bingo)));
+        Cmd(Digits(UFC, IntegerString(misc.Bingo)));
         Cmd(UFC.ENTR);
         Cmd(UFC.RTN);
     }
 
-    private void BuildCARA()
+    private void BuildCARA(MiscSystem misc)
     {
         Cmd(UFC.D2);
-        Cmd(Digits(UFC, IntegerString(config.Misc.CARAALOW)));
+        Cmd(Digits(UFC, IntegerString(misc.CARAALOW)));
         Cmd(UFC.ENTR);
         Cmd(UFC.RTN);
     }
 
-    private void BuildMSLFloor()
+    private void BuildMSLFloor(MiscSystem misc)
     {
         Cmd(UFC.D2);
         Cmd(UFC.DOWN);
-        Cmd(Digits(UFC, IntegerString(config.Misc.MSLFloor)));
+        Cmd(Digits(UFC, IntegerString(misc.MSLFloor)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
         Cmd(UFC.RTN);
@@ -61,28 +62,28 @@ public partial class F16Uploader
         return new Condition("SniperPodLoaded()");
     }
 
-    private void BuildLaserSettings()
+    private void BuildLaserSettings(MiscSystem misc)
     {
         Cmd(UFC.LIST);
         Cmd(UFC.D0);
         Cmd(UFC.D5);
 
-        Cmd(Digits(UFC, IntegerString(config.Misc.TGPCode)));
+        Cmd(Digits(UFC, IntegerString(misc.TGPCode)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, IntegerString(config.Misc.LSTCode)));
+        Cmd(Digits(UFC, IntegerString(misc.LSTCode)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
         If(SniperPodLoaded(), new[] { UFC.DOWN, UFC.DOWN });
 
-        Cmd(Digits(UFC, IntegerString(config.Misc.LaserStartTime)));
+        Cmd(Digits(UFC, IntegerString(misc.LaserStartTime)));
         Cmd(UFC.ENTR);
         Cmd(UFC.RTN);
     }
 
-    private void BuildBullseye()
+    private void BuildBullseye(MiscSystem misc)
     {
         Cmd(UFC.LIST);
         Cmd(UFC.D0);
@@ -92,19 +93,19 @@ public partial class F16Uploader
         If(BullseyeNotSelected(), UFC.D0);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, IntegerString(config.Misc.BullseyeWP)));
+        Cmd(Digits(UFC, IntegerString(misc.BullseyeWP)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
         Cmd(UFC.RTN);
     }
 
-    private void BuildTACAN()
+    private void BuildTACAN(MiscSystem misc)
     {
         Cmd(UFC.D1);
-        Cmd(Digits(UFC, IntegerString(config.Misc.TACANChannel)));
+        Cmd(Digits(UFC, IntegerString(misc.TACANChannel)));
         Cmd(UFC.ENTR);
 
-        if (config.Misc.TACANBand == TACANBands.X)
+        if (misc.TACANBand == TACANBands.X)
         {
             If(TACANBandY(), UFC.D0, UFC.ENTR);
         }
@@ -118,16 +119,16 @@ public partial class F16Uploader
         Cmd(UFC.RTN);
     }
 
-    private void BuildILS()
+    private void BuildILS(MiscSystem misc)
     {
         Cmd(UFC.D1);
         Cmd(UFC.DOWN);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, DecimalString(config.Misc.ILSFrequency, 2)));
+        Cmd(Digits(UFC, DecimalString(misc.ILSFrequency, 2)));
         Cmd(UFC.ENTR);
 
-        Cmd(Digits(UFC, IntegerString(config.Misc.ILSCourse)));
+        Cmd(Digits(UFC, IntegerString(misc.ILSCourse)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
         Cmd(UFC.RTN);

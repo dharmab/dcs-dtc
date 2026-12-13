@@ -40,7 +40,7 @@ public class Radio6
         set { selectedModes = value; }
     }
 
-    public Radio6SelectedMode? GetSelectedMode(int index)
+    public Radio6SelectedMode GetSelectedMode(int index)
     {
         return selectedModes?.FirstOrDefault(p => p.Number == index)
             ?? new Radio6SelectedMode(index)
@@ -137,7 +137,7 @@ public class Radio6Conf
 {
     public int Number { get; set; }
     public RadioType Type { get; set; } = RadioType.UHF;
-    public string Name { get; set; }
+    public string Name { get; set; } = "";
     public bool Visible { get; set; } = true;
     public bool VisibleMode { get; set; } = true;
 

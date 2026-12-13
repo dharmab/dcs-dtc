@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Text.RegularExpressions;
 
 namespace DTC.UI.Base.Controls.TextBox;
 
@@ -11,6 +12,7 @@ internal class DTCNewTextBox : Control
         this.InitializeComponent();
     }
 
+    [MemberNotNull(nameof(textBox))]
     private void InitializeComponent()
     {
         this.SuspendLayout();
@@ -79,7 +81,7 @@ internal class DTCNewTextBox : Control
         throw new NotImplementedException();
     }
 
-    protected virtual Label GetLabel()
+    protected virtual Label? GetLabel()
     {
         return null;
     }
@@ -89,7 +91,7 @@ internal class DTCNewTextBox : Control
         return 0;
     }
 
-    protected virtual Regex GetAllowedChars()
+    protected virtual Regex? GetAllowedChars()
     {
         return null;
     }
@@ -99,6 +101,7 @@ internal class DTCNewTextBox : Control
         return HorizontalAlignment.Left;
     }
 
+    [AllowNull]
     public override string Text
     {
         get { return textBox.Text; }
