@@ -6,16 +6,18 @@ namespace DTC.New.UI.Base.Pages;
 public partial class PresetsPage : Page
 {
     private readonly Aircraft _aircraft;
+    private readonly AppServices _services;
 
     public override string PageTitle
     {
         get { return _aircraft.Name + " Presets"; }
     }
 
-    public PresetsPage(Aircraft aircraft)
+    public PresetsPage(Aircraft aircraft, AppServices services)
     {
         InitializeComponent();
         _aircraft = aircraft;
+        _services = services;
         dgPresets.RefreshList(_aircraft.Presets);
         RefreshButtons();
     }
@@ -48,7 +50,7 @@ public partial class PresetsPage : Page
 
     public void ShowPreset(Preset preset)
     {
-        var acPage = AircraftPageFactory.Make(_aircraft, preset);
+        var acPage = AircraftPageFactory.Make(_aircraft, preset, _services);
         MainForm.AddPage(acPage);
     }
 
@@ -121,7 +123,7 @@ public partial class PresetsPage : Page
                         if (IsPresetNotInUse(newName))
                         {
                             // oldName is set whenever preset is not null.
-                            FileStorage.Default.RenamePresetFile(_aircraft, preset, oldName!);
+                            _aircraft.RenamePresetFile(preset, oldName!);
                         }
                     }
                 }
@@ -139,7 +141,7 @@ public partial class PresetsPage : Page
 
     private bool IsPresetNotInUse(string name)
     {
-        if (FileStorage.Default.PresetExists(_aircraft, name))
+        if (_aircraft.PresetExists(name))
         {
             return DTCMessageBox.ShowQuestion(
                 $"Preset with name {name} already exists. Do you want to overwrite it?"

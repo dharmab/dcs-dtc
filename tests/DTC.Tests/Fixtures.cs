@@ -53,24 +53,23 @@ internal static class Fixtures
     };
 
     /// <summary>
-    /// Creates a new instance of an aircraft, instead of the shared instance that
-    /// AircraftRepository returns.
+    /// Creates a new instance of an aircraft, with presets in TestEnvironment.Storage.
     /// </summary>
     public static Aircraft NewAircraft(string code)
     {
         return code switch
         {
-            "A10" => new New.Presets.V2.Aircrafts.A10.A10Aircraft(),
-            "AH64D" => new New.Presets.V2.Aircrafts.AH64D.AH64DAircraft(),
-            "AV8B" => new New.Presets.V2.Aircrafts.AV8B.AV8BAircraft(),
-            "C130" => new New.Presets.V2.Aircrafts.C130.C130Aircraft(),
-            "CH47F" => new New.Presets.V2.Aircrafts.CH47F.CH47FAircraft(),
-            "F14BU" => new New.Presets.V2.Aircrafts.F14BU.F14BUAircraft(),
-            "F15E" => new New.Presets.V2.Aircrafts.F15E.F15EAircraft(),
-            "F16C" => new New.Presets.V2.Aircrafts.F16.F16Aircraft(),
-            "FA18C" => new New.Presets.V2.Aircrafts.FA18.FA18Aircraft(),
-            "KA50" => new New.Presets.V2.Aircrafts.KA50.KA50Aircraft(),
-            "OH58D" => new New.Presets.V2.Aircrafts.OH58D.OH58DAircraft(),
+            "A10" => new New.Presets.V2.Aircrafts.A10.A10Aircraft(TestEnvironment.Storage),
+            "AH64D" => new New.Presets.V2.Aircrafts.AH64D.AH64DAircraft(TestEnvironment.Storage),
+            "AV8B" => new New.Presets.V2.Aircrafts.AV8B.AV8BAircraft(TestEnvironment.Storage),
+            "C130" => new New.Presets.V2.Aircrafts.C130.C130Aircraft(TestEnvironment.Storage),
+            "CH47F" => new New.Presets.V2.Aircrafts.CH47F.CH47FAircraft(TestEnvironment.Storage),
+            "F14BU" => new New.Presets.V2.Aircrafts.F14BU.F14BUAircraft(TestEnvironment.Storage),
+            "F15E" => new New.Presets.V2.Aircrafts.F15E.F15EAircraft(TestEnvironment.Storage),
+            "F16C" => new New.Presets.V2.Aircrafts.F16.F16Aircraft(TestEnvironment.Storage),
+            "FA18C" => new New.Presets.V2.Aircrafts.FA18.FA18Aircraft(TestEnvironment.Storage),
+            "KA50" => new New.Presets.V2.Aircrafts.KA50.KA50Aircraft(TestEnvironment.Storage),
+            "OH58D" => new New.Presets.V2.Aircrafts.OH58D.OH58DAircraft(TestEnvironment.Storage),
             _ => throw new ArgumentException($"Unknown aircraft {code}"),
         };
     }
@@ -86,15 +85,15 @@ internal static class Fixtures
     }
 
     /// <summary>
-    /// Saves a configuration with FileStorage.Default.PersistPreset and returns the file contents.
+    /// Saves a configuration to TestEnvironment.Storage and returns the file contents.
     /// </summary>
     public static string SaveAndRead(Configuration cfg)
     {
         var aircraft = new TestAircraft(cfg.GetType());
         var preset = new Preset("preset", cfg);
-        FileStorage.Default.PersistPreset(aircraft, preset);
+        TestEnvironment.Storage.PersistPreset(aircraft, preset);
         var path = Path.Combine(
-            FileStorage.Default.GetAircraftPresetsPath(aircraft),
+            TestEnvironment.Storage.GetAircraftPresetsPath(aircraft),
             "preset.json"
         );
         return File.ReadAllText(path);

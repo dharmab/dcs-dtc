@@ -20,9 +20,9 @@ public class CockpitInfoReceiver
     private static UDPSocket socket = new UDPSocket();
     public static event Action<Data>? DataReceived;
 
-    public static void Start()
+    public static void Start(int port)
     {
-        socket.StartReceiving("127.0.0.1", Settings.Default.UDPReceivePort, (string s) =>
+        socket.StartReceiving("127.0.0.1", port, (string s) =>
         {
             var d = Json.Deserialize<Data>(s);
             if (d != null)

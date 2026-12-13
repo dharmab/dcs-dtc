@@ -8,7 +8,8 @@ namespace DTC.New.UI.Base;
 
 public partial class MainForm : Form
 {
-    private MainPage _mainPage = new MainPage();
+    private readonly AppServices _services;
+    private MainPage _mainPage;
 
     private Stack<Page> _pages = new Stack<Page>();
 
@@ -21,28 +22,30 @@ public partial class MainForm : Form
     private PresetNamedPipeImport presetNamedPipeImport;
     private CommandLineProcessor commandLineProcessor;
 
-    public MainForm()
+    public MainForm(AppServices services)
     {
         InitializeComponent();
+        _services = services;
+        _mainPage = new MainPage(services);
         lblVersion.Text = "Version " + Util.GetAppVersion();
 
         ResetToPage(_mainPage);
-        SetTopMost(Settings.Default.AlwaysOnTop);
+        SetTopMost(_services.Settings.AlwaysOnTop);
 
         CockpitInfoReceiver.DataReceived += DataReceiver_DataReceived;
-        CockpitInfoReceiver.Start();
+        CockpitInfoReceiver.Start(_services.Settings.UDPReceivePort);
 
-        presetNamedPipeImport = new();
+        presetNamedPipeImport = new(_services.Aircraft);
         presetNamedPipeImport.Start();
 
         commandLineProcessor = new(this);
 
-        var position = new Point(Settings.Default.MainWindowX, Settings.Default.MainWindowY);
+        var position = new Point(_services.Settings.MainWindowX, _services.Settings.MainWindowY);
         if (!IsVisibleOnAnyScreen(new Rectangle(position, this.Size)))
         {
             position = new Point(
-                Math.Max(Settings.Default.MainWindowX, 0),
-                Math.Max(Settings.Default.MainWindowY, 0)
+                Math.Max(_services.Settings.MainWindowX, 0),
+                Math.Max(_services.Settings.MainWindowY, 0)
             );
         }
 
@@ -65,8 +68,8 @@ public partial class MainForm : Form
 
     private void MainForm_Move(object? sender, EventArgs e)
     {
-        Settings.Default.MainWindowX = Location.X;
-        Settings.Default.MainWindowY = Location.Y;
+        _services.Settings.MainWindowX = Location.X;
+        _services.Settings.MainWindowY = Location.Y;
     }
 
     protected override bool ShowWithoutActivation
@@ -144,7 +147,7 @@ public partial class MainForm : Form
     private void MainForm_Load(object sender, System.EventArgs e)
     {
         this.Activate();
-        if (!DCSInstallCheck.Check())
+        if (!new DCSInstallCheck(_services.Settings).Check())
         {
             Application.Exit();
         }
@@ -236,7 +239,7 @@ public partial class MainForm : Form
     public void SetTopMost(bool topMost)
     {
         this.TopMost = topMost;
-        Settings.Default.AlwaysOnTop = topMost;
+        _services.Settings.AlwaysOnTop = topMost;
         lblPin.Image = topMost ? Properties.Resources.redpin : Properties.Resources.pin;
     }
 

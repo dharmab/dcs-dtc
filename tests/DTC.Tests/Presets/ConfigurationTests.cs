@@ -260,15 +260,16 @@ public class ConfigurationTests
     [Fact]
     public void AircraftRepositoryReturnsEachAircraftByModelName()
     {
+        var repository = new AircraftRepository(TestEnvironment.Storage);
         foreach (var code in Fixtures.AircraftCodes)
         {
-            var aircraft = AircraftRepository.GetAircraft(code);
+            var aircraft = repository.GetAircraft(code);
 
             Assert.Equal(code, aircraft.GetAircraftModelName());
             Assert.Equal(code, aircraft.NewConfiguration().GetAircraftName());
             Assert.IsType(aircraft.GetAircraftConfigurationType(), aircraft.NewConfiguration());
         }
-        Assert.Throws<KeyNotFoundException>(() => AircraftRepository.GetAircraft("F4E"));
+        Assert.Throws<KeyNotFoundException>(() => repository.GetAircraft("F4E"));
     }
 
     [Fact]

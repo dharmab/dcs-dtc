@@ -1,8 +1,9 @@
 ﻿using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.AH64D;
 
-public class AH64DAircraft : Aircraft
+public class AH64DAircraft(FileStorage storage) : Aircraft(storage)
 {
     public override string Name => "AH-64D";
 

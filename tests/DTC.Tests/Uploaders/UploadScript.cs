@@ -21,6 +21,7 @@ using DTC.New.Uploader.Aircrafts.F16;
 using DTC.New.Uploader.Aircrafts.FA18;
 using DTC.New.Uploader.Aircrafts.KA50;
 using DTC.New.Uploader.Aircrafts.OH58D;
+using DTC.Utilities.Network;
 
 namespace DTC.Tests.Uploaders;
 
@@ -37,152 +38,60 @@ internal static class UploadScript
     /// </param>
     public static string? Generate(Configuration cfg, bool pilot = true)
     {
-        var script = new ScriptBox();
+        var storage = TestEnvironment.Storage;
+        var settings = TestEnvironment.Settings;
+        var sender = new CapturingSender();
         switch (cfg)
         {
             case A10Configuration c:
-                new CapturingA10Uploader(script, c).Execute(pilot);
+                new A10Uploader(new A10Aircraft(storage), c, settings, sender).Execute(pilot);
                 break;
             case AH64DConfiguration c:
-                new CapturingAH64DUploader(script, c).Execute(pilot);
+                new AH64DUploader(new AH64DAircraft(storage), c, settings, sender).Execute(pilot);
                 break;
             case AV8BConfiguration c:
-                new CapturingAV8BUploader(script, c).Execute(pilot);
+                new AV8BUploader(new AV8BAircraft(storage), c, settings, sender).Execute(pilot);
                 break;
             case C130Configuration c:
-                new CapturingC130Uploader(script, c).Execute(pilot);
+                new C130Uploader(new C130Aircraft(storage), c, settings, sender).Execute(pilot);
                 break;
             case CH47FConfiguration c:
-                new CapturingCH47FUploader(script, c).Execute(pilot);
+                new CH47FUploader(new CH47FAircraft(storage), c, settings, sender).Execute(pilot);
                 break;
             case F14BUConfiguration c:
-                new CapturingF14BUUploader(script, c).Execute(pilot);
+                new F14BUUploader(new F14BUAircraft(storage), c, settings, sender).Execute(pilot);
                 break;
             case F15EConfiguration c:
-                new CapturingF15EUploader(script, c).Execute();
+                new F15EUploader(new F15EAircraft(storage), c, settings, sender).Execute();
                 break;
             case F16Configuration c:
-                new CapturingF16Uploader(script, c).Execute();
+                new F16Uploader(new F16Aircraft(storage), c, settings, sender).Execute();
                 break;
             case FA18Configuration c:
-                new CapturingFA18Uploader(script, c).Execute();
+                new FA18Uploader(new FA18Aircraft(storage), c, settings, sender).Execute();
                 break;
             case KA50Configuration c:
-                new CapturingKA50Uploader(script, c).Execute(pilot);
+                new KA50Uploader(new KA50Aircraft(storage), c, settings, sender).Execute(pilot);
                 break;
             case OH58DConfiguration c:
-                new CapturingOH58DUploader(script, c).Execute(pilot);
+                new OH58DUploader(new OH58DAircraft(storage), c, settings, sender).Execute(pilot);
                 break;
             default:
                 throw new ArgumentException($"No uploader for {cfg.GetType().Name}");
         }
-        return script.Value;
+        return sender.Script;
     }
 
-    private sealed class ScriptBox
+    /// <summary>
+    /// Keeps the script instead of sending it to DCS.
+    /// </summary>
+    private sealed class CapturingSender : IScriptSender
     {
-        public string? Value { get; set; }
-    }
+        public string? Script { get; private set; }
 
-    // Each subclass overrides SendScript to keep the script instead of opening a TCP
-    // connection to DCS.
-
-    private sealed class CapturingA10Uploader(ScriptBox box, A10Configuration cfg)
-        : A10Uploader(new A10Aircraft(), cfg)
-    {
-        protected override void SendScript(string script)
+        public void Send(string script)
         {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingAH64DUploader(ScriptBox box, AH64DConfiguration cfg)
-        : AH64DUploader(new AH64DAircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingAV8BUploader(ScriptBox box, AV8BConfiguration cfg)
-        : AV8BUploader(new AV8BAircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingC130Uploader(ScriptBox box, C130Configuration cfg)
-        : C130Uploader(new C130Aircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingCH47FUploader(ScriptBox box, CH47FConfiguration cfg)
-        : CH47FUploader(new CH47FAircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingF14BUUploader(ScriptBox box, F14BUConfiguration cfg)
-        : F14BUUploader(new F14BUAircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingF15EUploader(ScriptBox box, F15EConfiguration cfg)
-        : F15EUploader(new F15EAircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingF16Uploader(ScriptBox box, F16Configuration cfg)
-        : F16Uploader(new F16Aircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingFA18Uploader(ScriptBox box, FA18Configuration cfg)
-        : FA18Uploader(new FA18Aircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingKA50Uploader(ScriptBox box, KA50Configuration cfg)
-        : KA50Uploader(new KA50Aircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
-        }
-    }
-
-    private sealed class CapturingOH58DUploader(ScriptBox box, OH58DConfiguration cfg)
-        : OH58DUploader(new OH58DAircraft(), cfg)
-    {
-        protected override void SendScript(string script)
-        {
-            box.Value = script;
+            Script = script;
         }
     }
 }

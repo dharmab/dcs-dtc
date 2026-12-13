@@ -1,5 +1,6 @@
 using DTC.New.Presets.V2.Aircrafts.KA50;
 using DTC.Utilities;
+using DTC.Utilities.Network;
 
 namespace DTC.New.Uploader.Aircrafts.KA50;
 
@@ -8,8 +9,13 @@ public partial class KA50Uploader : Base.Uploader
     private KA50Configuration config;
     private readonly Presets.V2.Aircrafts.KA50.Systems.UploadSystem upload;
 
-    public KA50Uploader(KA50Aircraft ac, KA50Configuration cfg)
-        : base(ac, Settings.Default.C130CommandDelayMs)
+    public KA50Uploader(
+        KA50Aircraft ac,
+        KA50Configuration cfg,
+        Settings settings,
+        IScriptSender sender
+    )
+        : base(ac, settings.C130CommandDelayMs, sender)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

@@ -1,8 +1,9 @@
 ﻿using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.A10;
 
-public class A10Aircraft : Aircraft
+public class A10Aircraft(FileStorage storage) : Aircraft(storage)
 {
     public override string Name => "A-10C";
 

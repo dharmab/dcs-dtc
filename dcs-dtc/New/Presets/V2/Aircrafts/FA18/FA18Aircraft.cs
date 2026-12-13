@@ -1,8 +1,9 @@
 ﻿using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.FA18;
 
-public class FA18Aircraft : Aircraft
+public class FA18Aircraft(FileStorage storage) : Aircraft(storage)
 {
     public override string Name => "F/A-18C";
 

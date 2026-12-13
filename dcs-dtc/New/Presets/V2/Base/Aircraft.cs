@@ -26,15 +26,22 @@ public abstract class Aircraft : IAircraft
 
     public List<IPreset> Presets { get; } = new List<IPreset>();
 
-    public Aircraft()
+    private readonly FileStorage storage;
+
+    /// <summary>
+    /// Creates the aircraft and loads its presets from <paramref name="storage"/>, which the
+    /// aircraft also saves them to.
+    /// </summary>
+    protected Aircraft(FileStorage storage)
     {
+        this.storage = storage;
         RefreshPresetList();
     }
 
     public void RefreshPresetList()
     {
         Presets.Clear();
-        var presets = ConfigLoader.LoadPresets(this);
+        var presets = ConfigLoader.LoadPresets(storage, this);
         foreach (var name in presets.Keys)
         {
             CreatePreset(name, (Configuration)presets[name]);
@@ -56,18 +63,28 @@ public abstract class Aircraft : IAircraft
     {
         var p = preset.Clone();
         Presets.Add(p);
-        FileStorage.Default.PersistPreset(this, p);
+        storage.PersistPreset(this, p);
         return p;
     }
 
     public void PersistPreset(IPreset preset)
     {
-        FileStorage.Default.PersistPreset(this, preset);
+        storage.PersistPreset(this, preset);
     }
 
     internal void DeletePreset(IPreset preset)
     {
         Presets.Remove(preset);
-        FileStorage.Default.DeletePreset(this, preset);
+        storage.DeletePreset(this, preset);
+    }
+
+    public bool PresetExists(string name)
+    {
+        return storage.PresetExists(this, name);
+    }
+
+    public void RenamePresetFile(IPreset preset, string oldName)
+    {
+        storage.RenamePresetFile(this, preset, oldName);
     }
 }

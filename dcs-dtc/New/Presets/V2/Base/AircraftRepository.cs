@@ -9,36 +9,48 @@ using DTC.New.Presets.V2.Aircrafts.F16;
 using DTC.New.Presets.V2.Aircrafts.FA18;
 using DTC.New.Presets.V2.Aircrafts.KA50;
 using DTC.New.Presets.V2.Aircrafts.OH58D;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Base
 {
-    internal static class AircraftRepository
+    /// <summary>
+    /// Creates one instance of each aircraft, with presets in the given storage.
+    /// </summary>
+    public class AircraftRepository
     {
+        private readonly FileStorage storage;
+
         // The named pipe import calls GetAircraft from another thread than the UI. Lazy
         // creates the aircraft once, and other threads wait until it finishes.
         // https://learn.microsoft.com/dotnet/framework/performance/lazy-initialization#thread-safe-initialization
-        private static readonly Lazy<Dictionary<string, Aircraft>> aircrafts = new(CreateAircrafts);
+        private readonly Lazy<Dictionary<string, Aircraft>> aircrafts;
 
-        public static Aircraft GetAircraft(string code)
+        public AircraftRepository(FileStorage storage)
+        {
+            this.storage = storage;
+            aircrafts = new(CreateAircrafts);
+        }
+
+        public Aircraft GetAircraft(string code)
         {
             return aircrafts.Value[code];
         }
 
-        private static Dictionary<string, Aircraft> CreateAircrafts()
+        private Dictionary<string, Aircraft> CreateAircrafts()
         {
             var list = new Aircraft[]
             {
-                new F16Aircraft(),
-                new FA18Aircraft(),
-                new F15EAircraft(),
-                new AH64DAircraft(),
-                new C130Aircraft(),
-                new A10Aircraft(),
-                new CH47FAircraft(),
-                new AV8BAircraft(),
-                new F14BUAircraft(),
-                new OH58DAircraft(),
-                new KA50Aircraft(),
+                new F16Aircraft(storage),
+                new FA18Aircraft(storage),
+                new F15EAircraft(storage),
+                new AH64DAircraft(storage),
+                new C130Aircraft(storage),
+                new A10Aircraft(storage),
+                new CH47FAircraft(storage),
+                new AV8BAircraft(storage),
+                new F14BUAircraft(storage),
+                new OH58DAircraft(storage),
+                new KA50Aircraft(storage),
             };
             return list.ToDictionary(ac => ac.GetAircraftModelName());
         }

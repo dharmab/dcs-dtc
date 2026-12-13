@@ -16,8 +16,8 @@ public class FA18Page : AircraftPage
 {
     private FA18Capture capture;
 
-    public FA18Page(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public FA18Page(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         this.capture = new(this, this.Configuration);
     }
@@ -76,8 +76,13 @@ public class FA18Page : AircraftPage
 
     public void UploadToJet(FA18Configuration cfg)
     {
-        var upload = new FA18Uploader((FA18Aircraft)this.aircraft, cfg);
-        upload.Execute();
+        var upload = new FA18Uploader(
+            (FA18Aircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute());
 
         if (cfg.Upload?.Kneeboard == true)
         {

@@ -1,22 +1,5 @@
 ﻿namespace DTC.Utilities
 {
-    public static class Emitters
-    {
-        private static Emitter[]? emitters;
-
-        public static Emitter[] EmittersList
-        {
-            get
-            {
-                if (emitters == null)
-                {
-                    emitters = FileStorage.Default.LoadEmitters();
-                }
-                return emitters;
-            }
-        }
-    }
-
     public class Emitter
     {
         public string? Country { get; set; }

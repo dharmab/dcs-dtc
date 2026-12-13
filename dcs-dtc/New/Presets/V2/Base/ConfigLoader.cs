@@ -5,9 +5,9 @@ namespace DTC.New.Presets.V2.Base;
 
 internal class ConfigLoader
 {
-    public static Dictionary<string, IConfiguration> LoadPresets(IAircraft ac)
+    public static Dictionary<string, IConfiguration> LoadPresets(FileStorage storage, IAircraft ac)
     {
-        var path = FileStorage.Default.GetAircraftPresetsPath(ac);
+        var path = storage.GetAircraftPresetsPath(ac);
         var dic = new Dictionary<string, IConfiguration>();
         if (Directory.Exists(path))
         {

@@ -14,8 +14,8 @@ public class F14BUPage : AircraftPage
 {
     private readonly F14BUCapture capture;
 
-    public F14BUPage(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public F14BUPage(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         capture = new(this, this.Configuration);
     }
@@ -60,8 +60,13 @@ public class F14BUPage : AircraftPage
 
     public void UploadToJet(F14BUConfiguration cfg, bool pilot)
     {
-        var upload = new F14BUUploader((F14BUAircraft)this.aircraft, cfg);
-        upload.Execute(pilot);
+        var upload = new F14BUUploader(
+            (F14BUAircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute(pilot));
     }
 
     protected override void WaypointCaptureReceived(WaypointCaptureData data)

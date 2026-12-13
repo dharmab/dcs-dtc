@@ -14,8 +14,8 @@ public class F16Page : AircraftPage
 {
     private F16Capture capture;
 
-    public F16Page(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public F16Page(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         this.capture = new(this, this.Configuration);
     }
@@ -80,8 +80,13 @@ public class F16Page : AircraftPage
 
     public void UploadToJet(F16Configuration cfg)
     {
-        var upload = new F16Uploader((F16Aircraft)this.aircraft, cfg);
-        upload.Execute();
+        var upload = new F16Uploader(
+            (F16Aircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute());
 
         if (cfg.Upload?.Kneeboard == true)
         {

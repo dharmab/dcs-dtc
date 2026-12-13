@@ -11,6 +11,12 @@ namespace DTC.New.UI.Base
     internal class PresetNamedPipeImport
     {
         NamedPipeServer? namedPipeServer;
+        private readonly AircraftRepository aircraftRepository;
+
+        public PresetNamedPipeImport(AircraftRepository aircraftRepository)
+        {
+            this.aircraftRepository = aircraftRepository;
+        }
 
         public void Start()
         {
@@ -39,7 +45,7 @@ namespace DTC.New.UI.Base
                 {
                     return;
                 }
-                var ac = AircraftRepository.GetAircraft(cfg.GetAircraftName());
+                var ac = aircraftRepository.GetAircraft(cfg.GetAircraftName());
                 var date = DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss");
                 var p = ac.CreatePreset("Imported " + date, cfg);
                 ac.PersistPreset(p);

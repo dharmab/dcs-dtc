@@ -14,8 +14,8 @@ public class F15EPage : AircraftPage
 {
     private F15ECapture capture;
 
-    public F15EPage(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public F15EPage(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         this.capture = new(this, this.Configuration);
     }
@@ -131,8 +131,13 @@ public class F15EPage : AircraftPage
 
     public void UploadToJet(F15EConfiguration cfg)
     {
-        var upload = new F15EUploader((F15EAircraft)this.aircraft, cfg);
-        upload.Execute();
+        var upload = new F15EUploader(
+            (F15EAircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute());
 
         if (cfg.Upload?.Kneeboard == true)
         {

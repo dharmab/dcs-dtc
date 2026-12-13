@@ -57,6 +57,7 @@ public partial class EmitterList : UserControl
     private SortableBindingList<GridItem> items = new SortableBindingList<GridItem>();
 
     public EmitterList(
+        Emitter[] emitters,
         int[] selected,
         int maxAllowed,
         bool showHTSColumn,
@@ -73,7 +74,7 @@ public partial class EmitterList : UserControl
         this.txtSearch.KeyUp += txtSearch_KeyUP;
         this.txtSearch.KeyDown += txtSearch_KeyDown;
 
-        foreach (var emitter in Emitters.EmittersList)
+        foreach (var emitter in emitters)
         {
             if (showOnlyHTSTables && emitter.HTSTable == 0)
             {

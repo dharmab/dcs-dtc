@@ -14,8 +14,8 @@ public class OH58DPage : AircraftPage
 {
     private readonly OH58DCapture capture;
 
-    public OH58DPage(Aircraft aircraft, Preset preset)
-        : base(aircraft, preset)
+    public OH58DPage(Aircraft aircraft, Preset preset, AppServices services)
+        : base(aircraft, preset, services)
     {
         capture = new(this, this.Configuration);
     }
@@ -63,8 +63,13 @@ public class OH58DPage : AircraftPage
 
     public void UploadToJet(OH58DConfiguration cfg, bool pilot)
     {
-        var upload = new OH58DUploader((OH58DAircraft)this.aircraft, cfg);
-        upload.Execute(pilot);
+        var upload = new OH58DUploader(
+            (OH58DAircraft)this.aircraft,
+            cfg,
+            Services.Settings,
+            Services.Sender
+        );
+        RunUpload(() => upload.Execute(pilot));
     }
 
     protected override void WaypointCaptureReceived(WaypointCaptureData data)

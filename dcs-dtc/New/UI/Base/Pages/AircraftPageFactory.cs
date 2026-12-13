@@ -21,56 +21,57 @@ using DTC.New.UI.Aircrafts.F16;
 using DTC.New.UI.Aircrafts.FA18;
 using DTC.New.UI.Aircrafts.KA50;
 using DTC.New.UI.Aircrafts.OH58D;
+using DTC.Utilities;
 
 namespace DTC.New.UI.Base.Pages
 {
     internal class AircraftPageFactory
     {
-        public static AircraftPage Make(Aircraft aircraft, Preset preset)
+        public static AircraftPage Make(Aircraft aircraft, Preset preset, AppServices services)
         {
             if (aircraft is F16Aircraft)
             {
-                return new F16Page(aircraft, preset);
+                return new F16Page(aircraft, preset, services);
             }
             else if (aircraft is FA18Aircraft)
             {
-                return new FA18Page(aircraft, preset);
+                return new FA18Page(aircraft, preset, services);
             }
             else if (aircraft is F15EAircraft)
             {
-                return new F15EPage(aircraft, preset);
+                return new F15EPage(aircraft, preset, services);
             }
             else if (aircraft is AH64DAircraft)
             {
-                return new AH64DPage(aircraft, preset);
+                return new AH64DPage(aircraft, preset, services);
             }
             else if (aircraft is C130Aircraft)
             {
-                return new C130Page(aircraft, preset);
+                return new C130Page(aircraft, preset, services);
             }
             else if (aircraft is A10Aircraft)
             {
-                return new A10Page(aircraft, preset);
+                return new A10Page(aircraft, preset, services);
             }
             else if (aircraft is CH47FAircraft)
             {
-                return new CH47FPage(aircraft, preset);
+                return new CH47FPage(aircraft, preset, services);
             }
             else if (aircraft is AV8BAircraft)
             {
-                return new AV8BPage(aircraft, preset);
+                return new AV8BPage(aircraft, preset, services);
             }
             else if (aircraft is F14BUAircraft)
             {
-                return new F14BUPage(aircraft, preset);
+                return new F14BUPage(aircraft, preset, services);
             }
             else if (aircraft is OH58DAircraft)
             {
-                return new OH58DPage(aircraft, preset);
+                return new OH58DPage(aircraft, preset, services);
             }
             else if (aircraft is KA50Aircraft)
             {
-                return new KA50Page(aircraft, preset);
+                return new KA50Page(aircraft, preset, services);
             }
 
             throw new NotImplementedException();

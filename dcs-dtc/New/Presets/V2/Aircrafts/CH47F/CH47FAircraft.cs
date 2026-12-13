@@ -1,8 +1,9 @@
 ﻿using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.CH47F;
 
-public class CH47FAircraft : Aircraft
+public class CH47FAircraft(FileStorage storage) : Aircraft(storage)
 {
     public override string Name => "CH-47F";
 

@@ -1,8 +1,9 @@
 ﻿using DTC.New.Presets.V2.Base;
+using DTC.Utilities;
 
 namespace DTC.New.Presets.V2.Aircrafts.AV8B;
 
-public class AV8BAircraft : Aircraft
+public class AV8BAircraft(FileStorage storage) : Aircraft(storage)
 {
     public override string Name => "AV-8B";
 
