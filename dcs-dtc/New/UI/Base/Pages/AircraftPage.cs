@@ -39,11 +39,11 @@ public partial class AircraftPage : Page
 
         RefreshPages();
 
-        WaypointCaptureReceiver.DataReceived += DataReceiver2_DataReceived;
-        WaypointCaptureReceiver.KneeboardNotesReceived += KneeboardNotesReceived;
-        WaypointCaptureReceiver.Start();
+        services.WaypointCapture.DataReceived += DataReceiver2_DataReceived;
+        services.WaypointCapture.KneeboardNotesReceived += KneeboardNotesReceived;
+        services.WaypointCapture.Start();
 
-        uploadHelper = new CockpitUploadHelper(UploadToJet);
+        uploadHelper = new CockpitUploadHelper(services.CockpitInfo, UploadToJet);
     }
 
     protected virtual void KneeboardNotesReceived(string presetName, string notes)

@@ -17,10 +17,10 @@ public class CockpitInfoReceiver
         public string? toggleDTC;
     }
 
-    private static UDPSocket socket = new UDPSocket();
-    public static event Action<Data>? DataReceived;
+    private readonly UDPSocket socket = new UDPSocket();
+    public event Action<Data>? DataReceived;
 
-    public static void Start(int port)
+    public void Start(int port)
     {
         socket.StartReceiving("127.0.0.1", port, (string s) =>
         {
@@ -32,7 +32,7 @@ public class CockpitInfoReceiver
         });
     }
 
-    public static void Stop()
+    public void Stop()
     {
         socket.Stop();
     }

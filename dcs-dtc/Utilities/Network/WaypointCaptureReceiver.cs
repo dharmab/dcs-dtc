@@ -32,13 +32,13 @@ public class WaypointCaptureWptData
 
 public class WaypointCaptureReceiver
 {
-    public static event Action<WaypointCaptureData>? DataReceived;
-    public static event Action<string, string>? KneeboardNotesReceived;
+    public event Action<WaypointCaptureData>? DataReceived;
+    public event Action<string, string>? KneeboardNotesReceived;
 
-    private static UDPSocket socket = new UDPSocket();
-    private static bool running = false;
+    private readonly UDPSocket socket = new UDPSocket();
+    private bool running = false;
 
-    public static void Start()
+    public void Start()
     {
         if (running)
             return;
@@ -68,7 +68,7 @@ public class WaypointCaptureReceiver
         running = true;
     }
 
-    public static void Stop()
+    public void Stop()
     {
         socket.Stop();
         running = false;

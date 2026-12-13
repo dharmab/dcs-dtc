@@ -17,7 +17,8 @@ partial class AircraftPage
         {
             components.Dispose();
         }
-        DTC.Utilities.Network.WaypointCaptureReceiver.DataReceived -= DataReceiver2_DataReceived;
+        Services.WaypointCapture.DataReceived -= DataReceiver2_DataReceived;
+        Services.WaypointCapture.KneeboardNotesReceived -= KneeboardNotesReceived;
         uploadHelper.Dispose();
         base.Dispose(disposing);
     }
