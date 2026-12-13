@@ -40,10 +40,19 @@ public partial class AircraftPage : Page
         RefreshPages();
 
         services.WaypointCapture.DataReceived += DataReceiver2_DataReceived;
-        services.WaypointCapture.KneeboardNotesReceived += KneeboardNotesReceived;
+        services.WaypointCapture.KneeboardNotesReceived += WaypointCapture_KneeboardNotesReceived;
         services.WaypointCapture.Start();
 
         uploadHelper = new CockpitUploadHelper(services.CockpitInfo, UploadToJet);
+    }
+
+    /// <summary>
+    /// The receiver calls this on a socket thread. Saving the preset and updating the page
+    /// must run on the UI thread, which also reads and edits the configuration.
+    /// </summary>
+    private void WaypointCapture_KneeboardNotesReceived(string presetName, string notes)
+    {
+        Invoke(() => KneeboardNotesReceived(presetName, notes));
     }
 
     protected virtual void KneeboardNotesReceived(string presetName, string notes)
@@ -54,10 +63,7 @@ public partial class AircraftPage : Page
             this.Configuration.KneeboardNotes = notes;
             this.SavePreset();
             var p = GetPageOfType<KneeboardPage>();
-            if (p != null)
-            {
-                p.Invoke(p.UpdateFields);
-            }
+            p?.UpdateFields();
         }
     }
 

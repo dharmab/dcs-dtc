@@ -35,7 +35,10 @@ public partial class MainForm : Form
         _services.CockpitInfo.DataReceived += DataReceiver_DataReceived;
         _services.CockpitInfo.Start(_services.Settings.UDPReceivePort);
 
-        presetNamedPipeImport = new(_services.Aircraft);
+        // InitializeComponent created controls, which install the UI thread's context.
+        var uiContext = SynchronizationContext.Current
+            ?? throw new InvalidOperationException("The UI thread has no synchronization context.");
+        presetNamedPipeImport = new(_services.Aircraft, uiContext);
         presetNamedPipeImport.Start();
 
         commandLineProcessor = new(this);
