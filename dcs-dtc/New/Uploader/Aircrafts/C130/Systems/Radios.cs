@@ -74,12 +74,12 @@ public partial class C130Uploader
 
                 Cmd(CNI.LSK_L[line + 1]);
             }
+        }
 
-            if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)
-            {
-                TypeText(radio.SelectedPreset.ToString(), CniKey);
-                Cmd(CNI.LSK_L1);
-            }
+        if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)
+        {
+            TypeText(radio.SelectedPreset.ToString(), CniKey);
+            Cmd(CNI.LSK_L1);
         }
     }
 }
