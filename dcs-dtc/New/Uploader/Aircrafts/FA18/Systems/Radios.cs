@@ -37,11 +37,15 @@ public partial class FA18Uploader
             Cmd(toggleRadioCmd);
             foreach (var preset in radio.Presets)
             {
+                var digits = GetDigitsFromFrequency(preset.Frequency);
+                if (digits == null)
+                    continue;
+
                 Loop(30, InRadioChannel(radioId, Lua.Number(preset.Number)), radioIncCmd);
                 Cmd(Wait());
                 Cmd(Wait());
                 Cmd(Wait());
-                Cmd(Digits(UFC.D, GetDigitsFromFrequency(preset.Frequency)));
+                Cmd(Digits(UFC.D, digits));
                 Cmd(UFC.ENT);
                 Cmd(Wait());
             }
@@ -60,20 +64,32 @@ public partial class FA18Uploader
             && !string.IsNullOrEmpty(radio.SelectedFrequency)
         )
         {
-            Cmd(toggleRadioCmd);
-            Loop(30, InRadioChannel(radioId, "M"), radioIncCmd);
-            Cmd(Wait());
-            Cmd(Wait());
-            Cmd(Wait());
-            Cmd(Digits(UFC.D, GetDigitsFromFrequency(radio.SelectedFrequency)));
-            Cmd(UFC.ENT);
-            Cmd(Wait());
+            var digits = GetDigitsFromFrequency(radio.SelectedFrequency);
+            if (digits != null)
+            {
+                Cmd(toggleRadioCmd);
+                Loop(30, InRadioChannel(radioId, "M"), radioIncCmd);
+                Cmd(Wait());
+                Cmd(Wait());
+                Cmd(Wait());
+                Cmd(Digits(UFC.D, digits));
+                Cmd(UFC.ENT);
+                Cmd(Wait());
+            }
         }
     }
 
-    private string GetDigitsFromFrequency(string frequency)
+    /// <summary>
+    /// Returns the digits to type on the UFC for a frequency, or null if the frequency has no
+    /// decimal point. The radios page always saves a decimal point, so only a hand-edited
+    /// preset returns null.
+    /// </summary>
+    private static string? GetDigitsFromFrequency(string frequency)
     {
         var parts = frequency.Split('.');
+        if (parts.Length != 2)
+            return null;
+
         var a = parts[0];
         var b = parts[1];
         if (b.Length < 3)
