@@ -108,7 +108,7 @@ public partial class F15EUploader : Base.Uploader
                 Cmd(display.PB08);
                 Cmd(display.PB05);
 
-                Cmd(Digits(devUFC, coord.Elevation));
+                Cmd(Digits(devUFC.D, coord.Elevation));
                 Cmd(display.PB08);
 
                 Cmd(display.PB05);

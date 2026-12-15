@@ -1,8 +1,10 @@
 ﻿using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
@@ -20,6 +22,10 @@ namespace DTCCodeGenerator;
 /// that works with either device takes the abstract class and refers to its commands as
 /// properties. The abstract class has the commands of the first device with the type. If a later
 /// device lacks one of those commands, the build fails.
+///
+/// Commands whose names share a prefix and end with a number, such as <c>LSK_L1</c> to
+/// <c>LSK_L6</c>, also form a <c>CommandGroup</c> named after the prefix, such as
+/// <c>LSK_L</c>. See <see cref="GetGroups"/> for the rules.
 /// </remarks>
 [Generator]
 public sealed class SourceGenerator : IIncrementalGenerator
@@ -108,8 +114,8 @@ public sealed class SourceGenerator : IIncrementalGenerator
             """
         );
 
-        // Maps each shared device type to the commands of its abstract class.
-        var sharedTypes = new Dictionary<string, HashSet<string>>();
+        // Maps each shared device type to the members of its abstract class.
+        var sharedTypes = new Dictionary<string, SharedType>();
         foreach (var device in document.RootElement.EnumerateObject())
         {
             if (device.Value.ValueKind != JsonValueKind.Object)
@@ -117,23 +123,30 @@ public sealed class SourceGenerator : IIncrementalGenerator
                 continue;
             }
 
+            var commandNames = GetCommands(device).Select(c => c.Name).ToList();
+            var groups = GetGroups(commandNames);
+
             string? sharedClassName = null;
-            var sharedCommands = new HashSet<string>();
-            if (device.Value.TryGetProperty(SharedTypeProperty, out var sharedType))
+            var shared = new SharedType();
+            if (device.Value.TryGetProperty(SharedTypeProperty, out var sharedTypeName))
             {
-                sharedClassName = sharedType.GetString() + "Device";
-                if (!sharedTypes.TryGetValue(sharedClassName, out sharedCommands))
+                sharedClassName = sharedTypeName.GetString() + "Device";
+                if (!sharedTypes.TryGetValue(sharedClassName, out shared))
                 {
-                    sharedCommands = new HashSet<string>(GetCommands(device).Select(c => c.Name));
-                    sharedTypes.Add(sharedClassName, sharedCommands);
-                    AppendSharedDeviceClass(source, sharedClassName, sharedCommands);
+                    shared = new SharedType
+                    {
+                        Commands = new HashSet<string>(commandNames),
+                        Groups = new HashSet<string>(groups.Select(g => g.Name)),
+                    };
+                    sharedTypes.Add(sharedClassName, shared);
+                    AppendSharedDeviceClass(source, sharedClassName, shared);
                 }
             }
 
             source.Append(
                 $"public {device.Name}Device {device.Name} {{ get; set; }} = new {device.Name}Device();"
             );
-            AppendDeviceClass(source, device, sharedClassName, sharedCommands);
+            AppendDeviceClass(source, device, groups, sharedClassName, shared);
         }
 
         source.Append("}}");
@@ -141,6 +154,130 @@ public sealed class SourceGenerator : IIncrementalGenerator
         // Formats the source so that generated files are readable in the IDE.
         var tree = CSharpSyntaxTree.ParseText(source.ToString());
         return SourceText.From(tree.GetRoot().NormalizeWhitespace().ToFullString(), Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// The members of a shared device type's abstract class.
+    /// </summary>
+    private sealed class SharedType
+    {
+        public HashSet<string> Commands { get; set; } = new HashSet<string>();
+        public HashSet<string> Groups { get; set; } = new HashSet<string>();
+    }
+
+    /// <summary>
+    /// A <c>CommandGroup</c> of a device, such as <c>LSK_L</c>.
+    /// </summary>
+    private sealed class Group
+    {
+        public Group(string name)
+        {
+            Name = name;
+        }
+
+        public string Name { get; }
+
+        /// <summary>
+        /// The command name for each key, such as <c>LSK_L3</c> for <c>"3"</c>.
+        /// </summary>
+        public List<KeyValuePair<string, string>> Commands { get; } =
+            new List<KeyValuePair<string, string>>();
+    }
+
+    private static readonly Regex NumberedCommand = new Regex("^(.*[^0-9])([0-9]+)$");
+
+    /// <summary>
+    /// Returns the command groups of a device.
+    /// <list type="bullet">
+    /// <item>Commands that end with a number form a group if at least two have the same prefix,
+    /// such as <c>LSK_L1</c> and <c>LSK_L2</c>. The key is the number without leading zeros, so
+    /// <c>OSB01</c> has the key <c>"1"</c>.</item>
+    /// <item>Commands named with a group's prefix and one uppercase letter, such as <c>BtnA</c>
+    /// in the <c>Btn</c> group, join the group if there are at least two. With one, the name is
+    /// probably not a key, such as the F/A-18 <c>DL</c> (datalink) next to <c>D0</c> to
+    /// <c>D9</c>.</item>
+    /// <item>Commands named with one uppercase letter, such as the keyboard keys <c>A</c> to
+    /// <c>Z</c>, form the group <c>Letters</c>.</item>
+    /// </list>
+    /// A group is named after its prefix without trailing underscores, such as <c>CDU_BTN</c>
+    /// for <c>CDU_BTN_0</c>. If a command has the group's name, such as the AH-64D keyboard
+    /// unit's <c>D</c> key next to <c>D0</c> to <c>D9</c>, the group is skipped, because C#
+    /// doesn't allow two members with the same name.
+    /// </summary>
+    private static List<Group> GetGroups(IReadOnlyCollection<string> commandNames)
+    {
+        var groups = new List<Group>();
+        var byPrefix = new Dictionary<string, Group>();
+        foreach (var commandName in commandNames)
+        {
+            var match = NumberedCommand.Match(commandName);
+            if (!match.Success)
+            {
+                continue;
+            }
+
+            var prefix = match.Groups[1].Value;
+            if (!byPrefix.TryGetValue(prefix, out var group))
+            {
+                group = new Group(prefix);
+                byPrefix.Add(prefix, group);
+                groups.Add(group);
+            }
+            var number = int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture);
+            group.Commands.Add(
+                new KeyValuePair<string, string>(
+                    number.ToString(CultureInfo.InvariantCulture),
+                    commandName
+                )
+            );
+        }
+        groups.RemoveAll(group => group.Commands.Count < 2);
+
+        foreach (var group in groups)
+        {
+            var letterCommands = commandNames
+                .Where(name =>
+                    name.Length == group.Name.Length + 1
+                    && name.StartsWith(group.Name, System.StringComparison.Ordinal)
+                    && IsUppercaseLetter(name[name.Length - 1])
+                )
+                .ToList();
+            if (letterCommands.Count >= 2)
+            {
+                group.Commands.AddRange(
+                    letterCommands.Select(name => new KeyValuePair<string, string>(
+                        name.Substring(name.Length - 1),
+                        name
+                    ))
+                );
+            }
+        }
+
+        var letters = new Group("Letters");
+        letters.Commands.AddRange(
+            commandNames
+                .Where(name => name.Length == 1 && IsUppercaseLetter(name[0]))
+                .Select(name => new KeyValuePair<string, string>(name, name))
+        );
+        if (letters.Commands.Count >= 2)
+        {
+            groups.Add(letters);
+        }
+
+        return groups
+            .Select(group =>
+            {
+                var named = new Group(group.Name.TrimEnd('_'));
+                named.Commands.AddRange(group.Commands);
+                return named;
+            })
+            .Where(group => !commandNames.Contains(group.Name))
+            .ToList();
+    }
+
+    private static bool IsUppercaseLetter(char c)
+    {
+        return c >= 'A' && c <= 'Z';
     }
 
     private static List<JsonProperty> GetCommands(JsonProperty device)
@@ -152,32 +289,37 @@ public sealed class SourceGenerator : IIncrementalGenerator
     }
 
     /// <summary>
-    /// Appends the abstract class of a shared device type. Each command is an abstract property,
-    /// so that each device keeps its own command IDs and delays.
+    /// Appends the abstract class of a shared device type. Each command and command group is an
+    /// abstract property, so that each device keeps its own command IDs and delays.
     /// </summary>
     private static void AppendSharedDeviceClass(
         StringBuilder source,
         string className,
-        IEnumerable<string> commandNames
+        SharedType shared
     )
     {
         source.Append($"[ExcludeFromCodeCoverage] public abstract class {className} : Device {{");
-        foreach (var commandName in commandNames)
+        foreach (var commandName in shared.Commands)
         {
             source.Append($"public abstract Command {commandName} {{ get; }}");
+        }
+        foreach (var groupName in shared.Groups)
+        {
+            source.Append($"public abstract CommandGroup {groupName} {{ get; }}");
         }
         source.Append("}");
     }
 
     /// <summary>
     /// Appends the class of a device. If the device has a shared type, the class derives from the
-    /// shared type's class and overrides its commands.
+    /// shared type's class and overrides its commands and command groups.
     /// </summary>
     private static void AppendDeviceClass(
         StringBuilder source,
         JsonProperty device,
+        List<Group> groups,
         string? sharedClassName,
-        ISet<string> sharedCommands
+        SharedType shared
     )
     {
         var className = device.Name + "Device";
@@ -191,20 +333,35 @@ public sealed class SourceGenerator : IIncrementalGenerator
         {
             source.Append($"this.{command.Name} = new {command.Name}Command(this);");
         }
+        foreach (var group in groups)
+        {
+            // A collection initializer calls Add, which throws for a duplicate key, such as
+            // OSB1 and OSB01. An index initializer would keep one of them without an error.
+            var entries = group.Commands.Select(entry =>
+                $"{{ \"{entry.Key}\", this.{entry.Value} }}"
+            );
+            source.Append(
+                $"this.{group.Name} = new CommandGroup(\"{device.Name}\", \"{group.Name}\", "
+                    + $"new System.Collections.Generic.Dictionary<string, Command> {{ {string.Join(", ", entries)} }});"
+            );
+        }
         source.Append("}");
         source.Append($"public override string Name {{ get; }} = \"{device.Name}\";");
 
         foreach (var command in commands)
         {
-            // An override returns Command, the type of the abstract property. With a covariant
-            // return type, Type.GetProperty would find both properties and throw
-            // AmbiguousMatchException, which breaks Device.GetCommand.
-            var isShared = sharedCommands.Contains(command.Name);
+            var isShared = shared.Commands.Contains(command.Name);
             var declaration = isShared
                 ? $"public override Command {command.Name} {{ get; }}"
                 : $"public {command.Name}Command {command.Name} {{ get; }}";
             source.Append(declaration);
             AppendCommandClass(source, command);
+        }
+
+        foreach (var group in groups)
+        {
+            var modifier = shared.Groups.Contains(group.Name) ? "override " : "";
+            source.Append($"public {modifier}CommandGroup {group.Name} {{ get; }}");
         }
 
         AppendNumberProperties(source, device);

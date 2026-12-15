@@ -96,7 +96,7 @@ public partial class F15EUploader : Base.Uploader
         {
             if (radio.SelectedPreset == "G")
             {
-                Cmd(Digits(ufc, isRadio1 ? "20" : "40"));
+                Cmd(Digits(ufc.D, isRadio1 ? "20" : "40"));
                 Cmd(isRadio1 ? ufc.PRESL : ufc.PRESR);
                 Cmd(ufc.CLR);
 
@@ -104,7 +104,7 @@ public partial class F15EUploader : Base.Uploader
             }
             else if (radio.SelectedPreset == "GV")
             {
-                Cmd(Digits(ufc, "40"));
+                Cmd(Digits(ufc.D, "40"));
                 Cmd(ufc.PRESR);
                 Cmd(ufc.CLR);
                 Cmd(ufc.PRESRCCW);
@@ -112,7 +112,7 @@ public partial class F15EUploader : Base.Uploader
             }
             else
             {
-                Cmd(Digits(ufc, radio.SelectedPreset));
+                Cmd(Digits(ufc.D, radio.SelectedPreset));
                 Cmd(isRadio1 ? ufc.PRESL : ufc.PRESR);
                 Cmd(ufc.CLR);
             }
@@ -137,14 +137,14 @@ public partial class F15EUploader : Base.Uploader
                 freq = freq.Replace("000", "001");
             }
             var parts = freq.Split('.');
-            Cmd(Digits(ufc, parts[0]));
+            Cmd(Digits(ufc.D, parts[0]));
             Cmd(ufc.DOT);
-            Cmd(Digits(ufc, parts[1]));
+            Cmd(Digits(ufc.D, parts[1]));
         }
         else
         {
             freq = freq.Replace(".", "");
-            Cmd(Digits(ufc, freq));
+            Cmd(Digits(ufc.D, freq));
         }
     }
 
@@ -154,7 +154,7 @@ public partial class F15EUploader : Base.Uploader
         {
             if (!string.IsNullOrEmpty(preset.Frequency))
             {
-                Cmd(Digits(ufc, preset.Number));
+                Cmd(Digits(ufc.D, preset.Number));
                 Cmd(ufc.PB01);
 
                 InputFrequency(ufc, preset.Frequency);

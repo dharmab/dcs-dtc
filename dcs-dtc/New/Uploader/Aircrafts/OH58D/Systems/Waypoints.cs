@@ -23,11 +23,11 @@ public partial class OH58DUploader
     {
         return c switch
         {
-            >= '0' and <= '9' => Keyboard.FindCommand("Num" + c),
+            >= '0' and <= '9' => Keyboard.Num[c],
             '.' => Keyboard.NumDecimal,
             ' ' => Keyboard.Space,
             '-' => Keyboard.Minus,
-            _ => Keyboard.FindCommand(c.ToString()),
+            _ => Keyboard.Letters.Find(c),
         };
     }
 

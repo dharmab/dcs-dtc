@@ -92,11 +92,11 @@ public partial class CH47FUploader
                 if (!string.IsNullOrEmpty(preset.Name))
                 {
                     TypeText(Truncate(preset.Name, 8), CduKey);
-                    Cmd(CDU.GetCommand("LSK_L" + btn.ToString(CultureInfo.InvariantCulture)));
+                    Cmd(CDU.LSK_L[btn]);
                 }
 
                 TypeText(preset.Frequency.ToString(), CduKey);
-                Cmd(CDU.GetCommand("LSK_R" + btn.ToString(CultureInfo.InvariantCulture)));
+                Cmd(CDU.LSK_R[btn]);
             }
         }
 
@@ -120,7 +120,7 @@ public partial class CH47FUploader
                 }
 
                 var btn = presetNo - (int)Math.Round((pageNo - 1) * 5, 0);
-                Cmd(CDU.GetCommand("LSK_L" + btn.ToString(CultureInfo.InvariantCulture)));
+                Cmd(CDU.LSK_L[btn]);
                 inPage = 1;
             }
         }

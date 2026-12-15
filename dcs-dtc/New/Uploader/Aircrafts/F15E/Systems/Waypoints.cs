@@ -97,7 +97,7 @@ public partial class F15EUploader : Base.Uploader
         }
 
         Cmd(ufc.MENU);
-        Cmd(Digits(ufc, wpt.Identifier.WaypointNumber));
+        Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber));
         if (wpt.Target)
         {
             Cmd(ufc.DOT);
@@ -106,9 +106,9 @@ public partial class F15EUploader : Base.Uploader
         {
             if (wpt.Target)
             {
-                Cmd(Digits(ufc, 0));
+                Cmd(Digits(ufc.D, 0));
             }
-            Cmd(Digits(ufc, wpt.Identifier.WaypointOffsetNumber));
+            Cmd(Digits(ufc.D, wpt.Identifier.WaypointOffsetNumber));
         }
         Cmd(ufc.SHF);
         if (route == "A")
@@ -136,7 +136,7 @@ public partial class F15EUploader : Base.Uploader
             }
             else
             {
-                Cmd(Digits(ufc, c.ToString()));
+                Cmd(Digits(ufc.D, c.ToString()));
             }
         }
     }
@@ -170,7 +170,7 @@ public partial class F15EUploader : Base.Uploader
 
             if (!wpt.Offset)
             {
-                Cmd(Digits(ufc, wpt.Identifier.WaypointNumber));
+                Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber));
                 ufcString = $"STR {wpt.Identifier.WaypointNumber}{route}";
             }
             else
@@ -187,18 +187,18 @@ public partial class F15EUploader : Base.Uploader
                     Cmd(ufc.PB10);
                 }
                 //Enter Offset PT
-                Cmd(Digits(ufc, wpt.Identifier.WaypointNumber));
+                Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber));
                 Cmd(ufc.DOT);
                 if (wpt.Target)
                 {
-                    Cmd(Digits(ufc, 0));
-                    Cmd(Digits(ufc, wpt.Identifier.WaypointOffsetNumber));
+                    Cmd(Digits(ufc.D, 0));
+                    Cmd(Digits(ufc.D, wpt.Identifier.WaypointOffsetNumber));
                     ufcString =
                         $"STR {wpt.Identifier.WaypointNumber}.0{wpt.Identifier.WaypointOffsetNumber}{route}";
                 }
                 else
                 {
-                    Cmd(Digits(ufc, wpt.Identifier.WaypointOffsetNumber));
+                    Cmd(Digits(ufc.D, wpt.Identifier.WaypointOffsetNumber));
                     ufcString =
                         $"STR {wpt.Identifier.WaypointNumber}.{wpt.Identifier.WaypointOffsetNumber}{route}";
                 }
@@ -224,7 +224,7 @@ public partial class F15EUploader : Base.Uploader
             {
                 Cmd(ufc.CLR);
                 Cmd(ufc.CLR);
-                Cmd(Digits(ufc, wpt.Identifier.WaypointNumber)); // No need to account for offset or aim pts. Jet already handles that.
+                Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber)); // No need to account for offset or aim pts. Jet already handles that.
                 Cmd(ufc.DOT);
                 Cmd(ufc.SHF);
                 if (route == "A")
@@ -245,7 +245,7 @@ public partial class F15EUploader : Base.Uploader
             EndIf();
             StartIf(UFCScratchPadDifferent(ufc, ufcString));
             {
-                Cmd(Digits(ufc, wpt.Identifier.WaypointNumber));
+                Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber));
                 Cmd(ufc.SHF);
                 if (route == "A")
                 {
@@ -265,7 +265,7 @@ public partial class F15EUploader : Base.Uploader
 
             if (wpt.Target && !wpt.Offset)
             {
-                Cmd(Digits(ufc, wpt.Identifier.WaypointNumber));
+                Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber));
                 Cmd(ufc.DOT);
                 Cmd(ufc.SHF);
                 if (route == "A")
@@ -295,7 +295,7 @@ public partial class F15EUploader : Base.Uploader
                     bearingAndRange.Range.ToString(CultureInfo.InvariantCulture)
                 );
                 Cmd(ufc.PB02);
-                Cmd(Digits(ufc, bearingAndRange.Direction));
+                Cmd(Digits(ufc.D, bearingAndRange.Direction));
                 Cmd(ufc.PB03);
             }
             else if (wpt.Offset && wpt.UseRelativeOffsetLatLong)
@@ -325,11 +325,11 @@ public partial class F15EUploader : Base.Uploader
                 InputCoordinate(ufc, wpt.Longitude);
                 Cmd(ufc.PB03);
 
-                Cmd(Digits(ufc, wpt.MEA));
+                Cmd(Digits(ufc.D, wpt.MEA));
                 Cmd(ufc.PB08);
             }
 
-            Cmd(Digits(ufc, wpt.Elevation));
+            Cmd(Digits(ufc.D, wpt.Elevation));
             Cmd(ufc.PB07);
         }
     }

@@ -38,7 +38,7 @@ public partial class CH47FUploader
         {
             return CDU.BtnPoint;
         }
-        return CDU.FindCommand("Btn" + c);
+        return CDU.Btn.Find(c);
     }
 
     private void UploadPointsFpln(List<Waypoint> wptList, bool fullSync)
@@ -76,7 +76,7 @@ public partial class CH47FUploader
                 + "."
                 + y.Substring(y.Length - 3, 3);
             TypeText(cmd, CduKey);
-            Cmd(CDU.GetCommand("LSK_L" + slot));
+            Cmd(CDU.LSK_L[slot]);
             submitted++;
         }
     }

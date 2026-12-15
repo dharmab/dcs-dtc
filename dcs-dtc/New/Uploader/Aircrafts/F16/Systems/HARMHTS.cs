@@ -73,7 +73,7 @@ public partial class F16Uploader
         {
             if (hts.ManualEmitters.Length > i)
             {
-                cmds.AddRange(Digits(UFC, IntegerString(hts.ManualEmitters[i])));
+                cmds.AddRange(Digits(UFC.D, IntegerString(hts.ManualEmitters[i])));
             }
             else
             {
@@ -105,7 +105,7 @@ public partial class F16Uploader
             {
                 if (table.Emitters.Length > i)
                 {
-                    cmds.AddRange(Digits(UFC, IntegerString(table.Emitters[i])));
+                    cmds.AddRange(Digits(UFC.D, IntegerString(table.Emitters[i])));
                 }
                 else
                 {

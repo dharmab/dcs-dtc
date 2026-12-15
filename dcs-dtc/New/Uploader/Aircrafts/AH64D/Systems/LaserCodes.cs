@@ -6,44 +6,44 @@ namespace DTC.New.Uploader.Aircrafts.AH64D;
 
 public partial class AH64DUploader
 {
-    private string mapLaserLetterToBtn(char letter)
+    private Command? mapLaserLetterToBtn(MFDDevice display, char letter)
     {
         if (letter == 'A')
-            return "L1";
+            return display.L1;
         if (letter == 'B')
-            return "L2";
+            return display.L2;
         if (letter == 'C')
-            return "L3";
+            return display.L3;
         if (letter == 'D')
-            return "L4";
+            return display.L4;
         if (letter == 'E')
-            return "L5";
+            return display.L5;
         if (letter == 'F')
-            return "L6";
+            return display.L6;
 
         if (letter == 'G')
-            return "B2";
+            return display.B2;
         if (letter == 'H')
-            return "B3";
+            return display.B3;
         if (letter == 'J')
-            return "B4";
+            return display.B4;
         if (letter == 'K')
-            return "B5";
+            return display.B5;
 
         if (letter == 'L')
-            return "R6";
+            return display.R6;
         if (letter == 'M')
-            return "R5";
+            return display.R5;
         if (letter == 'N')
-            return "R4";
+            return display.R4;
         if (letter == 'P')
-            return "R3";
+            return display.R3;
         if (letter == 'Q')
-            return "R2";
+            return display.R2;
         if (letter == 'R')
-            return "R1";
+            return display.R1;
 
-        return "";
+        return null;
     }
 
     private void BuildLaserCodes(bool pilot)
@@ -68,13 +68,13 @@ public partial class AH64DUploader
                 continue;
             }
 
-            var key = mapLaserLetterToBtn(letter);
-            if (key == "")
+            var key = mapLaserLetterToBtn(display, letter);
+            if (key == null)
             {
                 continue;
             }
 
-            Cmd(display.GetCommand(key));
+            Cmd(key);
             Cmd(keyboard.CLR);
             Cmd(Keyboard(keyboard, $"{code}"));
             Cmd(keyboard.ENTER);

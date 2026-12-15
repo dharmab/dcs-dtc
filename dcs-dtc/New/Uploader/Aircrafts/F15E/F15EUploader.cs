@@ -87,7 +87,7 @@ public partial class F15EUploader : Base.Uploader
             }
             else
             {
-                Cmd(device.GetCommand("D" + c.ToString()));
+                Cmd(device.D[c]);
             }
         }
     }

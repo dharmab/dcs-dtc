@@ -72,7 +72,7 @@ public partial class A10Uploader
 
                 lastButton = -1;
 
-                Cmd(UFC.GetCommand($"Btn{rawChar}"));
+                Cmd(UFC.Btn[rawChar]);
                 continue;
             }
 
@@ -93,7 +93,7 @@ public partial class A10Uploader
                 lastButton = entry.Button;
 
                 for (int i = 0; i < entry.Presses; i++)
-                    Cmd(UFC.GetCommand($"Btn{entry.Button}"));
+                    Cmd(UFC.Btn[entry.Button]);
 
                 if (rawChar == '.')
                 {

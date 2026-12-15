@@ -97,7 +97,7 @@ public partial class F15EUploader : Base.Uploader
         Cmd(ufc.CLR);
         Cmd(ufc.CLR);
         Cmd(ufc.MENU);
-        Cmd(Digits(ufc, misc.TGPCode));
+        Cmd(Digits(ufc.D, misc.TGPCode));
         Cmd(display.PB19);
     }
 
@@ -149,7 +149,7 @@ public partial class F15EUploader : Base.Uploader
         Cmd(ufc.CLR);
         Cmd(ufc.MENU);
 
-        Cmd(Digits(ufc, misc.CARAALOW));
+        Cmd(Digits(ufc.D, misc.CARAALOW));
         Cmd(ufc.PB01);
     }
 
@@ -161,7 +161,7 @@ public partial class F15EUploader : Base.Uploader
 
         Cmd(ufc.PB02);
 
-        Cmd(Digits(ufc, misc.TACANChannel));
+        Cmd(Digits(ufc.D, misc.TACANChannel));
         Cmd(ufc.PB01);
 
         if (misc.TACANBand == TACANBands.X)
@@ -202,7 +202,7 @@ public partial class F15EUploader : Base.Uploader
 
         Cmd(ufc.PB03);
 
-        Cmd(Digits(ufc, RemoveSeparators(misc.GetILSFrequency())));
+        Cmd(Digits(ufc.D, RemoveSeparators(misc.GetILSFrequency())));
         Cmd(ufc.PB03);
 
         Cmd(ufc.MENU);

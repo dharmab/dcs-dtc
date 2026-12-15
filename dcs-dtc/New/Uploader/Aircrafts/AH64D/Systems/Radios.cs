@@ -21,30 +21,30 @@ public partial class AH64DUploader
         BuildRadio(radios, pilot);
     }
 
-    private string mapPresetNoToBtn(int no)
+    private Command? mapPresetNoToBtn(MFDDevice display, int no)
     {
         if (no == 1)
-            return "L1";
+            return display.L1;
         if (no == 2)
-            return "L2";
+            return display.L2;
         if (no == 3)
-            return "L3";
+            return display.L3;
         if (no == 4)
-            return "L4";
+            return display.L4;
         if (no == 5)
-            return "L5";
+            return display.L5;
         if (no == 6)
-            return "R1";
+            return display.R1;
         if (no == 7)
-            return "R2";
+            return display.R2;
         if (no == 8)
-            return "R3";
+            return display.R3;
         if (no == 9)
-            return "R4";
+            return display.R4;
         if (no == 10)
-            return "R5";
+            return display.R5;
 
-        return "";
+        return null;
     }
 
     private void add1(
@@ -153,13 +153,13 @@ public partial class AH64DUploader
             {
                 continue;
             }
-            var btn = mapPresetNoToBtn(i);
-            if (btn == "")
+            var btn = mapPresetNoToBtn(display, i);
+            if (btn == null)
             {
                 continue;
             }
 
-            Cmd(display.GetCommand(btn));
+            Cmd(btn);
             Cmd(display.B6);
             var preset = radios[i];
             if (preset == null)
@@ -249,7 +249,7 @@ public partial class AH64DUploader
         //==============================
 
         Cmd(display.COM);
-        var lastPr = "0";
+        Command? lastPr = null;
         for (int i = 1; i <= 5; i++) //-HF2
         {
             if (
@@ -263,16 +263,17 @@ public partial class AH64DUploader
             }
 
             var btn = mapPresetNoToBtn(
+                display,
                 int.Parse(modes[i].SelectedPreset, CultureInfo.InvariantCulture)
             );
-            if (btn == "")
+            if (btn == null)
             {
                 continue;
             }
 
             if (btn != lastPr)
             {
-                Cmd(display.GetCommand(btn));
+                Cmd(btn);
             }
             lastPr = btn;
 

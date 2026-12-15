@@ -25,7 +25,7 @@ public partial class A10Uploader
             '.' or ',' => SYS.CDU_BTN_DOT,
             '/' => SYS.CDU_BTN_DIV,
             ' ' => SYS.CDU_BTN_SPACE,
-            _ => SYS.FindCommand("CDU_BTN_" + c),
+            _ => SYS.CDU_BTN.Find(c),
         };
     }
 

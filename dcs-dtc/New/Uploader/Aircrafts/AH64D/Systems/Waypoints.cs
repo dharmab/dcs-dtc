@@ -282,13 +282,13 @@ public partial class AH64DUploader
         Cmd(display.B6);
     }
 
-    private ICommand[] Keyboard(Device d, string text, int min, int max)
+    private ICommand[] Keyboard(KUDevice keyboard, string text, int min, int max)
     {
         if (text.Length < min)
         {
             text = text.PadRight(min);
         }
-        return Keyboard(d, text.Substring(0, Math.Min(max, text.Length)));
+        return Keyboard(keyboard, text.Substring(0, Math.Min(max, text.Length)));
     }
 
     /// <summary>
@@ -296,56 +296,48 @@ public partial class AH64DUploader
     /// characters that have no key, such as '_'.
     /// </summary>
     [return: NotNullIfNotNull(nameof(text))]
-    private static string? KeyboardText(Device d, string? text)
+    private static string? KeyboardText(KUDevice keyboard, string? text)
     {
         if (text == null)
         {
             return null;
         }
-        var typeable = text.Select(char.ToUpperInvariant)
-            .Where(c => d.GetType().GetProperty(KeyName(c)) != null);
+        var typeable = text.Select(char.ToUpperInvariant).Where(c => Key(keyboard, c) != null);
         return new string(typeable.ToArray());
     }
 
-    private ICommand[] Keyboard(Device d, string text)
+    private ICommand[] Keyboard(KUDevice keyboard, string text)
     {
-        return KeyboardText(d, text).Select(c => (ICommand)d.GetCommand(KeyName(c))).ToArray();
+        return KeyboardText(keyboard, text).Select(c => (ICommand)Key(keyboard, c)!).ToArray();
     }
 
-    private static string KeyName(char c)
+    /// <summary>
+    /// Returns the keyboard unit key for a character, or null for a character without a key.
+    /// </summary>
+    private static Command? Key(KUDevice keyboard, char c)
     {
-        var name = c.ToString();
-
-        if (c == '.')
+        return c switch
         {
-            name = "DOT";
-        }
-        else if (c == ' ')
-        {
-            name = "SPC";
-        }
-        else if (c == '-')
-        {
-            name = "MINUS";
-        }
-        else if (c == '+')
-        {
-            name = "PLUS";
-        }
-        else if (c == '/')
-        {
-            name = "SLASH";
-        }
-        else if (c == '*')
-        {
-            name = "MULT";
-        }
-        else if (char.IsDigit(c))
-        {
-            name = "D" + c.ToString();
-        }
-
-        return name;
+            '.' => keyboard.DOT,
+            ' ' => keyboard.SPC,
+            '-' => keyboard.MINUS,
+            '+' => keyboard.PLUS,
+            '/' => keyboard.SLASH,
+            '*' => keyboard.MULT,
+            // The keyboard unit has a D key, so the code generator makes no D group for the
+            // digit keys D0 to D9.
+            '0' => keyboard.D0,
+            '1' => keyboard.D1,
+            '2' => keyboard.D2,
+            '3' => keyboard.D3,
+            '4' => keyboard.D4,
+            '5' => keyboard.D5,
+            '6' => keyboard.D6,
+            '7' => keyboard.D7,
+            '8' => keyboard.D8,
+            '9' => keyboard.D9,
+            _ => keyboard.Letters.Find(c),
+        };
     }
 
     private CustomCommand QueuePointToDelete(string type, int sequence)
