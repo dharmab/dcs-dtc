@@ -32,15 +32,15 @@ public partial class F15EUploader : Base.Uploader
 
     private void BuildSmartWeapons(
         Dictionary<string, SmartWeaponsStation> stations,
-        Device display,
-        Device devUFC
+        MPDDevice display,
+        UFCDevice devUFC
     )
     {
         NavigateToMainMenu(display);
 
-        Cmd(display.GetCommand("PB11"));
-        Cmd(display.GetCommand("PB14"));
-        Cmd(display.GetCommand("PB14")); //EDIT MSN
+        Cmd(display.PB11);
+        Cmd(display.PB14);
+        Cmd(display.PB14); //EDIT MSN
 
         foreach (var stationKey in StationNames.Ordered)
         {
@@ -90,44 +90,40 @@ public partial class F15EUploader : Base.Uploader
             }
             planeStation = "STA-WPN: " + planeStation;
 
-            Loop(
-                SmartStationSelected(display, planeStation),
-                display.GetCommand("PB02"),
-                Wait(250)
-            );
+            Loop(SmartStationSelected(display, planeStation), display.PB02, Wait(250));
             StartIf(SmartStationSelected(display, planeStation));
             {
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
+                Cmd(display.PB05);
+                Cmd(display.PB05);
+                Cmd(display.PB05);
+                Cmd(display.PB05);
+                Cmd(display.PB05);
+                Cmd(display.PB05);
 
                 InputCoordinate(devUFC, coord.Latitude);
-                Cmd(display.GetCommand("PB08"));
-                Cmd(display.GetCommand("PB05"));
+                Cmd(display.PB08);
+                Cmd(display.PB05);
 
                 InputCoordinate(devUFC, coord.Longitude);
-                Cmd(display.GetCommand("PB08"));
-                Cmd(display.GetCommand("PB05"));
+                Cmd(display.PB08);
+                Cmd(display.PB05);
 
-                Cmd(Digits(devUFC, coord.Elevation));
-                Cmd(display.GetCommand("PB08"));
+                Cmd(Digits(devUFC.D, coord.Elevation));
+                Cmd(display.PB08);
 
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
-                Cmd(display.GetCommand("PB05"));
+                Cmd(display.PB05);
+                Cmd(display.PB05);
+                Cmd(display.PB05);
+                Cmd(display.PB05);
+                Cmd(display.PB05);
+                Cmd(display.PB05);
 
-                Cmd(display.GetCommand("PB10"));
+                Cmd(display.PB10);
                 Cmd(Wait(2000));
             }
             EndIf();
         }
-        Cmd(display.GetCommand("PB14"));
+        Cmd(display.PB14);
     }
 
     private Condition SmartStationSelected(Device display, string station)

@@ -85,13 +85,13 @@ public partial class F15EUploader : Base.Uploader
         }
     }
 
-    private void BuildDisplay(Device display, DisplayConfig config)
+    private void BuildDisplay(MPDDevice display, DisplayConfig config)
     {
         NavigateToMainMenu(display);
 
         StartIf(NoDisplaysProgrammed(display));
         {
-            Cmd(display.GetCommand("PB06"));
+            Cmd(display.PB06);
 
             SelectDisplay(display, config.FirstDisplay);
 
@@ -126,112 +126,112 @@ public partial class F15EUploader : Base.Uploader
                 ExitDisplayMode(display, config.ThirdDisplayMode);
             }
 
-            Cmd(display.GetCommand("PB06"));
+            Cmd(display.PB06);
 
             SelectDisplay(display, config.FirstDisplay, false);
         }
         EndIf();
     }
 
-    private void NavigateToDisplayMode(Device device, DisplayMode displayMode)
+    private void NavigateToDisplayMode(MPDDevice device, DisplayMode displayMode)
     {
-        Cmd(device.GetCommand("PB07"));
+        Cmd(device.PB07);
 
         if (displayMode == DisplayMode.AG)
         {
-            Cmd(device.GetCommand("PB07"));
+            Cmd(device.PB07);
         }
         if (displayMode == DisplayMode.NAV)
         {
-            Cmd(device.GetCommand("PB07"));
-            Cmd(device.GetCommand("PB07"));
+            Cmd(device.PB07);
+            Cmd(device.PB07);
         }
     }
 
-    private void ExitDisplayMode(Device device, DisplayMode displayMode)
+    private void ExitDisplayMode(MPDDevice device, DisplayMode displayMode)
     {
-        Cmd(device.GetCommand("PB07"));
+        Cmd(device.PB07);
 
         if (displayMode == DisplayMode.AG)
         {
-            Cmd(device.GetCommand("PB07"));
+            Cmd(device.PB07);
         }
         if (displayMode == DisplayMode.AA)
         {
-            Cmd(device.GetCommand("PB07"));
-            Cmd(device.GetCommand("PB07"));
+            Cmd(device.PB07);
+            Cmd(device.PB07);
         }
     }
 
-    private void SelectDisplay(Device device, Display display, bool returnToRoot = true)
+    private void SelectDisplay(MPDDevice device, Display display, bool returnToRoot = true)
     {
         if (display == Display.ADI)
         {
-            Cmd(device.GetCommand("PB01"));
+            Cmd(device.PB01);
         }
         else if (display == Display.ARMT)
         {
-            Cmd(device.GetCommand("PB02"));
+            Cmd(device.PB02);
         }
         else if (display == Display.HSI)
         {
-            Cmd(device.GetCommand("PB03"));
+            Cmd(device.PB03);
         }
         else if (display == Display.TF)
         {
-            Cmd(device.GetCommand("PB04"));
+            Cmd(device.PB04);
         }
         else if (display == Display.TSD)
         {
-            Cmd(device.GetCommand("PB05"));
+            Cmd(device.PB05);
         }
         else if (display == Display.TPOD)
         {
-            Cmd(device.GetCommand("PB12"));
+            Cmd(device.PB12);
         }
         else if (display == Display.TEWS)
         {
-            Cmd(device.GetCommand("PB13"));
+            Cmd(device.PB13);
         }
         else if (display == Display.AGRDR)
         {
-            Cmd(device.GetCommand("PB14"));
+            Cmd(device.PB14);
         }
         else if (display == Display.AARDR)
         {
-            Cmd(device.GetCommand("PB15"));
+            Cmd(device.PB15);
         }
         else if (display == Display.HUD)
         {
-            Cmd(device.GetCommand("PB17"));
+            Cmd(device.PB17);
         }
         else if (display == Display.ENG)
         {
-            Cmd(device.GetCommand("PB18"));
+            Cmd(device.PB18);
         }
         else if (display == Display.AGDLVRY)
         {
-            Cmd(device.GetCommand("PB11"));
-            Cmd(device.GetCommand("PB02"));
+            Cmd(device.PB11);
+            Cmd(device.PB02);
             if (returnToRoot)
             {
-                Cmd(device.GetCommand("PB11"));
-                Cmd(device.GetCommand("PB11"));
+                Cmd(device.PB11);
+                Cmd(device.PB11);
             }
         }
         else if (display == Display.SMART)
         {
-            Cmd(device.GetCommand("PB11"));
-            Cmd(device.GetCommand("PB14"));
+            Cmd(device.PB11);
+            Cmd(device.PB14);
             if (returnToRoot)
             {
-                Cmd(device.GetCommand("PB11"));
-                Cmd(device.GetCommand("PB11"));
+                Cmd(device.PB11);
+                Cmd(device.PB11);
             }
         }
         else if (display == Display.SIT)
         {
-            Cmd(device.GetCommand("PB08"));
+            Cmd(device.PB08);
         }
     }
 

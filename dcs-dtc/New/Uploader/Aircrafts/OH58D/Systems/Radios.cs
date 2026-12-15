@@ -22,18 +22,6 @@ public partial class OH58DUploader
         BuildRadio(radios, pilot);
     }
 
-    private void add1(Device display, Device keyboard, string? Freq, string Btn1, string Btn2)
-    {
-        if (Freq != null && Freq != "")
-        {
-            //Cmd(display.GetCommand(Btn1));
-            //Cmd(display.GetCommand(Btn2));
-            //Cmd(keyboard.GetCommand("CLR"));
-            //Cmd(KeyboardCommands(keyboard, $"{Freq}"));
-            //Cmd(keyboard.GetCommand("ENTER"));
-        }
-    }
-
     private void BuildRadio(Presets.V2.Base.Systems.Radio6System radioSystem, bool pilot)
     {
         var radio1 = radioSystem.Radio;

@@ -72,12 +72,12 @@ public partial class FA18Uploader : Base.Uploader
             Cmd(UFC.D4);
         }
 
-        Cmd(Digits(UFC, coordDegMin));
+        Cmd(Digits(UFC.D, coordDegMin));
         Cmd(UFC.ENT);
         Cmd(Wait());
         Cmd(Wait());
         Cmd(Wait());
-        Cmd(Digits(UFC, coordDecimal));
+        Cmd(Digits(UFC.D, coordDecimal));
         Cmd(UFC.ENT);
         Cmd(Wait());
         Cmd(Wait());

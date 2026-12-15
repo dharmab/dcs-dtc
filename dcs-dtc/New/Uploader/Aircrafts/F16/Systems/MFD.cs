@@ -66,93 +66,93 @@ public partial class F16Uploader
         }
     }
 
-    private void BuildMFD(Device d, Mode mode, MFDConfiguration mfd)
+    private void BuildMFD(MFDDevice d, Mode mode, MFDConfiguration mfd)
     {
-        Cmd(d.GetCommand("OSB14"));
-        Cmd(d.GetCommand("OSB13"));
+        Cmd(d.OSB14);
+        Cmd(d.OSB13);
 
-        Cmd(d.GetCommand("OSB14"));
-        Cmd(d.GetCommand("OSB14"));
+        Cmd(d.OSB14);
+        Cmd(d.OSB14);
         BuildPage(d, mfd.Page1, mode, mfd);
 
-        Cmd(d.GetCommand("OSB13"));
-        Cmd(d.GetCommand("OSB13"));
+        Cmd(d.OSB13);
+        Cmd(d.OSB13);
         BuildPage(d, mfd.Page2, mode, mfd);
 
-        Cmd(d.GetCommand("OSB12"));
-        Cmd(d.GetCommand("OSB12"));
+        Cmd(d.OSB12);
+        Cmd(d.OSB12);
         BuildPage(d, mfd.Page3, mode, mfd);
 
         if (mfd.SelectedPage == 1)
         {
-            Cmd(d.GetCommand("OSB14"));
+            Cmd(d.OSB14);
         }
         else if (mfd.SelectedPage == 2)
         {
-            Cmd(d.GetCommand("OSB13"));
+            Cmd(d.OSB13);
         }
     }
 
-    private void BuildPage(Device d, Page page, Mode mode, MFDConfiguration mfd)
+    private void BuildPage(MFDDevice d, Page page, Mode mode, MFDConfiguration mfd)
     {
         if (page == Page.BLANK)
         {
-            Cmd(d.GetCommand("OSB01"));
+            Cmd(d.OSB01);
         }
         else if (page == Page.DTE)
         {
-            Cmd(d.GetCommand("OSB08"));
+            Cmd(d.OSB08);
         }
         else if (page == Page.FCR)
         {
-            Cmd(d.GetCommand("OSB20"));
+            Cmd(d.OSB20);
             Cmd(Wait());
             SetupFCR(d, page, mode, mfd);
         }
         else if (page == Page.FLCS)
         {
-            Cmd(d.GetCommand("OSB10"));
+            Cmd(d.OSB10);
         }
         else if (page == Page.FLIR)
         {
-            Cmd(d.GetCommand("OSB16"));
+            Cmd(d.OSB16);
         }
         else if (page == Page.HAD)
         {
-            Cmd(d.GetCommand("OSB02"));
+            Cmd(d.OSB02);
         }
         else if (page == Page.HSD)
         {
-            Cmd(d.GetCommand("OSB07"));
+            Cmd(d.OSB07);
         }
         else if (page == Page.RCCE)
         {
-            Cmd(d.GetCommand("OSB04"));
+            Cmd(d.OSB04);
         }
         else if (page == Page.SMS)
         {
-            Cmd(d.GetCommand("OSB06"));
-            Cmd(d.GetCommand("OSB04"));
+            Cmd(d.OSB06);
+            Cmd(d.OSB04);
         }
         else if (page == Page.TEST)
         {
-            Cmd(d.GetCommand("OSB09"));
+            Cmd(d.OSB09);
         }
         else if (page == Page.TFR)
         {
-            Cmd(d.GetCommand("OSB17"));
+            Cmd(d.OSB17);
         }
         else if (page == Page.TGP)
         {
-            Cmd(d.GetCommand("OSB19"));
+            Cmd(d.OSB19);
         }
         else if (page == Page.WPN)
         {
-            Cmd(d.GetCommand("OSB18"));
+            Cmd(d.OSB18);
         }
     }
 
-    private void SetupFCR(Device d, Page page, Mode masterMode, MFDConfiguration mfd)
+    private void SetupFCR(MFDDevice d, Page page, Mode masterMode, MFDConfiguration mfd)
     {
         if (masterMode == Mode.DGFT)
             return;
@@ -170,15 +170,15 @@ public partial class F16Uploader
         var mode = Enum.GetName(typeof(FCRMode), mfd.FCRMode)!;
         if (mfd.FCRMode == FCRMode.RWS || mfd.FCRMode == FCRMode.TWS || mfd.FCRMode == FCRMode.VSR)
         {
-            Cmd(d.GetCommand("OSB01"));
-            Cmd(d.GetCommand("OSB20"));
+            Cmd(d.OSB01);
+            Cmd(d.OSB20);
             Cmd(Wait());
-            Loop(CRMMode(mfdSide, mode), d.GetCommand("OSB02"), Wait());
+            Loop(CRMMode(mfdSide, mode), d.OSB02, Wait());
 
             if (mfd.FCRBars != null)
             {
                 Cmd(Wait());
-                Loop(FCRBars(mfdSide, mfd.FCRBars.Value), d.GetCommand("OSB17"), Wait());
+                Loop(FCRBars(mfdSide, mfd.FCRBars.Value), d.OSB17, Wait());
             }
         }
         else if (
@@ -187,19 +187,19 @@ public partial class F16Uploader
             || mfd.FCRMode == FCRMode.SEA
         )
         {
-            Cmd(d.GetCommand("OSB01"));
+            Cmd(d.OSB01);
             if (mfd.FCRMode == FCRMode.GM)
-                Cmd(d.GetCommand("OSB06"));
+                Cmd(d.OSB06);
             if (mfd.FCRMode == FCRMode.GMT)
-                Cmd(d.GetCommand("OSB07"));
+                Cmd(d.OSB07);
             if (mfd.FCRMode == FCRMode.SEA)
-                Cmd(d.GetCommand("OSB08"));
+                Cmd(d.OSB08);
         }
 
         if (mfd.FCRAzimuth != null)
         {
             Cmd(Wait());
-            Loop(FCRAzimuth(mfdSide, mfd.FCRAzimuth.Value), d.GetCommand("OSB18"), Wait());
+            Loop(FCRAzimuth(mfdSide, mfd.FCRAzimuth.Value), d.OSB18, Wait());
         }
 
         if (mfd.FCRRange != null)
@@ -207,17 +207,17 @@ public partial class F16Uploader
             if (mfd.FCRRange == -1)
             {
                 Cmd(Wait());
-                IfNot(FCRRangeAuto(mfdSide), d.GetCommand("OSB02"));
+                IfNot(FCRRangeAuto(mfdSide), d.OSB02);
             }
             else
             {
                 for (int i = 0; i < 5; i++)
                 {
-                    Cmd(d.GetCommand("OSB19"));
+                    Cmd(d.OSB19);
                 }
 
                 Cmd(Wait());
-                Loop(FCRRange(mfdSide, mfd.FCRRange.Value), d.GetCommand("OSB20"), Wait());
+                Loop(FCRRange(mfdSide, mfd.FCRRange.Value), d.OSB20, Wait());
             }
         }
     }

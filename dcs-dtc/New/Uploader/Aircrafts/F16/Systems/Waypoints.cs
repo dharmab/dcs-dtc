@@ -31,7 +31,7 @@ public partial class F16Uploader
 
         foreach (var wpt in wpts)
         {
-            Cmd(Digits(UFC, wpt.Sequence));
+            Cmd(Digits(UFC.D, wpt.Sequence));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
@@ -48,7 +48,7 @@ public partial class F16Uploader
                 Cmd(UFC.D0);
             }
 
-            Cmd(Digits(UFC, wpt.Elevation));
+            Cmd(Digits(UFC.D, wpt.Elevation));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
@@ -79,15 +79,15 @@ public partial class F16Uploader
     private void BuildOA(Waypoint wpt, Offset offset)
     {
         Cmd(UFC.SEQ);
-        Cmd(Digits(UFC, wpt.Sequence));
+        Cmd(Digits(UFC.D, wpt.Sequence));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, IntegerString(offset.Range)));
+        Cmd(Digits(UFC.D, IntegerString(offset.Range)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, DecimalString(offset.Bearing)));
+        Cmd(Digits(UFC.D, DecimalString(offset.Bearing)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
@@ -97,7 +97,7 @@ public partial class F16Uploader
             Cmd(UFC.D0);
         }
 
-        Cmd(Digits(UFC, IntegerString(Math.Abs(offset.Elevation))));
+        Cmd(Digits(UFC.D, IntegerString(Math.Abs(offset.Elevation))));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
     }
@@ -138,15 +138,15 @@ public partial class F16Uploader
     private void BuildVIPDetail(Waypoint wpt, Offset offset)
     {
         Cmd(UFC.DOWN);
-        Cmd(Digits(UFC, wpt.Sequence));
+        Cmd(Digits(UFC.D, wpt.Sequence));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, DecimalString(offset.Bearing)));
+        Cmd(Digits(UFC.D, DecimalString(offset.Bearing)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, DecimalString(offset.Range)));
+        Cmd(Digits(UFC.D, DecimalString(offset.Range)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
@@ -156,7 +156,7 @@ public partial class F16Uploader
             Cmd(UFC.D0);
         }
 
-        Cmd(Digits(UFC, IntegerString(Math.Abs(offset.Elevation))));
+        Cmd(Digits(UFC.D, IntegerString(Math.Abs(offset.Elevation))));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
     }
@@ -197,15 +197,15 @@ public partial class F16Uploader
     private void BuildVRPDetail(Waypoint wpt, Offset offset)
     {
         Cmd(UFC.DOWN);
-        Cmd(Digits(UFC, wpt.Sequence));
+        Cmd(Digits(UFC.D, wpt.Sequence));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, DecimalString(offset.Bearing)));
+        Cmd(Digits(UFC.D, DecimalString(offset.Bearing)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, IntegerString(offset.Range)));
+        Cmd(Digits(UFC.D, IntegerString(offset.Range)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
@@ -215,7 +215,7 @@ public partial class F16Uploader
             Cmd(UFC.D0);
         }
 
-        Cmd(Digits(UFC, IntegerString(Math.Abs(offset.Elevation))));
+        Cmd(Digits(UFC.D, IntegerString(Math.Abs(offset.Elevation))));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
     }
@@ -244,7 +244,7 @@ public partial class F16Uploader
             Cmd(UFC.D4);
         }
 
-        Cmd(Digits(UFC, numbers));
+        Cmd(Digits(UFC.D, numbers));
     }
 
     private void Time(string time)
@@ -252,7 +252,7 @@ public partial class F16Uploader
         time = time.Replace(":", "");
         while (time[0] == '0' && time.Length > 1)
             time = time.Substring(1);
-        Cmd(Digits(UFC, time));
+        Cmd(Digits(UFC.D, time));
     }
 
     private Condition IsVIPtoTGTNotSelected()

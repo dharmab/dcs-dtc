@@ -100,7 +100,7 @@ public partial class FA18Uploader
                     Cmd(UFC.OPT4); //ELEV
                     Cmd(UFC.OPT3); //FEET
 
-                    Cmd(Digits(UFC, pp.Elev));
+                    Cmd(Digits(UFC.D, pp.Elev));
                     Cmd(UFC.ENT);
                     Cmd(Wait());
                 }
@@ -162,14 +162,14 @@ public partial class FA18Uploader
 
                 Cmd(UFC.OPT4); //ELEV
                 Cmd(UFC.OPT3); //FEET
-                Cmd(Digits(UFC, stp.Elev));
+                Cmd(Digits(UFC.D, stp.Elev));
                 Cmd(UFC.ENT);
                 Cmd(Wait());
             }
             else
             {
                 Cmd(UFC.OPT2); //WYPT
-                Cmd(Digits(UFC, stp.WaypointNumber));
+                Cmd(Digits(UFC.D, stp.WaypointNumber));
                 Cmd(UFC.ENT);
                 Cmd(Wait());
             }

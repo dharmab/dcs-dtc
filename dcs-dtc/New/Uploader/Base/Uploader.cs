@@ -158,36 +158,17 @@ public abstract partial class Uploader
     }
 
     /// <summary>
-    /// Presses the keys for a number's digits. A minus sign is skipped.
+    /// Presses the keys for a number's digits, such as <c>UFC.D</c> for <c>D0</c> to
+    /// <c>D9</c>. A minus sign is skipped.
     /// </summary>
-    protected ICommand[] Digits(Device d, int number)
+    protected ICommand[] Digits(CommandGroup digitKeys, int number)
     {
-        return Digits(d, number.ToString(CultureInfo.InvariantCulture));
+        return Digits(digitKeys, number.ToString(CultureInfo.InvariantCulture));
     }
 
-    protected ICommand[] Digits(Device d, string digits)
+    protected ICommand[] Digits(CommandGroup digitKeys, string digits)
     {
-        var list = new List<ICommand>();
-        var type = d.GetType();
-        var props = type.GetProperties();
-
-        foreach (var c in digits.ToCharArray())
-        {
-            if (c == '-')
-                continue;
-            var first = props.First(p => p.Name == "D" + c);
-            if (first != null)
-            {
-                var v = first.GetValue(d, null);
-                if (v != null)
-                {
-                    var cmd = (Command)v;
-                    list.Add(cmd);
-                }
-            }
-        }
-
-        return list.ToArray();
+        return digits.Where(c => c != '-').Select(c => (ICommand)digitKeys[c]).ToArray();
     }
 
     /// <summary>

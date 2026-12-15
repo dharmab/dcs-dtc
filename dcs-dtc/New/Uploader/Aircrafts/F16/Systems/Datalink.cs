@@ -34,7 +34,7 @@ public partial class F16Uploader
 
                 var numbers = ownCallsign[2].ToString() + ownCallsign[3].ToString();
 
-                Cmd(Digits(UFC, numbers));
+                Cmd(Digits(UFC.D, numbers));
                 Cmd(UFC.ENTR);
 
                 Loop(30, FirstCallSignLetter(ownCallsign[0].ToString()), UFC.INC);
@@ -59,7 +59,7 @@ public partial class F16Uploader
                 Cmd(UFC.UP);
                 Cmd(
                     Digits(
-                        UFC,
+                        UFC.D,
                         config.Datalink.OwnshipIndex?.ToString(CultureInfo.InvariantCulture) ?? ""
                     )
                 );
@@ -80,7 +80,7 @@ public partial class F16Uploader
                     }
 
                     Cmd(UFC.DOWN);
-                    Cmd(Digits(UFC, member.ToString()));
+                    Cmd(Digits(UFC.D, member.ToString()));
                     Cmd(UFC.ENTR);
                     Cmd(UFC.UP);
                     Cmd(UFC.UP);

@@ -43,7 +43,7 @@ public partial class F16Uploader
 
         if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)
         {
-            Cmd(Digits(UFC, radio.SelectedPreset));
+            Cmd(Digits(UFC.D, radio.SelectedPreset));
             Cmd(UFC.ENTR);
             Cmd(radioCmd);
         }
@@ -52,7 +52,7 @@ public partial class F16Uploader
             && !string.IsNullOrEmpty(radio.SelectedFrequency)
         )
         {
-            Cmd(Digits(UFC, GetDigitsFromFrequency(radio.SelectedFrequency)));
+            Cmd(Digits(UFC.D, GetDigitsFromFrequency(radio.SelectedFrequency)));
             Cmd(UFC.ENTR);
             Cmd(radioCmd);
         }
@@ -64,10 +64,10 @@ public partial class F16Uploader
 
             foreach (var preset in radio.Presets)
             {
-                Cmd(Digits(UFC, IntegerString(preset.Number)));
+                Cmd(Digits(UFC.D, IntegerString(preset.Number)));
                 Cmd(UFC.ENTR);
                 Cmd(UFC.DOWN);
-                Cmd(Digits(UFC, GetDigitsFromFrequency(preset.Frequency)));
+                Cmd(Digits(UFC.D, GetDigitsFromFrequency(preset.Frequency)));
                 Cmd(UFC.ENTR);
                 Cmd(UFC.UP);
             }

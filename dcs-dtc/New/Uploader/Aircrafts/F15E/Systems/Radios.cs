@@ -24,20 +24,20 @@ public partial class F15EUploader : Base.Uploader
         EndIf();
     }
 
-    private void BuildRadios(Device ufc, RadioSystem radios)
+    private void BuildRadios(UFCDevice ufc, RadioSystem radios)
     {
-        BuildRadio(ufc, radios.Radio1, "PB05", "1");
+        BuildRadio(ufc, radios.Radio1, ufc.PB05, "1");
 
-        BuildRadio(ufc, radios.Radio2, "PB06", "2");
+        BuildRadio(ufc, radios.Radio2, ufc.PB06, "2");
 
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("MENU"));
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.MENU);
     }
 
-    private void BuildRadio(Device ufc, Radio radio, string pb, string radioId)
+    private void BuildRadio(UFCDevice ufc, Radio radio, Command radioButton, string radioId)
     {
         if (radio == null)
             return;
@@ -53,14 +53,14 @@ public partial class F15EUploader : Base.Uploader
             return;
         }
 
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("MENU"));
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.MENU);
 
         var isRadio1 = radioId == "1";
-        var guardChannelBtn = ufc.GetCommand(isRadio1 ? "GCML" : "GCMR");
+        var guardChannelBtn = isRadio1 ? ufc.GCML : ufc.GCMR;
 
         if (radio.Mode != 0)
         {
@@ -77,14 +77,14 @@ public partial class F15EUploader : Base.Uploader
         if (!string.IsNullOrEmpty(radio.SelectedFrequency))
         {
             InputFrequency(ufc, radio.SelectedFrequency);
-            Cmd(ufc.GetCommand(pb));
-            Cmd(ufc.GetCommand("CLR"));
+            Cmd(radioButton);
+            Cmd(ufc.CLR);
         }
 
-        Cmd(ufc.GetCommand(pb));
+        Cmd(radioButton);
         if (!isRadio1)
         {
-            IfNot(AMSelected(ufc), ufc.GetCommand("PB09"));
+            IfNot(AMSelected(ufc), ufc.PB09);
         }
 
         if (radio.Presets != null && radio.Presets.Count > 0)
@@ -96,47 +96,39 @@ public partial class F15EUploader : Base.Uploader
         {
             if (radio.SelectedPreset == "G")
             {
-                Cmd(Digits(ufc, isRadio1 ? "20" : "40"));
-                Cmd(ufc.GetCommand(isRadio1 ? "PRESL" : "PRESR"));
-                Cmd(ufc.GetCommand("CLR"));
+                Cmd(Digits(ufc.D, isRadio1 ? "20" : "40"));
+                Cmd(isRadio1 ? ufc.PRESL : ufc.PRESR);
+                Cmd(ufc.CLR);
 
-                Cmd(ufc.GetCommand(isRadio1 ? "PRESLCCW" : "PRESRCCW"));
+                Cmd(isRadio1 ? ufc.PRESLCCW : ufc.PRESRCCW);
             }
             else if (radio.SelectedPreset == "GV")
             {
-                Cmd(Digits(ufc, "40"));
-                Cmd(ufc.GetCommand("PRESR"));
-                Cmd(ufc.GetCommand("CLR"));
-                Cmd(ufc.GetCommand("PRESRCCW"));
-                Cmd(ufc.GetCommand("PRESRCCW"));
+                Cmd(Digits(ufc.D, "40"));
+                Cmd(ufc.PRESR);
+                Cmd(ufc.CLR);
+                Cmd(ufc.PRESRCCW);
+                Cmd(ufc.PRESRCCW);
             }
             else
             {
-                Cmd(Digits(ufc, radio.SelectedPreset));
-                Cmd(ufc.GetCommand(isRadio1 ? "PRESL" : "PRESR"));
-                Cmd(ufc.GetCommand("CLR"));
+                Cmd(Digits(ufc.D, radio.SelectedPreset));
+                Cmd(isRadio1 ? ufc.PRESL : ufc.PRESR);
+                Cmd(ufc.CLR);
             }
         }
 
         if (radio.EnableGuard)
         {
-            If(
-                IsRadioGuardEnabledDisabled(ufc, radioId, "disabled"),
-                ufc.GetCommand("SHF"),
-                guardChannelBtn
-            );
+            If(IsRadioGuardEnabledDisabled(ufc, radioId, "disabled"), ufc.SHF, guardChannelBtn);
         }
         else
         {
-            If(
-                IsRadioGuardEnabledDisabled(ufc, radioId, "enabled"),
-                ufc.GetCommand("SHF"),
-                guardChannelBtn
-            );
+            If(IsRadioGuardEnabledDisabled(ufc, radioId, "enabled"), ufc.SHF, guardChannelBtn);
         }
     }
 
-    private void InputFrequency(Device ufc, string freq)
+    private void InputFrequency(UFCDevice ufc, string freq)
     {
         if (freq.Length == 6)
         {
@@ -145,28 +137,28 @@ public partial class F15EUploader : Base.Uploader
                 freq = freq.Replace("000", "001");
             }
             var parts = freq.Split('.');
-            Cmd(Digits(ufc, parts[0]));
-            Cmd(ufc.GetCommand("DOT"));
-            Cmd(Digits(ufc, parts[1]));
+            Cmd(Digits(ufc.D, parts[0]));
+            Cmd(ufc.DOT);
+            Cmd(Digits(ufc.D, parts[1]));
         }
         else
         {
             freq = freq.Replace(".", "");
-            Cmd(Digits(ufc, freq));
+            Cmd(Digits(ufc.D, freq));
         }
     }
 
-    private void BuildRadioPresets(Device ufc, Radio radio)
+    private void BuildRadioPresets(UFCDevice ufc, Radio radio)
     {
         foreach (var preset in radio.Presets ?? Enumerable.Empty<RadioPreset>())
         {
             if (!string.IsNullOrEmpty(preset.Frequency))
             {
-                Cmd(Digits(ufc, preset.Number));
-                Cmd(ufc.GetCommand("PB01"));
+                Cmd(Digits(ufc.D, preset.Number));
+                Cmd(ufc.PB01);
 
                 InputFrequency(ufc, preset.Frequency);
-                Cmd(ufc.GetCommand("PB10"));
+                Cmd(ufc.PB10);
             }
         }
     }

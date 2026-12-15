@@ -11,8 +11,8 @@ public partial class AH64DUploader
 {
     private void BuildWaypoints(bool pilot)
     {
-        Device display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
-        Device keyboard = pilot ? KU_PILOT : KU_CPG;
+        MFDDevice display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
+        KUDevice keyboard = pilot ? KU_PILOT : KU_CPG;
 
         var deletesAnyPoints =
             upload.DeleteWaypoints || upload.DeleteControlMeasures || upload.DeleteTargets;
@@ -30,8 +30,8 @@ public partial class AH64DUploader
             }
             else
             {
-                Cmd(display.GetCommand("TSD"));
-                Cmd(display.GetCommand("T5"));
+                Cmd(display.TSD);
+                Cmd(display.T5);
                 Cmd(StoreCurrentCoords(display));
 
                 // Each point type has a fixed sequence range, so a new system gives the
@@ -72,14 +72,14 @@ public partial class AH64DUploader
             }
         }
 
-        Cmd(display.GetCommand("TSD"));
+        Cmd(display.TSD);
 
         if (!upload.Waypoints && !upload.ControlMeasures && !upload.Targets)
         {
             return;
         }
 
-        Cmd(display.GetCommand("T5"));
+        Cmd(display.T5);
         Cmd(StoreCurrentCoords(display));
 
         if (upload.Waypoints && config.Waypoints != null && config.Waypoints.HasWaypoints())
@@ -101,15 +101,15 @@ public partial class AH64DUploader
     }
 
     private void DeletePoints(
-        Device display,
-        Device keyboard,
+        MFDDevice display,
+        KUDevice keyboard,
         string genericPointType,
         int first,
         int last
     )
     {
-        Cmd(display.GetCommand("TSD"));
-        Cmd(display.GetCommand("B6"));
+        Cmd(display.TSD);
+        Cmd(display.B6);
 
         for (var i = first; i <= last; i++)
         {
@@ -124,13 +124,13 @@ public partial class AH64DUploader
     private void UploadPoints(
         WaypointSystem<Waypoint> wptList,
         string genericPointType,
-        Device display,
-        Device keyboard,
+        MFDDevice display,
+        KUDevice keyboard,
         bool fullSync
     )
     {
-        Cmd(display.GetCommand("TSD"));
-        Cmd(display.GetCommand("B6"));
+        Cmd(display.TSD);
+        Cmd(display.B6);
 
         var startSeq = wptList.GetFirstAllowedSequence();
         var endSeq = wptList.GetLastAllowedSequence();
@@ -176,10 +176,10 @@ public partial class AH64DUploader
             EndIf();
         }
 
-        Cmd(display.GetCommand("B6"));
+        Cmd(display.B6);
     }
 
-    private void AddWaypoint(Device display, Device keyboard, Waypoint wpt)
+    private void AddWaypoint(MFDDevice display, KUDevice keyboard, Waypoint wpt)
     {
         var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude);
         var mgrs = coord.ToMGRSEightDigits().Replace(" ", "");
@@ -206,96 +206,89 @@ public partial class AH64DUploader
         EndIf();
     }
 
-    private void DeletePoint(Device display, Device keyboard, string type, int sequence)
+    private void DeletePoint(MFDDevice display, KUDevice keyboard, string type, int sequence)
     {
-        Cmd(display.GetCommand("L1"));
-        Cmd(keyboard.GetCommand("CLR"));
+        Cmd(display.L1);
+        Cmd(keyboard.CLR);
         Cmd(
             Keyboard(
                 keyboard,
                 type + sequence.ToString(CultureInfo.InvariantCulture).PadLeft(2, '0')
             )
         );
-        Cmd(keyboard.GetCommand("ENTER"));
-        Cmd(display.GetCommand("L4"));
-        Cmd(display.GetCommand("L3"));
+        Cmd(keyboard.ENTER);
+        Cmd(display.L4);
+        Cmd(display.L3);
     }
 
     private void AddPoint(
         string type,
-        Device display,
-        Device keyboard,
+        MFDDevice display,
+        KUDevice keyboard,
         string identifier,
         string? free,
         int elev,
         string mgrs
     )
     {
-        Cmd(display.GetCommand("L2"));
+        Cmd(display.L2);
 
         if (type == "W")
-            Cmd(display.GetCommand("L3"));
+            Cmd(display.L3);
         if (type == "H")
-            Cmd(display.GetCommand("L4"));
+            Cmd(display.L4);
         if (type == "C")
-            Cmd(display.GetCommand("L5"));
+            Cmd(display.L5);
         if (type == "T")
-            Cmd(display.GetCommand("L6"));
+            Cmd(display.L6);
 
-        Cmd(display.GetCommand("L1"));
+        Cmd(display.L1);
 
         if (!string.IsNullOrEmpty(identifier))
         {
-            Cmd(keyboard.GetCommand("CLR"));
+            Cmd(keyboard.CLR);
             Cmd(Keyboard(keyboard, identifier));
         }
-        Cmd(keyboard.GetCommand("ENTER"));
+        Cmd(keyboard.ENTER);
 
         if (!string.IsNullOrEmpty(free))
         {
-            Cmd(keyboard.GetCommand("CLR"));
+            Cmd(keyboard.CLR);
             Cmd(Keyboard(keyboard, free));
         }
-        Cmd(keyboard.GetCommand("ENTER"));
+        Cmd(keyboard.ENTER);
 
         if (!string.IsNullOrEmpty(mgrs))
         {
-            Cmd(keyboard.GetCommand("CLR"));
+            Cmd(keyboard.CLR);
             Cmd(Keyboard(keyboard, mgrs));
         }
-        Cmd(keyboard.GetCommand("ENTER"));
+        Cmd(keyboard.ENTER);
 
         if (elev >= 0)
         {
-            Cmd(keyboard.GetCommand("CLR"));
+            Cmd(keyboard.CLR);
             Cmd(Keyboard(keyboard, elev.ToString(CultureInfo.InvariantCulture)));
         }
-        Cmd(keyboard.GetCommand("ENTER"));
+        Cmd(keyboard.ENTER);
     }
 
-    private void DeletePoints(Device display)
+    private void DeletePoints(MFDDevice display)
     {
-        Cmd(display.GetCommand("TSD"));
-        Cmd(display.GetCommand("B6"));
-        Cmd(display.GetCommand("L4"));
-        Loop(
-            100,
-            CannotDeletePoint(display),
-            display.GetCommand("L3"),
-            display.GetCommand("B6"),
-            display.GetCommand("B6"),
-            display.GetCommand("L4")
-        );
-        Cmd(display.GetCommand("B6"));
+        Cmd(display.TSD);
+        Cmd(display.B6);
+        Cmd(display.L4);
+        Loop(100, CannotDeletePoint(display), display.L3, display.B6, display.B6, display.L4);
+        Cmd(display.B6);
     }
 
-    private ICommand[] Keyboard(Device d, string text, int min, int max)
+    private ICommand[] Keyboard(KUDevice keyboard, string text, int min, int max)
     {
         if (text.Length < min)
         {
             text = text.PadRight(min);
         }
-        return Keyboard(d, text.Substring(0, Math.Min(max, text.Length)));
+        return Keyboard(keyboard, text.Substring(0, Math.Min(max, text.Length)));
     }
 
     /// <summary>
@@ -303,56 +296,48 @@ public partial class AH64DUploader
     /// characters that have no key, such as '_'.
     /// </summary>
     [return: NotNullIfNotNull(nameof(text))]
-    private static string? KeyboardText(Device d, string? text)
+    private static string? KeyboardText(KUDevice keyboard, string? text)
     {
         if (text == null)
         {
             return null;
         }
-        var typeable = text.Select(char.ToUpperInvariant)
-            .Where(c => d.GetType().GetProperty(KeyName(c)) != null);
+        var typeable = text.Select(char.ToUpperInvariant).Where(c => Key(keyboard, c) != null);
         return new string(typeable.ToArray());
     }
 
-    private ICommand[] Keyboard(Device d, string text)
+    private ICommand[] Keyboard(KUDevice keyboard, string text)
     {
-        return KeyboardText(d, text).Select(c => (ICommand)d.GetCommand(KeyName(c))).ToArray();
+        return KeyboardText(keyboard, text).Select(c => (ICommand)Key(keyboard, c)!).ToArray();
     }
 
-    private static string KeyName(char c)
+    /// <summary>
+    /// Returns the keyboard unit key for a character, or null for a character without a key.
+    /// </summary>
+    private static Command? Key(KUDevice keyboard, char c)
     {
-        var name = c.ToString();
-
-        if (c == '.')
+        return c switch
         {
-            name = "DOT";
-        }
-        else if (c == ' ')
-        {
-            name = "SPC";
-        }
-        else if (c == '-')
-        {
-            name = "MINUS";
-        }
-        else if (c == '+')
-        {
-            name = "PLUS";
-        }
-        else if (c == '/')
-        {
-            name = "SLASH";
-        }
-        else if (c == '*')
-        {
-            name = "MULT";
-        }
-        else if (char.IsDigit(c))
-        {
-            name = "D" + c.ToString();
-        }
-
-        return name;
+            '.' => keyboard.DOT,
+            ' ' => keyboard.SPC,
+            '-' => keyboard.MINUS,
+            '+' => keyboard.PLUS,
+            '/' => keyboard.SLASH,
+            '*' => keyboard.MULT,
+            // The keyboard unit has a D key, so the code generator makes no D group for the
+            // digit keys D0 to D9.
+            '0' => keyboard.D0,
+            '1' => keyboard.D1,
+            '2' => keyboard.D2,
+            '3' => keyboard.D3,
+            '4' => keyboard.D4,
+            '5' => keyboard.D5,
+            '6' => keyboard.D6,
+            '7' => keyboard.D7,
+            '8' => keyboard.D8,
+            '9' => keyboard.D9,
+            _ => keyboard.Letters.Find(c),
+        };
     }
 
     private CustomCommand QueuePointToDelete(string type, int sequence)

@@ -90,18 +90,18 @@ public partial class F15EUploader : Base.Uploader
         }
     }
 
-    private void BuildTGPCode(MiscSystem misc, Device ufc, Device display)
+    private void BuildTGPCode(MiscSystem misc, UFCDevice ufc, MPDDevice display)
     {
         NavigateToMainMenu(display);
-        Cmd(display.GetCommand("PB12"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("MENU"));
-        Cmd(Digits(ufc, misc.TGPCode));
-        Cmd(display.GetCommand("PB19"));
+        Cmd(display.PB12);
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.MENU);
+        Cmd(Digits(ufc.D, misc.TGPCode));
+        Cmd(display.PB19);
     }
 
-    private void BuildBullseye(MiscSystem misc, Device ufc)
+    private void BuildBullseye(MiscSystem misc, UFCDevice ufc)
     {
         var c = Coordinate.FromString(misc.BullseyeCoord);
         if (c == null)
@@ -110,24 +110,24 @@ public partial class F15EUploader : Base.Uploader
         }
         var coord = c.ToF15EFormat();
 
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("MENU"));
-        Cmd(ufc.GetCommand("PB10"));
-        Cmd(ufc.GetCommand("SHF"));
-        Cmd(ufc.GetCommand("D3"));
-        Cmd(ufc.GetCommand("SHF"));
-        Cmd(ufc.GetCommand("D6"));
-        Cmd(ufc.GetCommand("D1"));
-        Cmd(ufc.GetCommand("PB01"));
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.MENU);
+        Cmd(ufc.PB10);
+        Cmd(ufc.SHF);
+        Cmd(ufc.D3);
+        Cmd(ufc.SHF);
+        Cmd(ufc.D6);
+        Cmd(ufc.D1);
+        Cmd(ufc.PB01);
 
         InputCoordinate(ufc, coord.Lat);
-        Cmd(ufc.GetCommand("PB02"));
+        Cmd(ufc.PB02);
 
         InputCoordinate(ufc, coord.Lon);
-        Cmd(ufc.GetCommand("PB03"));
+        Cmd(ufc.PB03);
 
-        Cmd(ufc.GetCommand("MENU"));
+        Cmd(ufc.MENU);
     }
 
     private void BuildBingo(MiscSystem misc)
@@ -143,69 +143,69 @@ public partial class F15EUploader : Base.Uploader
         }
     }
 
-    private void BuildCARA(MiscSystem misc, Device ufc)
+    private void BuildCARA(MiscSystem misc, UFCDevice ufc)
     {
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("MENU"));
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.MENU);
 
-        Cmd(Digits(ufc, misc.CARAALOW));
-        Cmd(ufc.GetCommand("PB01"));
+        Cmd(Digits(ufc.D, misc.CARAALOW));
+        Cmd(ufc.PB01);
     }
 
-    private void BuildTACAN(MiscSystem misc, Device ufc)
+    private void BuildTACAN(MiscSystem misc, UFCDevice ufc)
     {
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("MENU"));
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.MENU);
 
-        Cmd(ufc.GetCommand("PB02"));
+        Cmd(ufc.PB02);
 
-        Cmd(Digits(ufc, misc.TACANChannel));
-        Cmd(ufc.GetCommand("PB01"));
+        Cmd(Digits(ufc.D, misc.TACANChannel));
+        Cmd(ufc.PB01);
 
         if (misc.TACANBand == TACANBands.X)
         {
-            If(IsTACANBand(ufc, "Y"), ufc.GetCommand("PB01"));
+            If(IsTACANBand(ufc, "Y"), ufc.PB01);
         }
         else
         {
-            If(IsTACANBand(ufc, "X"), ufc.GetCommand("PB01"));
+            If(IsTACANBand(ufc, "X"), ufc.PB01);
         }
 
         if (misc.TACANMode == TACANModes.TR)
         {
-            Cmd(ufc.GetCommand("PB03"));
+            Cmd(ufc.PB03);
         }
         else
         {
-            Cmd(ufc.GetCommand("PB02"));
+            Cmd(ufc.PB02);
         }
         if (misc.TACANState == TACANStates.ON)
         {
-            If(IsTACANOff(ufc), ufc.GetCommand("PB10"));
+            If(IsTACANOff(ufc), ufc.PB10);
         }
         else
         {
-            IfNot(IsTACANOff(ufc), ufc.GetCommand("PB10"));
+            IfNot(IsTACANOff(ufc), ufc.PB10);
         }
 
-        Cmd(ufc.GetCommand("MENU"));
+        Cmd(ufc.MENU);
     }
 
-    private void BuildILS(MiscSystem misc, Device ufc)
+    private void BuildILS(MiscSystem misc, UFCDevice ufc)
     {
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("MENU"));
-        Cmd(ufc.GetCommand("MENU"));
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.MENU);
+        Cmd(ufc.MENU);
 
-        Cmd(ufc.GetCommand("PB03"));
+        Cmd(ufc.PB03);
 
-        Cmd(Digits(ufc, RemoveSeparators(misc.GetILSFrequency())));
-        Cmd(ufc.GetCommand("PB03"));
+        Cmd(Digits(ufc.D, RemoveSeparators(misc.GetILSFrequency())));
+        Cmd(ufc.PB03);
 
-        Cmd(ufc.GetCommand("MENU"));
+        Cmd(ufc.MENU);
     }
 
     private Condition IsTACANBand(Device ufc, string band)

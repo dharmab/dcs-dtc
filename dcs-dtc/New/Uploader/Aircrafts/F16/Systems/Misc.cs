@@ -34,7 +34,7 @@ public partial class F16Uploader
     {
         Cmd(UFC.LIST);
         Cmd(UFC.D2);
-        Cmd(Digits(UFC, IntegerString(misc.Bingo)));
+        Cmd(Digits(UFC.D, IntegerString(misc.Bingo)));
         Cmd(UFC.ENTR);
         Cmd(UFC.RTN);
     }
@@ -42,7 +42,7 @@ public partial class F16Uploader
     private void BuildCARA(MiscSystem misc)
     {
         Cmd(UFC.D2);
-        Cmd(Digits(UFC, IntegerString(misc.CARAALOW)));
+        Cmd(Digits(UFC.D, IntegerString(misc.CARAALOW)));
         Cmd(UFC.ENTR);
         Cmd(UFC.RTN);
     }
@@ -51,7 +51,7 @@ public partial class F16Uploader
     {
         Cmd(UFC.D2);
         Cmd(UFC.DOWN);
-        Cmd(Digits(UFC, IntegerString(misc.MSLFloor)));
+        Cmd(Digits(UFC.D, IntegerString(misc.MSLFloor)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
         Cmd(UFC.RTN);
@@ -68,17 +68,17 @@ public partial class F16Uploader
         Cmd(UFC.D0);
         Cmd(UFC.D5);
 
-        Cmd(Digits(UFC, IntegerString(misc.TGPCode)));
+        Cmd(Digits(UFC.D, IntegerString(misc.TGPCode)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, IntegerString(misc.LSTCode)));
+        Cmd(Digits(UFC.D, IntegerString(misc.LSTCode)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
         If(SniperPodLoaded(), new[] { UFC.DOWN, UFC.DOWN });
 
-        Cmd(Digits(UFC, IntegerString(misc.LaserStartTime)));
+        Cmd(Digits(UFC.D, IntegerString(misc.LaserStartTime)));
         Cmd(UFC.ENTR);
         Cmd(UFC.RTN);
     }
@@ -93,7 +93,7 @@ public partial class F16Uploader
         If(BullseyeNotSelected(), UFC.D0);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, IntegerString(misc.BullseyeWP)));
+        Cmd(Digits(UFC.D, IntegerString(misc.BullseyeWP)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
         Cmd(UFC.RTN);
@@ -102,7 +102,7 @@ public partial class F16Uploader
     private void BuildTACAN(MiscSystem misc)
     {
         Cmd(UFC.D1);
-        Cmd(Digits(UFC, IntegerString(misc.TACANChannel)));
+        Cmd(Digits(UFC.D, IntegerString(misc.TACANChannel)));
         Cmd(UFC.ENTR);
 
         if (misc.TACANBand == TACANBands.X)
@@ -125,10 +125,10 @@ public partial class F16Uploader
         Cmd(UFC.DOWN);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, DecimalString(misc.ILSFrequency, 2)));
+        Cmd(Digits(UFC.D, DecimalString(misc.ILSFrequency, 2)));
         Cmd(UFC.ENTR);
 
-        Cmd(Digits(UFC, IntegerString(misc.ILSCourse)));
+        Cmd(Digits(UFC.D, IntegerString(misc.ILSCourse)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
         Cmd(UFC.RTN);

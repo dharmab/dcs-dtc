@@ -75,7 +75,7 @@ public partial class C130Uploader
 
                 var btn = presetNo - (int)Math.Round((pageNo - 1) * 4, 0);
 
-                Cmd(CNI.GetCommand("LSK_L" + (btn + 1).ToString(CultureInfo.InvariantCulture)));
+                Cmd(CNI.LSK_L[btn + 1]);
             }
 
             if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)

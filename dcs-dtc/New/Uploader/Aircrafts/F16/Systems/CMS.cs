@@ -15,11 +15,11 @@ public partial class F16Uploader
         Cmd(UFC.LIST);
         Cmd(UFC.D7);
 
-        Cmd(Digits(UFC, IntegerString(config.CMS.ChaffBingo)));
+        Cmd(Digits(UFC.D, IntegerString(config.CMS.ChaffBingo)));
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        Cmd(Digits(UFC, IntegerString(config.CMS.FlareBingo)));
+        Cmd(Digits(UFC.D, IntegerString(config.CMS.FlareBingo)));
         Cmd(UFC.ENTR);
         Cmd(UFC.UP);
 
@@ -34,19 +34,19 @@ public partial class F16Uploader
                 continue;
             }
 
-            Cmd(Digits(UFC, IntegerString(program.ChaffBurstQty)));
+            Cmd(Digits(UFC.D, IntegerString(program.ChaffBurstQty)));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
-            Cmd(Digits(UFC, BurstIntervalString(program.ChaffBurstInterval)));
+            Cmd(Digits(UFC.D, BurstIntervalString(program.ChaffBurstInterval)));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
-            Cmd(Digits(UFC, IntegerString(program.ChaffSalvoQty)));
+            Cmd(Digits(UFC.D, IntegerString(program.ChaffSalvoQty)));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
-            Cmd(Digits(UFC, SalvoIntervalString(program.ChaffSalvoInterval)));
+            Cmd(Digits(UFC.D, SalvoIntervalString(program.ChaffSalvoInterval)));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
@@ -64,19 +64,19 @@ public partial class F16Uploader
                 continue;
             }
 
-            Cmd(Digits(UFC, IntegerString(program.FlareBurstQty)));
+            Cmd(Digits(UFC.D, IntegerString(program.FlareBurstQty)));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
-            Cmd(Digits(UFC, BurstIntervalString(program.FlareBurstInterval)));
+            Cmd(Digits(UFC.D, BurstIntervalString(program.FlareBurstInterval)));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
-            Cmd(Digits(UFC, IntegerString(program.FlareSalvoQty)));
+            Cmd(Digits(UFC.D, IntegerString(program.FlareSalvoQty)));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 
-            Cmd(Digits(UFC, SalvoIntervalString(program.FlareSalvoInterval)));
+            Cmd(Digits(UFC.D, SalvoIntervalString(program.FlareSalvoInterval)));
             Cmd(UFC.ENTR);
             Cmd(UFC.DOWN);
 

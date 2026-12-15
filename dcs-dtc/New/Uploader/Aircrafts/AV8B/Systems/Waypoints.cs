@@ -22,7 +22,7 @@ public partial class AV8BUploader
     /// </summary>
     private ICommand? UfcKey(char c)
     {
-        return UFC.FindCommand("BTN" + c);
+        return UFC.BTN.Find(c);
     }
 
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)

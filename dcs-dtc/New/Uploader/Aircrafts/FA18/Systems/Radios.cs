@@ -47,7 +47,7 @@ public partial class FA18Uploader
                 Cmd(Wait());
                 Cmd(Wait());
                 Cmd(Wait());
-                Cmd(Digits(UFC, GetDigitsFromFrequency(preset.Frequency)));
+                Cmd(Digits(UFC.D, GetDigitsFromFrequency(preset.Frequency)));
                 Cmd(UFC.ENT);
                 Cmd(Wait());
             }
@@ -71,7 +71,7 @@ public partial class FA18Uploader
             Cmd(Wait());
             Cmd(Wait());
             Cmd(Wait());
-            Cmd(Digits(UFC, GetDigitsFromFrequency(radio.SelectedFrequency)));
+            Cmd(Digits(UFC.D, GetDigitsFromFrequency(radio.SelectedFrequency)));
             Cmd(UFC.ENT);
             Cmd(Wait());
         }

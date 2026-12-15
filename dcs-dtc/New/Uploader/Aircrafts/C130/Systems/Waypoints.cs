@@ -36,7 +36,7 @@ public partial class C130Uploader
         {
             return CNI.BtnPoint;
         }
-        return CNI.FindCommand("Btn" + c);
+        return CNI.Btn.Find(c);
     }
 
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
@@ -97,7 +97,7 @@ public partial class C130Uploader
         foreach (var wpt in ordered)
         {
             TypeText(GetRouteIdentifier(wpt), CniKey);
-            Cmd(CNI.GetCommand("LSK_R" + slot));
+            Cmd(CNI.LSK_R[slot]);
 
             slot++;
             // C-130 route pages accept 4 STPT entries per page (R1-R4).

@@ -80,13 +80,13 @@ public partial class FA18Uploader
         if (misc is { BaroToBeUpdated: true })
         {
             Cmd(RMFD.OSB20);
-            Cmd(Digits(UFC, misc.BaroWarn));
+            Cmd(Digits(UFC.D, misc.BaroWarn));
             Cmd(UFC.ENT);
         }
         if (misc is { RadarToBeUpdated: true })
         {
             Cmd(RMFD.OSB19);
-            Cmd(Digits(UFC, misc.RadarWarn));
+            Cmd(Digits(UFC.D, misc.RadarWarn));
             Cmd(UFC.ENT);
         }
 
@@ -109,7 +109,7 @@ public partial class FA18Uploader
                 Cmd(UFC.OPT3);
                 Cmd(Wait());
                 Cmd(UFC.OPT1);
-                Cmd(Digits(UFC, wpt.Elevation));
+                Cmd(Digits(UFC.D, wpt.Elevation));
                 Cmd(UFC.ENT);
 
                 if (doBullseye)
@@ -222,7 +222,7 @@ public partial class FA18Uploader
         {
             Cmd(UFC.OPT4);
             Cmd(Wait());
-            Cmd(Digits(UFC, i));
+            Cmd(Digits(UFC.D, i));
             Cmd(UFC.ENT);
             Cmd(Wait());
         }
@@ -234,7 +234,7 @@ public partial class FA18Uploader
         {
             var cmds = new List<ICommand>();
             cmds.Add(UFC.OPT5);
-            cmds.AddRange(Digits(UFC, i));
+            cmds.AddRange(Digits(UFC.D, i));
             cmds.Add(UFC.ENT);
             cmds.Add(Wait());
             If(IsInSequence(i), cmds.ToArray());
