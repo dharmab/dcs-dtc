@@ -189,6 +189,46 @@ public abstract partial class Uploader
         return list.ToArray();
     }
 
+    /// <summary>
+    /// Presses a key for each character of <paramref name="text"/>, converted to uppercase.
+    /// <paramref name="keyFor"/> returns the key for a character, or null to skip the character.
+    /// </summary>
+    protected void TypeText(string text, Func<char, ICommand?> keyFor)
+    {
+        foreach (var c in text.ToUpperInvariant())
+        {
+            var key = keyFor(c);
+            if (key != null)
+            {
+                Cmd(key);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Returns the first <paramref name="maxLength"/> characters of <paramref name="text"/>.
+    /// </summary>
+    protected static string Truncate(string text, int maxLength)
+    {
+        return text.Substring(0, Math.Min(maxLength, text.Length));
+    }
+
+    /// <summary>
+    /// Removes the degree, minute and second symbols, decimal points and spaces from a
+    /// coordinate, leaving the hemisphere letter and the digits.
+    /// </summary>
+    protected static string RemoveCoordinateSymbols(string coordinate)
+    {
+        return coordinate
+            .Replace(".", "")
+            .Replace("'", "")
+            .Replace("\"", "")
+            .Replace("°", "")
+            .Replace(" ", "")
+            .Replace("’", "")
+            .Replace("”", "");
+    }
+
     protected ICommand Wait(int delay = -1)
     {
         return new WaitCommand(delay);

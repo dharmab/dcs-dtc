@@ -7,6 +7,15 @@ public abstract class Device
 
     public Device() { }
 
+    /// <summary>
+    /// Returns the command named <paramref name="name"/>, or null if this device has no such
+    /// command.
+    /// </summary>
+    public Command? FindCommand(string name)
+    {
+        return this.GetType().GetProperty(name)?.GetValue(this) as Command;
+    }
+
     public Command GetCommand(string name)
     {
         //uses reflection to find the property based on name

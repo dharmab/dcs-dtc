@@ -31,7 +31,7 @@ public partial class CH47FUploader
             && !string.IsNullOrEmpty(radio.SelectedFrequency)
         )
         {
-            strToCmd(radio.SelectedFrequency.ToString());
+            TypeText(radio.SelectedFrequency.ToString(), CduKey);
             if (type == 1)
             {
                 Cmd(CDU.LSK_R2);
@@ -91,11 +91,11 @@ public partial class CH47FUploader
                 }
                 if (!string.IsNullOrEmpty(preset.Name))
                 {
-                    strToCmd(preset.Name, 8);
+                    TypeText(Truncate(preset.Name, 8), CduKey);
                     Cmd(CDU.GetCommand("LSK_L" + btn.ToString(CultureInfo.InvariantCulture)));
                 }
 
-                strToCmd(preset.Frequency.ToString());
+                TypeText(preset.Frequency.ToString(), CduKey);
                 Cmd(CDU.GetCommand("LSK_R" + btn.ToString(CultureInfo.InvariantCulture)));
             }
         }

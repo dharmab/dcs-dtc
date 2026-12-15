@@ -74,9 +74,9 @@ public partial class OH58DUploader
                     continue;
                 }
                 Cmd(LineAddress.R1);
-                strToCmd(preset.Number.ToString(CultureInfo.InvariantCulture));
+                TypeText(preset.Number.ToString(CultureInfo.InvariantCulture), KeyboardKey);
                 Cmd(Keyboard.Enter);
-                strToCmd(freq.Replace(".", ""));
+                TypeText(freq.Replace(".", ""), KeyboardKey);
                 Cmd(Keyboard.Enter);
                 var name = preset.Name;
                 if (name != null && name != "")
@@ -85,7 +85,7 @@ public partial class OH58DUploader
                     {
                         name = name.Substring(0, 7);
                     }
-                    strToCmd(name);
+                    TypeText(name, KeyboardKey);
                 }
                 Cmd(Keyboard.Enter);
             }
@@ -144,7 +144,7 @@ public partial class OH58DUploader
             {
                 Cmd(new CustomCommand("setType(" + Lua.Number(id) + ",1,0)"));
                 Cmd(Radios.ChanSelectSwitchLEFT);
-                strToCmd(mode.SelectedFrequency.Replace(".", ""));
+                TypeText(mode.SelectedFrequency.Replace(".", ""), KeyboardKey);
                 Cmd(Keyboard.Enter);
             }
             else if (!string.IsNullOrEmpty(mode.SelectedPreset))
