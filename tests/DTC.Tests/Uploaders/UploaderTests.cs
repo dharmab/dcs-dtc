@@ -147,6 +147,20 @@ public class UploaderTests
         Assert.Equal(UploadScript.Generate(withEmpty), script);
     }
 
+    [Fact]
+    public void C130SelectsAPresetForARadioWithoutPresets()
+    {
+        var cfg = (C130Configuration)Fixtures.LoadPreset("C130");
+        cfg.Upload!.Waypoints = false;
+        cfg.Upload.Route = false;
+        cfg.Radios!.Radio2.Presets = null;
+
+        var script = UploadScript.Generate(cfg);
+
+        Assert.NotNull(script);
+        Snapshot.MatchLua(script, "C130-selected-preset-without-presets");
+    }
+
     private static List<IWaypoint> Waypoints(Configuration cfg)
     {
         return cfg switch
