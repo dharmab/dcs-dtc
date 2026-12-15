@@ -21,32 +21,16 @@ public class CombatFliteXMLTests
         Snapshot.MatchText(ImportRoutes.ToText(routes), "combatflite-xml.txt");
     }
 
-    // Records a bug: the routes are sorted by name as strings, so Route 10 comes before Route 2.
     [Fact]
-    public void ParseSortsRouteNamesAsStrings()
+    public void ParseKeepsTheRoutesInFileOrder()
     {
         var oneRoute = $"<Waypoints><Waypoint>{ValidWaypoint}</Waypoint></Waypoints>";
         var content = "<Export>" + string.Concat(Enumerable.Repeat(oneRoute, 11)) + "</Export>";
 
         var routes = CombatFliteXML.Parse(content);
 
-        Assert.Equal(
-            new[]
-            {
-                "Route 0",
-                "Route 1",
-                "Route 10",
-                "Route 2",
-                "Route 3",
-                "Route 4",
-                "Route 5",
-                "Route 6",
-                "Route 7",
-                "Route 8",
-                "Route 9",
-            },
-            routes.Select(r => r.Name)
-        );
+        var expected = Enumerable.Range(0, 11).Select(i => $"Route {i}");
+        Assert.Equal(expected, routes.Select(r => r.Name));
     }
 
     [Fact]
