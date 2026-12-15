@@ -16,9 +16,26 @@ public class CombatFliteXML
         if (path == null)
             return null;
 
-        const string invalidFile = "The file is not a valid CombatFlite XML Export file.";
-
         var content = File.ReadAllText(path);
+
+        try
+        {
+            return Parse(content);
+        }
+        catch (ImportFileException e)
+        {
+            DTCMessageBox.ShowError(e.Message);
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Reads the routes from the text of a CombatFlite XML Export file. Throws
+    /// ImportFileException with a message for the user if the file is not valid.
+    /// </summary>
+    internal static ImportRoute[] Parse(string content)
+    {
+        const string invalidFile = "The file is not a valid CombatFlite XML Export file.";
 
         XDocument xmlDoc;
         try
@@ -27,15 +44,13 @@ public class CombatFliteXML
         }
         catch (XmlException)
         {
-            DTCMessageBox.ShowError(invalidFile);
-            return null;
+            throw new ImportFileException(invalidFile);
         }
 
         var routes = xmlDoc.Descendants(XName.Get("Waypoints"));
         if (routes == null || routes.Count() == 0)
         {
-            DTCMessageBox.ShowError("The CombatFlite XML Export file has no routes.");
-            return null;
+            throw new ImportFileException("The CombatFlite XML Export file has no routes.");
         }
 
         ImportRoute[] cfRoutes;
@@ -90,8 +105,7 @@ public class CombatFliteXML
         }
         catch (XmlException)
         {
-            DTCMessageBox.ShowError("The CombatFlite XML Export file is not valid.");
-            return null;
+            throw new ImportFileException("The CombatFlite XML Export file is not valid.");
         }
 
         Array.Sort(cfRoutes, (a, b) => a.Name.CompareTo(b.Name));

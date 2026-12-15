@@ -9,6 +9,8 @@ namespace DTC.New.UI.Base.Systems.WaypointImport.Types;
 
 public class CombatFlite
 {
+    private const string InvalidFile = "The file is not a valid CombatFlite file.";
+
     public static ImportRoute[]? Import()
     {
         var path = DTCOpenFileDialog.Open(
@@ -18,23 +20,39 @@ public class CombatFlite
         if (path == null)
             return null;
 
-        const string invalidFile = "The file is not a valid CombatFlite file.";
-
-        ZipArchive? zipFile = null;
-
         try
         {
-            zipFile = ZipFile.OpenRead(path);
-        }
-        catch (InvalidDataException)
-        {
-            DTCMessageBox.ShowError(invalidFile);
-            return null;
+            using var stream = File.OpenRead(path);
+            return Parse(stream);
         }
         catch (FileNotFoundException)
         {
             DTCMessageBox.ShowError("File was not found.");
             return null;
+        }
+        catch (ImportFileException e)
+        {
+            DTCMessageBox.ShowError(e.Message);
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Reads the routes from a CombatFlite mission file, which is a zip archive that contains
+    /// mission.xml. Throws ImportFileException with a message for the user if the file is not
+    /// valid.
+    /// </summary>
+    internal static ImportRoute[] Parse(Stream stream)
+    {
+        ZipArchive zipFile;
+
+        try
+        {
+            zipFile = new ZipArchive(stream, ZipArchiveMode.Read);
+        }
+        catch (InvalidDataException)
+        {
+            throw new ImportFileException(InvalidFile);
         }
 
         var entry = zipFile
@@ -42,8 +60,7 @@ public class CombatFlite
             .FirstOrDefault();
         if (entry == null)
         {
-            DTCMessageBox.ShowError(invalidFile);
-            return null;
+            throw new ImportFileException(InvalidFile);
         }
 
         var reader = new StreamReader(entry.Open(), Encoding.UTF8);
@@ -54,8 +71,7 @@ public class CombatFlite
 
         if (string.IsNullOrEmpty(content))
         {
-            DTCMessageBox.ShowError(invalidFile);
-            return null;
+            throw new ImportFileException(InvalidFile);
         }
 
         XDocument xmlDoc;
@@ -65,15 +81,13 @@ public class CombatFlite
         }
         catch (XmlException)
         {
-            DTCMessageBox.ShowError(invalidFile);
-            return null;
+            throw new ImportFileException(InvalidFile);
         }
 
         var routes = xmlDoc.Descendants(XName.Get("Route"));
         if (routes == null || routes.Count() == 0)
         {
-            DTCMessageBox.ShowError("The CombatFlite file has no routes.");
-            return null;
+            throw new ImportFileException("The CombatFlite file has no routes.");
         }
 
         ImportRoute[] cfRoutes;
@@ -116,8 +130,7 @@ public class CombatFlite
         }
         catch (XmlException)
         {
-            DTCMessageBox.ShowError("The CombatFlite file is not valid.");
-            return null;
+            throw new ImportFileException("The CombatFlite file is not valid.");
         }
 
         Array.Sort(cfRoutes, (a, b) => a.Name.CompareTo(b.Name));

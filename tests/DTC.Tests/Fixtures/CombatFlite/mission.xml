@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand from the elements that CombatFlite.Parse reads. It is not a CombatFlite export. -->
+<Mission>
+  <Routes>
+    <Route>
+      <Name>Viper 1</Name>
+      <Aircraft>
+        <Type>F-16C_50</Type>
+      </Aircraft>
+      <Waypoints>
+        <Waypoint>
+          <Name>Takeoff</Name>
+          <Lat>41.6020500</Lat>
+          <Lon>41.6076000</Lon>
+          <Altitude>32.9</Altitude>
+          <TOT>6/21/2016 10:00:00 AM</TOT>
+        </Waypoint>
+        <Waypoint>
+          <Name>Target</Name>
+          <Lat>42.1754000</Lat>
+          <Lon>42.4831000</Lon>
+          <Altitude>15000</Altitude>
+          <TOT>2016-06-21T10:25:30</TOT>
+        </Waypoint>
+        <Waypoint>
+          <Name></Name>
+          <Lat>41.9999950</Lat>
+          <Lon>41.9999940</Lon>
+          <Altitude>-12.5</Altitude>
+          <TOT>not a time</TOT>
+        </Waypoint>
+      </Waypoints>
+    </Route>
+    <Route>
+      <Name>Hog 1</Name>
+      <Aircraft>
+        <Type>A-10C_2</Type>
+      </Aircraft>
+      <Waypoints>
+        <Waypoint>
+          <Name>IP</Name>
+          <Lat>-33.8539000</Lat>
+          <Lon>-70.7613000</Lon>
+          <Altitude>5000</Altitude>
+          <TOT>21/06/2016 13:45:00</TOT>
+        </Waypoint>
+      </Waypoints>
+    </Route>
+  </Routes>
+</Mission>
