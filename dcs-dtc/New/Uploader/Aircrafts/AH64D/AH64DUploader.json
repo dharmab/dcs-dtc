@@ -1,6 +1,7 @@
 {
   "KU_PILOT": {
     "Id": 29,
+    "Type": "KU",
     "CLR": {"Id": 3001, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
     "BKS": {"Id": 3002, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
     "SPC": {"Id": 3003, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
@@ -53,6 +54,7 @@
   },
   "KU_CPG": {
     "Id": 30,
+    "Type": "KU",
     "CLR": {"Id": 3001, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
     "BKS": {"Id": 3002, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
     "SPC": {"Id": 3003, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
@@ -108,6 +110,7 @@
   },
   "MFD_PLT_RIGHT": {
     "Id": 43,
+    "Type": "MFD",
     "T1": {"Id": 3001, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
     "T2": {"Id": 3002, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
     "T3": {"Id": 3003, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
@@ -145,6 +148,7 @@
   },
   "MFD_CPG_RIGHT": {
     "Id": 45,
+    "Type": "MFD",
     "T1": {"Id": 3001, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
     "T2": {"Id": 3002, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},
     "T3": {"Id": 3003, "DelayFactor": 1, "PostDelayFactor": 0, "Activation": 1},

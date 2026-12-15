@@ -53,12 +53,12 @@ public partial class AH64DUploader
             return;
         }
 
-        Device display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
-        Device keyboard = pilot ? KU_PILOT : KU_CPG;
+        MFDDevice display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
+        KUDevice keyboard = pilot ? KU_PILOT : KU_CPG;
 
-        Cmd(display.GetCommand("WPN"));
-        Cmd(display.GetCommand("T4"));
-        Cmd(display.GetCommand("T5"));
+        Cmd(display.WPN);
+        Cmd(display.T4);
+        Cmd(display.T5);
 
         foreach (var letter in LaserCodesSystem.Letters)
         {
@@ -75,11 +75,11 @@ public partial class AH64DUploader
             }
 
             Cmd(display.GetCommand(key));
-            Cmd(keyboard.GetCommand("CLR"));
+            Cmd(keyboard.CLR);
             Cmd(Keyboard(keyboard, $"{code}"));
-            Cmd(keyboard.GetCommand("ENTER"));
+            Cmd(keyboard.ENTER);
         }
 
-        //Cmd(display.GetCommand("WPN"));*/
+        //Cmd(display.WPN);*/
     }
 }

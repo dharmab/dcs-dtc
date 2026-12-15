@@ -47,15 +47,21 @@ public partial class AH64DUploader
         return "";
     }
 
-    private void add1(Device display, Device keyboard, string? Freq, string Btn1, string Btn2)
+    private void add1(
+        MFDDevice display,
+        KUDevice keyboard,
+        string? Freq,
+        Command Btn1,
+        Command Btn2
+    )
     {
         if (Freq != null && Freq != "")
         {
-            Cmd(display.GetCommand(Btn1));
-            Cmd(display.GetCommand(Btn2));
-            Cmd(keyboard.GetCommand("CLR"));
+            Cmd(Btn1);
+            Cmd(Btn2);
+            Cmd(keyboard.CLR);
             Cmd(Keyboard(keyboard, $"{Freq}"));
-            Cmd(keyboard.GetCommand("ENTER"));
+            Cmd(keyboard.ENTER);
         }
     }
 
@@ -63,10 +69,10 @@ public partial class AH64DUploader
     {
         var radio1 = radioSystem.Radio;
 
-        Device display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
-        Device keyboard = pilot ? KU_PILOT : KU_CPG;
+        MFDDevice display = pilot ? MFD_PLT_RIGHT : MFD_CPG_RIGHT;
+        KUDevice keyboard = pilot ? KU_PILOT : KU_CPG;
 
-        Cmd(display.GetCommand("COM"));
+        Cmd(display.COM);
 
         Radio6SelectedMode[] modes = new Radio6SelectedMode[6];
         if (radio1 != null && radio1.SelectedModes != null && radio1.SelectedModes.Count > 0)
@@ -94,37 +100,37 @@ public partial class AH64DUploader
             }
             if (first)
             {
-                Cmd(display.GetCommand("B2"));
+                Cmd(display.B2);
                 first = false;
             }
             if (i == 1) //UHF
             {
-                Cmd(display.GetCommand("L2"));
+                Cmd(display.L2);
             }
             else if (i == 2) //VHF
             {
-                Cmd(display.GetCommand("L1"));
+                Cmd(display.L1);
             }
             else if (i == 3) //FM1
             {
-                Cmd(display.GetCommand("L3"));
+                Cmd(display.L3);
             }
             else if (i == 4) //FM2
             {
-                Cmd(display.GetCommand("L4"));
+                Cmd(display.L4);
             }
             else if (i == 5) //HF1
             {
-                Cmd(display.GetCommand("R1"));
+                Cmd(display.R1);
             }
 
-            Cmd(keyboard.GetCommand("CLR"));
+            Cmd(keyboard.CLR);
             Cmd(Keyboard(keyboard, $"{modes[i].SelectedFrequency}"));
-            Cmd(keyboard.GetCommand("ENTER"));
+            Cmd(keyboard.ENTER);
         }
         if (first == false)
         {
-            Cmd(display.GetCommand("COM"));
+            Cmd(display.COM);
         }
 
         //==============================
@@ -154,7 +160,7 @@ public partial class AH64DUploader
             }
 
             Cmd(display.GetCommand(btn));
-            Cmd(display.GetCommand("B6"));
+            Cmd(display.B6);
             var preset = radios[i];
             if (preset == null)
             {
@@ -173,40 +179,76 @@ public partial class AH64DUploader
                     name1 = name.Substring(4);
                 }
 
-                Cmd(display.GetCommand("T2"));
+                Cmd(display.T2);
                 if (name1 != "")
                 {
-                    Cmd(display.GetCommand("L1"));
-                    Cmd(keyboard.GetCommand("CLR"));
+                    Cmd(display.L1);
+                    Cmd(keyboard.CLR);
                     Cmd(Keyboard(keyboard, $"{name1}", 3, 8));
-                    Cmd(keyboard.GetCommand("ENTER"));
+                    Cmd(keyboard.ENTER);
                 }
 
                 if (name2 != "")
                 {
-                    Cmd(display.GetCommand("L2"));
-                    Cmd(keyboard.GetCommand("CLR"));
+                    Cmd(display.L2);
+                    Cmd(keyboard.CLR);
                     Cmd(Keyboard(keyboard, $"{name2}", 3, 3));
-                    Cmd(keyboard.GetCommand("ENTER"));
+                    Cmd(keyboard.ENTER);
                 }
             }
 
             // A preset may have fewer than 6 frequencies, for example one loaded from the
             // single Frequency property of older presets.
-            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(0), "T3", "R4");
-            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(1), "T3", "L1");
-            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(2), "T4", "L4");
-            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(3), "T4", "R4");
-            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(4), "T5", "R1");
-            add1(display, keyboard, preset.Frequencies.ElementAtOrDefault(5), "T5", "R3");
-            Cmd(display.GetCommand("B6"));
+            add1(
+                display,
+                keyboard,
+                preset.Frequencies.ElementAtOrDefault(0),
+                display.T3,
+                display.R4
+            );
+            add1(
+                display,
+                keyboard,
+                preset.Frequencies.ElementAtOrDefault(1),
+                display.T3,
+                display.L1
+            );
+            add1(
+                display,
+                keyboard,
+                preset.Frequencies.ElementAtOrDefault(2),
+                display.T4,
+                display.L4
+            );
+            add1(
+                display,
+                keyboard,
+                preset.Frequencies.ElementAtOrDefault(3),
+                display.T4,
+                display.R4
+            );
+            add1(
+                display,
+                keyboard,
+                preset.Frequencies.ElementAtOrDefault(4),
+                display.T5,
+                display.R1
+            );
+            add1(
+                display,
+                keyboard,
+                preset.Frequencies.ElementAtOrDefault(5),
+                display.T5,
+                display.R3
+            );
+            Cmd(display.B6);
         }
 
         //==============================
         //======= MODE PRESET
         //==============================
 
-        Cmd(display.GetCommand("COM"));
+        Cmd(display.COM);
         var lastPr = "0";
         for (int i = 1; i <= 5; i++) //-HF2
         {
@@ -236,25 +278,25 @@ public partial class AH64DUploader
 
             if (i == 1) //UHF
             {
-                Cmd(display.GetCommand("T2"));
+                Cmd(display.T2);
             }
             else if (i == 2) //VHF
             {
-                Cmd(display.GetCommand("T1"));
+                Cmd(display.T1);
             }
             else if (i == 3) //FM1
             {
-                Cmd(display.GetCommand("T3"));
+                Cmd(display.T3);
             }
             else if (i == 4) //FM2
             {
-                Cmd(display.GetCommand("T4"));
+                Cmd(display.T4);
             }
             else if (i == 5) //HF
             {
-                Cmd(display.GetCommand("T5"));
+                Cmd(display.T5);
             }
-            Cmd(display.GetCommand("B6"));
+            Cmd(display.B6);
         }
     }
 }
