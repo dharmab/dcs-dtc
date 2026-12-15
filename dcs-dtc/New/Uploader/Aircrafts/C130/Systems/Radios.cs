@@ -48,8 +48,7 @@ public partial class C130Uploader
 
             foreach (var preset in presets)
             {
-                var presetNo = preset.Number;
-                var pageNo = Math.Ceiling((decimal)presetNo / 4);
+                var (pageNo, line) = PageAndLine(preset.Number, 4);
                 while (inPage < pageNo)
                 {
                     Cmd(CNI.NextPage);
@@ -73,9 +72,7 @@ public partial class C130Uploader
                 Cmd(CNI.BtnSlash);
                 TypeText(preset.Frequency.ToString(), CniKey);
 
-                var btn = presetNo - (int)Math.Round((pageNo - 1) * 4, 0);
-
-                Cmd(CNI.LSK_L[btn + 1]);
+                Cmd(CNI.LSK_L[line + 1]);
             }
 
             if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)

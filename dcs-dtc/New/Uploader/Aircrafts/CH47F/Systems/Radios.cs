@@ -81,9 +81,7 @@ public partial class CH47FUploader
 
             foreach (var preset in presets)
             {
-                var presetNo = preset.Number;
-                var pageNo = Math.Ceiling((decimal)presetNo / 5);
-                var btn = presetNo - (int)Math.Round((pageNo - 1) * 5, 0);
+                var (pageNo, btn) = PageAndLine(preset.Number, 5);
                 while (inPage < pageNo)
                 {
                     Cmd(CDU.DOWN);
@@ -103,7 +101,7 @@ public partial class CH47FUploader
         if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)
         {
             var presetNo = int.Parse(radio.SelectedPreset, CultureInfo.InvariantCulture);
-            var pageNo = Math.Ceiling((decimal)presetNo / 5);
+            var (pageNo, btn) = PageAndLine(presetNo, 5);
 
             for (var i = 1; i <= 2; i++)
             { //DCS bug, it doesn’t set on the first attempt
@@ -119,7 +117,6 @@ public partial class CH47FUploader
                     inPage--;
                 }
 
-                var btn = presetNo - (int)Math.Round((pageNo - 1) * 5, 0);
                 Cmd(CDU.LSK_L[btn]);
                 inPage = 1;
             }

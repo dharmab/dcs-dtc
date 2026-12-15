@@ -42,13 +42,7 @@ public partial class F15EUploader : Base.Uploader
         if (radio == null)
             return;
 
-        if (
-            !radio.EnableGuard
-            && (radio.Presets == null || radio.Presets.Count == 0)
-            && radio.SelectedFrequency == null
-            && radio.SelectedPreset == null
-            && radio.Mode == 0
-        )
+        if (radio.IsEmpty())
         {
             return;
         }
