@@ -66,6 +66,11 @@ public class SettingsTests
         Assert.Equal(100, settings.ApacheCommandDelayMs);
         Assert.Equal(150, settings.C130CommandDelayMs);
         Assert.Equal(150, settings.A10CommandDelayMs);
+        Assert.Equal(150, settings.HarrierCommandDelayMs);
+        Assert.Equal(150, settings.ChinookCommandDelayMs);
+        Assert.Equal(150, settings.TomcatCommandDelayMs);
+        Assert.Equal(150, settings.BlackSharkCommandDelayMs);
+        Assert.Equal(150, settings.KiowaCommandDelayMs);
         Assert.Equal("Ctrl+Shift+d", settings.CaptureDialogShortcut);
         Assert.Equal("Ctrl+Shift+k", settings.KneeboardDialogShortcut);
         Assert.True(File.Exists(Path.Combine(storage.StorageFolder, "dtc-settings.json")));

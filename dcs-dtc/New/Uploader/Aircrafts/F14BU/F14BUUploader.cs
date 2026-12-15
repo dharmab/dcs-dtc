@@ -15,7 +15,7 @@ public partial class F14BUUploader : Base.Uploader
         Settings settings,
         IScriptSender sender
     )
-        : base(ac, settings.C130CommandDelayMs, sender)
+        : base(ac, settings.TomcatCommandDelayMs, sender)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.

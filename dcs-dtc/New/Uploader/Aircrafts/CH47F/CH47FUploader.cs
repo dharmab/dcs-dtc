@@ -15,7 +15,7 @@ public partial class CH47FUploader : Base.Uploader
         Settings settings,
         IScriptSender sender
     )
-        : base(ac, settings.C130CommandDelayMs, sender)
+        : base(ac, settings.ChinookCommandDelayMs, sender)
     {
         this.config = cfg;
         // Only a partial configuration lacks upload settings, and the app never uploads one.
