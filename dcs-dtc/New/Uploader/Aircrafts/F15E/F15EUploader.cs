@@ -46,14 +46,14 @@ public partial class F15EUploader : Base.Uploader
         Send();
     }
 
-    private void NavigateToMainMenu(Device display)
+    private void NavigateToMainMenu(MPDDevice display)
     {
-        IfNot(DisplayInMainMenu(display), display.GetCommand("PB11"), Wait());
-        IfNot(DisplayInMainMenu(display), display.GetCommand("PB11"), Wait());
-        If(ProgBoxed(display), display.GetCommand("PB06"), Wait());
+        IfNot(DisplayInMainMenu(display), display.PB11, Wait());
+        IfNot(DisplayInMainMenu(display), display.PB11, Wait());
+        If(ProgBoxed(display), display.PB06, Wait());
     }
 
-    private void InputCoordinate(Device device, string coord)
+    private void InputCoordinate(UFCDevice device, string coord)
     {
         var str = coord
             .Replace("°", "")
@@ -67,23 +67,23 @@ public partial class F15EUploader : Base.Uploader
         {
             if (c == 'N')
             {
-                Cmd(device.GetCommand("SHF"));
-                Cmd(device.GetCommand("D2"));
+                Cmd(device.SHF);
+                Cmd(device.D2);
             }
             else if (c == 'S')
             {
-                Cmd(device.GetCommand("SHF"));
-                Cmd(device.GetCommand("D8"));
+                Cmd(device.SHF);
+                Cmd(device.D8);
             }
             else if (c == 'E')
             {
-                Cmd(device.GetCommand("SHF"));
-                Cmd(device.GetCommand("D6"));
+                Cmd(device.SHF);
+                Cmd(device.D6);
             }
             else if (c == 'W')
             {
-                Cmd(device.GetCommand("SHF"));
-                Cmd(device.GetCommand("D4"));
+                Cmd(device.SHF);
+                Cmd(device.D4);
             }
             else
             {

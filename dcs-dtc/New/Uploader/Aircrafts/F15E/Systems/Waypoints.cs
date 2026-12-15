@@ -42,7 +42,7 @@ public partial class F15EUploader : Base.Uploader
     }
 
     private void BuildRoutes(
-        Device ufc,
+        UFCDevice ufc,
         List<Waypoint>? routeA,
         List<Waypoint>? routeB,
         List<Waypoint>? routeC
@@ -67,7 +67,7 @@ public partial class F15EUploader : Base.Uploader
     }
 
     private void InputFirstWP(
-        Device ufc,
+        UFCDevice ufc,
         List<Waypoint>? routeA,
         List<Waypoint>? routeB,
         List<Waypoint>? routeC
@@ -96,11 +96,11 @@ public partial class F15EUploader : Base.Uploader
             return;
         }
 
-        Cmd(ufc.GetCommand("MENU"));
+        Cmd(ufc.MENU);
         Cmd(Digits(ufc, wpt.Identifier.WaypointNumber));
         if (wpt.Target)
         {
-            Cmd(ufc.GetCommand("DOT"));
+            Cmd(ufc.DOT);
         }
         if (wpt.Offset)
         {
@@ -110,29 +110,29 @@ public partial class F15EUploader : Base.Uploader
             }
             Cmd(Digits(ufc, wpt.Identifier.WaypointOffsetNumber));
         }
-        Cmd(ufc.GetCommand("SHF"));
+        Cmd(ufc.SHF);
         if (route == "A")
         {
-            Cmd(ufc.GetCommand("D1"));
+            Cmd(ufc.D1);
         }
         else if (route == "B")
         {
-            Cmd(ufc.GetCommand("D3"));
+            Cmd(ufc.D3);
         }
         else if (route == "C")
         {
-            Cmd(ufc.GetCommand("D9"));
+            Cmd(ufc.D9);
         }
-        Cmd(ufc.GetCommand("PB10"));
+        Cmd(ufc.PB10);
     }
 
-    private void InputDecimalDigits(Device ufc, string decimalString)
+    private void InputDecimalDigits(UFCDevice ufc, string decimalString)
     {
         foreach (char c in decimalString)
         {
             if (c == '.')
             {
-                Cmd(ufc.GetCommand("DOT"));
+                Cmd(ufc.DOT);
             }
             else
             {
@@ -141,29 +141,29 @@ public partial class F15EUploader : Base.Uploader
         }
     }
 
-    private void InputRelativeLatOrLong(Device ufc, string direction, int value)
+    private void InputRelativeLatOrLong(UFCDevice ufc, string direction, int value)
     {
-        Cmd(ufc.GetCommand("SHF"));
+        Cmd(ufc.SHF);
         if (direction == "N" || direction == "E")
         {
-            Cmd(ufc.GetCommand("D1"));
+            Cmd(ufc.D1);
         }
         else if (direction == "S" || direction == "W")
         {
-            Cmd(ufc.GetCommand("D3"));
+            Cmd(ufc.D3);
         }
         InputDecimalDigits(ufc, value.ToString(CultureInfo.InvariantCulture));
     }
 
-    private void BuildWaypoints(Device ufc, List<Waypoint> waypoints, string route)
+    private void BuildWaypoints(UFCDevice ufc, List<Waypoint> waypoints, string route)
     {
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("CLR"));
-        Cmd(ufc.GetCommand("MENU"));
-        Cmd(ufc.GetCommand("SHF"));
-        Cmd(ufc.GetCommand("D3"));
-        Cmd(ufc.GetCommand("PB10"));
-        Cmd(ufc.GetCommand("PB10"));
+        Cmd(ufc.CLR);
+        Cmd(ufc.CLR);
+        Cmd(ufc.MENU);
+        Cmd(ufc.SHF);
+        Cmd(ufc.D3);
+        Cmd(ufc.PB10);
+        Cmd(ufc.PB10);
         foreach (var wpt in waypoints)
         {
             string ufcString = "";
@@ -178,17 +178,17 @@ public partial class F15EUploader : Base.Uploader
                 if (wpt.Identifier.WaypointOffsetNumber > 1)
                 {
                     // Go back to menu to reset coordinates mode if inputting multiple offset/aim points sequentially
-                    Cmd(ufc.GetCommand("CLR"));
-                    Cmd(ufc.GetCommand("CLR"));
-                    Cmd(ufc.GetCommand("MENU"));
-                    Cmd(ufc.GetCommand("SHF"));
-                    Cmd(ufc.GetCommand("D3"));
-                    Cmd(ufc.GetCommand("PB10"));
-                    Cmd(ufc.GetCommand("PB10"));
+                    Cmd(ufc.CLR);
+                    Cmd(ufc.CLR);
+                    Cmd(ufc.MENU);
+                    Cmd(ufc.SHF);
+                    Cmd(ufc.D3);
+                    Cmd(ufc.PB10);
+                    Cmd(ufc.PB10);
                 }
                 //Enter Offset PT
                 Cmd(Digits(ufc, wpt.Identifier.WaypointNumber));
-                Cmd(ufc.GetCommand("DOT"));
+                Cmd(ufc.DOT);
                 if (wpt.Target)
                 {
                     Cmd(Digits(ufc, 0));
@@ -204,83 +204,83 @@ public partial class F15EUploader : Base.Uploader
                 }
             }
 
-            Cmd(ufc.GetCommand("SHF"));
+            Cmd(ufc.SHF);
             if (route == "A")
             {
-                Cmd(ufc.GetCommand("D1"));
+                Cmd(ufc.D1);
             }
             else if (route == "B")
             {
-                Cmd(ufc.GetCommand("D3"));
+                Cmd(ufc.D3);
             }
             else if (route == "C")
             {
-                Cmd(ufc.GetCommand("D9"));
+                Cmd(ufc.D9);
             }
-            Cmd(ufc.GetCommand("PB01"));
+            Cmd(ufc.PB01);
             Cmd(Wait(500));
 
             StartIf(UFCScratchPadDifferent(ufc, ufcString));
             {
-                Cmd(ufc.GetCommand("CLR"));
-                Cmd(ufc.GetCommand("CLR"));
+                Cmd(ufc.CLR);
+                Cmd(ufc.CLR);
                 Cmd(Digits(ufc, wpt.Identifier.WaypointNumber)); // No need to account for offset or aim pts. Jet already handles that.
-                Cmd(ufc.GetCommand("DOT"));
-                Cmd(ufc.GetCommand("SHF"));
+                Cmd(ufc.DOT);
+                Cmd(ufc.SHF);
                 if (route == "A")
                 {
-                    Cmd(ufc.GetCommand("D1"));
+                    Cmd(ufc.D1);
                 }
                 else if (route == "B")
                 {
-                    Cmd(ufc.GetCommand("D3"));
+                    Cmd(ufc.D3);
                 }
                 else if (route == "C")
                 {
-                    Cmd(ufc.GetCommand("D9"));
+                    Cmd(ufc.D9);
                 }
-                Cmd(ufc.GetCommand("PB01"));
+                Cmd(ufc.PB01);
                 Cmd(Wait(500));
             }
             EndIf();
             StartIf(UFCScratchPadDifferent(ufc, ufcString));
             {
                 Cmd(Digits(ufc, wpt.Identifier.WaypointNumber));
-                Cmd(ufc.GetCommand("SHF"));
+                Cmd(ufc.SHF);
                 if (route == "A")
                 {
-                    Cmd(ufc.GetCommand("D1"));
+                    Cmd(ufc.D1);
                 }
                 else if (route == "B")
                 {
-                    Cmd(ufc.GetCommand("D3"));
+                    Cmd(ufc.D3);
                 }
                 else if (route == "C")
                 {
-                    Cmd(ufc.GetCommand("D9"));
+                    Cmd(ufc.D9);
                 }
-                Cmd(ufc.GetCommand("PB01"));
+                Cmd(ufc.PB01);
             }
             EndIf();
 
             if (wpt.Target && !wpt.Offset)
             {
                 Cmd(Digits(ufc, wpt.Identifier.WaypointNumber));
-                Cmd(ufc.GetCommand("DOT"));
-                Cmd(ufc.GetCommand("SHF"));
+                Cmd(ufc.DOT);
+                Cmd(ufc.SHF);
                 if (route == "A")
                 {
-                    Cmd(ufc.GetCommand("D1"));
+                    Cmd(ufc.D1);
                 }
                 else if (route == "B")
                 {
-                    Cmd(ufc.GetCommand("D3"));
+                    Cmd(ufc.D3);
                 }
                 else if (route == "C")
                 {
-                    Cmd(ufc.GetCommand("D9"));
+                    Cmd(ufc.D9);
                 }
-                Cmd(ufc.GetCommand("PB01"));
+                Cmd(ufc.PB01);
             }
 
             if (wpt.Offset && wpt.UseRelativeOffsetBearingAndRange)
@@ -288,49 +288,49 @@ public partial class F15EUploader : Base.Uploader
                 // A preset file can enable an offset that it sets to null. The uploader
                 // enters the defaults that a new waypoint has.
                 var bearingAndRange = wpt.RelativeOffsetBearingAndRange ?? new();
-                Cmd(ufc.GetCommand("PB04"));
-                Cmd(ufc.GetCommand("PB04"));
+                Cmd(ufc.PB04);
+                Cmd(ufc.PB04);
                 InputDecimalDigits(
                     ufc,
                     bearingAndRange.Range.ToString(CultureInfo.InvariantCulture)
                 );
-                Cmd(ufc.GetCommand("PB02"));
+                Cmd(ufc.PB02);
                 Cmd(Digits(ufc, bearingAndRange.Direction));
-                Cmd(ufc.GetCommand("PB03"));
+                Cmd(ufc.PB03);
             }
             else if (wpt.Offset && wpt.UseRelativeOffsetLatLong)
             {
                 var latLong = wpt.RelativeOffsetLatLong ?? new();
-                Cmd(ufc.GetCommand("PB04"));
-                Cmd(ufc.GetCommand("PB04"));
-                Cmd(ufc.GetCommand("PB04"));
+                Cmd(ufc.PB04);
+                Cmd(ufc.PB04);
+                Cmd(ufc.PB04);
                 InputCoordinate(
                     ufc,
                     latLong.LatitudeDirection
                         + (latLong.RelativeLatitude != 0 ? latLong.RelativeLatitude : 1)
                 );
-                Cmd(ufc.GetCommand("PB02"));
+                Cmd(ufc.PB02);
                 InputCoordinate(
                     ufc,
                     latLong.LongitudeDirection
                         + (latLong.RelativeLongitude != 0 ? latLong.RelativeLongitude : 1)
                 );
-                Cmd(ufc.GetCommand("PB03"));
+                Cmd(ufc.PB03);
             }
             else
             {
                 InputCoordinate(ufc, wpt.Latitude);
-                Cmd(ufc.GetCommand("PB02"));
+                Cmd(ufc.PB02);
 
                 InputCoordinate(ufc, wpt.Longitude);
-                Cmd(ufc.GetCommand("PB03"));
+                Cmd(ufc.PB03);
 
                 Cmd(Digits(ufc, wpt.MEA));
-                Cmd(ufc.GetCommand("PB08"));
+                Cmd(ufc.PB08);
             }
 
             Cmd(Digits(ufc, wpt.Elevation));
-            Cmd(ufc.GetCommand("PB07"));
+            Cmd(ufc.PB07);
         }
     }
 
