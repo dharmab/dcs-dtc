@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using System.Text;
 using DTC.New.Presets.V2.Base;
+using DTC.New.Presets.V2.Base.Systems;
 using DTC.Utilities.Network;
 
 namespace DTC.New.Uploader.Base;
@@ -227,6 +228,45 @@ public abstract partial class Uploader
             .Replace(" ", "")
             .Replace("’", "")
             .Replace("”", "");
+    }
+
+    /// <summary>
+    /// Returns the waypoints with the given sequence numbers, in the order of
+    /// <paramref name="sequences"/>. Skips a sequence number that has no waypoint. If several
+    /// waypoints have the same sequence number, returns the first.
+    /// </summary>
+    protected static List<T> SelectBySequence<T>(
+        IEnumerable<T> waypoints,
+        IEnumerable<int> sequences
+    )
+        where T : IWaypoint
+    {
+        var list = new List<T>();
+        foreach (var seq in sequences)
+        {
+            var wpt = waypoints.FirstOrDefault(w => w.Sequence == seq);
+            if (wpt != null)
+            {
+                list.Add(wpt);
+            }
+        }
+        return list;
+    }
+
+    /// <summary>
+    /// Reads the first and last sequence numbers of a route range from the route's waypoint
+    /// list, which contains the two ends of the range. A missing end equals the start, and a
+    /// reversed range is swapped. <paramref name="rangeEnds"/> must not be empty.
+    /// </summary>
+    protected static (int From, int To) ReadRange(List<int> rangeEnds)
+    {
+        var from = rangeEnds[0];
+        var to = rangeEnds.Count > 1 ? rangeEnds[1] : from;
+        if (to < from)
+        {
+            (from, to) = (to, from);
+        }
+        return (from, to);
     }
 
     protected ICommand Wait(int delay = -1)
