@@ -63,45 +63,37 @@ public class CombatFliteXMLTests
         Assert.Equal("The CombatFlite XML Export file has no routes.", e.Message);
     }
 
-    [Fact]
-    public void ParseRejectsAWaypointWithAnEmptyPosition()
-    {
-        var content = Waypoints(
-            "<Name>WP</Name><Position><Latitude /><Longitude>41.6</Longitude><Altitude>100</Altitude></Position>"
-        );
-
-        var e = Assert.Throws<ImportFileException>(() => CombatFliteXML.Parse(content));
-        Assert.Equal("The CombatFlite XML Export file is not valid.", e.Message);
-    }
-
-    // Records a bug: a missing element throws InvalidOperationException, which the import
-    // dialog does not catch, so the app crashes.
     [Theory]
     [InlineData(
-        "<Position><Latitude>41.6</Latitude><Longitude>41.6</Longitude><Altitude>100</Altitude></Position>"
+        "<Position><Latitude>41.6</Latitude><Longitude>41.6</Longitude><Altitude>100</Altitude></Position>",
+        "Waypoint 1 of Route 0 has no Name element."
     )]
-    [InlineData("<Name>WP</Name>")]
+    [InlineData("<Name>WP</Name>", "Waypoint 1 of Route 0 has no Position element.")]
     [InlineData(
-        "<Name>WP</Name><Position><Latitude>41.6</Latitude><Longitude>41.6</Longitude></Position>"
+        "<Name>WP</Name><Position><Latitude>41.6</Latitude><Longitude>41.6</Longitude></Position>",
+        "Waypoint 1 of Route 0 has no Altitude element."
     )]
-    public void ParseThrowsForAMissingWaypointElement(string waypointElements)
+    [InlineData(
+        "<Name>WP</Name><Position><Latitude></Latitude><Longitude>41.6</Longitude><Altitude>100</Altitude></Position>",
+        "Waypoint 1 of Route 0 has an invalid position: , 41.6."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Position><Latitude>north</Latitude><Longitude>41.6</Longitude><Altitude>100</Altitude></Position>",
+        "Waypoint 1 of Route 0 has an invalid position: north, 41.6."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Position><Latitude>41.6</Latitude><Longitude>181</Longitude><Altitude>100</Altitude></Position>",
+        "Waypoint 1 of Route 0 has an invalid position: 41.6, 181."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Position><Latitude>41.6</Latitude><Longitude>41.6</Longitude><Altitude>high</Altitude></Position>",
+        "Waypoint 1 of Route 0 has an invalid Altitude: high."
+    )]
+    public void ParseRejectsAnInvalidWaypoint(string waypointElements, string message)
     {
-        Assert.Throws<InvalidOperationException>(() =>
+        var e = Assert.Throws<ImportFileException>(() =>
             CombatFliteXML.Parse(Waypoints(waypointElements))
         );
-    }
-
-    // Records a bug: a non-numeric value throws FormatException, which the import dialog does
-    // not catch, so the app crashes.
-    [Theory]
-    [InlineData(
-        "<Name>WP</Name><Position><Latitude>north</Latitude><Longitude>41.6</Longitude><Altitude>100</Altitude></Position>"
-    )]
-    [InlineData(
-        "<Name>WP</Name><Position><Latitude>41.6</Latitude><Longitude>41.6</Longitude><Altitude>high</Altitude></Position>"
-    )]
-    public void ParseThrowsForANonNumericWaypointValue(string waypointElements)
-    {
-        Assert.Throws<FormatException>(() => CombatFliteXML.Parse(Waypoints(waypointElements)));
+        Assert.Equal(message, e.Message);
     }
 }

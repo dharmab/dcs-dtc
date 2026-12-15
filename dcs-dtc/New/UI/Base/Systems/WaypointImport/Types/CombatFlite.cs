@@ -90,52 +90,42 @@ public class CombatFlite
             throw new ImportFileException("The CombatFlite file has no routes.");
         }
 
-        ImportRoute[] cfRoutes;
-
-        try
-        {
-            cfRoutes = routes
-                .Select(r => new ImportRoute
-                {
-                    Name = r.Descendants(XName.Get("Name")).First().Value,
-                    Aircraft = r.Descendants(XName.Get("Aircraft"))
-                        .First()
-                        .Descendants(XName.Get("Type"))
-                        .First()
-                        .Value,
-                    Waypoints = r.Descendants(XName.Get("Waypoint"))
-                        .Select(
-                            (w, index) =>
-                                new ImportWaypoint
-                                {
-                                    Sequence = index + 1,
-                                    Name = w.Descendants(XName.Get("Name")).First().Value,
-                                    Coordinate = Coordinate.FromDCS(
-                                        w.Descendants(XName.Get("Lat")).First().Value,
-                                        w.Descendants(XName.Get("Lon")).First().Value
-                                    ) ?? throw new XmlException("A waypoint has no position."),
-                                    Elevation = (int)
-                                        decimal.Parse(
-                                            w.Descendants(XName.Get("Altitude")).First().Value,
-                                            CultureInfo.InvariantCulture
-                                        ),
-                                    TimeOverSteerpoint = ParseTOT(
-                                        w.Descendants(XName.Get("TOT")).First().Value
-                                    ),
-                                }
-                        )
-                        .ToArray(),
-                })
-                .ToArray();
-        }
-        catch (XmlException)
-        {
-            throw new ImportFileException("The CombatFlite file is not valid.");
-        }
+        var cfRoutes = routes.Select(ParseRoute).ToArray();
 
         Array.Sort(cfRoutes, (a, b) => a.Name.CompareTo(b.Name));
 
         return cfRoutes;
+    }
+
+    private static ImportRoute ParseRoute(XElement route)
+    {
+        var name = ImportValues.Value(route, "Name", "A route");
+        var routeOwner = $"Route {name}";
+        var aircraft = ImportValues.Element(route, "Aircraft", routeOwner);
+
+        return new ImportRoute
+        {
+            Name = name,
+            Aircraft = ImportValues.Value(aircraft, "Type", $"The aircraft of route {name}"),
+            Waypoints = route
+                .Descendants(XName.Get("Waypoint"))
+                .Select(
+                    (w, index) =>
+                    {
+                        var sequence = index + 1;
+                        var owner = $"Waypoint {sequence} of route {name}";
+                        return new ImportWaypoint
+                        {
+                            Sequence = sequence,
+                            Name = ImportValues.Value(w, "Name", owner),
+                            Coordinate = ImportValues.Position(w, "Lat", "Lon", owner),
+                            Elevation = ImportValues.Elevation(w, "Altitude", owner),
+                            TimeOverSteerpoint = ParseTOT(ImportValues.Value(w, "TOT", owner)),
+                        };
+                    }
+                )
+                .ToArray(),
+        };
     }
 
     private static string ParseTOT(string value)

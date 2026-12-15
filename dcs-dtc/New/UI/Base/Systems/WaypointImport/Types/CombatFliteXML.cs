@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using System.Xml;
+﻿using System.Xml;
 using System.Xml.Linq;
 using DTC.Utilities;
 
@@ -53,63 +52,40 @@ public class CombatFliteXML
             throw new ImportFileException("The CombatFlite XML Export file has no routes.");
         }
 
-        ImportRoute[] cfRoutes;
-
-        try
-        {
-            cfRoutes = routes
-                .Select(
-                    (r, routeIndex) =>
-                        new ImportRoute
-                        {
-                            Name = "Route " + routeIndex++,
-                            Aircraft = "Unknown",
-                            Waypoints = r.Descendants(XName.Get("Waypoint"))
-                                .Select(
-                                    (w, index) =>
-                                        new ImportWaypoint
-                                        {
-                                            Sequence = index + 1,
-                                            Name = w.Descendants(XName.Get("Name")).First().Value,
-                                            Coordinate = Coordinate.FromDCS(
-                                                w.Descendants(XName.Get("Position"))
-                                                    .First()
-                                                    .Descendants(XName.Get("Latitude"))
-                                                    .First()
-                                                    .Value,
-                                                w.Descendants(XName.Get("Position"))
-                                                    .First()
-                                                    .Descendants(XName.Get("Longitude"))
-                                                    .First()
-                                                    .Value
-                                            )
-                                                ?? throw new XmlException(
-                                                    "A waypoint has no position."
-                                                ),
-                                            Elevation = (int)
-                                                decimal.Parse(
-                                                    w.Descendants(XName.Get("Position"))
-                                                        .First()
-                                                        .Descendants(XName.Get("Altitude"))
-                                                        .First()
-                                                        .Value,
-                                                    CultureInfo.InvariantCulture
-                                                ),
-                                            TimeOverSteerpoint = "00:00:00",
-                                        }
-                                )
-                                .ToArray(),
-                        }
-                )
-                .ToArray();
-        }
-        catch (XmlException)
-        {
-            throw new ImportFileException("The CombatFlite XML Export file is not valid.");
-        }
+        var cfRoutes = routes
+            .Select(
+                (r, routeIndex) =>
+                {
+                    var name = "Route " + routeIndex;
+                    return new ImportRoute
+                    {
+                        Name = name,
+                        Aircraft = "Unknown",
+                        Waypoints = r.Descendants(XName.Get("Waypoint"))
+                            .Select((w, index) => ParseWaypoint(w, index + 1, name))
+                            .ToArray(),
+                    };
+                }
+            )
+            .ToArray();
 
         Array.Sort(cfRoutes, (a, b) => a.Name.CompareTo(b.Name));
 
         return cfRoutes;
+    }
+
+    private static ImportWaypoint ParseWaypoint(XElement waypoint, int sequence, string routeName)
+    {
+        var owner = $"Waypoint {sequence} of {routeName}";
+        var position = ImportValues.Element(waypoint, "Position", owner);
+
+        return new ImportWaypoint
+        {
+            Sequence = sequence,
+            Name = ImportValues.Value(waypoint, "Name", owner),
+            Coordinate = ImportValues.Position(position, "Latitude", "Longitude", owner),
+            Elevation = ImportValues.Elevation(position, "Altitude", owner),
+            TimeOverSteerpoint = "00:00:00",
+        };
     }
 }
