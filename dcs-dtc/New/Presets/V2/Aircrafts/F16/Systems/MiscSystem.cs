@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Text.RegularExpressions;
+using DTC.New.Presets.V2.Base.Systems;
 
 namespace DTC.New.Presets.V2.Aircrafts.F16.Systems;
 
@@ -157,16 +158,7 @@ public class MiscSystem
     {
         if (int.TryParse(txt, out int val))
         {
-            if (
-                txt.Length == 4
-                && (txt.Substring(0, 1) == "1" || txt.Substring(0, 1) == "2")
-                && int.Parse(txt.Substring(1, 1)) >= 1
-                && int.Parse(txt.Substring(1, 1)) <= 8
-                && int.Parse(txt.Substring(2, 1)) >= 1
-                && int.Parse(txt.Substring(2, 1)) <= 8
-                && int.Parse(txt.Substring(3, 1)) >= 1
-                && int.Parse(txt.Substring(3, 1)) <= 8
-            )
+            if (LaserCode.IsValid(txt))
             {
                 TGPCode = val;
             }
@@ -178,16 +170,7 @@ public class MiscSystem
     {
         if (int.TryParse(txt, out int val))
         {
-            if (
-                txt.Length == 4
-                && (txt.Substring(0, 1) == "1" || txt.Substring(0, 1) == "2")
-                && int.Parse(txt.Substring(1, 1)) >= 1
-                && int.Parse(txt.Substring(1, 1)) <= 8
-                && int.Parse(txt.Substring(2, 1)) >= 1
-                && int.Parse(txt.Substring(2, 1)) <= 8
-                && int.Parse(txt.Substring(3, 1)) >= 1
-                && int.Parse(txt.Substring(3, 1)) <= 8
-            )
+            if (LaserCode.IsValid(txt))
             {
                 LSTCode = val;
             }
