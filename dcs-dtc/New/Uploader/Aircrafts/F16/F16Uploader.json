@@ -38,6 +38,7 @@
 	},
 	"LMFD": {
 		"Id": 24,
+		"Type": "MFD",
 		"OSB01": {"Id": 3001, "DelayFactor": 0.25, "PostDelayFactor": 0, "Activation": 1},
 		"OSB02": {"Id": 3002, "DelayFactor": 0.25, "PostDelayFactor": 0, "Activation": 1},
 		"OSB03": {"Id": 3003, "DelayFactor": 0.25, "PostDelayFactor": 0, "Activation": 1},
@@ -61,6 +62,7 @@
 	},
 	"RMFD": {
 		"Id": 25,
+		"Type": "MFD",
 		"OSB01": {"Id": 3001, "DelayFactor": 0.25, "PostDelayFactor": 0, "Activation": 1},
 		"OSB02": {"Id": 3002, "DelayFactor": 0.25, "PostDelayFactor": 0, "Activation": 1},
 		"OSB03": {"Id": 3003, "DelayFactor": 0.25, "PostDelayFactor": 0, "Activation": 1},

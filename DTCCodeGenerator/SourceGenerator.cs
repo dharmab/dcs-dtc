@@ -14,6 +14,13 @@ namespace DTCCodeGenerator;
 /// AdditionalFiles. Each top-level JSON object becomes a <c>Device</c>, and each object inside a
 /// device becomes a <c>Command</c>.
 /// </summary>
+/// <remarks>
+/// Devices with the same <c>"Type"</c>, such as <c>"Type": "MFD"</c> on the left and right MFDs,
+/// derive from a generated abstract class named after the type, such as <c>MFDDevice</c>. Code
+/// that works with either device takes the abstract class and refers to its commands as
+/// properties. The abstract class has the commands of the first device with the type. If a later
+/// device lacks one of those commands, the build fails.
+/// </remarks>
 [Generator]
 public sealed class SourceGenerator : IIncrementalGenerator
 {
@@ -23,6 +30,11 @@ public sealed class SourceGenerator : IIncrementalGenerator
         "PostDelayFactor",
         "Activation",
     ];
+
+    /// <summary>
+    /// The device property that names a shared device type, such as <c>"Type": "MFD"</c>.
+    /// </summary>
+    private const string SharedTypeProperty = "Type";
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
@@ -96,6 +108,8 @@ public sealed class SourceGenerator : IIncrementalGenerator
             """
         );
 
+        // Maps each shared device type to the commands of its abstract class.
+        var sharedTypes = new Dictionary<string, HashSet<string>>();
         foreach (var device in document.RootElement.EnumerateObject())
         {
             if (device.Value.ValueKind != JsonValueKind.Object)
@@ -103,10 +117,23 @@ public sealed class SourceGenerator : IIncrementalGenerator
                 continue;
             }
 
+            string? sharedClassName = null;
+            var sharedCommands = new HashSet<string>();
+            if (device.Value.TryGetProperty(SharedTypeProperty, out var sharedType))
+            {
+                sharedClassName = sharedType.GetString() + "Device";
+                if (!sharedTypes.TryGetValue(sharedClassName, out sharedCommands))
+                {
+                    sharedCommands = new HashSet<string>(GetCommands(device).Select(c => c.Name));
+                    sharedTypes.Add(sharedClassName, sharedCommands);
+                    AppendSharedDeviceClass(source, sharedClassName, sharedCommands);
+                }
+            }
+
             source.Append(
                 $"public {device.Name}Device {device.Name} {{ get; set; }} = new {device.Name}Device();"
             );
-            AppendClass(source, device, isDevice: true);
+            AppendDeviceClass(source, device, sharedClassName, sharedCommands);
         }
 
         source.Append("}}");
@@ -116,36 +143,95 @@ public sealed class SourceGenerator : IIncrementalGenerator
         return SourceText.From(tree.GetRoot().NormalizeWhitespace().ToFullString(), Encoding.UTF8);
     }
 
-    private static void AppendClass(StringBuilder source, JsonProperty json, bool isDevice)
+    private static List<JsonProperty> GetCommands(JsonProperty device)
     {
-        var baseClass = isDevice ? "Device" : "Command";
-        var className = json.Name + baseClass;
-        var children = json.Value.EnumerateObject().ToList();
-        var commands = children.Where(child => child.Value.ValueKind == JsonValueKind.Object);
+        return device
+            .Value.EnumerateObject()
+            .Where(child => child.Value.ValueKind == JsonValueKind.Object)
+            .ToList();
+    }
+
+    /// <summary>
+    /// Appends the abstract class of a shared device type. Each command is an abstract property,
+    /// so that each device keeps its own command IDs and delays.
+    /// </summary>
+    private static void AppendSharedDeviceClass(
+        StringBuilder source,
+        string className,
+        IEnumerable<string> commandNames
+    )
+    {
+        source.Append($"[ExcludeFromCodeCoverage] public abstract class {className} : Device {{");
+        foreach (var commandName in commandNames)
+        {
+            source.Append($"public abstract Command {commandName} {{ get; }}");
+        }
+        source.Append("}");
+    }
+
+    /// <summary>
+    /// Appends the class of a device. If the device has a shared type, the class derives from the
+    /// shared type's class and overrides its commands.
+    /// </summary>
+    private static void AppendDeviceClass(
+        StringBuilder source,
+        JsonProperty device,
+        string? sharedClassName,
+        ISet<string> sharedCommands
+    )
+    {
+        var className = device.Name + "Device";
+        var baseClass = sharedClassName ?? "Device";
+        var commands = GetCommands(device);
 
         source.Append($"[ExcludeFromCodeCoverage] public class {className} : {baseClass} {{");
 
-        if (isDevice)
+        source.Append($"public {className}() {{");
+        foreach (var command in commands)
         {
-            source.Append($"public {className}() {{");
-            foreach (var command in commands)
-            {
-                source.Append($"this.{command.Name} = new {command.Name}Command(this);");
-            }
-            source.Append("}");
-            source.Append($"public override string Name {{ get; }} = \"{json.Name}\";");
+            source.Append($"this.{command.Name} = new {command.Name}Command(this);");
         }
-        else
+        source.Append("}");
+        source.Append($"public override string Name {{ get; }} = \"{device.Name}\";");
+
+        foreach (var command in commands)
         {
-            source.Append($"public {className}(Device device) : base(device) {{ }}");
+            // An override returns Command, the type of the abstract property. With a covariant
+            // return type, Type.GetProperty would find both properties and throw
+            // AmbiguousMatchException, which breaks Device.GetCommand.
+            var isShared = sharedCommands.Contains(command.Name);
+            var declaration = isShared
+                ? $"public override Command {command.Name} {{ get; }}"
+                : $"public {command.Name}Command {command.Name} {{ get; }}";
+            source.Append(declaration);
+            AppendCommandClass(source, command);
         }
 
-        foreach (var child in children)
+        AppendNumberProperties(source, device);
+        source.Append("}");
+    }
+
+    private static void AppendCommandClass(StringBuilder source, JsonProperty command)
+    {
+        var className = command.Name + "Command";
+        source.Append($"[ExcludeFromCodeCoverage] public class {className} : Command {{");
+        source.Append($"public {className}(Device device) : base(device) {{ }}");
+        AppendNumberProperties(source, command);
+        source.Append("}");
+    }
+
+    /// <summary>
+    /// Appends a property for each number in the JSON object, such as <c>Id</c> and
+    /// <c>DelayFactor</c>.
+    /// </summary>
+    private static void AppendNumberProperties(StringBuilder source, JsonProperty json)
+    {
+        foreach (var child in json.Value.EnumerateObject())
         {
-            if (child.Value.ValueKind == JsonValueKind.Object)
+            var isNumber = child.Value.ValueKind != JsonValueKind.Object;
+            var isSharedType = child.Name == SharedTypeProperty;
+            if (!isNumber || isSharedType)
             {
-                source.Append($"public {child.Name}Command {child.Name} {{ get; }}");
-                AppendClass(source, child, isDevice: false);
                 continue;
             }
 
@@ -159,7 +245,5 @@ public sealed class SourceGenerator : IIncrementalGenerator
             var suffix = isDecimal ? "M" : "";
             source.Append($"public override {type} {child.Name} {{ get; }} = {literal}{suffix};");
         }
-
-        source.Append("}");
     }
 }
