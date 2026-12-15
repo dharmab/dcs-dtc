@@ -88,40 +88,69 @@ public class CombatFliteTests
         Assert.Equal("The CombatFlite file has no routes.", e.Message);
     }
 
-    [Fact]
-    public void ParseRejectsAWaypointWithAnEmptyPosition()
+    [Theory]
+    [InlineData(
+        "<Lat>41.6</Lat><Lon>41.6</Lon><Altitude>100</Altitude><TOT>10:00:00</TOT>",
+        "Waypoint 1 of route Route has no Name element."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lon>41.6</Lon><Altitude>100</Altitude><TOT>10:00:00</TOT>",
+        "Waypoint 1 of route Route has no Lat element."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat>41.6</Lat><Lon>41.6</Lon><TOT>10:00:00</TOT>",
+        "Waypoint 1 of route Route has no Altitude element."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat>41.6</Lat><Lon>41.6</Lon><Altitude>100</Altitude>",
+        "Waypoint 1 of route Route has no TOT element."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat></Lat><Lon>41.6</Lon><Altitude>100</Altitude><TOT />",
+        "Waypoint 1 of route Route has an invalid position: , 41.6."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat>north</Lat><Lon>41.6</Lon><Altitude>100</Altitude><TOT />",
+        "Waypoint 1 of route Route has an invalid position: north, 41.6."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat>91</Lat><Lon>41.6</Lon><Altitude>100</Altitude><TOT />",
+        "Waypoint 1 of route Route has an invalid position: 91, 41.6."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat>41.6</Lat><Lon>-180.5</Lon><Altitude>100</Altitude><TOT />",
+        "Waypoint 1 of route Route has an invalid position: 41.6, -180.5."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat>NaN</Lat><Lon>41.6</Lon><Altitude>100</Altitude><TOT />",
+        "Waypoint 1 of route Route has an invalid position: NaN, 41.6."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat>41.6</Lat><Lon>41.6</Lon><Altitude>high</Altitude><TOT />",
+        "Waypoint 1 of route Route has an invalid Altitude: high."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat>41.6</Lat><Lon>41.6</Lon><Altitude>1e10</Altitude><TOT />",
+        "Waypoint 1 of route Route has an invalid Altitude: 1e10."
+    )]
+    [InlineData(
+        "<Name>WP</Name><Lat>41.6</Lat><Lon>41.6</Lon><Altitude>10000000000</Altitude><TOT />",
+        "Waypoint 1 of route Route has an invalid Altitude: 10000000000."
+    )]
+    public void ParseRejectsAnInvalidWaypoint(string waypointElements, string message)
     {
-        var mission = MissionWithWaypoint(
-            "<Name>WP</Name><Lat></Lat><Lon>41.6</Lon><Altitude>100</Altitude><TOT>10:00:00</TOT>"
-        );
+        var mission = MissionWithWaypoint(waypointElements);
 
         var e = Assert.Throws<ImportFileException>(() => CombatFlite.Parse(Zip(mission)));
-        Assert.Equal("The CombatFlite file is not valid.", e.Message);
+        Assert.Equal(message, e.Message);
     }
 
-    // Records a bug: a missing element throws InvalidOperationException, which the import
-    // dialog does not catch, so the app crashes.
-    [Theory]
-    [InlineData("<Lat>41.6</Lat><Lon>41.6</Lon><Altitude>100</Altitude><TOT>10:00:00</TOT>")]
-    [InlineData("<Name>WP</Name><Lon>41.6</Lon><Altitude>100</Altitude><TOT>10:00:00</TOT>")]
-    [InlineData("<Name>WP</Name><Lat>41.6</Lat><Lon>41.6</Lon><TOT>10:00:00</TOT>")]
-    [InlineData("<Name>WP</Name><Lat>41.6</Lat><Lon>41.6</Lon><Altitude>100</Altitude>")]
-    public void ParseThrowsForAMissingWaypointElement(string waypointElements)
+    [Fact]
+    public void ParseRejectsARouteWithoutAnAircraftType()
     {
-        var mission = MissionWithWaypoint(waypointElements);
+        var mission = MissionWithWaypoint(ValidWaypoint).Replace("<Type>F-16C_50</Type>", "");
 
-        Assert.Throws<InvalidOperationException>(() => CombatFlite.Parse(Zip(mission)));
-    }
-
-    // Records a bug: a non-numeric value throws FormatException, which the import dialog does
-    // not catch, so the app crashes.
-    [Theory]
-    [InlineData("<Name>WP</Name><Lat>north</Lat><Lon>41.6</Lon><Altitude>100</Altitude><TOT />")]
-    [InlineData("<Name>WP</Name><Lat>41.6</Lat><Lon>41.6</Lon><Altitude>high</Altitude><TOT />")]
-    public void ParseThrowsForANonNumericWaypointValue(string waypointElements)
-    {
-        var mission = MissionWithWaypoint(waypointElements);
-
-        Assert.Throws<FormatException>(() => CombatFlite.Parse(Zip(mission)));
+        var e = Assert.Throws<ImportFileException>(() => CombatFlite.Parse(Zip(mission)));
+        Assert.Equal("The aircraft of route Route has no Type element.", e.Message);
     }
 }
