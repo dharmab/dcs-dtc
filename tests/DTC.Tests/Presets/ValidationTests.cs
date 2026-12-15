@@ -29,6 +29,15 @@ public class ValidationTests
     [InlineData("3111", "1688")]
     [InlineData("1110", "1688")]
     [InlineData("151", "1688")]
+    [InlineData("1111", "1111")]
+    [InlineData("2188", "2188")]
+    [InlineData("1180", "1688")]
+    [InlineData("1911", "1688")]
+    [InlineData("188 ", "1688")]
+    [InlineData(" 188", "1688")]
+    [InlineData("+188", "1688")]
+    [InlineData("12345", "1688")]
+    [InlineData("", "1688")]
     public void LaserCodesAcceptOnlyValidCodes(string input, string expected)
     {
         Assert.Equal(expected, new F16.MiscSystem().SetTGPCode(input));
