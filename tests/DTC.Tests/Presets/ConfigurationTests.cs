@@ -273,6 +273,31 @@ public class ConfigurationTests
     }
 
     [Fact]
+    public void AircraftRegistryListsEachAircraftOnceWithItsConfigurationType()
+    {
+        var modelNames = AircraftRegistry
+            .All.Select(e => e.ModelName)
+            .Order(StringComparer.Ordinal);
+        Assert.Equal(Fixtures.AircraftCodes, modelNames);
+
+        foreach (var entry in AircraftRegistry.All)
+        {
+            var aircraft = entry.Create(TestEnvironment.Storage);
+
+            Assert.Equal(entry.ModelName, aircraft.GetAircraftModelName());
+            Assert.Equal(entry.ConfigurationType, aircraft.GetAircraftConfigurationType());
+        }
+    }
+
+    [Fact]
+    public void PresetWithAnUnsupportedAircraftDoesNotLoad()
+    {
+        var json = """{ "Version": 2, "Aircraft": "F4E" }""";
+
+        Assert.Null(Configuration.FromJson(json, typeof(Configuration)));
+    }
+
+    [Fact]
     public void AircraftWaypointLimitsMatchSnapshot()
     {
         var lines = Fixtures.AircraftCodes.Select(code =>

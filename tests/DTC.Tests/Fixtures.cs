@@ -68,21 +68,7 @@ internal static class Fixtures
     /// </summary>
     public static Aircraft NewAircraft(string code)
     {
-        return code switch
-        {
-            "A10" => new New.Presets.V2.Aircrafts.A10.A10Aircraft(TestEnvironment.Storage),
-            "AH64D" => new New.Presets.V2.Aircrafts.AH64D.AH64DAircraft(TestEnvironment.Storage),
-            "AV8B" => new New.Presets.V2.Aircrafts.AV8B.AV8BAircraft(TestEnvironment.Storage),
-            "C130" => new New.Presets.V2.Aircrafts.C130.C130Aircraft(TestEnvironment.Storage),
-            "CH47F" => new New.Presets.V2.Aircrafts.CH47F.CH47FAircraft(TestEnvironment.Storage),
-            "F14BU" => new New.Presets.V2.Aircrafts.F14BU.F14BUAircraft(TestEnvironment.Storage),
-            "F15E" => new New.Presets.V2.Aircrafts.F15E.F15EAircraft(TestEnvironment.Storage),
-            "F16C" => new New.Presets.V2.Aircrafts.F16.F16Aircraft(TestEnvironment.Storage),
-            "FA18C" => new New.Presets.V2.Aircrafts.FA18.FA18Aircraft(TestEnvironment.Storage),
-            "KA50" => new New.Presets.V2.Aircrafts.KA50.KA50Aircraft(TestEnvironment.Storage),
-            "OH58D" => new New.Presets.V2.Aircrafts.OH58D.OH58DAircraft(TestEnvironment.Storage),
-            _ => throw new ArgumentException($"Unknown aircraft {code}"),
-        };
+        return AircraftRegistry.Get(code).Create(TestEnvironment.Storage);
     }
 
     public static TheoryData<string> AircraftTheoryData()
