@@ -171,15 +171,9 @@ public partial class AH64DUploader
         }
         else if (route.Mode == RouteMode.UseSpecific && route.Waypoints != null)
         {
-            foreach (var seq in route.Waypoints)
-            {
-                var wpt = waypoints.GetBySequence(seq);
-                if (wpt == null)
-                    wpt = controlMeasures.GetBySequence(seq);
-                if (wpt == null)
-                    continue;
-                wpts.Add(wpt);
-            }
+            // A waypoint is used before a control measure with the same sequence number.
+            var points = waypoints.Waypoints.Concat(controlMeasures.Waypoints);
+            wpts.AddRange(SelectBySequence(points, route.Waypoints));
         }
         return wpts;
     }

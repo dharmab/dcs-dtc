@@ -133,13 +133,7 @@ public partial class CH47FUploader
             && route.Waypoints.Count > 0
         )
         {
-            var from = route.Waypoints[0];
-            var to = route.Waypoints.Count > 1 ? route.Waypoints[1] : from;
-            if (to < from)
-            {
-                (from, to) = (to, from);
-            }
-
+            var (from, to) = ReadRange(route.Waypoints);
             return source
                 .Where(w => w.Sequence >= from && w.Sequence <= to)
                 .OrderBy(w => w.Sequence)
@@ -152,16 +146,7 @@ public partial class CH47FUploader
             && route.Waypoints.Count > 0
         )
         {
-            var list = new List<Waypoint>();
-            foreach (var seq in route.Waypoints)
-            {
-                var wpt = source.FirstOrDefault(w => w.Sequence == seq);
-                if (wpt != null)
-                {
-                    list.Add(wpt);
-                }
-            }
-            return list;
+            return SelectBySequence(source, route.Waypoints);
         }
 
         return source.ToList();
