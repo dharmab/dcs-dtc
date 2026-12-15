@@ -69,8 +69,6 @@ public class CombatFliteXML
             )
             .ToArray();
 
-        Array.Sort(cfRoutes, (a, b) => a.Name.CompareTo(b.Name));
-
         return cfRoutes;
     }
 
