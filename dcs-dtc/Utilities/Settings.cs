@@ -23,6 +23,11 @@
             public int A10CommandDelayMs;
             public int ViperCommandDelayMs;
             public int ApacheCommandDelayMs;
+            public int HarrierCommandDelayMs;
+            public int ChinookCommandDelayMs;
+            public int TomcatCommandDelayMs;
+            public int BlackSharkCommandDelayMs;
+            public int KiowaCommandDelayMs;
             public bool AlwaysOnTop;
             public bool SkipDCSInstallCheck;
             public string? LuaInstallFolderStable;
@@ -195,6 +200,56 @@
             }
         }
 
+        public int HarrierCommandDelayMs
+        {
+            get { return Current.HarrierCommandDelayMs; }
+            set
+            {
+                Current.HarrierCommandDelayMs = value;
+                SaveSettings();
+            }
+        }
+
+        public int ChinookCommandDelayMs
+        {
+            get { return Current.ChinookCommandDelayMs; }
+            set
+            {
+                Current.ChinookCommandDelayMs = value;
+                SaveSettings();
+            }
+        }
+
+        public int TomcatCommandDelayMs
+        {
+            get { return Current.TomcatCommandDelayMs; }
+            set
+            {
+                Current.TomcatCommandDelayMs = value;
+                SaveSettings();
+            }
+        }
+
+        public int BlackSharkCommandDelayMs
+        {
+            get { return Current.BlackSharkCommandDelayMs; }
+            set
+            {
+                Current.BlackSharkCommandDelayMs = value;
+                SaveSettings();
+            }
+        }
+
+        public int KiowaCommandDelayMs
+        {
+            get { return Current.KiowaCommandDelayMs; }
+            set
+            {
+                Current.KiowaCommandDelayMs = value;
+                SaveSettings();
+            }
+        }
+
         public string? CaptureDialogShortcut
         {
             get { return Current.CaptureDialogShortcut; }
@@ -322,6 +377,26 @@
             if (obj.A10CommandDelayMs < 150)
             {
                 obj.A10CommandDelayMs = 150;
+            }
+            if (obj.HarrierCommandDelayMs < 150)
+            {
+                obj.HarrierCommandDelayMs = 150;
+            }
+            if (obj.ChinookCommandDelayMs < 150)
+            {
+                obj.ChinookCommandDelayMs = 150;
+            }
+            if (obj.TomcatCommandDelayMs < 150)
+            {
+                obj.TomcatCommandDelayMs = 150;
+            }
+            if (obj.BlackSharkCommandDelayMs < 150)
+            {
+                obj.BlackSharkCommandDelayMs = 150;
+            }
+            if (obj.KiowaCommandDelayMs < 150)
+            {
+                obj.KiowaCommandDelayMs = 150;
             }
             if (obj.CaptureDialogShortcut == null)
             {
