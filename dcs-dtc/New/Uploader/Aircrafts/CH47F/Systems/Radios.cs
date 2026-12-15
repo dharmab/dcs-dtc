@@ -32,14 +32,7 @@ public partial class CH47FUploader
         )
         {
             TypeText(radio.SelectedFrequency.ToString(), CduKey);
-            if (type == 1)
-            {
-                Cmd(CDU.LSK_R2);
-            }
-            else
-            {
-                Cmd(CDU.LSK_R3);
-            }
+            Cmd(CDU.LSK_R2);
         }
 
         Cmd(CDU.CLR);
