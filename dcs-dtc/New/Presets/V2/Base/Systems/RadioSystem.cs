@@ -53,6 +53,18 @@ public class Radio
     public bool EnableGuard { get; set; }
     public RadioMode Mode { get; set; }
 
+    /// <summary>
+    /// Returns true if the radio has no guard, presets, selected frequency, selected preset
+    /// or mode. An uploader skips such a radio.
+    /// </summary>
+    public bool IsEmpty()
+    {
+        var hasPresets = Presets != null && Presets.Count > 0;
+        var hasSelection = SelectedFrequency != null || SelectedPreset != null;
+        var hasMode = Mode != 0;
+        return !EnableGuard && !hasPresets && !hasSelection && !hasMode;
+    }
+
     public RadioPreset? GetPreset(int number)
     {
         return Presets?.FirstOrDefault(p => p.Number == number);

@@ -250,6 +250,18 @@ public abstract partial class Uploader
         return (from, to);
     }
 
+    /// <summary>
+    /// Returns the page that shows item <paramref name="number"/> of a list with
+    /// <paramref name="pageSize"/> items per page, and the item's line on that page. Item 1 is
+    /// on page 1, line 1.
+    /// </summary>
+    protected static (int Page, int Line) PageAndLine(int number, int pageSize)
+    {
+        var page = (int)Math.Ceiling((decimal)number / pageSize);
+        var line = number - (page - 1) * pageSize;
+        return (page, line);
+    }
+
     protected ICommand Wait(int delay = -1)
     {
         return new WaitCommand(delay);
