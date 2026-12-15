@@ -17,6 +17,17 @@ internal static class Fixtures
     }
 
     /// <summary>
+    /// Reads a file in Fixtures/CombatFlite. The files are written by hand from the elements
+    /// that the CombatFlite parsers read. They are not exports from CombatFlite.
+    /// </summary>
+    public static string ReadCombatFlite(string fileName)
+    {
+        return File.ReadAllText(
+            Path.Combine(AppContext.BaseDirectory, "Fixtures", "CombatFlite", fileName)
+        );
+    }
+
+    /// <summary>
     /// Loads a preset the way the app does. ConfigLoader reads the aircraft from the file, so
     /// <paramref name="type"/> matters only for V1 presets, which do not name their aircraft.
     /// </summary>

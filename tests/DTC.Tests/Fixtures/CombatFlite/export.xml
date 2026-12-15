@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand from the elements that CombatFliteXML.Parse reads. It is not a CombatFlite export. -->
+<Export>
+  <Waypoints>
+    <Waypoint>
+      <Name>Takeoff</Name>
+      <Position>
+        <Latitude>41.6020500</Latitude>
+        <Longitude>41.6076000</Longitude>
+        <Altitude>32.9</Altitude>
+      </Position>
+    </Waypoint>
+    <Waypoint>
+      <Name>Target</Name>
+      <Position>
+        <Latitude>42.1754000</Latitude>
+        <Longitude>42.4831000</Longitude>
+        <Altitude>15000</Altitude>
+      </Position>
+    </Waypoint>
+  </Waypoints>
+  <Waypoints>
+    <Waypoint>
+      <Name>IP</Name>
+      <Position>
+        <Latitude>-33.8539000</Latitude>
+        <Longitude>-70.7613000</Longitude>
+        <Altitude>-12.5</Altitude>
+      </Position>
+    </Waypoint>
+  </Waypoints>
+</Export>
