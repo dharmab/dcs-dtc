@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using DTC.New.Presets.V2.Aircrafts.CH47F.Systems;
 using DTC.New.Presets.V2.Base.Systems;
+using DTC.New.Uploader.Base;
 
 namespace DTC.New.Uploader.Aircrafts.CH47F;
 
@@ -27,33 +28,17 @@ public partial class CH47FUploader
         }
     }
 
-    private void strToCmd(string str, int max)
+    /// <summary>
+    /// Returns the CDU key for a character, or null for a character without a key, such as a
+    /// space.
+    /// </summary>
+    private ICommand? CduKey(char c)
     {
-        strToCmd(str.Substring(0, Math.Min(max, str.Length)));
-    }
-
-    private void strToCmd(string str)
-    {
-        foreach (var cc in str.ToUpperInvariant())
+        if (c == '.')
         {
-            var c = cc.ToString();
-            if (c == " ")
-            {
-                continue;
-            }
-            if (c == ".")
-            {
-                c = "Point";
-            }
-            try
-            {
-                Cmd(CDU.GetCommand("Btn" + c));
-            }
-            catch
-            {
-                continue;
-            }
+            return CDU.BtnPoint;
         }
+        return CDU.FindCommand("Btn" + c);
     }
 
     private void UploadPointsFpln(List<Waypoint> wptList, bool fullSync)
@@ -80,20 +65,8 @@ public partial class CH47FUploader
                 Cmd(CDU.DOWN);
             }
 
-            var x = wpt
-                .Latitude.Replace(".", "")
-                .Replace("'", "")
-                .Replace("\"", "")
-                .Replace("°", "")
-                .Replace(" ", "")
-                .Replace("’", "");
-            var y = wpt
-                .Longitude.Replace(".", "")
-                .Replace("'", "")
-                .Replace("\"", "")
-                .Replace("°", "")
-                .Replace(" ", "")
-                .Replace("’", "");
+            var x = RemoveCoordinateSymbols(wpt.Latitude);
+            var y = RemoveCoordinateSymbols(wpt.Longitude);
 
             var cmd =
                 x.Substring(0, 5)
@@ -102,7 +75,7 @@ public partial class CH47FUploader
                 + y.Substring(0, 6)
                 + "."
                 + y.Substring(y.Length - 3, 3);
-            strToCmd(cmd);
+            TypeText(cmd, CduKey);
             Cmd(CDU.GetCommand("LSK_L" + slot));
             submitted++;
         }
@@ -117,23 +90,11 @@ public partial class CH47FUploader
 
         foreach (var wpt in wptList)
         {
-            strToCmd(wpt.Sequence.ToString(CultureInfo.InvariantCulture));
+            TypeText(wpt.Sequence.ToString(CultureInfo.InvariantCulture), CduKey);
             Cmd(CDU.LSK_L1);
 
-            var x = wpt
-                .Latitude.Replace(".", "")
-                .Replace("'", "")
-                .Replace("\"", "")
-                .Replace("°", "")
-                .Replace(" ", "")
-                .Replace("’", "");
-            var y = wpt
-                .Longitude.Replace(".", "")
-                .Replace("'", "")
-                .Replace("\"", "")
-                .Replace("°", "")
-                .Replace(" ", "")
-                .Replace("’", "");
+            var x = RemoveCoordinateSymbols(wpt.Latitude);
+            var y = RemoveCoordinateSymbols(wpt.Longitude);
 
             var cmd =
                 x.Substring(0, 5)
@@ -142,16 +103,16 @@ public partial class CH47FUploader
                 + y.Substring(0, 6)
                 + "."
                 + y.Substring(y.Length - 3, 3);
-            strToCmd(cmd);
+            TypeText(cmd, CduKey);
             Cmd(CDU.LSK_L1);
 
-            strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
+            TypeText(wpt.Elevation.ToString(CultureInfo.InvariantCulture), CduKey);
             Cmd(CDU.LSK_L3);
 
             if (!string.IsNullOrEmpty(wpt.Name))
             {
                 Cmd(CDU.SLASH);
-                strToCmd(wpt.Name);
+                TypeText(wpt.Name, CduKey);
                 Cmd(CDU.LSK_L2);
             }
         }

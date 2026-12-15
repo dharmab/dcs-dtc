@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using DTC.New.Presets.V2.Aircrafts.C130.Systems;
 using DTC.New.Presets.V2.Base.Systems;
+using DTC.New.Uploader.Base;
 using DTC.Utilities;
 
 namespace DTC.New.Uploader.Aircrafts.C130;
@@ -25,35 +26,17 @@ public partial class C130Uploader
         }
     }
 
-    private void strToCmd(string str, int max)
+    /// <summary>
+    /// Returns the CNI key for a character, or null for a character without a key, such as a
+    /// space.
+    /// </summary>
+    private ICommand? CniKey(char c)
     {
-        strToCmd(str.Substring(0, Math.Min(max, str.Length)));
-    }
-
-    private void strToCmd(string str)
-    {
-        foreach (var c in str.ToUpperInvariant())
+        if (c == '.')
         {
-            if (c == ' ')
-            {
-                continue;
-            }
-            if (c == '.')
-            {
-                Cmd(CNI.GetCommand("BtnPoint"));
-            }
-            else
-            {
-                try
-                {
-                    Cmd(CNI.GetCommand("Btn" + c));
-                }
-                catch
-                {
-                    continue;
-                }
-            }
+            return CNI.BtnPoint;
         }
+        return CNI.FindCommand("Btn" + c);
     }
 
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
@@ -70,16 +53,16 @@ public partial class C130Uploader
             {
                 nm = nm.Substring(0, 6);
             }
-            strToCmd(nm);
+            TypeText(nm, CniKey);
             Cmd(CNI.LSK_L1);
 
             var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude);
             var mgrs = coord.ToMGRSEightDigits().Replace(" ", "");
-            strToCmd(mgrs);
+            TypeText(mgrs, CniKey);
 
             Cmd(CNI.LSK_L2);
 
-            strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
+            TypeText(wpt.Elevation.ToString(CultureInfo.InvariantCulture), CniKey);
 
             Cmd(CNI.LSK_L3);
             Cmd(CNI.LSK_R6);
@@ -105,7 +88,7 @@ public partial class C130Uploader
         Cmd(CNI.Legs);
         Cmd(CNI.LSK_R6);
         Cmd(CNI.LSK_L1);
-        strToCmd(GetRouteIdentifier(last));
+        TypeText(GetRouteIdentifier(last), CniKey);
         Cmd(CNI.LSK_R1);
         Cmd(CNI.NextPage);
 
@@ -113,7 +96,7 @@ public partial class C130Uploader
 
         foreach (var wpt in ordered)
         {
-            strToCmd(GetRouteIdentifier(wpt));
+            TypeText(GetRouteIdentifier(wpt), CniKey);
             Cmd(CNI.GetCommand("LSK_R" + slot));
 
             slot++;

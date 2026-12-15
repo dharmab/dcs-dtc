@@ -37,7 +37,7 @@ public partial class C130Uploader
 
         if (radio.Mode == RadioMode.Frequency && !string.IsNullOrEmpty(radio.SelectedFrequency))
         {
-            strToCmd(radio.SelectedFrequency.ToString());
+            TypeText(radio.SelectedFrequency.ToString(), CniKey);
             Cmd(CNI.LSK_L1);
         }
 
@@ -67,11 +67,11 @@ public partial class C130Uploader
                         name = name.PadRight(5, '0');
                     }
 
-                    strToCmd(name);
+                    TypeText(name, CniKey);
                 }
 
                 Cmd(CNI.BtnSlash);
-                strToCmd(preset.Frequency.ToString());
+                TypeText(preset.Frequency.ToString(), CniKey);
 
                 var btn = presetNo - (int)Math.Round((pageNo - 1) * 4, 0);
 
@@ -80,7 +80,7 @@ public partial class C130Uploader
 
             if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)
             {
-                strToCmd(radio.SelectedPreset.ToString());
+                TypeText(radio.SelectedPreset.ToString(), CniKey);
                 Cmd(CNI.LSK_L1);
             }
         }

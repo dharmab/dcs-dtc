@@ -16,38 +16,19 @@ public partial class OH58DUploader
         }
     }
 
-    private void strToCmd(string str)
+    /// <summary>
+    /// Returns the keyboard key for a character, or null for a character without a key.
+    /// </summary>
+    private ICommand? KeyboardKey(char c)
     {
-        foreach (var c in str.ToUpperInvariant())
+        return c switch
         {
-            try
-            {
-                if (c >= '0' && c <= '9')
-                {
-                    Cmd(Keyboard.GetCommand("Num" + c));
-                }
-                else if (c == '.')
-                {
-                    Cmd(Keyboard.NumDecimal);
-                }
-                else if (c == ' ')
-                {
-                    Cmd(Keyboard.Space);
-                }
-                else if (c == '-')
-                {
-                    Cmd(Keyboard.Minus);
-                }
-                else
-                {
-                    Cmd(Keyboard.GetCommand(c.ToString()));
-                }
-            }
-            catch
-            {
-                continue;
-            }
-        }
+            >= '0' and <= '9' => Keyboard.FindCommand("Num" + c),
+            '.' => Keyboard.NumDecimal,
+            ' ' => Keyboard.Space,
+            '-' => Keyboard.Minus,
+            _ => Keyboard.FindCommand(c.ToString()),
+        };
     }
 
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
@@ -58,23 +39,23 @@ public partial class OH58DUploader
         {
             Cmd(LineAddress.L1);
             Cmd(Keyboard.LineClear);
-            strToCmd(wpt.Sequence.ToString(CultureInfo.InvariantCulture) + "W");
+            TypeText(wpt.Sequence.ToString(CultureInfo.InvariantCulture) + "W", KeyboardKey);
             Cmd(Keyboard.Enter);
 
             Cmd(LineAddress.L2);
             Cmd(Keyboard.LineClear);
             var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude).ToDegreesMinutesSeconds();
-            strToCmd(new string(coord.Lat.Where(char.IsLetterOrDigit).ToArray()));
+            TypeText(new string(coord.Lat.Where(char.IsLetterOrDigit).ToArray()), KeyboardKey);
             Cmd(Keyboard.Enter);
 
             Cmd(LineAddress.L3);
             Cmd(Keyboard.LineClear);
-            strToCmd(new string(coord.Lon.Where(char.IsLetterOrDigit).ToArray()));
+            TypeText(new string(coord.Lon.Where(char.IsLetterOrDigit).ToArray()), KeyboardKey);
             Cmd(Keyboard.Enter);
 
             Cmd(LineAddress.L4);
             Cmd(Keyboard.LineClear);
-            strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
+            TypeText(wpt.Elevation.ToString(CultureInfo.InvariantCulture), KeyboardKey);
             Cmd(Keyboard.Enter);
 
             Cmd(LineAddress.R5);

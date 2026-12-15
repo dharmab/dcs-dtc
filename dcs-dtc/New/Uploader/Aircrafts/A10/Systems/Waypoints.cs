@@ -15,39 +15,18 @@ public partial class A10Uploader
         }
     }
 
-    private void strToCmd(string str, int max)
+    /// <summary>
+    /// Returns the CDU key for a character, or null for a character without a key.
+    /// </summary>
+    private ICommand? CduKey(char c)
     {
-        strToCmd(str.Substring(0, Math.Min(max, str.Length)));
-    }
-
-    private void strToCmd(string str)
-    {
-        foreach (var c in str.ToUpperInvariant())
+        return c switch
         {
-            if (c == '.' || c == ',')
-            {
-                Cmd(SYS.CDU_BTN_DOT);
-            }
-            else if (c == '/')
-            {
-                Cmd(SYS.CDU_BTN_DIV);
-            }
-            else if (c == ' ')
-            {
-                Cmd(SYS.CDU_BTN_SPACE);
-            }
-            else
-            {
-                try
-                {
-                    Cmd(SYS.GetCommand("CDU_BTN_" + c));
-                }
-                catch
-                {
-                    continue;
-                }
-            }
-        }
+            '.' or ',' => SYS.CDU_BTN_DOT,
+            '/' => SYS.CDU_BTN_DIV,
+            ' ' => SYS.CDU_BTN_SPACE,
+            _ => SYS.FindCommand("CDU_BTN_" + c),
+        };
     }
 
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
@@ -74,36 +53,24 @@ public partial class A10Uploader
 
         foreach (var wpt in wptList.Waypoints)
         {
-            strToCmd(wpt.Sequence.ToString(CultureInfo.InvariantCulture));
+            TypeText(wpt.Sequence.ToString(CultureInfo.InvariantCulture), CduKey);
             Cmd(SYS.CDU_LSK_L3);
 
             if (!string.IsNullOrEmpty(wpt.Name))
             {
-                strToCmd(wpt.Name, 12);
+                TypeText(Truncate(wpt.Name, 12), CduKey);
                 Cmd(SYS.CDU_LSK_R3);
             }
 
-            var x = wpt
-                .Latitude.Replace(".", "")
-                .Replace("'", "")
-                .Replace("\"", "")
-                .Replace("°", "")
-                .Replace(" ", "")
-                .Replace("’", "");
-            var y = wpt
-                .Longitude.Replace(".", "")
-                .Replace("'", "")
-                .Replace("\"", "")
-                .Replace("°", "")
-                .Replace(" ", "")
-                .Replace("’", "");
-            strToCmd(x);
+            var x = RemoveCoordinateSymbols(wpt.Latitude);
+            var y = RemoveCoordinateSymbols(wpt.Longitude);
+            TypeText(x, CduKey);
             Cmd(SYS.CDU_LSK_L7);
-            strToCmd(y);
+            TypeText(y, CduKey);
             Cmd(SYS.CDU_LSK_L9);
             if (wpt.Elevation > 0)
             {
-                strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
+                TypeText(wpt.Elevation.ToString(CultureInfo.InvariantCulture), CduKey);
                 Cmd(SYS.CDU_LSK_L5);
             }
         }

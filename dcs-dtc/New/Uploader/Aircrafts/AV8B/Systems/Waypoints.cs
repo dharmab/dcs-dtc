@@ -16,23 +16,13 @@ public partial class AV8BUploader
         }
     }
 
-    private void strToCmd(string str)
+    /// <summary>
+    /// Returns the UFC key for a character, or null for a character without a key, such as a
+    /// space.
+    /// </summary>
+    private ICommand? UfcKey(char c)
     {
-        foreach (var c in str.ToUpperInvariant())
-        {
-            if (c == ' ')
-            {
-                continue;
-            }
-            try
-            {
-                Cmd(UFC.GetCommand("BTN" + c));
-            }
-            catch
-            {
-                continue;
-            }
-        }
+        return UFC.FindCommand("BTN" + c);
     }
 
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
@@ -44,36 +34,21 @@ public partial class AV8BUploader
         var kuris = 1;
         foreach (var wpt in wptList.Waypoints)
         {
-            strToCmd(kuris.ToString(CultureInfo.InvariantCulture));
+            TypeText(kuris.ToString(CultureInfo.InvariantCulture), UfcKey);
             Cmd(UFC.ENTER);
             Cmd(ODU.OPT2);
 
             var coord = Coordinate.Parse(wpt.Latitude, wpt.Longitude);
             var k = coord.ToDegreesMinutesSeconds();
-            var X = k
-                .Lat.Replace(".", "")
-                .Replace("'", "")
-                .Replace("\"", "")
-                .Replace("°", "")
-                .Replace(" ", "")
-                .Replace("’", "")
-                .Replace("”", "");
-            var Y = k
-                .Lon.Replace(".", "")
-                .Replace("'", "")
-                .Replace("\"", "")
-                .Replace("°", "")
-                .Replace(" ", "")
-                .Replace("’", "")
-                .Replace("”", "");
-            ;
+            var X = RemoveCoordinateSymbols(k.Lat);
+            var Y = RemoveCoordinateSymbols(k.Lon);
 
-            strToCmd(X);
+            TypeText(X, UfcKey);
             Cmd(UFC.ENTER);
-            strToCmd(Y);
+            TypeText(Y, UfcKey);
             Cmd(UFC.ENTER);
             Cmd(ODU.OPT3);
-            strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
+            TypeText(wpt.Elevation.ToString(CultureInfo.InvariantCulture), UfcKey);
             Cmd(UFC.ENTER);
             Cmd(ODU.OPT1);
             kuris++;
