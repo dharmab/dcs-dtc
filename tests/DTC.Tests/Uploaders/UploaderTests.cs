@@ -200,6 +200,60 @@ public class UploaderTests
         Assert.Equal(UploadScript.Generate(withoutCallsign), script);
     }
 
+    [Theory]
+    [InlineData("251")]
+    [InlineData("30.5")]
+    public void F16RadiosSkipAPresetWithAFrequencyThatCannotBeTyped(string frequency)
+    {
+        var withInvalid = (F16Configuration)Fixtures.LoadPreset("F16C");
+        withInvalid.Radios!.Radio1.Presets!.Add(new RadioPreset(5) { Frequency = frequency });
+        var withoutInvalid = (F16Configuration)Fixtures.LoadPreset("F16C");
+
+        var script = UploadScript.Generate(withInvalid);
+
+        Assert.Equal(UploadScript.Generate(withoutInvalid), script);
+    }
+
+    [Theory]
+    [InlineData("127")]
+    [InlineData("30.5")]
+    public void F16RadiosSkipASelectedFrequencyThatCannotBeTyped(string frequency)
+    {
+        var withInvalid = (F16Configuration)Fixtures.LoadPreset("F16C");
+        withInvalid.Radios!.Radio2.SelectedFrequency = frequency;
+        var withoutSelection = (F16Configuration)Fixtures.LoadPreset("F16C");
+        withoutSelection.Radios!.Radio2.SelectedFrequency = null;
+
+        var script = UploadScript.Generate(withInvalid);
+
+        Assert.Equal(UploadScript.Generate(withoutSelection), script);
+    }
+
+    [Fact]
+    public void FA18RadiosSkipAPresetWithAFrequencyWithoutADecimalPoint()
+    {
+        var withInvalid = (FA18Configuration)Fixtures.LoadPreset("FA18C");
+        withInvalid.Radios!.Radio1.Presets!.Add(new RadioPreset(5) { Frequency = "251" });
+        var withoutInvalid = (FA18Configuration)Fixtures.LoadPreset("FA18C");
+
+        var script = UploadScript.Generate(withInvalid);
+
+        Assert.Equal(UploadScript.Generate(withoutInvalid), script);
+    }
+
+    [Fact]
+    public void FA18RadiosSkipASelectedFrequencyWithoutADecimalPoint()
+    {
+        var withInvalid = (FA18Configuration)Fixtures.LoadPreset("FA18C");
+        withInvalid.Radios!.Radio2.SelectedFrequency = "127";
+        var withoutSelection = (FA18Configuration)Fixtures.LoadPreset("FA18C");
+        withoutSelection.Radios!.Radio2.SelectedFrequency = null;
+
+        var script = UploadScript.Generate(withInvalid);
+
+        Assert.Equal(UploadScript.Generate(withoutSelection), script);
+    }
+
     public static TheoryData<string> Aircraft => Fixtures.AircraftTheoryData();
 
     [Theory]
