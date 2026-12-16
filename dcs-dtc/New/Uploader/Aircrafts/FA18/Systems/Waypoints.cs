@@ -283,14 +283,6 @@ public partial class FA18Uploader
 
     private Statement GoToWaypoint(int sequence)
     {
-        return Call(
-            "GoToWaypoint",
-            sequence,
-            this.RMFD.Id,
-            this.RMFD.OSB12.Id,
-            this.RMFD.OSB13.Id,
-            BaseDelay * 2,
-            this.RMFD.OSB12.Activation
-        );
+        return Call("GoToWaypoint", sequence, BaseDelay * 2, this.RMFD.OSB12.Activation);
     }
 }

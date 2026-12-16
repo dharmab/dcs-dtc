@@ -1,5 +1,8 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
+local LMFD = DTC_Devices.F16.LMFD
+local RMFD = DTC_Devices.F16.RMFD
+
 -- # Utility functions #
 
 ---@return DTCDisplay
@@ -26,14 +29,11 @@ end
 ---other than "left".
 ---@alias F16CMFD "left"|"right"
 
----The commands and devices that DTC_F16C_ExecCmd_SelectMFDPage uses to find and open an MFD
----page.
+---An MFD's device and command IDs.
+---@alias F16CMFDDevice DTCDevices.F16.LMFD|DTCDevices.F16.RMFD
+
+---How DTC_F16C_ExecCmd_SelectMFDPage and the functions that call it press MFD buttons.
 ---@class F16CMFDPageData
----@field firstPageId integer Command of the button below the first page label (OSB 14)
----@field secondPageId integer Command of the button below the second page label (OSB 13)
----@field thirdPageId integer Command of the button below the third page label (OSB 12)
----@field leftMFDDeviceID integer
----@field rightMFDDeviceID integer
 ---@field delay number Milliseconds to hold each button
 ---@field activation number
 
@@ -41,9 +41,9 @@ end
 ---is one of the MFD's three pages, or false if it is not.
 ---@param page string Page label, such as "HSD"
 ---@param mfd DTCDisplay
----@param data F16CMFDPageData
+---@param device F16CMFDDevice
 ---@return boolean|integer
-function DTC_F16C_GetPage(page, mfd, data)
+function DTC_F16C_GetPage(page, mfd, device)
     local p1Selected = mfd["PB_Menu_Label_ROOT_14.2.PB_Menu_Label_ROOT_Selected14.2.PB_Menu_Label_Black_PB_14.1"] or ""
     local p2Selected = mfd["PB_Menu_Label_ROOT_13.2.PB_Menu_Label_ROOT_Selected13.2.PB_Menu_Label_Black_PB_13.1"] or ""
     local p3Selected = mfd["PB_Menu_Label_ROOT_12.2.PB_Menu_Label_ROOT_Selected12.2.PB_Menu_Label_Black_PB_12.1"] or ""
@@ -57,11 +57,11 @@ function DTC_F16C_GetPage(page, mfd, data)
     local p3 = mfd["PB_Menu_Label_ROOT_12.2.PB_Menu_Label_12.1"] or ""
 
     if p1 == page then
-        return data.firstPageId
+        return device.OSB14
     elseif p2 == page then
-        return data.secondPageId
+        return device.OSB13
     elseif p3 == page then
-        return data.thirdPageId
+        return device.OSB12
     else
         return false
     end
@@ -72,34 +72,35 @@ end
 ---@param page string Page label, such as "HSD"
 ---@param data F16CMFDPageData
 ---@return F16CMFD? mfd
----@return integer? deviceID
+---@return F16CMFDDevice? device
 function DTC_F16C_ExecCmd_SelectMFDPage(page, data)
-    local leftMFDPage = DTC_F16C_GetPage(page, DTC_F16C_GetLeftMFD(), data)
-    local rightMFDPage = DTC_F16C_GetPage(page, DTC_F16C_GetRightMFD(), data)
+    local leftMFDPage = DTC_F16C_GetPage(page, DTC_F16C_GetLeftMFD(), LMFD)
+    local rightMFDPage = DTC_F16C_GetPage(page, DTC_F16C_GetRightMFD(), RMFD)
 
     if leftMFDPage == false and rightMFDPage == false then
         return
     end
 
-    local deviceID = 0
+    ---@type F16CMFDDevice?
+    local device = nil
     ---@type F16CMFD?
     local mfd = nil
 
     if leftMFDPage ~= false then
-        deviceID = data.leftMFDDeviceID
+        device = LMFD
         mfd = "left"
         if leftMFDPage ~= true then
-            DTC_ExecCommand(deviceID, leftMFDPage, data.delay, data.activation)
+            DTC_ExecCommand(device.Id, leftMFDPage, data.delay, data.activation)
         end
     elseif rightMFDPage ~= false then
-        deviceID = data.rightMFDDeviceID
+        device = RMFD
         mfd = "right"
         if rightMFDPage ~= true then
-            DTC_ExecCommand(deviceID, rightMFDPage, data.delay, data.activation)
+            DTC_ExecCommand(device.Id, rightMFDPage, data.delay, data.activation)
         end
     end
 
-    return mfd, deviceID
+    return mfd, device
 end
 
 -- # Shared #
@@ -164,14 +165,13 @@ function DTC_F16C_CheckCondition_TDOA(position, status)
 end
 
 ---@class F16CEnableXMITData: F16CMFDPageData
----@field xmitButtonId integer Command of the HSD XMT button
 ---@field expected "OFF"|"TNDL"|"SMDL"
 
----Press the HSD XMT button until the datalink transmit mode is `data.expected`.
+---Press the HSD XMT button (OSB 6) until the datalink transmit mode is `data.expected`.
 ---@param data F16CEnableXMITData
 function DTC_F16C_ExecCmd_EnableXMIT(data)
-    local mfd, deviceID = DTC_F16C_ExecCmd_SelectMFDPage("HSD", data)
-    if deviceID == nil then
+    local mfd, device = DTC_F16C_ExecCmd_SelectMFDPage("HSD", data)
+    if device == nil then
         return
     end
 
@@ -191,24 +191,24 @@ function DTC_F16C_ExecCmd_EnableXMIT(data)
 
             if currMode == "OFF" then
                 if data.expected == "TNDL" then
-                    DTC_ExecCommand(deviceID, data.xmitButtonId, data.delay, data.activation)
+                    DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
                 elseif data.expected == "SMDL" then
-                    DTC_ExecCommand(deviceID, data.xmitButtonId, data.delay, data.activation)
-                    DTC_ExecCommand(deviceID, data.xmitButtonId, data.delay, data.activation)
+                    DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
+                    DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
                 end
             elseif currMode == "TNDL" then
                 if data.expected == "OFF" then
-                    DTC_ExecCommand(deviceID, data.xmitButtonId, data.delay, data.activation)
-                    DTC_ExecCommand(deviceID, data.xmitButtonId, data.delay, data.activation)
+                    DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
+                    DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
                 elseif data.expected == "SMDL" then
-                    DTC_ExecCommand(deviceID, data.xmitButtonId, data.delay, data.activation)
+                    DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
                 end
             elseif currMode == "SMDL" then
                 if data.expected == "OFF" then
-                    DTC_ExecCommand(deviceID, data.xmitButtonId, data.delay, data.activation)
+                    DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
                 elseif data.expected == "TNDL" then
-                    DTC_ExecCommand(deviceID, data.xmitButtonId, data.delay, data.activation)
-                    DTC_ExecCommand(deviceID, data.xmitButtonId, data.delay, data.activation)
+                    DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
+                    DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
                 end
             end
 
@@ -240,14 +240,11 @@ function DTC_F16C_CheckCondition_HTSEnabled()
     return false
 end
 
----@class F16CSelectHARMData: F16CMFDPageData
----@field weaponStep integer Command of the SMS weapon step button
-
----Step through the SMS weapons until the AGM-88 is selected, up to 5 times.
----@param data F16CSelectHARMData
+---Press the SMS weapon step button (OSB 6) until the AGM-88 is selected, up to 5 times.
+---@param data F16CMFDPageData
 function DTC_F16C_ExecCmd_SelectHARM(data)
-    local mfd, deviceID = DTC_F16C_ExecCmd_SelectMFDPage("SMS", data)
-    if deviceID == nil then
+    local mfd, device = DTC_F16C_ExecCmd_SelectMFDPage("SMS", data)
+    if device == nil then
         return
     end
     local strSearch = "AG88"
@@ -267,7 +264,7 @@ function DTC_F16C_ExecCmd_SelectHARM(data)
             return
         end
 
-        DTC_ExecCommand(deviceID, data.weaponStep, data.delay, data.activation)
+        DTC_ExecCommand(device.Id, device.OSB06, data.delay, data.activation)
     end
 end
 
@@ -290,79 +287,81 @@ function DTC_F16C_CheckCondition_HTSAllNotSelected(mfd)
     return false
 end
 
----Each threat class field is the command of the class's button, or false to leave the class
----unselected.
+---Each threat class field is true to select the class.
 ---@class F16CBuildHTSMFDData: F16CMFDPageData
----@field threatButtonId integer
----@field allButtonId integer
----@field class1 integer|false
----@field class2 integer|false
----@field class3 integer|false
----@field class4 integer|false
----@field class5 integer|false
----@field class6 integer|false
----@field class7 integer|false
----@field class8 integer|false
----@field class9 integer|false
----@field class10 integer|false
----@field class11 integer|false
----@field manual integer|false
+---@field class1 boolean
+---@field class2 boolean
+---@field class3 boolean
+---@field class4 boolean
+---@field class5 boolean
+---@field class6 boolean
+---@field class7 boolean
+---@field class8 boolean
+---@field class9 boolean
+---@field class10 boolean
+---@field class11 boolean
+---@field manualTableEnabled boolean
 
 ---Select the HTS threat classes on the HAD page.
 ---@param data F16CBuildHTSMFDData
 function DTC_F16C_ExecCmd_BuildHTSMFD(data)
-    local mfd, deviceID = DTC_F16C_ExecCmd_SelectMFDPage("HAD", data)
-    if mfd == nil or deviceID == nil then
+    local mfd, device = DTC_F16C_ExecCmd_SelectMFDPage("HAD", data)
+    if mfd == nil or device == nil then
         return
     end
+    local deviceID = device.Id
 
-    DTC_ExecCommand(deviceID, data.threatButtonId, data.delay, data.activation)
+    DTC_ExecCommand(deviceID, device.OSB04, data.delay, data.activation)
     DTC_Wait()
 
     if DTC_F16C_CheckCondition_HTSAllNotSelected(mfd) then
-        DTC_ExecCommand(deviceID, data.allButtonId, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB05, data.delay, data.activation)
     end
 
-    DTC_ExecCommand(deviceID, data.allButtonId, data.delay, data.activation)
+    DTC_ExecCommand(deviceID, device.OSB05, data.delay, data.activation)
 
     if data.class1 then
-        DTC_ExecCommand(deviceID, data.class1, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB20, data.delay, data.activation)
     end
     if data.class2 then
-        DTC_ExecCommand(deviceID, data.class2, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB19, data.delay, data.activation)
     end
     if data.class3 then
-        DTC_ExecCommand(deviceID, data.class3, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB18, data.delay, data.activation)
     end
     if data.class4 then
-        DTC_ExecCommand(deviceID, data.class4, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB17, data.delay, data.activation)
     end
     if data.class5 then
-        DTC_ExecCommand(deviceID, data.class5, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB16, data.delay, data.activation)
     end
     if data.class6 then
-        DTC_ExecCommand(deviceID, data.class6, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB06, data.delay, data.activation)
     end
     if data.class7 then
-        DTC_ExecCommand(deviceID, data.class7, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB07, data.delay, data.activation)
     end
     if data.class8 then
-        DTC_ExecCommand(deviceID, data.class8, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB08, data.delay, data.activation)
     end
     if data.class9 then
-        DTC_ExecCommand(deviceID, data.class9, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB09, data.delay, data.activation)
     end
     if data.class10 then
-        DTC_ExecCommand(deviceID, data.class10, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB10, data.delay, data.activation)
     end
     if data.class11 then
-        DTC_ExecCommand(deviceID, data.class11, data.delay, data.activation)
+        DTC_ExecCommand(deviceID, device.OSB01, data.delay, data.activation)
     end
-    if (data.manual or false) == false then
-        DTC_ExecCommand(deviceID, data.manual, data.delay, data.activation)
+    -- This presses command `false` when the manual table is enabled, and nothing when it is
+    -- disabled. It may have been meant to press OSB 2 (MAN), and the condition may be inverted.
+    -- It stays until someone tests the HAD page in DCS.
+    if data.manualTableEnabled then
+        ---@diagnostic disable-next-line: param-type-mismatch
+        DTC_ExecCommand(deviceID, false, data.delay, data.activation)
     end
 
-    DTC_ExecCommand(deviceID, data.threatButtonId, data.delay, data.activation)
+    DTC_ExecCommand(deviceID, device.OSB04, data.delay, data.activation)
 end
 
 -- # MFD #

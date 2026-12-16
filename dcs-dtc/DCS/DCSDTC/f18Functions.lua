@@ -1,5 +1,9 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
+local LMFD = DTC_Devices.FA18.LMFD
+local RMFD = DTC_Devices.FA18.RMFD
+local IFEI = DTC_Devices.FA18.IFEI
+
 -- # Utility functions #
 
 ---@return DTCDisplay
@@ -106,14 +110,13 @@ function DTC_FA18C_CheckCondition_EWHudNotBoxed()
     return true
 end
 
----Press a button until the EW page shows CMDS program `program`, up to 10 times.
+---Press the left DDI program step button (OSB 20) until the EW page shows CMDS program
+---`program`, up to 10 times.
 ---@param program integer
----@param dev integer Device ID
----@param btn integer Command of the button that steps through the programs
 ---@param delay number
 ---@param act number
 ---@param postDelay number
-function DTC_FA18C_ExecCmd_SelectDispenserProgram(program, dev, btn, delay, act, postDelay)
+function DTC_FA18C_ExecCmd_SelectDispenserProgram(program, delay, act, postDelay)
     local desired = "CMDS PROG " .. program
     for _ = 1, 10, 1 do
         local table = DTC_GetDisplay(2)
@@ -121,7 +124,7 @@ function DTC_FA18C_ExecCmd_SelectDispenserProgram(program, dev, btn, delay, act,
         if str == desired then
             return
         end
-        DTC_ExecCommand(dev, btn, delay, act, postDelay)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB20, delay, act, postDelay)
         DTC_Yield()
     end
 end
@@ -129,42 +132,42 @@ end
 ---A setting of a dispenser program on the EW page.
 ---@alias FA18CDispenserSetting "chaff"|"flare"|"repeat"|"interval"
 
----Press `btn` to box a dispenser program setting, if it is not boxed.
+---Press the left DDI button next to a dispenser program setting to box it, if it is not boxed.
 ---@param type FA18CDispenserSetting
----@param dev integer Device ID
----@param btn integer
 ---@param delay number
 ---@param act number
 ---@param postDelay number
-function DTC_FA18C_ExecCmd_SelectDispenser(type, dev, btn, delay, act, postDelay)
+function DTC_FA18C_ExecCmd_SelectDispenser(type, delay, act, postDelay)
     local table = DTC_GetDisplay(2)
     local key = ""
+    local button = 0
     if type == "chaff" then
         key = "CHAF_1_box__id:8.1"
+        button = LMFD.OSB05
     elseif type == "flare" then
         key = "FLAR_1_box__id:6.1"
+        button = LMFD.OSB04
     elseif type == "repeat" then
         key = "RPT_1_box__id:13.1"
+        button = LMFD.OSB14
     elseif type == "interval" then
         key = "INT_1_box__id:15.1"
+        button = LMFD.OSB15
     end
     local str = table[key] or "x"
     if str == "x" then
-        DTC_ExecCommand(dev, btn, delay, act, postDelay)
+        DTC_ExecCommand(LMFD.Id, button, delay, act, postDelay)
     end
 end
 
----Box a dispenser program setting, and step it up or down until it is `desired`, up to 100 times.
+---Box a dispenser program setting, and step it up (OSB 12) or down (OSB 13) until it is
+---`desired`, up to 100 times.
 ---@param type FA18CDispenserSetting
 ---@param desired number
----@param dev integer Device ID
----@param select integer Command of the button that boxes the setting
----@param inc integer
----@param dec integer
 ---@param delay number
 ---@param act number
 ---@param postDelay number
-function DTC_FA18C_ExecCmd_SetDispenser(type, desired, dev, select, inc, dec, delay, act, postDelay)
+function DTC_FA18C_ExecCmd_SetDispenser(type, desired, delay, act, postDelay)
     local key = ""
     local limit = 100
     if type == "chaff" then
@@ -189,7 +192,7 @@ function DTC_FA18C_ExecCmd_SetDispenser(type, desired, dev, select, inc, dec, de
         return
     end
 
-    DTC_FA18C_ExecCmd_SelectDispenser(type, dev, select, delay, act, postDelay)
+    DTC_FA18C_ExecCmd_SelectDispenser(type, delay, act, postDelay)
 
     for _ = 1, 100, 1 do
         table = DTC_GetDisplay(2)
@@ -205,12 +208,12 @@ function DTC_FA18C_ExecCmd_SetDispenser(type, desired, dev, select, inc, dec, de
         --if type ~= "interval" then
         local direction = DTC_FastestWay(current, desired, limit)
         if direction >= 0 then
-            DTC_ExecCommand(dev, inc, delay, act, postDelay)
+            DTC_ExecCommand(LMFD.Id, LMFD.OSB12, delay, act, postDelay)
         else
-            DTC_ExecCommand(dev, dec, delay, act, postDelay)
+            DTC_ExecCommand(LMFD.Id, LMFD.OSB13, delay, act, postDelay)
         end
         --else
-        --DTC_ExecCommand(dev, inc, delay, act, postDelay)
+        --DTC_ExecCommand(LMFD.Id, LMFD.OSB12, delay, act, postDelay)
         --end
 
         DTC_Yield()
@@ -352,17 +355,17 @@ function DTC_FA18C_CheckCondition_HMDMode(mode)
     return false
 end
 
----Move the box to an HMD setting and press `btn`, if the setting's value is not `expected`.
+---An HMD reject setting value on the right DDI.
+---@alias FA18CHMDSettingValue "ON"|"1"|"2"
+
+---If an HMD setting's value is not `expected`, move the box to the setting with the right DDI
+---down (OSB 4) and right (OSB 7) buttons, and press the button for `expected`.
 ---@param setting string Setting name, such as "AIRSPEED"
----@param expected string
----@param dev integer Device ID
----@param down integer
----@param right integer
+---@param expected FA18CHMDSettingValue
 ---@param delay number
 ---@param act number
 ---@param post number Milliseconds to wait after each button
----@param btn integer
-function DTC_FA18C_ExecCmd_BoxHMDSetting(setting, expected, dev, down, right, delay, act, post, btn)
+function DTC_FA18C_ExecCmd_BoxHMDSetting(setting, expected, delay, act, post)
     local boxedKey = "HMD_item_" .. setting .. ".2.HMD_item_box_" .. setting .. ".1"
     local nameKey = "HMD_item_" .. setting .. ".2.HMD_item_name_" .. setting .. ".1"
     local valueKey = "HMD_item_" .. setting .. ".2.HMD_item_status_" .. setting .. ".1"
@@ -390,16 +393,22 @@ function DTC_FA18C_ExecCmd_BoxHMDSetting(setting, expected, dev, down, right, de
                 break
             end
 
-            DTC_ExecCommand(dev, down, delay, act, post)
+            DTC_ExecCommand(RMFD.Id, RMFD.OSB04, delay, act, post)
             DTC_Yield()
         end
         if found == false then
-            DTC_ExecCommand(dev, right, delay, act, post)
+            DTC_ExecCommand(RMFD.Id, RMFD.OSB07, delay, act, post)
             DTC_Yield()
         end
     end
     if found == true then
-        DTC_ExecCommand(dev, btn, delay, act, post)
+        local button = RMFD.OSB03
+        if expected == "1" then
+            button = RMFD.OSB02
+        elseif expected == "2" then
+            button = RMFD.OSB01
+        end
+        DTC_ExecCommand(RMFD.Id, button, delay, act, post)
     end
 end
 
@@ -427,13 +436,10 @@ end
 
 ---Step the IFEI bingo fuel by 100 lb until it is within 100 lb of `bingo`.
 ---@param bingo number Pounds
----@param dev integer Device ID
----@param inc integer
----@param dec integer
 ---@param delay number
 ---@param act number
 ---@param postDelay number
-function DTC_FA18C_ExecCmd_SetBingo(bingo, dev, inc, dec, delay, act, postDelay)
+function DTC_FA18C_ExecCmd_SetBingo(bingo, delay, act, postDelay)
     local table = DTC_GetDisplay(5)
     local str = table["txt_BINGO.1"] or ""
     if str == "" then
@@ -444,13 +450,13 @@ function DTC_FA18C_ExecCmd_SetBingo(bingo, dev, inc, dec, delay, act, postDelay)
     if diff > 0 then
         local qty = math.floor(diff / 100)
         for _ = 1, qty, 1 do
-            DTC_ExecCommand(dev, inc, delay, act, postDelay)
+            DTC_ExecCommand(IFEI.Id, IFEI.UP, delay, act, postDelay)
             DTC_Yield()
         end
     else
         local qty = math.floor(math.abs(diff) / 100)
         for _ = 1, qty, 1 do
-            DTC_ExecCommand(dev, dec, delay, act, postDelay)
+            DTC_ExecCommand(IFEI.Id, IFEI.DOWN, delay, act, postDelay)
             DTC_Yield()
         end
     end
@@ -501,17 +507,11 @@ function DTC_FA18C_CheckCondition_IsPPNotSelected(number)
     return false
 end
 
----Press the button of the first selected store on the stores page. `b1` to `b5` are the
----commands of the buttons for stations 2, 3, 5, 7 and 8.
----@param device integer
----@param b1 integer
----@param b2 integer
----@param b3 integer
----@param b4 integer
----@param b5 integer
+---Press the left DDI button of the first selected store on the stores page. OSB 6 to 10 are the
+---buttons for stations 2, 3, 5, 7 and 8.
 ---@param delay number
 ---@param act number
-function DTC_FA18C_ExecCmd_UnSelectStore(device, b1, b2, b3, b4, b5, delay, act)
+function DTC_FA18C_ExecCmd_UnSelectStore(delay, act)
     local table = DTC_GetDisplay(2)
     local button1Selected = table["_1__id:137.2.BP_6_Break_X_Root.1"]
     local button2Selected = table["_1__id:140.2.BP_7_Break_X_Root.1"]
@@ -520,33 +520,27 @@ function DTC_FA18C_ExecCmd_UnSelectStore(device, b1, b2, b3, b4, b5, delay, act)
     local button5Selected = table["_1__id:149.2.BP_10_Break_X_Root.1"]
 
     if button1Selected == "" then
-        DTC_ExecCommand(device, b1, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB06, delay, act)
     elseif button2Selected == "" then
-        DTC_ExecCommand(device, b2, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB07, delay, act)
     elseif button3Selected == "" then
-        DTC_ExecCommand(device, b3, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB08, delay, act)
     elseif button4Selected == "" then
-        DTC_ExecCommand(device, b4, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB09, delay, act)
     elseif button5Selected == "" then
-        DTC_ExecCommand(device, b5, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB10, delay, act)
     end
 end
 
----Deselect the selected stores, then select the first station with `store`. `b1` to `b5` are the
----commands of the buttons for stations 2, 3, 5, 7 and 8.
+---Deselect the selected stores, then select the first station with `store`. Left DDI OSB 6 to 10
+---are the buttons for stations 2, 3, 5, 7 and 8.
 ---@param store string Store name, such as "J-82"
----@param device integer
----@param b1 integer
----@param b2 integer
----@param b3 integer
----@param b4 integer
----@param b5 integer
 ---@param delay number
 ---@param act number
-function DTC_FA18C_ExecCmd_SelectStore(store, device, b1, b2, b3, b4, b5, delay, act)
-    DTC_FA18C_ExecCmd_UnSelectStore(device, b1, b2, b3, b4, b5, delay, act)
+function DTC_FA18C_ExecCmd_SelectStore(store, delay, act)
+    DTC_FA18C_ExecCmd_UnSelectStore(delay, act)
     DTC_Wait()
-    DTC_FA18C_ExecCmd_UnSelectStore(device, b1, b2, b3, b4, b5, delay, act)
+    DTC_FA18C_ExecCmd_UnSelectStore(delay, act)
     DTC_Wait()
 
     local table = DTC_GetDisplay(2)
@@ -557,15 +551,15 @@ function DTC_FA18C_ExecCmd_SelectStore(store, device, b1, b2, b3, b4, b5, delay,
     local sta8 = table["_1__id:149.1"] or ""
 
     if sta2 == store then
-        DTC_ExecCommand(device, b1, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB06, delay, act)
     elseif sta3 == store then
-        DTC_ExecCommand(device, b2, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB07, delay, act)
     elseif sta5 == store then
-        DTC_ExecCommand(device, b3, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB08, delay, act)
     elseif sta7 == store then
-        DTC_ExecCommand(device, b4, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB09, delay, act)
     elseif sta8 == store then
-        DTC_ExecCommand(device, b5, delay, act)
+        DTC_ExecCommand(LMFD.Id, LMFD.OSB10, delay, act)
     end
 end
 
@@ -712,15 +706,12 @@ function DTC_FastestWay(start, target, limit)
     end
 end
 
----Step the waypoint number up or down until it is `desired`, up to 70 times. Markpoints M1 to M9
----count as 60 to 68.
+---Step the waypoint number up (right DDI OSB 12) or down (OSB 13) until it is `desired`, up to 70
+---times. Markpoints M1 to M9 count as 60 to 68.
 ---@param desired integer
----@param dev integer Device ID
----@param cmdInc integer
----@param cmdDec integer
 ---@param delay number
 ---@param act number
-function DTC_FA18C_ExecCmd_GoToWaypoint(desired, dev, cmdInc, cmdDec, delay, act)
+function DTC_FA18C_ExecCmd_GoToWaypoint(desired, delay, act)
     for _ = 1, 70, 1 do
         local wpt = DTC_FA18C_GetCurrentWaypoint()
         ---@type number?
@@ -739,9 +730,9 @@ function DTC_FA18C_ExecCmd_GoToWaypoint(desired, dev, cmdInc, cmdDec, delay, act
         assert(current, "DTC_FA18C_ExecCmd_GoToWaypoint could not read the waypoint number " .. wpt)
         local direction = DTC_FastestWay(current, desired, 69)
         if direction >= 0 then
-            DTC_ExecCommand(dev, cmdInc, delay, act)
+            DTC_ExecCommand(RMFD.Id, RMFD.OSB12, delay, act)
         else
-            DTC_ExecCommand(dev, cmdDec, delay, act)
+            DTC_ExecCommand(RMFD.Id, RMFD.OSB13, delay, act)
         end
 
         DTC_Yield()

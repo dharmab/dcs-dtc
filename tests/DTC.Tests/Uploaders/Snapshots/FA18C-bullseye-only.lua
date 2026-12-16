@@ -22,11 +22,11 @@ for _ = 1, 10 do
     DTC_Wait()
     coroutine.yield()
 end
-DTC_FA18C_ExecCmd_GoToWaypoint(59, 36, 3022, 3023, 440, 1)
+DTC_FA18C_ExecCmd_GoToWaypoint(59, 440, 1)
 if DTC_FA18C_CheckCondition_NotBullseye() then
     DTC_ExecCommand(36, 3012, 220, 1, 220)
 end
-DTC_FA18C_ExecCmd_GoToWaypoint(1, 36, 3022, 3023, 440, 1)
+DTC_FA18C_ExecCmd_GoToWaypoint(1, 440, 1)
 DTC_ExecCommand(25, 3028, 220, 1, 0)
 for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_RightMFDSUPT() then

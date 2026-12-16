@@ -142,13 +142,9 @@ public partial class FA18Uploader
     private Statement SetBingo(int bingo)
     {
         var inc = IFEI.UP;
-        var dec = IFEI.DOWN;
         return Call(
             "SetBingo",
             bingo,
-            IFEI.Id,
-            inc.Id,
-            dec.Id,
             BaseDelay * inc.DelayFactor,
             inc.Activation,
             BaseDelay * inc.PostDelayFactor

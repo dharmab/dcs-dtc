@@ -29,37 +29,22 @@ public partial class F16Uploader
     private void BuildHTSMFD(HTSSystem hts)
     {
         LuaValue.Table data = new([
-            ("firstPageId", LMFD.OSB14.Id),
-            ("secondPageId", LMFD.OSB13.Id),
-            ("thirdPageId", LMFD.OSB12.Id),
-            ("leftMFDDeviceID", LMFD.Id),
-            ("rightMFDDeviceID", RMFD.Id),
-            ("threatButtonId", LMFD.OSB04.Id),
-            ("allButtonId", LMFD.OSB05.Id),
             ("delay", BaseDelay * LMFD.OSB20.DelayFactor),
             ("activation", LMFD.OSB20.Activation),
-            ("class1", ButtonIf(hts.EnabledClasses[0], LMFD.OSB20)),
-            ("class2", ButtonIf(hts.EnabledClasses[1], LMFD.OSB19)),
-            ("class3", ButtonIf(hts.EnabledClasses[2], LMFD.OSB18)),
-            ("class4", ButtonIf(hts.EnabledClasses[3], LMFD.OSB17)),
-            ("class5", ButtonIf(hts.EnabledClasses[4], LMFD.OSB16)),
-            ("class6", ButtonIf(hts.EnabledClasses[5], LMFD.OSB06)),
-            ("class7", ButtonIf(hts.EnabledClasses[6], LMFD.OSB07)),
-            ("class8", ButtonIf(hts.EnabledClasses[7], LMFD.OSB08)),
-            ("class9", ButtonIf(hts.EnabledClasses[8], LMFD.OSB09)),
-            ("class10", ButtonIf(hts.EnabledClasses[9], LMFD.OSB10)),
-            ("class11", ButtonIf(hts.EnabledClasses[10], LMFD.OSB01)),
-            ("manual", ButtonIf(!hts.ManualTableEnabled, LMFD.OSB02)),
+            ("class1", hts.EnabledClasses[0]),
+            ("class2", hts.EnabledClasses[1]),
+            ("class3", hts.EnabledClasses[2]),
+            ("class4", hts.EnabledClasses[3]),
+            ("class5", hts.EnabledClasses[4]),
+            ("class6", hts.EnabledClasses[5]),
+            ("class7", hts.EnabledClasses[6]),
+            ("class8", hts.EnabledClasses[7]),
+            ("class9", hts.EnabledClasses[8]),
+            ("class10", hts.EnabledClasses[9]),
+            ("class11", hts.EnabledClasses[10]),
+            ("manualTableEnabled", hts.ManualTableEnabled),
         ]);
         Cmd(Call("BuildHTSMFD", data));
-    }
-
-    /// <summary>
-    /// Returns the button's ID if <paramref name="press"/> is true, or <c>false</c>.
-    /// </summary>
-    private static LuaValue ButtonIf(bool press, Command button)
-    {
-        return press ? button.Id : false;
     }
 
     private void BuildHTSManualTable(HTSSystem hts)
@@ -137,12 +122,6 @@ public partial class F16Uploader
     private Statement SelectHARM()
     {
         LuaValue.Table data = new([
-            ("firstPageId", LMFD.OSB14.Id),
-            ("secondPageId", LMFD.OSB13.Id),
-            ("thirdPageId", LMFD.OSB12.Id),
-            ("leftMFDDeviceID", LMFD.Id),
-            ("rightMFDDeviceID", RMFD.Id),
-            ("weaponStep", LMFD.OSB06.Id),
             ("delay", BaseDelay * LMFD.OSB06.DelayFactor),
             ("activation", LMFD.OSB06.Activation),
         ]);
