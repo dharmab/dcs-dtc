@@ -181,9 +181,6 @@ local function openFirstEditPage(display)
     end
 end
 
--- When no flight plan exists, DCS does not expose the normal End of Flight Plan
--- entry on the FPLN page. Entering the first waypoint through DIR and issuing
--- the additional UP commands below are a workaround for this DCS bug.
 ---Enter waypoint `seq` in the flight plan, or add it at the end. Returns false if it could not
 ---enter the waypoint.
 ---@param seq integer?
@@ -198,6 +195,9 @@ function DTC_F14BU_ExecCmd_EndFlightPlan(seq, name, mgrs, elevation)
     local noFlightPlan = displayContains(initialDisplay, lsk2Code, "AUTO")
         and displayContains(initialDisplay, lsk3Code, "End of Flight Plan")
 
+    -- When no flight plan exists, DCS does not show the normal End of Flight Plan entry on the
+    -- FPLN page. Entering the first waypoint through DIR and the additional UP commands below are
+    -- a workaround for this DCS bug.
     if noFlightPlan then
         if seq == nil then
             return true

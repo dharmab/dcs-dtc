@@ -19,14 +19,7 @@ internal class AH64DCapture
 
     public void CaptureReceived(WaypointCaptureData data)
     {
-        //var configBefore = (AH64DConfiguration)cfg.Clone();
-
         CaptureSteerpoints(data, cfg);
-
-        //if (data.upload)
-        //{
-        //    UploadCapture(configBefore, cfg);
-        //}
     }
 
     private void CaptureSteerpoints(WaypointCaptureData data, AH64DConfiguration cfg)
@@ -120,41 +113,4 @@ internal class AH64DCapture
         page.SavePreset();
         page.RefreshRoutePages();
     }
-
-    //private void UploadCapture(AH64DConfiguration cfgBefore, AH64DConfiguration cfgAfter)
-    //{
-    //    var cfgUpload = (AH64DConfiguration)cfgAfter.Clone();
-    //    cfgUpload.Upload = new UploadSystem();
-
-    //    RemoveIdenticalSteerpoints(cfgBefore, cfgAfter, cfgUpload);
-
-    //    if (cfgUpload.Waypoints.Waypoints.Count > 0)
-    //    {
-    //        cfgUpload.Upload.Waypoints = true;
-    //    }
-
-    //    page.UploadToJet(cfgUpload);
-    //}
-
-    //private static void RemoveIdenticalSteerpoints(AH64DConfiguration cfgBefore, AH64DConfiguration cfgAfter, AH64DConfiguration cfgUpload)
-    //{
-    //    var wptsToRemove = new List<Waypoint>();
-
-    //    foreach (var wptAfter in cfgAfter.Waypoints.Waypoints)
-    //    {
-    //        var wptBefore = cfgBefore.Waypoints.GetBySequence(wptAfter.Sequence);
-    //        if (wptBefore != null)
-    //        {
-    //            if (cfgAfter.Waypoints.IsEqual(wptBefore, wptAfter))
-    //            {
-    //                wptsToRemove.Add(wptBefore);
-    //            }
-    //        }
-    //    }
-
-    //    foreach (var wpt in wptsToRemove)
-    //    {
-    //        cfgUpload.Waypoints.Waypoints.Remove(cfgUpload.Waypoints.GetBySequence(wpt.Sequence));
-    //    }
-    //}
 }

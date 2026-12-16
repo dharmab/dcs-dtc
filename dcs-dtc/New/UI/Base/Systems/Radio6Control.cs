@@ -224,7 +224,6 @@ public partial class Radio6Control : UserControl
                     top
                 );
                 ConfigureFrequencyInput(txt, r);
-                //txt.Text = radio.SelectedFrequencies?.ElementAtOrDefault(configuredRadio.Index - 1) ?? string.Empty;
                 txt.Text = radioPreset?.Frequencies?.ElementAtOrDefault(configuredRadio.Index - 1)
                     ?? string.Empty;
                 txt.TabIndex = tabIndex++;

@@ -15,11 +15,10 @@ internal class DTCBaseMaskedTextBox : MaskedTextBox
                     var args = OnPasting(text);
                     if (args.Cancel)
                     {
-                        // Swallow it up!
                         return;
                     }
 
-                    // If value changed, then change what we'll paste from the top of the clipboard
+                    // If a Pasting handler changed the text, puts the new text on the clipboard for the paste.
                     if (!args.Value.Equals(text, StringComparison.CurrentCulture))
                     {
                         Clipboard.SetText(args.Value);

@@ -229,10 +229,7 @@ public partial class MainForm : Form
         Draggable.Drag(Handle, e);
     }
 
-    public void ToggleEnabled()
-    {
-        //_planeForm.ToggleEnabled();
-    }
+    public void ToggleEnabled() { }
 
     private void lblPin_Click(object sender, System.EventArgs e)
     {

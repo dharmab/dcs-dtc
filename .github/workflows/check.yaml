@@ -23,7 +23,7 @@ jobs:
         with:
           token: ${{ github.token }}
           version: 2.6.0
-          # Install only. make check runs stylua.
+          # The action installs StyLua without running it. make check runs StyLua.
           args: false
 
       - name: Install lua-language-server

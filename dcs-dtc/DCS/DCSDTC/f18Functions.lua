@@ -4,7 +4,7 @@ local LMFD = DTC_Devices.FA18.LMFD
 local RMFD = DTC_Devices.FA18.RMFD
 local IFEI = DTC_Devices.FA18.IFEI
 
--- # Utility functions #
+-- # Utility Functions #
 
 ---@return DTCDisplay
 function DTC_FA18C_GetLeftDDI()
@@ -205,16 +205,12 @@ function DTC_FA18C_ExecCmd_SetDispenser(type, desired, delay, act, postDelay)
             return
         end
         assert(current, "DTC_FA18C_ExecCmd_SetDispenser could not read the " .. type .. " value " .. str)
-        --if type ~= "interval" then
         local direction = DTC_FastestWay(current, desired, limit)
         if direction >= 0 then
             DTC_ExecCommand(LMFD.Id, LMFD.OSB12, delay, act, postDelay)
         else
             DTC_ExecCommand(LMFD.Id, LMFD.OSB13, delay, act, postDelay)
         end
-        --else
-        --DTC_ExecCommand(LMFD.Id, LMFD.OSB12, delay, act, postDelay)
-        --end
 
         DTC_Yield()
     end
@@ -370,7 +366,7 @@ function DTC_FA18C_ExecCmd_BoxHMDSetting(setting, expected, delay, act, post)
     local nameKey = "HMD_item_" .. setting .. ".2.HMD_item_name_" .. setting .. ".1"
     local valueKey = "HMD_item_" .. setting .. ".2.HMD_item_status_" .. setting .. ".1"
     local table = DTC_GetDisplay(3)
-    --check if setting exists
+    -- An empty name means that the page doesn't show the setting.
     local name = table[nameKey] or ""
     if name == "" then
         return
@@ -386,7 +382,7 @@ function DTC_FA18C_ExecCmd_BoxHMDSetting(setting, expected, delay, act, post)
         for _ = 1, 20, 1 do
             local display = DTC_GetDisplay(3)
 
-            --check if its boxed
+            -- The box element is empty when the setting is boxed.
             local boxed = display[boxedKey] or "x"
             if boxed == "" then
                 found = true

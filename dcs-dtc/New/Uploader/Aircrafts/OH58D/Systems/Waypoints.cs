@@ -34,7 +34,6 @@ public partial class OH58DUploader
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
     {
         Cmd(Call("ToWpPage"));
-        // return ;
         foreach (var wpt in wptList.Waypoints)
         {
             Cmd(LineAddress.L1);
@@ -62,26 +61,5 @@ public partial class OH58DUploader
 
             Cmd(Wait(500));
         }
-        //    strToCmd(kuris.ToString());
-        //    Cmd(UFC.ENTER);
-        //    Cmd(ODU.OPT2);
-
-        //    var coord = Coordinate.FromString(wpt.Latitude, wpt.Longitude);
-        //    var k = coord.ToDegreesMinutesSeconds();
-        //    var X = k.Lat.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("�", "").Replace(" ", "").Replace("�", "").Replace("�","");
-        //    var Y = k.Lon.Replace(".", "").Replace("'", "").Replace("\"", "").Replace("�", "").Replace(" ", "").Replace("�", "").Replace("�", ""); ;
-
-        //    strToCmd(X);
-        //    Cmd(UFC.ENTER);
-        //    strToCmd(Y);
-        //    Cmd(UFC.ENTER);
-        //    Cmd(ODU.OPT3);
-        //    strToCmd(wpt.Elevation.ToString(CultureInfo.InvariantCulture));
-        //    Cmd(UFC.ENTER);
-        //    Cmd(ODU.OPT1);
-        //    kuris++;
-        //}
-
-        //Cmd(MPCD.L2);
     }
 }

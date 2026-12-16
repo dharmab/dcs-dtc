@@ -3,7 +3,7 @@ dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 local LMFD = DTC_Devices.F16.LMFD
 local RMFD = DTC_Devices.F16.RMFD
 
--- # Utility functions #
+-- # Utility Functions #
 
 ---@return DTCDisplay
 function DTC_F16C_GetHUD()
@@ -612,8 +612,6 @@ function DTC_F16C_AfterNextFrame(params)
     local mainPanel = GetDevice(0)
     local wxButton = mainPanel:get_argument_value(187)
     local flirIncDec = mainPanel:get_argument_value(188)
-
-    --DTC_DebugDisplay2(DTC_F16C_GetLeftMFD(), "x")
 
     if wxButton == 1 then
         params["uploadCommand"] = "1"

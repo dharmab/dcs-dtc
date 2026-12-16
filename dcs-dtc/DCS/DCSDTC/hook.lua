@@ -1,7 +1,3 @@
---package.path  = package.path..";.\\LuaSocket\\?.lua;"
---package.cpath = package.cpath..";.\\LuaSocket\\?.dll;"
---package.path = package.path .. ";.\\Scripts\\?.lua;.\\Scripts\\UI\\?.lua;"
-
 local Terrain = require("terrain")
 local lfs = require("lfs")
 local socket = require("socket")

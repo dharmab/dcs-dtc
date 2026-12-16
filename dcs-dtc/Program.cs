@@ -6,10 +6,6 @@ namespace DTC;
 
 static class Program
 {
-    /// <summary>
-    /// The main entry point for the application.
-    /// </summary>
-    /// using System.Globalization;
     [STAThread]
     static void Main()
     {

@@ -1,12 +1,4 @@
---package.path  = package.path..";.\\LuaSocket\\?.lua;"
---package.cpath = package.cpath..";.\\LuaSocket\\?.dll;"
---package.path = package.path .. ";.\\Scripts\\?.lua;.\\Scripts\\UI\\?.lua;"
-
---local dxgui = require('dxgui')
---local DialogLoader = require("DialogLoader")
---local Terrain = require('terrain')
 local lfs = require("lfs")
---local socket = require("socket")
 
 local logFile = io.open(lfs.writedir() .. [[Logs\DCSDTCHook.log]], "w")
 -- loadHookLogic sets the hook before DCS calls the callbacks that read it.

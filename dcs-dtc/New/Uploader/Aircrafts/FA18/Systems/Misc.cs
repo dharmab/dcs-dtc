@@ -78,14 +78,14 @@ public partial class FA18Uploader
     {
         if (misc.RadarWarn <= 5000)
         {
+            // Resets the warning to exactly 0.
             Cmd(RADALT.DEC);
             for (var i = 0; i < 7; i++)
             {
                 Cmd(RADALT.INC);
-            } // Reset to 0 exact
+            }
 
-            // one line is ~5 steps
-            // one line = 20ft while below 400
+            // One line on the scale is about 5 steps. Below 400 ft, one line is 20 ft.
             if (misc.RadarWarn > 400)
             {
                 for (var i = 0; i < 5 * 20; i++)
@@ -101,7 +101,7 @@ public partial class FA18Uploader
                     Cmd(RADALT.INC);
                 }
             }
-            // one line = 50ft while 400 < x < 1000
+            // From 400 to 1000 ft, one line is 50 ft.
             if (misc.RadarWarn > 1000)
             {
                 for (var i = 0; i < 5 * 12; i++)
@@ -117,7 +117,7 @@ public partial class FA18Uploader
                     Cmd(RADALT.INC);
                 }
             }
-            // one line = 500ft while 1000 < x < 5000
+            // From 1000 to 5000 ft, one line is 500 ft.
             if (misc.RadarWarn > 1000)
             {
                 var step = (500 / 5);

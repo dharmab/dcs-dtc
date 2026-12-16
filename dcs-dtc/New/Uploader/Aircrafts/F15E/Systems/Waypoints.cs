@@ -169,7 +169,8 @@ public partial class F15EUploader : Base.Uploader
             {
                 if (wpt.Identifier.WaypointOffsetNumber > 1)
                 {
-                    // Go back to menu to reset coordinates mode if inputting multiple offset/aim points sequentially
+                    // After an earlier offset or aim point, returns to the menu to reset the
+                    // coordinate mode.
                     Cmd(ufc.CLR);
                     Cmd(ufc.CLR);
                     Cmd(ufc.MENU);
@@ -178,7 +179,7 @@ public partial class F15EUploader : Base.Uploader
                     Cmd(ufc.PB10);
                     Cmd(ufc.PB10);
                 }
-                //Enter Offset PT
+                // Enters the offset point number, such as 3.2, or 3.02 for a target.
                 Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber));
                 Cmd(ufc.DOT);
                 if (wpt.Target)
@@ -216,7 +217,8 @@ public partial class F15EUploader : Base.Uploader
             {
                 Cmd(ufc.CLR);
                 Cmd(ufc.CLR);
-                Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber)); // No need to account for offset or aim pts. Jet already handles that.
+                // The aircraft keeps the offset or aim point, so only the waypoint number is entered.
+                Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber));
                 Cmd(ufc.DOT);
                 Cmd(ufc.SHF);
                 if (route == "A")

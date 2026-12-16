@@ -287,6 +287,8 @@ namespace DTC.UI.Base.Controls
         private void InitializeComponent()
         {
             /*
+            The frequency ranges in MHz and the frequency steps of each aircraft's radios.
+
             Hornet
             0.005 increments (jet accepts 0.001 increments)
             

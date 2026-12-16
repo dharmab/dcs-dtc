@@ -40,10 +40,7 @@ public partial class MainPage : Page
         NavigateTo("AH64D");
     }
 
-    private void btnWptDatabase_Click(object sender, System.EventArgs e)
-    {
-        //MainForm.AddPage(new WaypointDatabase());
-    }
+    private void btnWptDatabase_Click(object sender, System.EventArgs e) { }
 
     private void btnF15E_Click(object sender, System.EventArgs e)
     {

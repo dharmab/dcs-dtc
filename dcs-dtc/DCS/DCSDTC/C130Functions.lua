@@ -63,7 +63,7 @@ function DTC_C130_ExecCmd_PreWaypointSafety()
     DTC_Wait(5000)
     DTC_ExecCommand(CNI.Id, CNI.CLR, -1, -1, 0)
 
-    -- Requested cleanup sequence before waypoint entry.
+    -- Delete the first leg on the LEGS page.
     DTC_ExecCommand(CNI.Id, CNI.Legs, 150, 1, 100)
     DTC_ExecCommand(CNI.Id, CNI.LSK_R6, 150, 1, 100)
     DTC_ExecCommand(CNI.Id, CNI.DEL, 150, 1, 100)

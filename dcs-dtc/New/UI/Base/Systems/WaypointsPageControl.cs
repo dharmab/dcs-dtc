@@ -61,10 +61,6 @@ public partial class WaypointsPageControl : AircraftSystemPage
             }
         );
 
-        //this.btnImport.Items.Add(new DTCDropDownButton.MenuItem("From DTC file...", () =>
-        //{
-        //}));
-
         this.btnImport.Items.Add(new DTCDropDownButton.MenuItem("From CombatFlite...", () =>
             {
                 var routes = CombatFlite.Import();

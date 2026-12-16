@@ -79,7 +79,5 @@ public partial class AH64DUploader
             Cmd(Keyboard(keyboard, $"{code}"));
             Cmd(keyboard.ENTER);
         }
-
-        //Cmd(display.WPN);*/
     }
 }

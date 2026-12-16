@@ -29,9 +29,7 @@ public partial class OH58DUploader
         // positions don't match the radios.
         var modes = Enumerable.Range(1, 4).Select(radio1.GetSelectedMode).ToList();
 
-        //==============================
-        //======= MODE FREQ
-        //==============================
+        // Enters the presets of each radio.
         Cmd(Call("ToCommsPage"));
         for (int i = 1; i <= 4; i++)
         {
@@ -79,10 +77,7 @@ public partial class OH58DUploader
             }
         }
 
-        //==============================
-        //======= MODES
-        //==============================
-
+        // Sets each radio to its frequency or preset.
         for (int i = 0; i <= 3; i++)
         {
             var mode = modes[i];

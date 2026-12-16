@@ -107,9 +107,7 @@ function DTC_A10_ExecCmd_SetFreq(needed)
             end
         end
     end
-    -- return freqStr.." "..freqCurr[5]
     return res
-    -- freqMhz.."."..freqKhz
 end
 
 ---Turn the ARC-210 channel knob to a preset. Returns true if it turned the knob.

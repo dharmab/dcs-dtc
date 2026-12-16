@@ -4,9 +4,10 @@ using DTC.New.Presets.V2.Base.Systems;
 namespace DTC.New.Presets.V2.Aircrafts.AH64D.Systems;
 
 /*
- * 01-50 Waypoints or Hazards
- * 51-99 Control Measures
- * 100-149 Targets / Threats (but on the jet are T01 through T50)
+ * Sequence numbers by point type:
+ * 1 to 50: waypoints and hazards
+ * 51 to 99: control measures
+ * 100 to 149: targets and threats, which the aircraft numbers T01 to T50
  */
 
 public class Waypoint : IWaypoint
