@@ -1,14 +1,5 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
--- Indicator IDs of AH-64D displays, for list_indication. The right MPD functions below read IDs
--- 9 and 13, which don't match this list.
--- 6 - Pilot left MPD
--- 8 - Pilot right MPD
--- 10 - CPG left MPD
--- 12 - CPG right MPD
--- 17 - Pilot radio panel
--- 18 - CPG radio panel
-
 ---The pilot's or the CPG's right MPD.
 ---@alias AH64DDisplay "MFD_PLT_RIGHT"|"MFD_CPG_RIGHT"
 
@@ -35,11 +26,13 @@ function DTC_AH64D_GetDevice(display)
     error("DTC_AH64D_GetDevice has no device named " .. tostring(display))
 end
 
+---Return the text of the CPG's right MPD, which is indicator 13.
 ---@return DTCDisplay
 function DTC_AH64D_GetCPGRightMPD()
     return DTC_ParseDisplay(13)
 end
 
+---Return the text of the pilot's right MPD, which is indicator 9.
 ---@return DTCDisplay
 function DTC_AH64D_GetPilotRightMPD()
     return DTC_ParseDisplay(9)
