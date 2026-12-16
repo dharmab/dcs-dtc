@@ -15,6 +15,8 @@ local DTCWptCapture = {
     isMudhen = false,
 }
 
+---Create the dialog, hidden.
+---@param eventCallback DTCHook
 function DTCWptCapture:init(eventCallback)
     local screenWidth, screenHeight = dxgui.GetScreenSize()
     local x = (screenWidth / 2) - 19
@@ -109,6 +111,8 @@ function DTCWptCapture:hide()
     self.visible = false
 end
 
+---Show the dialog with the buttons for the player's aircraft.
+---@param eventCallback DTCHook
 function DTCWptCapture:show(eventCallback)
     self.dialog:setHasCursor(true)
     self.dialog:setSize(self.width, self.height)
@@ -173,19 +177,24 @@ function DTCWptCapture:show(eventCallback)
     end
 end
 
+---@param str string
 function DTCWptCapture:setCoordLabel(str)
     self.dialog.coordLabel:setText(str)
 end
 
+---@param str string
 function DTCWptCapture:setCoordListBox(str)
     self.dialog.coordListBox:setText(str)
 end
 
+---@param lastWpt DTCCoord?
 function DTCWptCapture:setLastWptAdded(lastWpt)
     self.lastWpt = lastWpt
     self:updateOffsetButtonStates()
 end
 
+---Show the F-15E offset button for the route of the last waypoint, unless the waypoint already
+---has 7 offsets.
 function DTCWptCapture:updateOffsetButtonStates()
     if self.lastWpt == nil or self.isMudhen == false then
         self.dialog.addAsOfstButtonA:setVisible(false)

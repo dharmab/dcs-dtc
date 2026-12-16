@@ -11,6 +11,8 @@ local DTCWptCapturePP = {
     visible = false,
 }
 
+---Create the dialog, hidden.
+---@param eventCallback DTCHook
 function DTCWptCapturePP:init(eventCallback)
     local screenWidth, screenHeight = dxgui.GetScreenSize()
     local x = (screenWidth / 2) - 19

@@ -2,28 +2,34 @@ dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
 -- # Utility functions #
 
+---@return DTCDisplay
 function DTC_FA18C_GetLeftDDI()
     return DTC_ParseDisplay(2)
 end
 
+---@return DTCDisplay
 function DTC_FA18C_GetRightDDI()
     return DTC_ParseDisplay(3)
 end
 
+---@return DTCDisplay
 function DTC_FA18C_GetMPCD()
     return DTC_ParseDisplay(4)
 end
 
+---@return DTCDisplay
 function DTC_FA18C_GetIFEI()
     return DTC_ParseDisplay(5)
 end
 
+---@return DTCDisplay
 function DTC_FA18C_GetUFC()
     return DTC_ParseDisplay(6)
 end
 
 -- # Shared #
 
+---@return boolean
 function DTC_FA18C_CheckCondition_RightMFDSUPT()
     local table = DTC_FA18C_GetRightDDI()
     local str = table["SUPT_id:13"] or ""
@@ -33,6 +39,7 @@ function DTC_FA18C_CheckCondition_RightMFDSUPT()
     return false
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_LeftMFDTAC()
     local table = DTC_FA18C_GetLeftDDI()
     local str = table["TAC_id:23"] or ""
@@ -44,6 +51,7 @@ end
 
 -- # CMS #
 
+---@return boolean
 function DTC_FA18C_CheckCondition_DispenserOn()
     local table = DTC_GetDisplay(2)
     local str = table["ALE-47_1__id:3.2"] or ""
@@ -53,8 +61,9 @@ function DTC_FA18C_CheckCondition_DispenserOn()
     return true
 end
 
+---Wait up to 20 seconds for the dispenser to show STBY, MAN, SEMI or AUTO.
 function DTC_FA18C_ExecCmd_WaitUntilDispenserOn()
-    for i = 1, 20, 1 do
+    for _ = 1, 20, 1 do
         local table = DTC_GetDisplay(2)
         local str = table["ALE-47_1__id:3.2"] or ""
         local str2 = string.sub(str, 1, 3)
@@ -65,6 +74,7 @@ function DTC_FA18C_ExecCmd_WaitUntilDispenserOn()
     end
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_DispenserNotSelected()
     local table = DTC_GetDisplay(2)
     local str = table["ALE-47_1_box__id:4.1"] or "x"
@@ -74,6 +84,8 @@ function DTC_FA18C_CheckCondition_DispenserNotSelected()
     return false
 end
 
+---@param mode string The first four characters of the mode, such as "MAN "
+---@return boolean
 function DTC_FA18C_CheckCondition_InDispenserMode(mode)
     local table = DTC_GetDisplay(2)
     local str = table["ALE-47_1__id:3.2"] or ""
@@ -84,6 +96,7 @@ function DTC_FA18C_CheckCondition_InDispenserMode(mode)
     return true
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_EWHudNotBoxed()
     local table = DTC_GetDisplay(2)
     local str = table["HUD_1_box__id:2.1"] or "x"
@@ -93,9 +106,16 @@ function DTC_FA18C_CheckCondition_EWHudNotBoxed()
     return true
 end
 
+---Press a button until the EW page shows CMDS program `program`, up to 10 times.
+---@param program integer
+---@param dev integer Device ID
+---@param btn integer Command of the button that steps through the programs
+---@param delay number
+---@param act number
+---@param postDelay number
 function DTC_FA18C_ExecCmd_SelectDispenserProgram(program, dev, btn, delay, act, postDelay)
     local desired = "CMDS PROG " .. program
-    for i = 1, 10, 1 do
+    for _ = 1, 10, 1 do
         local table = DTC_GetDisplay(2)
         local str = table["EW_CMDS_PROG.1"] or ""
         if str == desired then
@@ -106,6 +126,16 @@ function DTC_FA18C_ExecCmd_SelectDispenserProgram(program, dev, btn, delay, act,
     end
 end
 
+---A setting of a dispenser program on the EW page.
+---@alias FA18CDispenserSetting "chaff"|"flare"|"repeat"|"interval"
+
+---Press `btn` to box a dispenser program setting, if it is not boxed.
+---@param type FA18CDispenserSetting
+---@param dev integer Device ID
+---@param btn integer
+---@param delay number
+---@param act number
+---@param postDelay number
 function DTC_FA18C_ExecCmd_SelectDispenser(type, dev, btn, delay, act, postDelay)
     local table = DTC_GetDisplay(2)
     local key = ""
@@ -124,6 +154,16 @@ function DTC_FA18C_ExecCmd_SelectDispenser(type, dev, btn, delay, act, postDelay
     end
 end
 
+---Box a dispenser program setting, and step it up or down until it is `desired`, up to 100 times.
+---@param type FA18CDispenserSetting
+---@param desired number
+---@param dev integer Device ID
+---@param select integer Command of the button that boxes the setting
+---@param inc integer
+---@param dec integer
+---@param delay number
+---@param act number
+---@param postDelay number
 function DTC_FA18C_ExecCmd_SetDispenser(type, desired, dev, select, inc, dec, delay, act, postDelay)
     local key = ""
     local limit = 100
@@ -151,7 +191,7 @@ function DTC_FA18C_ExecCmd_SetDispenser(type, desired, dev, select, inc, dec, de
 
     DTC_FA18C_ExecCmd_SelectDispenser(type, dev, select, delay, act, postDelay)
 
-    for i = 1, 100, 1 do
+    for _ = 1, 100, 1 do
         table = DTC_GetDisplay(2)
         str = table[key] or ""
         if str == "" then
@@ -161,6 +201,7 @@ function DTC_FA18C_ExecCmd_SetDispenser(type, desired, dev, select, inc, dec, de
         if current == desired then
             return
         end
+        assert(current, "DTC_FA18C_ExecCmd_SetDispenser could not read the " .. type .. " value " .. str)
         --if type ~= "interval" then
         local direction = DTC_FastestWay(current, desired, limit)
         if direction >= 0 then
@@ -179,6 +220,7 @@ end
 -- # FCR #
 
 ---@param aging number
+---@return boolean
 function DTC_FA18C_CheckCondition_FCRAging(aging)
     local table = DTC_GetDisplay(3)
     local str = table["TargetAging_Main.2._1__id:7.1"] or ""
@@ -188,6 +230,8 @@ function DTC_FA18C_CheckCondition_FCRAging(aging)
     return false
 end
 
+---@param prf "High"|"Medium"|"Interleaved"
+---@return boolean
 function DTC_FA18C_CheckCondition_FCRPRF(prf)
     local table = DTC_GetDisplay(3)
     local str = table["PDI_1__id:1.1"] or ""
@@ -204,6 +248,7 @@ function DTC_FA18C_CheckCondition_FCRPRF(prf)
 end
 
 ---@param az number
+---@return boolean
 function DTC_FA18C_CheckCondition_FCRAzimuth(az)
     local table = DTC_GetDisplay(3)
     local str = table["RWS_PB.2.AzimuthScan_Main.2.140°_1__id:31.1"] or ""
@@ -215,6 +260,7 @@ function DTC_FA18C_CheckCondition_FCRAzimuth(az)
 end
 
 ---@param bars number
+---@return boolean
 function DTC_FA18C_CheckCondition_FCRBars(bars)
     local table = DTC_GetDisplay(3)
     local str = table["ElevBarScan_Main.2.1B_1__id:3.1"] or ""
@@ -226,6 +272,7 @@ function DTC_FA18C_CheckCondition_FCRBars(bars)
 end
 
 ---@param range number
+---@return boolean
 function DTC_FA18C_CheckCondition_FCRRange(range)
     local table = DTC_GetDisplay(3)
     local str = table["RadarRange_VS_scaleMax.1"] or ""
@@ -235,6 +282,9 @@ function DTC_FA18C_CheckCondition_FCRRange(range)
     return false
 end
 
+---Return true if the BRA option's box matches `enable`.
+---@param enable boolean
+---@return boolean
 function DTC_FA18C_CheckCondition_FCRBRABoxed(enable)
     local table = DTC_GetDisplay(3)
     local str = table["BRA_1_box__id:17.1"] or "x"
@@ -247,6 +297,9 @@ function DTC_FA18C_CheckCondition_FCRBRABoxed(enable)
     return false
 end
 
+---Return true if the RWR option's box matches `enable`.
+---@param enable boolean
+---@return boolean
 function DTC_FA18C_CheckCondition_FCRRWRBoxed(enable)
     local table = DTC_GetDisplay(3)
     local str = table["RWR_ATTK_Label_PH.2.RWR_ATTK_Label_Box.1"] or "x"
@@ -259,6 +312,8 @@ function DTC_FA18C_CheckCondition_FCRRWRBoxed(enable)
     return false
 end
 
+---@param mode "Normal"|"Declutter1"|"Declutter2"
+---@return boolean
 function DTC_FA18C_CheckCondition_FCRDeclutter(mode)
     local table = DTC_GetDisplay(3)
     local str = table["DCLTR _1__id:20.1"] or ""
@@ -276,6 +331,7 @@ end
 
 -- # HMD #
 
+---@return boolean
 function DTC_FA18C_CheckCondition_HMDOn()
     local table = DTC_GetDisplay(3)
     local str = table["Menu_SUPT.2.HMD_1__id:3.1"] or ""
@@ -285,6 +341,8 @@ function DTC_FA18C_CheckCondition_HMDOn()
     return false
 end
 
+---@param mode string Text of the HMD reject setting, such as "REJ 1"
+---@return boolean
 function DTC_FA18C_CheckCondition_HMDMode(mode)
     local table = DTC_GetDisplay(3)
     local str = table["_1__id:8.1"] or ""
@@ -294,6 +352,16 @@ function DTC_FA18C_CheckCondition_HMDMode(mode)
     return false
 end
 
+---Move the box to an HMD setting and press `btn`, if the setting's value is not `expected`.
+---@param setting string Setting name, such as "AIRSPEED"
+---@param expected string
+---@param dev integer Device ID
+---@param down integer
+---@param right integer
+---@param delay number
+---@param act number
+---@param post number Milliseconds to wait after each button
+---@param btn integer
 function DTC_FA18C_ExecCmd_BoxHMDSetting(setting, expected, dev, down, right, delay, act, post, btn)
     local boxedKey = "HMD_item_" .. setting .. ".2.HMD_item_box_" .. setting .. ".1"
     local nameKey = "HMD_item_" .. setting .. ".2.HMD_item_name_" .. setting .. ".1"
@@ -311,12 +379,12 @@ function DTC_FA18C_ExecCmd_BoxHMDSetting(setting, expected, dev, down, right, de
     end
 
     local found = false
-    for i = 1, 3, 1 do
-        for j = 1, 20, 1 do
-            local table = DTC_GetDisplay(3)
+    for _ = 1, 3, 1 do
+        for _ = 1, 20, 1 do
+            local display = DTC_GetDisplay(3)
 
             --check if its boxed
-            local boxed = table[boxedKey] or "x"
+            local boxed = display[boxedKey] or "x"
             if boxed == "" then
                 found = true
                 break
@@ -337,6 +405,7 @@ end
 
 -- # Misc #
 
+---@return boolean
 function DTC_FA18C_CheckCondition_FLIRAvailable()
     local table = DTC_FA18C_GetLeftDDI()
     local str = table["FLIR_1__id:6"] or ""
@@ -346,6 +415,7 @@ function DTC_FA18C_CheckCondition_FLIRAvailable()
     return false
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_FLIROn()
     local table = DTC_FA18C_GetLeftDDI()
     local str = table["MPD_FLIR_NotTimedOut_label"] or ""
@@ -355,6 +425,14 @@ function DTC_FA18C_CheckCondition_FLIROn()
     return true
 end
 
+---Step the IFEI bingo fuel by 100 lb until it is within 100 lb of `bingo`.
+---@param bingo number Pounds
+---@param dev integer Device ID
+---@param inc integer
+---@param dec integer
+---@param delay number
+---@param act number
+---@param postDelay number
 function DTC_FA18C_ExecCmd_SetBingo(bingo, dev, inc, dec, delay, act, postDelay)
     local table = DTC_GetDisplay(5)
     local str = table["txt_BINGO.1"] or ""
@@ -365,13 +443,13 @@ function DTC_FA18C_ExecCmd_SetBingo(bingo, dev, inc, dec, delay, act, postDelay)
     local diff = bingo - current
     if diff > 0 then
         local qty = math.floor(diff / 100)
-        for i = 1, qty, 1 do
+        for _ = 1, qty, 1 do
             DTC_ExecCommand(dev, inc, delay, act, postDelay)
             DTC_Yield()
         end
     else
         local qty = math.floor(math.abs(diff) / 100)
-        for i = 1, qty, 1 do
+        for _ = 1, qty, 1 do
             DTC_ExecCommand(dev, dec, delay, act, postDelay)
             DTC_Yield()
         end
@@ -380,6 +458,8 @@ end
 
 -- # PrePlanned #
 
+---@param station integer
+---@return boolean
 function DTC_FA18C_CheckCondition_StationSelected(station)
     local table = DTC_FA18C_GetLeftDDI()
     local str = table["STA" .. station .. "_Selective_Box_Line_02"] or "x"
@@ -389,6 +469,7 @@ function DTC_FA18C_CheckCondition_StationSelected(station)
     return false
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_IsTargetOfOpportunity()
     local table = DTC_FA18C_GetLeftDDI()
     local str = table["Miss_Type"] or ""
@@ -399,6 +480,7 @@ function DTC_FA18C_CheckCondition_IsTargetOfOpportunity()
 end
 
 ---@param station number
+---@return boolean
 function DTC_FA18C_CheckCondition_InPPStation(station)
     local table = DTC_GetDisplay(2)
     local str = table["Station_JDAM.2.CurrStation_JDAM.1"] or ""
@@ -408,6 +490,8 @@ function DTC_FA18C_CheckCondition_InPPStation(station)
     return false
 end
 
+---@param number integer Pre-planned program number
+---@return boolean
 function DTC_FA18C_CheckCondition_IsPPNotSelected(number)
     local table = DTC_FA18C_GetLeftDDI()
     local str = table["MISSION_Type"] or ""
@@ -417,6 +501,16 @@ function DTC_FA18C_CheckCondition_IsPPNotSelected(number)
     return false
 end
 
+---Press the button of the first selected store on the stores page. `b1` to `b5` are the
+---commands of the buttons for stations 2, 3, 5, 7 and 8.
+---@param device integer
+---@param b1 integer
+---@param b2 integer
+---@param b3 integer
+---@param b4 integer
+---@param b5 integer
+---@param delay number
+---@param act number
 function DTC_FA18C_ExecCmd_UnSelectStore(device, b1, b2, b3, b4, b5, delay, act)
     local table = DTC_GetDisplay(2)
     local button1Selected = table["_1__id:137.2.BP_6_Break_X_Root.1"]
@@ -438,6 +532,17 @@ function DTC_FA18C_ExecCmd_UnSelectStore(device, b1, b2, b3, b4, b5, delay, act)
     end
 end
 
+---Deselect the selected stores, then select the first station with `store`. `b1` to `b5` are the
+---commands of the buttons for stations 2, 3, 5, 7 and 8.
+---@param store string Store name, such as "J-82"
+---@param device integer
+---@param b1 integer
+---@param b2 integer
+---@param b3 integer
+---@param b4 integer
+---@param b5 integer
+---@param delay number
+---@param act number
 function DTC_FA18C_ExecCmd_SelectStore(store, device, b1, b2, b3, b4, b5, delay, act)
     DTC_FA18C_ExecCmd_UnSelectStore(device, b1, b2, b3, b4, b5, delay, act)
     DTC_Wait()
@@ -466,6 +571,9 @@ end
 
 -- # Radios #
 
+---@param radio integer
+---@param channel integer|string Preset number, or "M" for the manual frequency
+---@return boolean
 function DTC_FA18C_CheckCondition_InRadioChannel(radio, channel)
     local table = DTC_FA18C_GetUFC()
     local varName = "UFC_Comm" .. radio .. "Display"
@@ -477,6 +585,7 @@ function DTC_FA18C_CheckCondition_InRadioChannel(radio, channel)
     return false
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_RadioGuardDisabled()
     local table = DTC_FA18C_GetUFC()
     local str = table["UFC_OptionCueing1"] or ""
@@ -488,6 +597,7 @@ end
 
 -- # Waypoints #
 
+---@return boolean
 function DTC_FA18C_CheckCondition_MapBoxed()
     local table = DTC_FA18C_GetRightDDI()
     local str = table["MAP_1_box__id:30"] or "x"
@@ -497,6 +607,7 @@ function DTC_FA18C_CheckCondition_MapBoxed()
     return false
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_SequencesDeselected()
     local table = DTC_GetDisplay(3)
     local box = table["_1_box__id:21.1"] or "x"
@@ -506,6 +617,7 @@ function DTC_FA18C_CheckCondition_SequencesDeselected()
     return false
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_IsBankLimitOnNav()
     local table = DTC_FA18C_GetRightDDI()
     local str = table["_1__id:13"] or ""
@@ -515,6 +627,7 @@ function DTC_FA18C_CheckCondition_IsBankLimitOnNav()
     return false
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_IsPreciseNotSelected()
     local table = DTC_FA18C_GetRightDDI()
     local str = table["PRECISE_1_box__id:26"] or "x"
@@ -524,6 +637,7 @@ function DTC_FA18C_CheckCondition_IsPreciseNotSelected()
     return false
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_IsLatLongNotDecimal()
     local table = DTC_FA18C_GetRightDDI()
     local str = table["_1__id:17"] or ""
@@ -533,6 +647,7 @@ function DTC_FA18C_CheckCondition_IsLatLongNotDecimal()
     return false
 end
 
+---@return boolean
 function DTC_FA18C_CheckCondition_NotBullseye()
     local table = DTC_FA18C_GetRightDDI()
     local str = table["A/A WP_1_box__id:12"] or "x"
@@ -543,6 +658,7 @@ function DTC_FA18C_CheckCondition_NotBullseye()
 end
 
 ---@param seq number
+---@return boolean
 function DTC_FA18C_CheckCondition_SequenceSelected(seq)
     local table = DTC_GetDisplay(3)
     local str = table["_1__id:20.4"] or ""
@@ -554,7 +670,9 @@ function DTC_FA18C_CheckCondition_SequenceSelected(seq)
     return false
 end
 
+---Return true if waypoint `i` is in the sequence on the waypoint page.
 ---@param i number
+---@return boolean
 function DTC_FA18C_CheckCondition_InSequence(i)
     local table = DTC_FA18C_GetRightDDI()
     local str = table["WYPT_SequenceData"]
@@ -567,27 +685,43 @@ function DTC_FA18C_CheckCondition_InSequence(i)
     return false
 end
 
+---Return the waypoint number on the waypoint page, such as "12" or "M1" for a markpoint.
+---@return string
 function DTC_FA18C_GetCurrentWaypoint()
     local table = DTC_FA18C_GetRightDDI()
     local str = table["WYPT_Page_Number"]
     return str
 end
 
+---Return 1 if counting up from `start` reaches `target` in fewer steps, -1 if counting down does,
+---or 0 if both take the same number of steps. The count wraps at `limit`.
+---@param start number
+---@param target number
+---@param limit number
+---@return integer
 function DTC_FastestWay(start, target, limit)
-    local increment_distance = (target < start) and (limit - start + target) or (target - start)
-    local decrement_distance = (target > start) and (start + limit - target) or (start - target)
+    local incrementDistance = (target < start) and (limit - start + target) or (target - start)
+    local decrementDistance = (target > start) and (start + limit - target) or (start - target)
 
-    if increment_distance < decrement_distance then
+    if incrementDistance < decrementDistance then
         return 1
-    elseif decrement_distance < increment_distance then
+    elseif decrementDistance < incrementDistance then
         return -1
     else
         return 0
     end
 end
 
+---Step the waypoint number up or down until it is `desired`, up to 70 times. Markpoints M1 to M9
+---count as 60 to 68.
+---@param desired integer
+---@param dev integer Device ID
+---@param cmdInc integer
+---@param cmdDec integer
+---@param delay number
+---@param act number
 function DTC_FA18C_ExecCmd_GoToWaypoint(desired, dev, cmdInc, cmdDec, delay, act)
-    for i = 1, 70, 1 do
+    for _ = 1, 70, 1 do
         local wpt = DTC_FA18C_GetCurrentWaypoint()
         ---@type number?
         local current
@@ -602,6 +736,7 @@ function DTC_FA18C_ExecCmd_GoToWaypoint(desired, dev, cmdInc, cmdDec, delay, act
         if current == desired then
             break
         end
+        assert(current, "DTC_FA18C_ExecCmd_GoToWaypoint could not read the waypoint number " .. wpt)
         local direction = DTC_FastestWay(current, desired, 69)
         if direction >= 0 then
             DTC_ExecCommand(dev, cmdInc, delay, act)
@@ -613,6 +748,7 @@ function DTC_FA18C_ExecCmd_GoToWaypoint(desired, dev, cmdInc, cmdDec, delay, act
     end
 end
 
+---@param params DTCFrameParams
 function DTC_FA18C_AfterNextFrame(params)
     local mainPanel = GetDevice(0)
     local ipButton = mainPanel:get_argument_value(99)

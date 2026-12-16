@@ -10,9 +10,14 @@ Harness.scriptsDir = testsDir .. "/../../dcs-dtc/DCS"
 -- prefix to dcs-dtc/DCS.
 local WRITEDIR = "SavedGames/DCS/"
 
+---A file that records what the scripts write to it.
+---@class MockFile: file*
+---@field written string[] Each string that the scripts wrote, in order
+
 ---Return a mock file that records what the scripts write to it.
----@return table
+---@return MockFile
 local function newFile()
+    ---@type MockFile
     local file = { written = {} }
     function file:write(...)
         for _, s in ipairs({ ... }) do
@@ -24,23 +29,59 @@ local function newFile()
     return file
 end
 
+---A cockpit control that the scripts set, with performClickableAction or LoSetCommand.
+---@class MockAction
+---@field device integer|"LoSetCommand" Device ID, or "LoSetCommand"
+---@field argument integer Command ID
+---@field value number?
+
+---@class MockDevice: Device
+
+---@class MockUDPSocket: UDPSocket
+
+---@class MockTCPServer: TCPServer
+
+---@class MockTCPClient: TCPClient
+
+---Mock DCS state that records what the scripts send to DCS. Harness.load returns it.
+---@class Mocks
+---@field logged { level: integer, message: string }[] Each log.write call, in order
+---@field indications table<integer, string> The text that list_indication returns for each indicator ID
+---@field selfData { Name: string }? The value that LoGetSelfData returns. The scripts read only Name.
+---@field actions MockAction[] Each performClickableAction and LoSetCommand call, in order
+---@field arguments table<integer, table<integer, number>> arguments[device][argument] is the value that get_argument_value returns
+---@field sent { data: string, port: integer }[] Each UDP datagram that the scripts send, in order
+---@field received string[] Scripts that the next TCP clients send, in order
+---@field time number The clock that socket.gettime returns
+---@field tick number Seconds that each socket.gettime call advances the clock, so that DTC_Wait ends without real time passing
+---@field files table<string, MockFile> Each file that the scripts opened, by path
+---@field camera { p: LoPosition } The value that LoGetCameraPosition returns
+---@field log table
+---@field list_indication fun(id: integer): string
+---@field LoGetSelfData fun(): { Name: string }?
+---@field GetDevice fun(id: integer): MockDevice
+---@field LoSetCommand fun(command: integer, value?: number)
+---@field LoGetCameraPosition fun(): { p: LoPosition }
+---@field LoGetAltitude fun(x: number, z: number): number
+---@field LoLoCoordinatesToGeoCoordinates fun(x: number, z: number): { latitude: number, longitude: number }
+---@field lfs table
+---@field socket table
+---@field io table
+
 ---Return mock globals that record what the scripts send to DCS.
----@return table
+---@return Mocks
 local function newMocks()
+    -- The function fields are set below, because they read `mocks`.
+    ---@type Mocks
+    ---@diagnostic disable-next-line: missing-fields
     local mocks = {
         logged = {},
         indications = {},
         selfData = nil,
-        -- Each performClickableAction and LoSetCommand call, in order.
         actions = {},
-        -- arguments[device][argument] is the value that get_argument_value returns.
         arguments = {},
-        -- Each UDP datagram that the scripts send, as { data, port }.
         sent = {},
-        -- Scripts that the next TCP clients send, in order.
         received = {},
-        -- The clock that socket.gettime returns. Each call advances it by `tick` seconds,
-        -- so that DTC_Wait ends without real time passing.
         time = 0,
         tick = 0.05,
         files = {},
@@ -60,15 +101,17 @@ local function newMocks()
         return mocks.selfData
     end
     mocks.GetDevice = function(id)
-        return {
-            performClickableAction = function(_, argument, value)
-                mocks.actions[#mocks.actions + 1] = { device = id, argument = argument, value = value }
-            end,
-            get_argument_value = function(_, argument)
-                local values = mocks.arguments[id] or {}
-                return values[argument] or 0
-            end,
-        }
+        ---@type MockDevice
+        local device = {}
+        function device:performClickableAction(argument, value)
+            mocks.actions[#mocks.actions + 1] = { device = id, argument = argument, value = value }
+        end
+        ---@diagnostic disable-next-line: name-style-check
+        function device:get_argument_value(argument)
+            local values = mocks.arguments[id] or {}
+            return values[argument] or 0
+        end
+        return device
     end
     mocks.LoSetCommand = function(command, value)
         mocks.actions[#mocks.actions + 1] = { device = "LoSetCommand", argument = command, value = value }
@@ -99,31 +142,34 @@ local function newMocks()
             return ...
         end,
         udp = function()
-            return {
-                settimeout = function() end,
-                sendto = function(_, data, _, port)
-                    mocks.sent[#mocks.sent + 1] = { data = data, port = port }
-                    return true
-                end,
-            }
+            ---@type MockUDPSocket
+            local udp = {}
+            function udp:settimeout() end
+            function udp:sendto(data, _, port)
+                mocks.sent[#mocks.sent + 1] = { data = data, port = port }
+                return #data
+            end
+            return udp
         end,
         bind = function()
-            return {
-                settimeout = function() end,
-                accept = function()
-                    local script = table.remove(mocks.received, 1)
-                    if script == nil then
-                        return nil
-                    end
-                    return {
-                        settimeout = function() end,
-                        receive = function()
-                            return script
-                        end,
-                        close = function() end,
-                    }
-                end,
-            }
+            ---@type MockTCPServer
+            local server = {}
+            function server:settimeout() end
+            function server:accept()
+                local script = table.remove(mocks.received, 1)
+                if script == nil then
+                    return nil
+                end
+                ---@type MockTCPClient
+                local client = {}
+                function client:settimeout() end
+                function client:receive()
+                    return script
+                end
+                function client:close() end
+                return client
+            end
+            return server
         end,
     }
     mocks.io = setmetatable({
@@ -141,7 +187,7 @@ end
 ---that one test's scripts define do not leak into another test.
 ---@param ... string Script paths relative to dcs-dtc/DCS
 ---@return table env The scripts' globals
----@return table mocks Mock DCS state. See newMocks for the fields.
+---@return Mocks mocks
 function Harness.load(...)
     local mocks = newMocks()
     local env = setmetatable({
@@ -173,12 +219,6 @@ function Harness.load(...)
     env.require = function(name)
         assert(name == "socket", "unexpected require " .. name)
         return mocks.socket
-    end
-    env.loadfile = function(path)
-        assert(path == "Scripts\\JSON.lua", "unexpected loadfile " .. path)
-        return function()
-            return {}
-        end
     end
     -- DCS runs every script in one global table, so a chunk that DCSDTC.lua loads from an
     -- upload sees the DCS functions. Lua 5.1 gives new chunks the real globals instead.

@@ -1,10 +1,14 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
+---@return DTCDisplay
 function DTC_AV8B_GetLeftmMFD()
     return DTC_ParseDisplay(3)
 end
 
-local function DTC_AV8B_SetLeftMfd1()
+---Press one button toward the EHSD DATA page on the left MFD. Returns true if the page is
+---already open.
+---@return boolean
+local function setLeftMfdOnce()
     local table = DTC_AV8B_GetLeftmMFD()
     local str1 = table["EHSD_PB02_OL"] or "" -- jei D , tai prasinis langas su DATA
     if DTC_trim(str1) == "D" then
@@ -21,15 +25,19 @@ local function DTC_AV8B_SetLeftMfd1()
     return false
 end
 
+---Open the EHSD DATA page on the left MFD, in up to 5 button presses. Returns true if the page is
+---open.
+---@return boolean
 function DTC_AV8B_ExecCmd_SetLeftMfd()
-    for id = 1, 5 do
-        if DTC_AV8B_SetLeftMfd1() == true then
+    for _ = 1, 5 do
+        if setLeftMfdOnce() == true then
             return true
         end
     end
     return false
 end
 
+---@param params DTCFrameParams
 function DTC_AV8B_AfterNextFrame(params)
     local mainPanel = GetDevice(0)
     local ipBtn = mainPanel:get_argument_value(297)

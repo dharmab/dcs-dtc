@@ -6,12 +6,16 @@ local Terrain = require("terrain")
 local lfs = require("lfs")
 local socket = require("socket")
 
+---Run a script in Saved Games\DCS and return its result. Logs the error to dcs.log and raises it if
+---the script can't be loaded.
+---@param path string Path relative to Saved Games\DCS
+---@return any
 function DTCLoadFile(path)
     local f, err = loadfile(lfs.writedir() .. path)
     if err then
         log.write("DCS-DTC", log.ERROR, err)
     end
-    return f()
+    return assert(f, err)()
 end
 
 ---@type DTCWptCapture
@@ -33,14 +37,24 @@ local DTCKneeboard = DTCLoadFile("Scripts/DCSDTC/kneeboard.lua")
 ---@field latitude number
 ---@field longitude number
 ---@field elevation string Feet
----@field target boolean|string
----@field extra? table
+---@field target boolean True for a target point
+---@field extra? DTCCoordExtra
 ---@field sequence? integer
 ---@field pp? boolean
 ---@field ppStation? integer
 ---@field ppNumber? integer
 ---@field smart? boolean
----@field smartStation? integer
+---@field smartStation? string F-15E station label, such as "L WING"
+
+---Values of a captured coordinate for the F-15E routes and offsets, and the AH-64D point types.
+---@class DTCCoordExtra
+---@field route? string F-15E route: A, B or C
+---@field isOffset? boolean True for an F-15E offset or aimpoint
+---@field offsetNumber? integer
+---@field parentWpt? DTCCoord The point that an offset belongs to
+---@field pointType? string AH-64D point type, such as "WP"
+---@field identifier? string AH-64D point identifier, such as "CC"
+---@field free? string AH-64D free text
 
 ---@class DTCHook
 ---@field logFile file*?
@@ -88,19 +102,26 @@ local DTCHook = {
 -- FUNCTIONS
 -- #########
 
+---Write a line to Saved Games\DCS\Logs\DCSDTCHook.log.
+---@param str string
 function DTCHook:log(str)
     self.logFile:write(str .. "\n")
     self.logFile:flush()
 end
+---@param lastWpt DTCCoord?
 function DTCHook:setLastWptAdded(lastWpt)
     self.lastWpt = lastWpt
     if self.captureDialog ~= nil then
         self.captureDialog:setLastWptAdded(lastWpt)
     end
 end
+---@param lastNonOffsetWpt DTCCoord?
 function DTCHook:setLastNonOffsetWptAdded(lastNonOffsetWpt)
     self.lastNonOffsetWpt = lastNonOffsetWpt
 end
+---Add the coordinate at the camera position to the list.
+---@param tgt boolean True for a target point
+---@param extra? DTCCoordExtra
 function DTCHook:addCoord(tgt, extra)
     if self.currentCoord ~= nil then
         self.currentCoord.target = tgt
@@ -132,6 +153,10 @@ function DTCHook:addCoord(tgt, extra)
     end
 end
 
+---Add the coordinate at the camera position as an F/A-18 pre-planned target, replacing the
+---station's previous target with the same number.
+---@param station integer
+---@param pp integer Pre-planned program number
 function DTCHook:addPPCoord(station, pp)
     if self.currentCoord ~= nil then
         self.currentCoord.pp = true
@@ -158,6 +183,9 @@ function DTCHook:resetAllPP()
     self:sendData(str)
 end
 
+---Add the coordinate at the camera position as an F-15E smart weapon target, replacing the
+---station's previous target.
+---@param station string Station label, such as "L WING"
 function DTCHook:addSmartCoord(station)
     if self.currentCoord ~= nil then
         self.currentCoord.smart = true
@@ -178,6 +206,9 @@ function DTCHook:addSmartCoord(station)
     end
 end
 
+---@param pointType string
+---@param identifier string
+---@param free string?
 function DTCHook:addApacheCoord(pointType, identifier, free)
     self:addCoord(false, { pointType = pointType, identifier = identifier, free = free })
 end
@@ -211,7 +242,7 @@ function DTCHook:updateCoordListBox()
     end
 
     local text = ""
-    for k, v in pairs(self.coordList) do
+    for _, v in pairs(self.coordList) do
         local route = ""
         if v.extra and v.extra.route then
             route = v.extra.route
@@ -243,7 +274,7 @@ end
 
 function DTCHook:updateCoordListBoxApache()
     local text = ""
-    for k, v in pairs(self.coordList) do
+    for _, v in pairs(self.coordList) do
         local type = "WP"
         if v.extra and v.extra.pointType then
             type = v.extra.pointType
@@ -273,6 +304,11 @@ function DTCHook:updateCoordListBoxApache()
     self.captureDialog:setCoordListBox(text)
 end
 
+---Return a coordinate with its text in degrees and decimal minutes.
+---@param lat number
+---@param lon number
+---@param el number Meters
+---@return DTCCoord
 function DTCHook:formatCoord(lat, lon, el)
     local originaLat = lat
     local originalLon = lon
@@ -307,22 +343,28 @@ function DTCHook:formatCoord(lat, lon, el)
     }
 end
 
+---Send the kneeboard notes to the DTC app.
+---@param presetName string
+---@param data string
 function DTCHook:updateKneeboardNotes(presetName, data)
     self:sendData("preset_name:" .. presetName .. "|kneeboard_notes:" .. data)
 end
 
+---Send a UDP datagram to the DTC app.
+---@param data string
 function DTCHook:sendData(data)
     if self.udpSocketSend == nil then
         self.udpSocketSend = socket.udp()
         self.udpSocketSend:settimeout(0)
     end
 
-    local status, err = self.udpSocketSend:sendto(data, "127.0.0.1", self.udpPortDTCApp)
+    local _, err = self.udpSocketSend:sendto(data, "127.0.0.1", self.udpPortDTCApp)
     if err ~= nil then
         self:log("Error: " .. err)
     end
 end
 
+---Read a datagram from DCSDTC.lua or the DTC app, if one arrived, and act on it.
 function DTCHook:receiveData()
     if self.udpSocketReceive == nil then
         self.udpSocketReceive = socket.udp()
@@ -356,9 +398,11 @@ function DTCHook:receiveData()
     end
 end
 
+---Send the captured coordinates to the DTC app as JSON.
+---@param upload boolean True to upload them to the aircraft after the app adds them
 function DTCHook:sendToDTC(upload)
     local str = '{"upload":"' .. tostring(upload) .. '","data":['
-    for k, v in pairs(self.coordList) do
+    for _, v in pairs(self.coordList) do
         local json = "{"
             .. '"latitude":"'
             .. v.latitude
@@ -421,6 +465,7 @@ function DTCHook:sendToDTC(upload)
     self:sendData(str)
 end
 
+---@return boolean
 function DTCHook:isApache()
     return self:getAircraftType() == "AH64D"
 end
@@ -429,6 +474,8 @@ end
 -- DIALOG
 -- ######
 
+---@param skin string File name in Scripts\DCSDTC\Skins, without .lua
+---@return table
 function DTCHook:getSkin(skin)
     return DTCLoadFile("Scripts/DCSDTC/Skins/" .. skin .. ".lua")
 end
@@ -588,22 +635,28 @@ function DTCHook:addSmartButton()
     end
 end
 
+---@param station integer
+---@param pp integer
 function DTCHook:addPPCoordButton(station, pp)
     self:addPPCoord(station, pp)
 end
 
+---@param station string
 function DTCHook:addSmartCoordButton(station)
     self:addSmartCoord(station)
 end
 
+---@param route string
 function DTCHook:addButtonF15E(route)
     self:addCoord(false, { route = route })
 end
 
+---@param route string
 function DTCHook:addTGTButtonF15E(route)
     self:addCoord(true, { route = route })
 end
 
+---@param route string
 function DTCHook:addOFSTButtonF15E(route)
     self:addCoord(true, { route = route, isOffset = true })
 end
@@ -616,6 +669,9 @@ function DTCHook:addButtonApache()
     end
 end
 
+---Return the DTC name of the player's aircraft, such as "F16C", or an empty string for an
+---aircraft that DTC does not support.
+---@return string
 function DTCHook:getAircraftType()
     local ac = Export.LoGetSelfData()
     if ac then
@@ -716,6 +772,8 @@ function DTCHook:onSimulationStop()
     self.inMission = false
 end
 
+---Return true if the player pressed the reload hot key.
+---@return boolean
 function DTCHook:needReload()
     if self.captureDialog then
         return self.captureDialog.reloadPending

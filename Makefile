@@ -54,9 +54,15 @@ format-lua: ## Format Lua
 check-format-lua: ## Check Lua formatting
 	stylua --check .
 
-# Checks the scripts against the DCS API stubs in lua-types/
+# The first command checks the scripts against the DCS API stubs in lua-types/, and
+# names against nameStyle.config in .luarc.json.
+# The second command checks the calls in the C# uploader snapshots against the
+# annotations in the DCS scripts. It runs at Warning level, because the scripts that
+# Lua.Render writes have unused loop variables and empty blocks, which are hints.
 lint-lua: ## Lint Lua
-	lua-language-server --check . --checklevel=Warning
+	lua-language-server --check . --checklevel=Hint
+	lua-language-server --check tests/DTC.Tests/Uploaders/Snapshots \
+		--configpath=$(CURDIR)/tests/lua/snapshots.luarc.json --checklevel=Warning
 
 # DCS uses Lua 5.1. Newer Lua releases break 5.1 code, so the tests run on
 # LuaJIT by default, which implements 5.1 and is in Homebrew. CI sets

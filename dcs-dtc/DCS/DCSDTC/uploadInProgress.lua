@@ -12,7 +12,9 @@ local DTCUploadInProgress = {
     visible = false,
 }
 
-function DTCUploadInProgress:init(eventCallback)
+---Create the dialog, hidden.
+---@param _ DTCHook Unused. DTCHook:createDialogs passes the hook to each dialog's init.
+function DTCUploadInProgress:init(_)
     local screenWidth, screenHeight = dxgui.GetScreenSize()
     local x = (screenWidth / 2) + 400
     local y = (screenHeight / 2) - 400
@@ -30,7 +32,7 @@ function DTCUploadInProgress:hide()
     self.visible = false
 end
 
-function DTCUploadInProgress:show(eventCallback)
+function DTCUploadInProgress:show()
     self.dialog:setHasCursor(true)
     self.dialog:setSize(self.width, self.height)
     self.visible = true

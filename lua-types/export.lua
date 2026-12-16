@@ -2,6 +2,9 @@
 -- Functions that DCS defines in the Export environment, where DCSDTC.lua runs.
 -- https://wiki.hoggitworld.com/view/DCS_export
 
+-- DCS defines these names, so they don't follow the naming rules in .luarc.json.
+---@diagnostic disable: name-style-check
+
 ---A cockpit device, such as a radio or a display.
 ---@class Device
 local Device = {}
