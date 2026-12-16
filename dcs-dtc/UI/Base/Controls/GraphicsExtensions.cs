@@ -79,10 +79,9 @@ namespace DTC.UI.Base.Controls
         }
 
         /// <summary>
-        /// Draws a rounded rectangle specified by a pair of coordinates, a width, a height and the radius
-        /// for the arcs that make the rounded edges.
+        /// Draws the outline of a rectangle with rounded corners.
         /// </summary>
-        /// <param name="brush">System.Drawing.Pen that determines the color, width and style of the rectangle.</param>
+        /// <param name="pen">The pen that sets the color, width and style of the outline.</param>
         /// <param name="x">The x-coordinate of the upper-left corner of the rectangle to draw.</param>
         /// <param name="y">The y-coordinate of the upper-left corner of the rectangle to draw.</param>
         /// <param name="width">Width of the rectangle to draw.</param>
@@ -107,10 +106,9 @@ namespace DTC.UI.Base.Controls
         }
 
         /// <summary>
-        /// Draws a rounded rectangle specified by a pair of coordinates, a width, a height and the radius
-        /// for the arcs that make the rounded edges.
+        /// Draws the outline of a rectangle with rounded corners.
         /// </summary>
-        /// <param name="brush">System.Drawing.Pen that determines the color, width and style of the rectangle.</param>
+        /// <param name="pen">The pen that sets the color, width and style of the outline.</param>
         /// <param name="x">The x-coordinate of the upper-left corner of the rectangle to draw.</param>
         /// <param name="y">The y-coordinate of the upper-left corner of the rectangle to draw.</param>
         /// <param name="width">Width of the rectangle to draw.</param>

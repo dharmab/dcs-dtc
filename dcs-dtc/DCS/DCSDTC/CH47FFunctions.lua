@@ -18,23 +18,20 @@ end
 local function turn(curPosition, needPosition, min, max)
     local size = max - min + 1
 
-    -- starting from 0
+    -- Positions counted from min.
     local current = curPosition - min
     local target = needPosition - min
 
-    -- diff when rotating to the right
+    -- Steps to the right, from 0 to size - 1.
     local right = (target - current) % size
 
-    -- diff when rotating to the left
+    -- Steps to the left, from -size to -1.
     local left = right - size
 
-    -- let’s choose the shorter path
     if math.abs(right) <= math.abs(left) then
         return right
-        -- positive = to the right
     else
         return left
-        -- negative = to the left
     end
 end
 
@@ -82,7 +79,8 @@ end
 ---Turn the V3 radio knobs to a frequency.
 ---@param needed string Frequency in MHz, such as "251.250"
 function DTC_CH47F_ExecCmd_SetV3(needed)
-    DTC_ExecCommand(ARC186.Id, ARC186.FREQ_KNOB1, -1, 0.1, 500) -- If there was a preset before, the CDU shows incorrect information — you need to move it for it to refresh
+    -- If the radio was on a preset, the CDU shows the wrong frequency until a knob moves.
+    DTC_ExecCommand(ARC186.Id, ARC186.FREQ_KNOB1, -1, 0.1, 500)
     local table = getCDU()
 
     local str1 = table["V3_freq"] or ""
@@ -96,7 +94,6 @@ function DTC_CH47F_ExecCmd_SetV3(needed)
     assert(freqCurr, "DTC_CH47F_ExecCmd_SetV3 could not read the V3 frequency " .. freqStr)
     assert(freqNeed, "DTC_CH47F_ExecCmd_SetV3 could not read the frequency " .. needed)
 
-    ------------------------------
     local knobs = { ARC186.FREQ_KNOB1, ARC186.FREQ_KNOB2, ARC186.FREQ_KNOB3, ARC186.FREQ_KNOB4 }
     for i = 1, 4 do
         local min, max
@@ -122,8 +119,6 @@ function DTC_CH47F_ExecCmd_SetV3(needed)
         if toTurn < 0 then
             mkey = -mkey
         end
-
-        --  DTC_Log(tostring(i).. "=[" .. tostring(toTurn) .. "] esama="..freqCurr[i]..", reikia="..freqNeed[i])
 
         for _ = 1, math.abs(toTurn) do
             DTC_ExecCommand(ARC186.Id, knobs[i], -1, mkey, wait)

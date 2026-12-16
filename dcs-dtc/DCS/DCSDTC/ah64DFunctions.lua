@@ -1,14 +1,13 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
---[[
-6 - Pilot left MPD
-8 - Pilot right MPD
-10 - CPG left MPD
-12 -- CPG right MPD
-17 - Pilot radio panel
-18 - CPG radio panel
-]]
---
+-- Indicator IDs of AH-64D displays, for list_indication. The right MPD functions below read IDs
+-- 9 and 13, which don't match this list.
+-- 6 - Pilot left MPD
+-- 8 - Pilot right MPD
+-- 10 - CPG left MPD
+-- 12 - CPG right MPD
+-- 17 - Pilot radio panel
+-- 18 - CPG radio panel
 
 ---The pilot's or the CPG's right MPD.
 ---@alias AH64DDisplay "MFD_PLT_RIGHT"|"MFD_CPG_RIGHT"

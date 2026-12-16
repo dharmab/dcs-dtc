@@ -119,7 +119,8 @@ public class WaypointSystemTests
         list.Reorder(0, 2, 3);
 
         Assert.Equal(new[] { "W2", "W10", "W1", "W11" }, Names(list));
-        // The moved waypoint takes the sequence of the waypoint it is inserted before, and the rest of the block shifts down.
+        // The moved waypoint gets the sequence number of the waypoint that it is inserted
+        // before, and the sequence numbers of the rest of the block increase by 1.
         Assert.Equal(new[] { 1, 10, 11, 12 }, Sequences(list));
     }
 
@@ -226,7 +227,7 @@ public class WaypointSystemTests
 
         var ids = route.Waypoints.Select(w => w.Identifier.WaypointId);
 
-        // Offsets of a target waypoint take its target flag and a leading zero.
+        // The offsets of a target waypoint have its target flag and a leading zero.
         Assert.Equal(new[] { "1A", "1.1A", "2.A", "2.01A", "3A" }, ids);
         Assert.True(route.Waypoints[3].Target);
     }

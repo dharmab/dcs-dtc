@@ -121,29 +121,4 @@ public partial class F15EUploader : Base.Uploader
     {
         return Call("RestoreCockpitFrontRearState");
     }
-
-    // Test function to check UFC and buttons responsiveness
-    //private void Test()
-    //{
-    //    for (int i = 0; i < 100; i++)
-    //    {
-    //        Cmd(UFC_PILOT.D1);
-    //        Cmd(UFC_PILOT.D2);
-    //        Cmd(UFC_PILOT.D3);
-    //        Cmd(UFC_PILOT.D4);
-    //        Cmd(UFC_PILOT.D5);
-    //        Cmd(UFC_PILOT.D6);
-    //        Cmd(UFC_PILOT.D7);
-    //        Cmd(UFC_PILOT.D8);
-    //        Cmd(UFC_PILOT.D9);
-    //        Cmd(UFC_PILOT.D0);
-    //        Cmd(TestUFC(UFC_PILOT.Name, "1234567890"));
-    //        Cmd(UFC_PILOT.CLR);
-    //        Cmd(UFC_PILOT.CLR);
-    //    }
-    //}
-    //private Statement TestUFC(string device, string str)
-    //{
-    //    return Call("TestUFC", device, str);
-    //}
 }

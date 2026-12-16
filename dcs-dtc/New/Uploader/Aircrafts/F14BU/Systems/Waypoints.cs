@@ -30,7 +30,6 @@ public partial class F14BUUploader
 
         Cmd(CDNU.Dir);
         Cmd(Wait(300));
-        // Cmd(Call("EndFlightPlan"));
 
         foreach (var wpt in config.Waypoints.Waypoints)
         {

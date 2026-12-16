@@ -174,7 +174,7 @@ namespace DTC.Utilities
 
         public LatLon ToDegreesMinutesTenths()
         {
-            //DD°MM.M’  — one decimal minute, the PVI-800 precision.
+            // DD°MM.M’, with one decimal place of a minute, which is the PVI-800 precision.
             return new LatLon(
                 FormatDegreesMinutesTenths(this.c.Latitude, 2),
                 FormatDegreesMinutesTenths(this.c.Longitude, 3)
@@ -183,25 +183,25 @@ namespace DTC.Utilities
 
         public LatLon ToDegreesMinutesHundredths()
         {
-            //DD°MM.MM’;
+            // DD°MM.MM’
             return ToDegreesMinutesDecimal(2);
         }
 
         public LatLon ToDegreesMinutesThousandths()
         {
-            //DD°MM.MMM’;
+            // DD°MM.MMM’
             return ToDegreesMinutesDecimal(3);
         }
 
         public LatLon ToDegreesMinutesTenThousandths()
         {
-            //DD°MM.MMMM’;
+            // DD°MM.MMMM’
             return ToDegreesMinutesDecimal(4);
         }
 
         public LatLon ToDegreesMinutesSeconds()
         {
-            //DD°MM’SS”;
+            // DD°MM’SS”
             string formatLatLong(CoordinatePart part, int leadingDegZeros)
             {
                 var (degrees, minutes, seconds) = RoundToFractionOfSecond(part, 1);
@@ -221,7 +221,7 @@ namespace DTC.Utilities
 
         public LatLon ToDegreesMinutesSecondsHundredths()
         {
-            //DD°MM’SS.SS”;
+            // DD°MM’SS.SS”
             string formatLatLong(CoordinatePart part, int leadingDegZeros)
             {
                 var (degrees, minutes, hundredths) = RoundToFractionOfSecond(part, 100);
@@ -316,8 +316,9 @@ namespace DTC.Utilities
             return (int)d.NauticalMiles;
         }
 
-        // PVI-800 keypad format. One decimal minute: latitude DDMM.m, longitude DDDMM.m.
-        // A leading "-" marks south or west; the digits themselves stay unsigned.
+        // Formats a coordinate for the PVI-800 keypad, with one decimal place of a minute:
+        // latitude DDMM.m and longitude DDDMM.m. A leading "-" marks south or west, and the digits
+        // are unsigned.
         public string ToPvi800Latitude()
         {
             return FormatPvi800(this.c.Latitude, 2);

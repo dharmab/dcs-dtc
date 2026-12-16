@@ -26,7 +26,7 @@ end
 ---its own name, without the names of the elements that contain it.
 ---@param indicatorId integer
 ---@return DTCDisplay
-function DTC_ParseDisplay(indicatorId) -- Thanks to [FSF]Ian code
+function DTC_ParseDisplay(indicatorId) -- Based on code by [FSF]Ian
     local t = {}
     local li = list_indication(indicatorId)
     local m = li:gmatch("-----------------------------------------\n([^\n]+)\n([^\n]*)\n")
@@ -261,7 +261,8 @@ function DumpAllIndicationsToFile(startId, endId, logName)
     end
 
     for id = startId, endId do
-        local ok, txt = pcall(list_indication, id) -- svarbu: pcall, nes ne visi ID galioja
+        -- Not every ID in the range is a valid indicator ID, so list_indication runs in pcall.
+        local ok, txt = pcall(list_indication, id)
         if ok and type(txt) == "string" and #txt > 0 then
             f:write(("Indicator ID: %d\n"):format(id))
             f:write(txt)

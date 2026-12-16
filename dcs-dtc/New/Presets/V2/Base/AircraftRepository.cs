@@ -10,7 +10,7 @@ namespace DTC.New.Presets.V2.Base
     {
         private readonly FileStorage storage;
 
-        // The named pipe import calls GetAircraft from another thread than the UI. Lazy
+        // The named pipe import calls GetAircraft from a thread other than the UI thread. Lazy
         // creates the aircraft once, and other threads wait until it finishes.
         // https://learn.microsoft.com/dotnet/framework/performance/lazy-initialization#thread-safe-initialization
         private readonly Lazy<Dictionary<string, Aircraft>> aircrafts;

@@ -5,22 +5,18 @@ namespace DTC.Utilities.Extensions;
 public static class ToolStripExtensions
 {
     /// <summary>
-    /// Automatically show/hide separator in toolstrips (Menus, toolbars, etc).
-    /// This will hide / show separators based on the other toolstripitems in the collections.
-    /// A separator will be hidden if it would be the first visible entry in the list.
-    /// A separator will be hidden if it would be the last visible entry in the list.
-    /// A separator will be hidden if it would appear right after another separator.
-    /// All other separatos will be shown.
+    /// Shows or hides the separators of a menu or toolbar. A separator is hidden if it would be
+    /// the first or last visible item, or if it would follow another separator. Other
+    /// separators are shown.
     /// </summary>
-    /// <param name="items">A collection of ToolStripItems</param>
-    /// <param name="includeSubmenus">If true, also cleanup separators in submenus</param>
+    /// <param name="items">The items of the menu or toolbar.</param>
+    /// <param name="includeSubmenus">If true, also cleans up the separators of submenus.</param>
     public static void CleanUpSeparators(
         this ToolStripItemCollection items,
         bool includeSubmenus = true
     )
     {
-        // Will be true when we have last seen a visible item
-        // which is not a separator
+        // True after a visible item that is not a separator, until the next kept separator.
         bool canInsertSeparator = false;
 
         List<ToolStripSeparator> keepers = new List<ToolStripSeparator>();
@@ -28,7 +24,6 @@ public static class ToolStripExtensions
 
         ToolStripSeparator? lastSeparator = null;
 
-        // Decide which separators should stay and which should go
         for (int i = 0; i < items.Count; i++)
         {
             ToolStripItem item = items[i];
@@ -48,14 +43,12 @@ public static class ToolStripExtensions
             }
             else
             {
-                // After seeing at least one visible item, we can add a new separator again
                 if (item.Available)
                 {
                     canInsertSeparator = true;
                 }
             }
 
-            // Recursion
             if (includeSubmenus && item is ToolStripDropDownItem dropDownItem)
             {
                 dropDownItem.DropDownItems.CleanUpSeparators(true);
@@ -64,15 +57,12 @@ public static class ToolStripExtensions
 
         if (!canInsertSeparator && lastSeparator != null)
         {
-            // The last separator has no following visible other entries,
-            // so we don't want it
+            // No visible item follows the last kept separator.
             gonners.Add(lastSeparator);
         }
 
-        // Show and hide the separators
-        // First show, then hide, because it is possible
-        // a separator at the end of the menu is in both lists
-        // and it should be hidden
+        // Shows before it hides, because the last separator can be in both lists, and it must
+        // end up hidden.
         foreach (var separator in keepers)
         {
             separator.Visible = true;
@@ -92,7 +82,7 @@ public static class Extension
         out IList<T> rest
     )
     {
-        first = list.Count > 0 ? list[0] : default(T); // or throw
+        first = list.Count > 0 ? list[0] : default(T);
         rest = list.Skip(1).ToList();
     }
 
@@ -103,8 +93,8 @@ public static class Extension
         out IList<T> rest
     )
     {
-        first = list.Count > 0 ? list[0] : default(T); // or throw
-        second = list.Count > 1 ? list[1] : default(T); // or throw
+        first = list.Count > 0 ? list[0] : default(T);
+        second = list.Count > 1 ? list[1] : default(T);
         rest = list.Skip(2).ToList();
     }
 

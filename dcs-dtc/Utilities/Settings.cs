@@ -40,8 +40,8 @@
             public int MainWindowY;
         }
 
-        // volatile, so that a thread that reads it outside the lock in LoadSettings sees the
-        // settings only after they are fully read.
+        // The field is volatile, so that a thread that reads it outside the lock in LoadSettings
+        // sees the settings only after they are fully read.
         private volatile SettingsData? currentSettings;
 
         public bool LuaInstallStable
@@ -297,8 +297,8 @@
         }
 
         // An upload started from the cockpit reads settings on the UDP receive thread, not the UI
-        // thread. Without the lock, two threads that load the settings first can both copy the default settings
-        // file, and the second copy throws.
+        // thread. Without the lock, two threads that load the settings first can both copy the
+        // default settings file, and the second copy throws.
         private readonly object loadLock = new();
 
         /// <summary>

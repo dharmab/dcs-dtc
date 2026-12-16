@@ -83,11 +83,9 @@ public partial class AH64DUploader
                     modes[mode.Number] = mode;
             }
         }
-        //==============================
-        //======= MODE FREQ
-        //==============================
+        // Enters the frequency of each radio in frequency mode.
         var first = true;
-        for (int i = 1; i <= 5; i++) //-HF2
+        for (int i = 1; i <= 5; i++) // Skips HF2.
         {
             if (
                 modes[i] == null
@@ -133,9 +131,7 @@ public partial class AH64DUploader
             Cmd(display.COM);
         }
 
-        //==============================
-        //======= PRESETS
-        //==============================
+        // Enters presets 1 to 10.
         Radio6Preset[] radios = new Radio6Preset[11];
 
         if (radio1 != null && radio1.Presets != null && radio1.Presets.Count > 0)
@@ -244,13 +240,10 @@ public partial class AH64DUploader
             Cmd(display.B6);
         }
 
-        //==============================
-        //======= MODE PRESET
-        //==============================
-
+        // Selects the preset of each radio in preset mode.
         Cmd(display.COM);
         Command? lastPr = null;
-        for (int i = 1; i <= 5; i++) //-HF2
+        for (int i = 1; i <= 5; i++) // Skips HF2.
         {
             if (
                 modes[i] == null

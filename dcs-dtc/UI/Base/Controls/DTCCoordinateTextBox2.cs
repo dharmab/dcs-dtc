@@ -198,7 +198,9 @@ public class DTCCoordinateTextBox2 : UserControl
 
     private (string, int) ProcessDCSDialogString(string s)
     {
-        //check if it looks like the string below
+        // Returns the coordinate and the elevation in feet from text copied from DCS, such as the
+        // text below. Returns -1 for the elevation if the text has none, and returns other text
+        // unchanged.
 
         /*
         Metric: X-00196098 Z-00595860

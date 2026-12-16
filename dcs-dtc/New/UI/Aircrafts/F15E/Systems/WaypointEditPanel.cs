@@ -98,14 +98,14 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 return false;
             }
 
-            // No offset state change: no offset-specific validation is needed.
+            // The waypoint stays an offset waypoint or stays a regular waypoint.
             if (this.waypoint.Offset == chkOffset.Checked)
             {
                 message = null;
                 return true;
             }
 
-            // Offset -> regular: only allow this when the next waypoint is regular or absent.
+            // An offset waypoint becomes a regular waypoint.
             if (this.waypoint.Offset && !chkOffset.Checked)
             {
                 var followingWaypoint = this
@@ -126,8 +126,7 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                 return true;
             }
 
-            // Regular waypoint remains regular: no offset-specific validation is needed.
-            // Regular -> offset: apply the route-position restrictions for this conversion.
+            // A regular waypoint becomes an offset waypoint.
             if (!this.waypoint.Offset && chkOffset.Checked)
             {
                 var waypoints = this
@@ -139,14 +138,12 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                     .ToList();
                 var waypointIndex = waypoints.IndexOf(this.waypoint);
 
-                // Regular -> offset: the first waypoint cannot be an offset waypoint.
                 if (waypointIndex == 0)
                 {
                     message = "The first waypoint cannot be an offset waypoint";
                     return false;
                 }
 
-                // Regular -> offset: reject a waypoint that is immediately followed by an offset.
                 if (waypointIndex < waypoints.Count - 1 && waypoints[waypointIndex + 1].Offset)
                 {
                     message =
@@ -154,7 +151,6 @@ namespace DTC.New.UI.Aircrafts.F15E.Systems
                     return false;
                 }
 
-                // Regular -> offset: reject conversion after offset waypoint number 7.
                 var previousWaypoint = waypoints[waypointIndex - 1];
                 if (
                     previousWaypoint.Offset

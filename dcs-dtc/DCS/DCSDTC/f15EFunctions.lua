@@ -1,6 +1,6 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
--- Displays
+-- Indicator IDs of F-15E displays, for list_indication. The IDs marked ?? are unknown.
 -- 0 - NF FOV
 -- 1 - HUD
 -- 2 - Blank
@@ -320,14 +320,6 @@ function DTC_F15E_CheckCondition_UFCScratchPadDifferent(ufc, expected)
     end
     return false
 end
-
---function DTC_F15E_ExecCmd_TestUFC(device, string)
---    local table = DTC_F15E_GetUFC(device)
---    local str = table["UFC_CC_04"] or ""
---    if str ~= string then
---        DTC_Log("error " .. str)
---    end
---end
 
 ---@param params DTCFrameParams
 function DTC_F15E_AfterNextFrame(params)

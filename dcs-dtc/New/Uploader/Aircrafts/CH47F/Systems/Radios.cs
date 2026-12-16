@@ -96,8 +96,9 @@ public partial class CH47FUploader
             var presetNo = int.Parse(radio.SelectedPreset, CultureInfo.InvariantCulture);
             var (pageNo, btn) = PageAndLine(presetNo, 5);
 
+            // Selects the preset twice, because DCS doesn't set it on the first attempt.
             for (var i = 1; i <= 2; i++)
-            { //DCS bug, it doesn’t set on the first attempt
+            {
                 while (inPage < pageNo)
                 {
                     Cmd(CDU.DOWN);

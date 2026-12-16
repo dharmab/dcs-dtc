@@ -12,12 +12,14 @@ end
 ---@return boolean
 local function setLeftMfdOnce()
     local table = DTC_AV8B_GetLeftmMFD()
-    local str1 = table["EHSD_PB02_OL"] or "" -- jei D , tai prasinis langas su DATA
+    local str1 = table["EHSD_PB02_OL"] or ""
+    -- "D" in this element means that the EHSD DATA page is open.
     if DTC_trim(str1) == "D" then
         return true
     end
 
-    local str2 = table["PB02"] or "" -- jeie e tai langas su FEHSD
+    local str2 = table["PB02"] or ""
+    -- "E" in this element means that the EHSD page is open.
     if DTC_trim(str2) == "E" then
         DTC_ExecCommand(MPCD.Id, MPCD.L2, 150, 1, 100)
         return false

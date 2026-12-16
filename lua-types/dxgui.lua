@@ -1,6 +1,6 @@
 ---@meta dxgui
 -- DCS's GUI library. The stubs declare only what DTC uses. DCS has no
--- documentation for it; the source is in the DCS installation's Scripts and
+-- documentation for it. The source is in the DCS installation's Scripts and
 -- dxgui directories.
 
 local dxgui = {}

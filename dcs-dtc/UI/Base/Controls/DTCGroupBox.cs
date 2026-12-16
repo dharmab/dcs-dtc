@@ -51,7 +51,8 @@
         {
             get => this._borderRadius;
             set
-            { // Setting a radius of 0 produces square corners...
+            {
+                // A radius of 0 draws square corners.
                 if (value >= 0)
                 {
                     this._borderRadius = value;
@@ -91,7 +92,6 @@
                 this.ClientRectangle.Height - (int)(strSize.Height / 2)
             );
 
-            // Clear text and border
             g.Clear(this.BackColor);
 
             int drawX = rect.X;
@@ -126,11 +126,10 @@
                 (float)this._borderRadius
             );
 
-            // Draw text
             if (this.Text.Length > 0)
             {
-                // Do some work to ensure we don't put the label outside
-                // of the box, regardless of what value is assigned to the Indent:
+                // Keeps the label inside the box for any LabelIndent. A negative indent is
+                // measured from the right edge.
                 int width = (int)rect.Width,
                     posX;
                 posX =

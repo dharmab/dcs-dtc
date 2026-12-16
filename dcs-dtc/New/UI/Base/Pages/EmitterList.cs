@@ -101,7 +101,6 @@ public partial class EmitterList : UserControl
         else
         {
             txtSearch.Visible = true;
-            //datagrid.Size = new Size(547, 417);
         }
 
         datagrid.RefreshList(items);
@@ -161,8 +160,6 @@ public partial class EmitterList : UserControl
                 || i.HARMCode.ToString().Contains(searchTerm)
             )
             .ToList();
-
-        //var searchItems = items.Where(i => htsTables.Contains(i.HTSTable)).ToList();
 
         this.datagrid.RefreshList(searchItems);
     }

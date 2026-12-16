@@ -159,7 +159,7 @@ public partial class A10Uploader
                     Cmd(SYS.LEFT_MFCD_L5);
                 }
 
-                //MOD
+                // MOD
                 var frequency = decimal.Parse(preset.Frequency, CultureInfo.InvariantCulture);
                 if (frequency <= 87.975M)
                 {

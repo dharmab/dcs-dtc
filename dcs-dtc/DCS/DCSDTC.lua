@@ -116,16 +116,15 @@ function DTC_ProcessCoroutine()
         return
     end
     if coroutine.status(currentCoroutine) == "dead" then
-        --clean the input queue in case upload was actioned by the user
+        -- Discards a script that the DTC app sent while this upload ran, such as when the user
+        -- started another upload.
         DTC_Net_ReceiveData()
         currentCoroutine = nil
         DTC_Net_SendData("hideuploadinprogress", udpPortHook)
-        --DTC_Log("Coroutine finished")
         return
     end
 
     local success, err = coroutine.resume(currentCoroutine)
-    --DTC_Log("Output: "..tostring(success))
     if success ~= true then
         DTC_Log("Error in coroutine: " .. err)
         DTC_Net_SendData("hideuploadinprogress", udpPortHook)
@@ -166,7 +165,6 @@ function DTC_ExecCommand(device, argument, delay, action, postDelay)
 
     if device == -2 then
         LoSetCommand(argument, action)
-        --DTC_Log("Executed command LoSetCommand("..argument..",  "..action..")")
         if delay > 0 then
             DTC_Wait(delay)
         end
@@ -185,7 +183,6 @@ function DTC_ExecCommand(device, argument, delay, action, postDelay)
         end
     end
 
-    --DTC_Log("Executed command "..device.." "..argument.." "..action.." "..delay .. " " ..postDelay)
     DTC_Yield()
 
     if postDelay > 0 then
