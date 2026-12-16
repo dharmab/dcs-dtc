@@ -255,12 +255,6 @@ public partial class FA18Uploader
         return Call(
             "SelectStore",
             store,
-            LMFD.Id,
-            LMFD.OSB06.Id,
-            LMFD.OSB07.Id,
-            LMFD.OSB08.Id,
-            LMFD.OSB09.Id,
-            LMFD.OSB10.Id,
             BaseDelay * LMFD.OSB06.DelayFactor,
             LMFD.OSB06.Activation
         );

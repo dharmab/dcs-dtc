@@ -111,12 +111,6 @@ public partial class F16Uploader
                 mode = "SMDL";
 
             LuaValue.Table data = new([
-                ("firstPageId", LMFD.OSB14.Id),
-                ("secondPageId", LMFD.OSB13.Id),
-                ("thirdPageId", LMFD.OSB12.Id),
-                ("leftMFDDeviceID", LMFD.Id),
-                ("rightMFDDeviceID", RMFD.Id),
-                ("xmitButtonId", LMFD.OSB06.Id),
                 ("delay", BaseDelay * LMFD.OSB06.DelayFactor),
                 ("activation", LMFD.OSB06.Activation),
                 ("expected", mode),

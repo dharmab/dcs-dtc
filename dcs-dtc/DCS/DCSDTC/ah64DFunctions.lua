@@ -24,6 +24,18 @@ function DTC_AH64D_GetDisplay(display)
     error("DTC_AH64D_GetDisplay has no display named " .. tostring(display))
 end
 
+---Return the device and command IDs of the right MPD that `display` names.
+---@param display AH64DDisplay
+---@return DTCDevices.AH64D.MFD_PLT_RIGHT|DTCDevices.AH64D.MFD_CPG_RIGHT
+function DTC_AH64D_GetDevice(display)
+    if display == "MFD_PLT_RIGHT" then
+        return DTC_Devices.AH64D.MFD_PLT_RIGHT
+    elseif display == "MFD_CPG_RIGHT" then
+        return DTC_Devices.AH64D.MFD_CPG_RIGHT
+    end
+    error("DTC_AH64D_GetDevice has no device named " .. tostring(display))
+end
+
 ---@return DTCDisplay
 function DTC_AH64D_GetCPGRightMPD()
     return DTC_ParseDisplay(13)
@@ -162,36 +174,34 @@ function DTC_AH64D_CheckCondition_IsPointEqual(type, sequence, ident, free, coor
     return false
 end
 
----The device and commands of the MPD buttons that an AH-64D function presses.
+---How an AH-64D function presses MPD buttons.
 ---@class AH64DButtonData
----@field deviceID integer
 ---@field delay number
 ---@field action number
 
----@class AH64DStoreCurrentCoordsData: AH64DButtonData
----@field next integer Command of the button that shows the next points
----@field T1 integer Command of the button for the first point type to read
----@field T2 integer Command of the button for the second point type to read
-
----Read every point from the MPD point pages, and clear the list of points to delete.
+---Read every point from the MPD point pages, and clear the list of points to delete. The function
+---reads the points of the current point type, then presses T1 and T2 to read two more types.
 ---@param display AH64DDisplay
----@param data AH64DStoreCurrentCoordsData
+---@param data AH64DButtonData
 function DTC_AH64D_ExecCmd_StoreCurrentCoords(display, data)
+    local device = DTC_AH64D_GetDevice(display)
     points = {}
     pointsToDelete = {}
 
     DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(points, display, data)
-    DTC_ExecCommand(data.deviceID, data.T1, data.delay, data.action)
+    DTC_ExecCommand(device.Id, device.T1, data.delay, data.action)
     DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(points, display, data)
-    DTC_ExecCommand(data.deviceID, data.T2, data.delay, data.action)
+    DTC_ExecCommand(device.Id, device.T2, data.delay, data.action)
     DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(points, display, data)
 end
 
----Add the points of the current point type to `coords`, and page through them, up to 10 pages.
+---Add the points of the current point type to `coords`, and page through them with B3, up to 10
+---pages.
 ---@param coords AH64DPoint[]
 ---@param display AH64DDisplay
----@param data AH64DStoreCurrentCoordsData
+---@param data AH64DButtonData
 function DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(coords, display, data)
+    local device = DTC_AH64D_GetDevice(display)
     local tempId
     local firstWptCurr
     local firstWptNext
@@ -278,7 +288,7 @@ function DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(coords, display, data)
             })
         end
 
-        DTC_ExecCommand(data.deviceID, data.next, data.delay, data.action)
+        DTC_ExecCommand(device.Id, device.B3, data.delay, data.action)
 
         tbl = DTC_AH64D_GetDisplay(display)
         firstWptNext = tbl["PB24_21"] or ""
@@ -321,16 +331,11 @@ function DTC_AH64D_CheckCondition_CannotDeletePoint(display)
     return str ~= "NO"
 end
 
----@class AH64DClickEndData: AH64DButtonData
----@field R2 integer
----@field R3 integer
----@field R4 integer
----@field R5 integer
-
 ---Press the right MPD button next to END.
 ---@param display AH64DDisplay
----@param data AH64DClickEndData
+---@param data AH64DButtonData
 function DTC_AH64D_ExecCmd_ClickEnd(display, data)
+    local device = DTC_AH64D_GetDevice(display)
     local tbl = DTC_AH64D_GetDisplay(display)
     local r5 = tbl["PB11_47"] or ""
     local r4 = tbl["PB10_45"] or ""
@@ -339,16 +344,16 @@ function DTC_AH64D_ExecCmd_ClickEnd(display, data)
 
     local button = 0
     if r5 == "END" then
-        button = data.R5
+        button = device.R5
     elseif r4 == "END" then
-        button = data.R4
+        button = device.R4
     elseif r3 == "END" then
-        button = data.R3
+        button = device.R3
     elseif r2 == "END" then
-        button = data.R2
+        button = device.R2
     end
 
-    DTC_ExecCommand(data.deviceID, button, data.delay, data.action)
+    DTC_ExecCommand(device.Id, button, data.delay, data.action)
 end
 
 ---@param params DTCFrameParams

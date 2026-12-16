@@ -1,6 +1,6 @@
 DTC_ExecCommand(45, 3029, 100, 1, 0)
 DTC_ExecCommand(45, 3005, 100, 1, 0)
-DTC_AH64D_ExecCmd_StoreCurrentCoords("MFD_CPG_RIGHT", { deviceID = 45, next = 3016, T1 = 3001, T2 = 3002, delay = 100, action = 1 })
+DTC_AH64D_ExecCmd_StoreCurrentCoords("MFD_CPG_RIGHT", { delay = 100, action = 1 })
 DTC_ExecCommand(45, 3029, 100, 1, 0)
 DTC_ExecCommand(45, 3013, 100, 1, 0)
 if DTC_AH64D_CheckCondition_SequenceInUse("W", 1) then
@@ -997,7 +997,7 @@ if DTC_AH64D_CheckCondition_SequenceInUse("C", 99) then
 end
 DTC_ExecCommand(45, 3029, 100, 1, 0)
 DTC_ExecCommand(45, 3005, 100, 1, 0)
-DTC_AH64D_ExecCmd_StoreCurrentCoords("MFD_CPG_RIGHT", { deviceID = 45, next = 3016, T1 = 3001, T2 = 3002, delay = 100, action = 1 })
+DTC_AH64D_ExecCmd_StoreCurrentCoords("MFD_CPG_RIGHT", { delay = 100, action = 1 })
 DTC_ExecCommand(45, 3029, 100, 1, 0)
 DTC_ExecCommand(45, 3013, 100, 1, 0)
 if DTC_AH64D_CheckCondition_SequenceInUse("W", 1) then

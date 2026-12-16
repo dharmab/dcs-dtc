@@ -61,10 +61,10 @@ public partial class FA18Uploader
                             continue;
 
                         Cmd(SelectDispenserProgram(program.Number));
-                        Cmd(SetDispenser("chaff", LMFD.OSB05, program.ChaffQty));
-                        Cmd(SetDispenser("flare", LMFD.OSB04, program.FlareQty));
-                        Cmd(SetDispenser("repeat", LMFD.OSB14, program.Repeat));
-                        Cmd(SetDispenser("interval", LMFD.OSB15, program.Interval));
+                        Cmd(SetDispenser("chaff", program.ChaffQty));
+                        Cmd(SetDispenser("flare", program.FlareQty));
+                        Cmd(SetDispenser("repeat", program.Repeat));
+                        Cmd(SetDispenser("interval", program.Interval));
                         Cmd(LMFD.OSB19); //Save
                     }
 
@@ -120,26 +120,19 @@ public partial class FA18Uploader
         return Call(
             "SelectDispenserProgram",
             program,
-            LMFD.Id,
-            btn.Id,
             BaseDelay * btn.DelayFactor,
             btn.Activation,
             BaseDelay * btn.PostDelayFactor
         );
     }
 
-    private Statement SetDispenser(string type, Command selectBtn, decimal qty)
+    private Statement SetDispenser(string type, decimal qty)
     {
         var inc = LMFD.OSB12;
-        var dec = LMFD.OSB13;
         return Call(
             "SetDispenser",
             type,
             qty,
-            LMFD.Id,
-            selectBtn.Id,
-            inc.Id,
-            dec.Id,
             BaseDelay * inc.DelayFactor,
             inc.Activation,
             BaseDelay * inc.PostDelayFactor

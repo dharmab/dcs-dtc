@@ -374,28 +374,19 @@ public partial class AH64DUploader
 
     private Statement StoreCurrentCoords(Device mfd)
     {
-        LuaValue.Table buttons = new([
-            ("deviceID", mfd.Id),
-            ("next", MFD_PLT_RIGHT.B3.Id),
-            ("T1", MFD_PLT_RIGHT.T1.Id),
-            ("T2", MFD_PLT_RIGHT.T2.Id),
+        LuaValue.Table data = new([
             ("delay", BaseDelay * MFD_PLT_RIGHT.B3.DelayFactor),
             ("action", MFD_PLT_RIGHT.B3.Activation),
         ]);
-        return Call("StoreCurrentCoords", mfd.Name, buttons);
+        return Call("StoreCurrentCoords", mfd.Name, data);
     }
 
     private Statement ClickEnd(Device mfd)
     {
-        LuaValue.Table buttons = new([
-            ("deviceID", mfd.Id),
-            ("R5", MFD_PLT_RIGHT.R5.Id),
-            ("R4", MFD_PLT_RIGHT.R4.Id),
-            ("R3", MFD_PLT_RIGHT.R3.Id),
-            ("R2", MFD_PLT_RIGHT.R2.Id),
+        LuaValue.Table data = new([
             ("delay", BaseDelay * MFD_PLT_RIGHT.R2.DelayFactor),
             ("action", MFD_PLT_RIGHT.R2.Activation),
         ]);
-        return Call("ClickEnd", mfd.Name, buttons);
+        return Call("ClickEnd", mfd.Name, data);
     }
 }

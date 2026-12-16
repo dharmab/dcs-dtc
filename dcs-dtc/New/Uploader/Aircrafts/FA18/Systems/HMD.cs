@@ -44,19 +44,16 @@ public partial class FA18Uploader
                     rejectMode = config.HMD.RejectSettings[setting];
                 }
 
-                Command btn = RMFD.OSB03;
                 var expected = "ON";
                 if (rejectMode == HMDRejectMode.Reject1)
                 {
                     expected = "1";
-                    btn = RMFD.OSB02;
                 }
                 else if (rejectMode == HMDRejectMode.Reject2)
                 {
                     expected = "2";
-                    btn = RMFD.OSB01;
                 }
-                Cmd(BoxHMDSetting(setting, expected, btn));
+                Cmd(BoxHMDSetting(setting, expected));
             }
 
             Cmd(RMFD.OSB19);
@@ -76,21 +73,16 @@ public partial class FA18Uploader
         return new Condition("HMDMode", mode);
     }
 
-    private Statement BoxHMDSetting(string setting, string expected, Command btn)
+    private Statement BoxHMDSetting(string setting, string expected)
     {
         var down = RMFD.OSB04;
-        var right = RMFD.OSB07;
         return Call(
             "BoxHMDSetting",
             setting,
             expected,
-            RMFD.Id,
-            down.Id,
-            right.Id,
             BaseDelay * down.DelayFactor,
             down.Activation,
-            BaseDelay * down.PostDelayFactor,
-            btn.Id
+            BaseDelay * down.PostDelayFactor
         );
     }
 }

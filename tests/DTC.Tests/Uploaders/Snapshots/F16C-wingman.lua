@@ -54,4 +54,4 @@ end
 DTC_ExecCommand(17, 3033, 220, 1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
-DTC_F16C_ExecCmd_EnableXMIT({ firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, xmitButtonId = 3006, delay = 55.00, activation = 1, expected = "OFF" })
+DTC_F16C_ExecCmd_EnableXMIT({ delay = 55.00, activation = 1, expected = "OFF" })

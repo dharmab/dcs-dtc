@@ -833,7 +833,7 @@ DTC_ExecCommand(17, 3015, 55.00, 1, 0)
 DTC_ExecCommand(17, 3002, 0, 1, 0)
 DTC_Wait()
 if not DTC_F16C_CheckCondition_HARMEnabled() then
-    DTC_F16C_ExecCmd_SelectHARM({ firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, weaponStep = 3006, delay = 55.00, activation = 1 })
+    DTC_F16C_ExecCmd_SelectHARM({ delay = 55.00, activation = 1 })
 end
 DTC_Wait()
 if DTC_F16C_CheckCondition_HARMEnabled() then
@@ -916,7 +916,7 @@ if DTC_F16C_CheckCondition_HTSEnabled() then
     DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 end
 DTC_ExecCommand(17, 3032, 220, -1, 0)
-DTC_F16C_ExecCmd_BuildHTSMFD({ firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, threatButtonId = 3004, allButtonId = 3005, delay = 55.00, activation = 1, class1 = 3020, class2 = false, class3 = 3018, class4 = false, class5 = 3016, class6 = false, class7 = 3007, class8 = false, class9 = 3009, class10 = false, class11 = 3001, manual = false })
+DTC_F16C_ExecCmd_BuildHTSMFD({ delay = 55.00, activation = 1, class1 = true, class2 = false, class3 = true, class4 = false, class5 = true, class6 = false, class7 = true, class8 = false, class9 = true, class10 = false, class11 = true, manualTableEnabled = true })
 if not DTC_F16C_CheckCondition_NAVMode() then
     DTC_ExecCommand(16, 3030, -1, 0, 0)
 end
@@ -1007,4 +1007,4 @@ DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
-DTC_F16C_ExecCmd_EnableXMIT({ firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, xmitButtonId = 3006, delay = 55.00, activation = 1, expected = "TNDL" })
+DTC_F16C_ExecCmd_EnableXMIT({ delay = 55.00, activation = 1, expected = "TNDL" })
