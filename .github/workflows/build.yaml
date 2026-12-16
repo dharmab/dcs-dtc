@@ -4,8 +4,11 @@ on:
   push:
     branches:
       - main
+    # Release versions, such as 11.2.0, 11.2.0-alpha.1 and 11.2.0-beta.1. Set-Version.ps1 rejects other tags
+    # that match these patterns.
     tags:
-      - '*'
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-*'
   pull_request:
   workflow_dispatch:
 
@@ -40,6 +43,13 @@ jobs:
       - name: Run Tests
         run: dotnet test --project tests/DTC.Tests/DTC.Tests.csproj
 
+      - name: Set the Version from the Tag
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: installer/Set-Version.ps1 -Version $env:TAG
+
       - name: Restore Packages
         run: dotnet restore dcs-dtc/DTC.csproj
 
@@ -61,13 +71,20 @@ jobs:
         run: |
           & "$env:VS_INSTALL_PATH\Common7\IDE\devenv.com" installer/installer.vdproj /build Release
 
+      # Runs on every build, so that a pull request tests the script before a release depends on it.
+      - name: Allow Same-Version Upgrades
+        shell: pwsh
+        run: installer/Set-SameVersionUpgrades.ps1 -Path installer/Release/dtc-setup.msi
+
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: build-result
           path: installer/Release/dtc-setup.msi
           if-no-files-found: error
 
-      # Creates the release if the tag doesn't have one yet, as upload-release-action did.
+      # Creates the release if the tag doesn't have one yet, as upload-release-action did. A tag with a
+      # prerelease label, such as 11.2.0-beta.1, creates a prerelease, which GitHub doesn't mark as latest.
+      # https://cli.github.com/manual/gh_release_create
       # https://cli.github.com/manual/gh_release_upload
       - name: Upload binaries to release
         if: startsWith(github.ref, 'refs/tags/')
@@ -78,7 +95,9 @@ jobs:
         run: |
           gh release view $env:TAG *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $env:TAG --verify-tag --title $env:TAG --notes ""
+            $prereleaseFlag = @()
+            if ($env:TAG.Contains('-')) { $prereleaseFlag = @('--prerelease') }
+            gh release create $env:TAG --verify-tag --title $env:TAG --notes "" @prereleaseFlag
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
           $asset = "dtc-setup-$env:TAG.msi"
