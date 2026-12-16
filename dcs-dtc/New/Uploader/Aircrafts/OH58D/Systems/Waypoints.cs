@@ -19,7 +19,7 @@ public partial class OH58DUploader
     /// <summary>
     /// Returns the keyboard key for a character, or null for a character without a key.
     /// </summary>
-    private ICommand? KeyboardKey(char c)
+    private Command? KeyboardKey(char c)
     {
         return c switch
         {
@@ -33,7 +33,7 @@ public partial class OH58DUploader
 
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
     {
-        Cmd(new CustomCommand($"ToWpPage()"));
+        Cmd(Call("ToWpPage"));
         // return ;
         foreach (var wpt in wptList.Waypoints)
         {

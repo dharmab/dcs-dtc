@@ -320,6 +320,8 @@ function DTC_F16C_CheckCondition_CRMMode(mfd, mode)
     return false
 end
 
+---@param mfd string
+---@param expectedBars number
 function DTC_F16C_CheckCondition_FCRBars(mfd, expectedBars)
     local table = {}
 
@@ -333,13 +335,15 @@ function DTC_F16C_CheckCondition_FCRBars(mfd, expectedBars)
         or ""
     local agr = table["AGR Table. Root. Unic ID: _id:9.2.AGR Table. Root. Unic ID: _id:9. Text.1"] or ""
 
-    if agr == "AGR" or bars == "" or bars == expectedBars then
+    if agr == "AGR" or bars == "" or bars == tostring(expectedBars) then
         return true
     end
 
     return false
 end
 
+---@param mfd string
+---@param expAz number
 function DTC_F16C_CheckCondition_FCRAzimuth(mfd, expAz)
     local table = {}
 
@@ -354,13 +358,15 @@ function DTC_F16C_CheckCondition_FCRAzimuth(mfd, expAz)
         or ""
     local agr = table["AGR Table. Root. Unic ID: _id:10.2.AGR Table. Root. Unic ID: _id:10. Text.1"] or ""
 
-    if agr == "AGR" or az == "" or az == expAz then
+    if agr == "AGR" or az == "" or az == tostring(expAz) then
         return true
     end
 
     return false
 end
 
+---@param mfd string
+---@param expRange number
 function DTC_F16C_CheckCondition_FCRRange(mfd, expRange)
     local table = {}
 
@@ -373,7 +379,7 @@ function DTC_F16C_CheckCondition_FCRRange(mfd, expRange)
     local range = table["FCR_NotModeMenu_Root.2.Range_Scale_Root.2.Range_Scale_Value.1"] or ""
     local agr = table["AGR Table. Root. Unic ID: _id:10.2.AGR Table. Root. Unic ID: _id:10. Text.1"] or ""
 
-    if agr == "AGR" or range == "" or range == expRange then
+    if agr == "AGR" or range == "" or range == tostring(expRange) then
         return true
     end
 

@@ -59,7 +59,7 @@ public partial class F16Uploader
 
     private Condition SniperPodLoaded()
     {
-        return new Condition("SniperPodLoaded()");
+        return new Condition("SniperPodLoaded");
     }
 
     private void BuildLaserSettings(MiscSystem misc)
@@ -76,7 +76,7 @@ public partial class F16Uploader
         Cmd(UFC.ENTR);
         Cmd(UFC.DOWN);
 
-        If(SniperPodLoaded(), new[] { UFC.DOWN, UFC.DOWN });
+        If(SniperPodLoaded(), UFC.DOWN, UFC.DOWN);
 
         Cmd(Digits(UFC.D, IntegerString(misc.LaserStartTime)));
         Cmd(UFC.ENTR);
@@ -136,21 +136,21 @@ public partial class F16Uploader
 
     private Condition BullseyeNotSelected()
     {
-        return new Condition("BullseyeNotSelected()");
+        return new Condition("BullseyeNotSelected");
     }
 
     private Condition TACANBandX()
     {
-        return new Condition("TACANBandX()");
+        return new Condition("TACANBandX");
     }
 
     private Condition TACANBandY()
     {
-        return new Condition("TACANBandY()");
+        return new Condition("TACANBandY");
     }
 
     private Condition TACANNotTR()
     {
-        return new Condition("TACANNotTR()");
+        return new Condition("TACANNotTR");
     }
 }

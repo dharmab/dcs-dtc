@@ -1,9 +1,9 @@
-for i = 1, 10, 1 do
-if DTC_FA18C_CheckCondition_RightMFDSUPT() then
-break
-end
-DTC_ExecCommand(36, 3028, 220, 1, 220)
-coroutine.yield()
+for i = 1, 10 do
+    if DTC_FA18C_CheckCondition_RightMFDSUPT() then
+        break
+    end
+    DTC_ExecCommand(36, 3028, 220, 1, 220)
+    coroutine.yield()
 end
 DTC_ExecCommand(36, 3012, 220, 1, 220)
 DTC_ExecCommand(36, 3020, 220, 1, 220)
@@ -14,36 +14,35 @@ DTC_ExecCommand(25, 3023, 55.00, 1, 0)
 DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_ExecCommand(36, 3017, 220, 1, 220)
-for i = 1, 10, 1 do
-if DTC_FA18C_CheckCondition_SequencesDeselected() then
-break
+for i = 1, 10 do
+    if DTC_FA18C_CheckCondition_SequencesDeselected() then
+        break
+    end
+    DTC_ExecCommand(36, 3025, 220, 1, 220)
+    DTC_Wait()
+    coroutine.yield()
 end
-DTC_ExecCommand(36, 3025, 220, 1, 220)
-DTC_Wait()
-coroutine.yield()
-end
-DTC_FA18C_ExecCmd_GoToWaypoint(59, '36', '3022', '3023', 440, 1)
+DTC_FA18C_ExecCmd_GoToWaypoint(59, 36, 3022, 3023, 440, 1)
 if DTC_FA18C_CheckCondition_NotBullseye() then
-DTC_ExecCommand(36, 3012, 220, 1, 220)
-else
+    DTC_ExecCommand(36, 3012, 220, 1, 220)
 end
-DTC_FA18C_ExecCmd_GoToWaypoint(1, '36', '3022', '3023', 440, 1)
+DTC_FA18C_ExecCmd_GoToWaypoint(1, 36, 3022, 3023, 440, 1)
 DTC_ExecCommand(25, 3028, 220, 1, 0)
-for i = 1, 10, 1 do
-if DTC_FA18C_CheckCondition_RightMFDSUPT() then
-break
-end
-DTC_ExecCommand(36, 3028, 220, 1, 220)
-coroutine.yield()
+for i = 1, 10 do
+    if DTC_FA18C_CheckCondition_RightMFDSUPT() then
+        break
+    end
+    DTC_ExecCommand(36, 3028, 220, 1, 220)
+    coroutine.yield()
 end
 DTC_ExecCommand(36, 3025, 220, 1, 220)
 DTC_ExecCommand(25, 3009, 440, 1, 0)
-for i = 1, 30, 1 do
-if DTC_FA18C_CheckCondition_InRadioChannel(2, '3') then
-break
-end
-DTC_ExecCommand(25, 3034, -1, 1, 0)
-coroutine.yield()
+for i = 1, 30 do
+    if DTC_FA18C_CheckCondition_InRadioChannel(2, 3) then
+        break
+    end
+    DTC_ExecCommand(25, 3034, -1, 1, 0)
+    coroutine.yield()
 end
 DTC_Wait()
 DTC_Wait()

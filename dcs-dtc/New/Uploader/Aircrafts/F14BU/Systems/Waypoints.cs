@@ -15,13 +15,6 @@ public partial class F14BUUploader
         }
     }
 
-    private static string ToLuaString(string value)
-    {
-        return "\""
-            + value.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "").Replace("\n", "")
-            + "\"";
-    }
-
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
     {
         if (config.Waypoints == null || !config.Waypoints.HasWaypoints())
@@ -33,11 +26,11 @@ public partial class F14BUUploader
 
         Cmd(CDNU.Idx);
         Cmd(Wait(300));
-        Cmd(new CustomCommand($"FindLSKCodes()"));
+        Cmd(Call("FindLSKCodes"));
 
         Cmd(CDNU.Dir);
         Cmd(Wait(300));
-        // Cmd(new CustomCommand($"EndFlightPlan()"));
+        // Cmd(Call("EndFlightPlan"));
 
         foreach (var wpt in config.Waypoints.Waypoints)
         {
@@ -46,11 +39,8 @@ public partial class F14BUUploader
             var waypointName = string.IsNullOrEmpty(wpt.Name)
                 ? ""
                 : "/" + wpt.Name.Substring(0, Math.Min(5, wpt.Name.Length));
-            Cmd(
-                new CustomCommand(
-                    $"EndFlightPlan({Lua.Number(wpt.Sequence)},{ToLuaString(waypointName)},{ToLuaString(mgrs)},{Lua.Number(wpt.Elevation)})"
-                )
-            );
+            waypointName = waypointName.Replace("\r", "").Replace("\n", "");
+            Cmd(Call("EndFlightPlan", wpt.Sequence, waypointName, mgrs, wpt.Elevation));
         }
     }
 }

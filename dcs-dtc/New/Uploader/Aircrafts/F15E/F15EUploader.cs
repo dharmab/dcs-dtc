@@ -48,8 +48,8 @@ public partial class F15EUploader : Base.Uploader
 
     private void NavigateToMainMenu(MPDDevice display)
     {
-        IfNot(DisplayInMainMenu(display), display.PB11, Wait());
-        IfNot(DisplayInMainMenu(display), display.PB11, Wait());
+        If(!DisplayInMainMenu(display), display.PB11, Wait());
+        If(!DisplayInMainMenu(display), display.PB11, Wait());
         If(ProgBoxed(display), display.PB06, Wait());
     }
 
@@ -94,32 +94,32 @@ public partial class F15EUploader : Base.Uploader
 
     private Condition DisplayInMainMenu(Device display)
     {
-        return new Condition($"DisplayInMainMenu('{display.Name}')");
+        return new Condition("DisplayInMainMenu", display.Name);
     }
 
     private Condition ProgBoxed(Device display)
     {
-        return new Condition($"ProgBoxed('{display.Name}')");
+        return new Condition("ProgBoxed", display.Name);
     }
 
     private Condition InFrontCockpit()
     {
-        return new Condition("InFrontCockpit()");
+        return new Condition("InFrontCockpit");
     }
 
     private Condition InRearCockpit()
     {
-        return new Condition("InRearCockpit()");
+        return new Condition("InRearCockpit");
     }
 
-    private CustomCommand SaveCockpitFrontRearState()
+    private Statement SaveCockpitFrontRearState()
     {
-        return new CustomCommand("SaveCockpitFrontRearState()");
+        return Call("SaveCockpitFrontRearState");
     }
 
-    private CustomCommand RestoreCockpitFrontRearState()
+    private Statement RestoreCockpitFrontRearState()
     {
-        return new CustomCommand("RestoreCockpitFrontRearState()");
+        return Call("RestoreCockpitFrontRearState");
     }
 
     // Test function to check UFC and buttons responsiveness
@@ -142,8 +142,8 @@ public partial class F15EUploader : Base.Uploader
     //        Cmd(UFC_PILOT.CLR);
     //    }
     //}
-    //private CustomCommand TestUFC(string device, string str)
+    //private Statement TestUFC(string device, string str)
     //{
-    //    return new CustomCommand($"TestUFC('{device}', '{str}')");
+    //    return Call("TestUFC", device, str);
     //}
 }

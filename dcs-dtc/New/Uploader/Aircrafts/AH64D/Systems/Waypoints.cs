@@ -113,11 +113,9 @@ public partial class AH64DUploader
 
         for (var i = first; i <= last; i++)
         {
-            StartIf(SequenceInUse(genericPointType, i));
-            {
-                DeletePoint(display, keyboard, genericPointType, i);
-            }
-            EndIf();
+            If(SequenceInUse(genericPointType, i), () =>
+                DeletePoint(display, keyboard, genericPointType, i)
+            );
         }
     }
 
@@ -144,22 +142,24 @@ public partial class AH64DUploader
             if (wpt == null)
             {
                 pointsToDelete.Add(i);
-                StartIf(SequenceInUse(genericPointType, i));
-                {
-                    if (fullSync)
+                IfElse(
+                    SequenceInUse(genericPointType, i),
+                    () =>
                     {
-                        Cmd(QueuePointToDelete(genericPointType, i));
-                    }
-                }
-                Else();
-                {
-                    if (i <= lastSeq)
+                        if (fullSync)
+                        {
+                            Cmd(QueuePointToDelete(genericPointType, i));
+                        }
+                    },
+                    () =>
                     {
-                        AddPoint(genericPointType, display, keyboard, "", "", -1, "");
-                        Cmd(QueuePointToDelete(genericPointType, i));
+                        if (i <= lastSeq)
+                        {
+                            AddPoint(genericPointType, display, keyboard, "", "", -1, "");
+                            Cmd(QueuePointToDelete(genericPointType, i));
+                        }
                     }
-                }
-                EndIf();
+                );
             }
             else
             {
@@ -169,11 +169,9 @@ public partial class AH64DUploader
 
         foreach (var i in pointsToDelete)
         {
-            StartIf(IsPointQueuedToDelete(genericPointType, i));
-            {
-                DeletePoint(display, keyboard, genericPointType, i);
-            }
-            EndIf();
+            If(IsPointQueuedToDelete(genericPointType, i), () =>
+                DeletePoint(display, keyboard, genericPointType, i)
+            );
         }
 
         Cmd(display.B6);
@@ -189,21 +187,18 @@ public partial class AH64DUploader
         var identifier = KeyboardText(keyboard, wpt.Identifier);
         var free = KeyboardText(keyboard, wpt.Free);
 
-        StartIf(SequenceInUse(type, wpt.Sequence));
-        {
-            StartIf(IsPointEqual(type, wpt.Sequence, identifier, free, mgrs, wpt.Elevation));
-            Else();
+        IfElse(
+            SequenceInUse(type, wpt.Sequence),
+            () =>
             {
-                DeletePoint(display, keyboard, type, wpt.Sequence);
-                AddPoint(type, display, keyboard, identifier, free, wpt.Elevation, mgrs);
-            }
-            EndIf();
-        }
-        Else();
-        {
-            AddPoint(type, display, keyboard, identifier, free, wpt.Elevation, mgrs);
-        }
-        EndIf();
+                If(!IsPointEqual(type, wpt.Sequence, identifier, free, mgrs, wpt.Elevation), () =>
+                {
+                    DeletePoint(display, keyboard, type, wpt.Sequence);
+                    AddPoint(type, display, keyboard, identifier, free, wpt.Elevation, mgrs);
+                });
+            },
+            () => AddPoint(type, display, keyboard, identifier, free, wpt.Elevation, mgrs)
+        );
     }
 
     private void DeletePoint(MFDDevice display, KUDevice keyboard, string type, int sequence)
@@ -282,7 +277,7 @@ public partial class AH64DUploader
         Cmd(display.B6);
     }
 
-    private ICommand[] Keyboard(KUDevice keyboard, string text, int min, int max)
+    private Statement[] Keyboard(KUDevice keyboard, string text, int min, int max)
     {
         if (text.Length < min)
         {
@@ -306,9 +301,9 @@ public partial class AH64DUploader
         return new string(typeable.ToArray());
     }
 
-    private ICommand[] Keyboard(KUDevice keyboard, string text)
+    private Statement[] Keyboard(KUDevice keyboard, string text)
     {
-        return KeyboardText(keyboard, text).Select(c => (ICommand)Key(keyboard, c)!).ToArray();
+        return KeyboardText(keyboard, text).Select(c => (Statement)Key(keyboard, c)!).ToArray();
     }
 
     /// <summary>
@@ -340,19 +335,19 @@ public partial class AH64DUploader
         };
     }
 
-    private CustomCommand QueuePointToDelete(string type, int sequence)
+    private Statement QueuePointToDelete(string type, int sequence)
     {
-        return new CustomCommand($"QueuePointToDelete('{type}', {Lua.Number(sequence)})");
+        return Call("QueuePointToDelete", type, sequence);
     }
 
     private Condition IsPointQueuedToDelete(string type, int sequence)
     {
-        return new Condition($"IsPointQueuedToDelete('{type}', {Lua.Number(sequence)})");
+        return new Condition("IsPointQueuedToDelete", type, sequence);
     }
 
     private Condition SequenceInUse(string type, int sequence)
     {
-        return new Condition($"SequenceInUse('{type}', {Lua.Number(sequence)})");
+        return new Condition("SequenceInUse", type, sequence);
     }
 
     private Condition IsPointEqual(
@@ -364,47 +359,43 @@ public partial class AH64DUploader
         int alt
     )
     {
-        return new Condition(
-            $"IsPointEqual('{type}', {Lua.Number(sequence)}, '{ident}', '{free}', '{coord}', {Lua.Number(alt)})"
-        );
+        return new Condition("IsPointEqual", type, sequence, ident, free ?? "", coord, alt);
     }
 
     private Condition CannotDeletePoint(Device mfd)
     {
-        return new Condition($"CannotDeletePoint('{mfd.Name}')");
+        return new Condition("CannotDeletePoint", mfd.Name);
     }
 
     private Condition RouteEmpty(Device mfd)
     {
-        return new Condition($"RouteEmpty('{mfd.Name}')");
+        return new Condition("RouteEmpty", mfd.Name);
     }
 
-    private CustomCommand StoreCurrentCoords(Device mfd)
+    private Statement StoreCurrentCoords(Device mfd)
     {
-        var s =
-            "{"
-            + $"deviceID = {mfd.Id}, "
-            + $"next = {MFD_PLT_RIGHT.B3.Id}, "
-            + $"T1 = {MFD_PLT_RIGHT.T1.Id}, "
-            + $"T2 = {MFD_PLT_RIGHT.T2.Id}, "
-            + $"delay = {Lua.Number(BaseDelay * MFD_PLT_RIGHT.B3.DelayFactor)}, "
-            + $"action = {Lua.Number(MFD_PLT_RIGHT.B3.Activation)}"
-            + "}";
-        return new CustomCommand($"StoreCurrentCoords('{mfd.Name}', {s})");
+        LuaValue.Table buttons = new([
+            ("deviceID", mfd.Id),
+            ("next", MFD_PLT_RIGHT.B3.Id),
+            ("T1", MFD_PLT_RIGHT.T1.Id),
+            ("T2", MFD_PLT_RIGHT.T2.Id),
+            ("delay", BaseDelay * MFD_PLT_RIGHT.B3.DelayFactor),
+            ("action", MFD_PLT_RIGHT.B3.Activation),
+        ]);
+        return Call("StoreCurrentCoords", mfd.Name, buttons);
     }
 
-    private CustomCommand ClickEnd(Device mfd)
+    private Statement ClickEnd(Device mfd)
     {
-        var s =
-            "{"
-            + $"deviceID = {mfd.Id}, "
-            + $"R5 = {MFD_PLT_RIGHT.R5.Id}, "
-            + $"R4 = {MFD_PLT_RIGHT.R4.Id}, "
-            + $"R3 = {MFD_PLT_RIGHT.R3.Id}, "
-            + $"R2 = {MFD_PLT_RIGHT.R2.Id}, "
-            + $"delay = {Lua.Number(BaseDelay * MFD_PLT_RIGHT.R2.DelayFactor)}, "
-            + $"action = {Lua.Number(MFD_PLT_RIGHT.R2.Activation)}"
-            + "}";
-        return new CustomCommand($"ClickEnd('{mfd.Name}', {s})");
+        LuaValue.Table buttons = new([
+            ("deviceID", mfd.Id),
+            ("R5", MFD_PLT_RIGHT.R5.Id),
+            ("R4", MFD_PLT_RIGHT.R4.Id),
+            ("R3", MFD_PLT_RIGHT.R3.Id),
+            ("R2", MFD_PLT_RIGHT.R2.Id),
+            ("delay", BaseDelay * MFD_PLT_RIGHT.R2.DelayFactor),
+            ("action", MFD_PLT_RIGHT.R2.Activation),
+        ]);
+        return Call("ClickEnd", mfd.Name, buttons);
     }
 }

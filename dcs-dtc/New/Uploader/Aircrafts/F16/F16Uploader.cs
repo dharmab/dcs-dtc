@@ -42,13 +42,13 @@ public partial class F16Uploader : Base.Uploader
 
     public void ResetToNavMode()
     {
-        IfNot(NAVMode(), HOTAS.CENTER);
-        IfNot(NAVMode(), UFC.AA);
-        IfNot(NAVMode(), UFC.AA);
+        If(!NAVMode(), HOTAS.CENTER);
+        If(!NAVMode(), UFC.AA);
+        If(!NAVMode(), UFC.AA);
     }
 
     private Condition NAVMode()
     {
-        return new Condition("NAVMode()");
+        return new Condition("NAVMode");
     }
 }

@@ -117,7 +117,7 @@ public partial class A10Uploader
             return;
         }
 
-        Cmd(new CustomCommand($"NumMode()"));
+        Cmd(Call("NumMode"));
 
         Cmd(SYS.LEFT_MFCD_B3); // COMMS
         Cmd(SYS.LEFT_MFCD_L2); // ARC210 PRESETS
@@ -163,11 +163,11 @@ public partial class A10Uploader
                 var frequency = decimal.Parse(preset.Frequency, CultureInfo.InvariantCulture);
                 if (frequency <= 87.975M)
                 {
-                    Cmd(new CustomCommand($"SetAMFM({Lua.Number(curPos)},\"FM\")"));
+                    Cmd(Call("SetAMFM", curPos, "FM"));
                 }
                 else
                 {
-                    Cmd(new CustomCommand($"SetAMFM({Lua.Number(curPos)},\"AM\")"));
+                    Cmd(Call("SetAMFM", curPos, "AM"));
                 }
             }
         }
@@ -175,12 +175,20 @@ public partial class A10Uploader
         if (radio.Mode == RadioMode.Frequency && !string.IsNullOrEmpty(radio.SelectedFrequency))
         {
             Cmd(ARC210.MAN);
-            Cmd(new CustomCommand($"SetFreq({radio.SelectedFrequency})"));
+            Cmd(Call("SetFreq", radio.SelectedFrequency));
         }
-        else if (radio.Mode == RadioMode.Preset && !string.IsNullOrEmpty(radio.SelectedPreset))
+        else if (
+            radio.Mode == RadioMode.Preset
+            && int.TryParse(
+                radio.SelectedPreset,
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var preset
+            )
+        )
         {
             Cmd(ARC210.PRESET);
-            Cmd(new CustomCommand($"SetPreset({radio.SelectedPreset})"));
+            Cmd(Call("SetPreset", preset));
         }
     }
 }

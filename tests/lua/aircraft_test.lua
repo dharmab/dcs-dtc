@@ -95,9 +95,66 @@ h.test("F-16 datalink conditions read the DED", function()
     -- An empty field matches any letter.
     h.eq(env.DTC_F16C_CheckCondition_SecondCallSignLetter("P"), true)
     h.eq(env.DTC_F16C_CheckCondition_FlightLead("YES"), true)
-    h.eq(env.DTC_F16C_CheckCondition_TDOA("2", "T"), true)
-    h.eq(env.DTC_F16C_CheckCondition_TDOA("3", "T"), false)
+    h.eq(env.DTC_F16C_CheckCondition_TDOA(2, "T"), true)
+    h.eq(env.DTC_F16C_CheckCondition_TDOA(3, "T"), false)
     h.eq(env.DTC_F16C_CheckCondition_RadioBoth(), false)
+end)
+
+---Replaces DTC_GetDisplay with a function that returns the flattened display tables
+---by indication ID. The conditions read these tables, and the tests check the
+---comparisons without building list_indication text.
+---@param env table
+---@param displays table<integer, table<string, string>>
+local function stubDisplays(env, displays)
+    env.DTC_GetDisplay = function(id)
+        return displays[id] or {}
+    end
+end
+
+h.test("F-16 FCR conditions compare a number to the MFD text", function()
+    local env = h.load("DCSDTC.lua")
+    stubDisplays(env, {
+        [4] = {
+            ["FCR_NotModeMenu_RootAA.2.Table. Root. Unic ID: _id:8.2.Table. Root. Unic ID: _id:8. Text.1"] = "4",
+            ["FCR_NotModeMenu_RootAA.2.Table. Root. Unic ID: _id:9.2.Table. Root. Unic ID: _id:9. Text.2"] = "6",
+            ["FCR_NotModeMenu_Root.2.Range_Scale_Root.2.Range_Scale_Value.1"] = "20",
+        },
+    })
+
+    h.eq(env.DTC_F16C_CheckCondition_FCRBars("left", 4), true)
+    h.eq(env.DTC_F16C_CheckCondition_FCRBars("left", 2), false)
+    h.eq(env.DTC_F16C_CheckCondition_FCRAzimuth("left", 6), true)
+    h.eq(env.DTC_F16C_CheckCondition_FCRAzimuth("left", 3), false)
+    h.eq(env.DTC_F16C_CheckCondition_FCRRange("left", 20), true)
+    h.eq(env.DTC_F16C_CheckCondition_FCRRange("left", 40), false)
+end)
+
+h.test("F/A-18 conditions compare a number to the DDI text", function()
+    local env = h.load("DCSDTC.lua")
+    stubDisplays(env, {
+        [2] = { ["Station_JDAM.2.CurrStation_JDAM.1"] = "8" },
+        [3] = {
+            ["TargetAging_Main.2._1__id:7.1"] = "8",
+            ["RWS_PB.2.AzimuthScan_Main.2.140°_1__id:31.1"] = "60°",
+            ["ElevBarScan_Main.2.1B_1__id:3.1"] = "4B",
+            ["RadarRange_VS_scaleMax.1"] = "40",
+            ["_1__id:20.4"] = "2",
+            ["_1_box__id:21.1"] = "",
+        },
+    })
+
+    h.eq(env.DTC_FA18C_CheckCondition_FCRAging(8), true)
+    h.eq(env.DTC_FA18C_CheckCondition_FCRAging(16), false)
+    h.eq(env.DTC_FA18C_CheckCondition_FCRAzimuth(60), true)
+    h.eq(env.DTC_FA18C_CheckCondition_FCRAzimuth(140), false)
+    h.eq(env.DTC_FA18C_CheckCondition_FCRBars(4), true)
+    h.eq(env.DTC_FA18C_CheckCondition_FCRBars(6), false)
+    h.eq(env.DTC_FA18C_CheckCondition_FCRRange(40), true)
+    h.eq(env.DTC_FA18C_CheckCondition_FCRRange(80), false)
+    h.eq(env.DTC_FA18C_CheckCondition_SequenceSelected(2), true)
+    h.eq(env.DTC_FA18C_CheckCondition_SequenceSelected(1), false)
+    h.eq(env.DTC_FA18C_CheckCondition_InPPStation(8), true)
+    h.eq(env.DTC_FA18C_CheckCondition_InPPStation(2), false)
 end)
 
 h.test("F-16 requests an upload when the WX button is pressed", function()

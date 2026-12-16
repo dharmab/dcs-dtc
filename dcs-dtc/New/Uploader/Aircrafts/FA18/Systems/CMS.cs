@@ -22,10 +22,10 @@ public partial class FA18Uploader
         }
         else
         {
-            IfNot(EWHudNotBoxed(), LMFD.OSB14);
+            If(!EWHudNotBoxed(), LMFD.OSB14);
         }
 
-        StartIf(DispenserOn());
+        If(DispenserOn(), () =>
         {
             Cmd(WaitUntilDispenserOn());
             If(DispenserNotSelected(), LMFD.OSB08, Wait(1000));
@@ -50,7 +50,7 @@ public partial class FA18Uploader
 
             if (AnyProgramToBeUpdated(config.CMS))
             {
-                StartIf(InDispenserMode("MAN "));
+                If(InDispenserMode("MAN "), () =>
                 {
                     Cmd(LMFD.OSB09); // ARM
 
@@ -72,11 +72,9 @@ public partial class FA18Uploader
                     Cmd(Wait());
 
                     Cmd(LMFD.OSB09); //Return
-                }
-                EndIf();
+                });
             }
-        }
-        EndIf();
+        });
     }
 
     private static bool AnyProgramToBeUpdated(CMSystem cms)
@@ -93,48 +91,58 @@ public partial class FA18Uploader
 
     private Condition DispenserOn()
     {
-        return new Condition($"DispenserOn()");
+        return new Condition("DispenserOn");
     }
 
-    private CustomCommand WaitUntilDispenserOn()
+    private Statement WaitUntilDispenserOn()
     {
-        return new CustomCommand($"WaitUntilDispenserOn()");
+        return Call("WaitUntilDispenserOn");
     }
 
     private Condition DispenserNotSelected()
     {
-        return new Condition($"DispenserNotSelected()");
+        return new Condition("DispenserNotSelected");
     }
 
     private Condition InDispenserMode(string mode)
     {
-        return new Condition($"InDispenserMode('{mode}')");
+        return new Condition("InDispenserMode", mode);
     }
 
     private Condition EWHudNotBoxed()
     {
-        return new Condition($"EWHudNotBoxed()");
+        return new Condition("EWHudNotBoxed");
     }
 
-    private CustomCommand SelectDispenserProgram(int program)
+    private Statement SelectDispenserProgram(int program)
     {
         var btn = LMFD.OSB20;
-        var delay = Lua.Number(BaseDelay * btn.DelayFactor);
-        var postDelay = Lua.Number(BaseDelay * btn.PostDelayFactor);
-        return new CustomCommand(
-            $"SelectDispenserProgram({Lua.Number(program)}, {LMFD.Id}, {btn.Id}, {delay}, {Lua.Number(btn.Activation)}, {postDelay})"
+        return Call(
+            "SelectDispenserProgram",
+            program,
+            LMFD.Id,
+            btn.Id,
+            BaseDelay * btn.DelayFactor,
+            btn.Activation,
+            BaseDelay * btn.PostDelayFactor
         );
     }
 
-    private CustomCommand SetDispenser(string type, Command selectBtn, decimal qty)
+    private Statement SetDispenser(string type, Command selectBtn, decimal qty)
     {
-        var qtyStr = Lua.Number(qty);
         var inc = LMFD.OSB12;
         var dec = LMFD.OSB13;
-        var delay = Lua.Number(BaseDelay * inc.DelayFactor);
-        var postDelay = Lua.Number(BaseDelay * inc.PostDelayFactor);
-        return new CustomCommand(
-            $"SetDispenser('{type}', {qtyStr}, {LMFD.Id}, {selectBtn.Id}, {inc.Id}, {dec.Id}, {delay}, {Lua.Number(inc.Activation)}, {postDelay})"
+        return Call(
+            "SetDispenser",
+            type,
+            qty,
+            LMFD.Id,
+            selectBtn.Id,
+            inc.Id,
+            dec.Id,
+            BaseDelay * inc.DelayFactor,
+            inc.Activation,
+            BaseDelay * inc.PostDelayFactor
         );
     }
 }

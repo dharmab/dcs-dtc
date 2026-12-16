@@ -32,7 +32,7 @@ public partial class CH47FUploader
     /// Returns the CDU key for a character, or null for a character without a key, such as a
     /// space.
     /// </summary>
-    private ICommand? CduKey(char c)
+    private Command? CduKey(char c)
     {
         if (c == '.')
         {

@@ -28,45 +28,43 @@ public partial class F16Uploader
 
     private void BuildHTSMFD(HTSSystem hts)
     {
-        var s =
-            "{"
-            + $"firstPageId = {LMFD.OSB14.Id}, "
-            + $"secondPageId = {LMFD.OSB13.Id}, "
-            + $"thirdPageId = {LMFD.OSB12.Id}, "
-            + $"leftMFDDeviceID = {LMFD.Id}, "
-            + $"rightMFDDeviceID = {RMFD.Id}, "
-            + $"threatButtonId = {LMFD.OSB04.Id}, "
-            + $"allButtonId = {LMFD.OSB05.Id}, "
-            + $"delay = {Lua.Number(BaseDelay * LMFD.OSB20.DelayFactor)}, "
-            + $"activation = {Lua.Number(LMFD.OSB20.Activation)}, "
-            + $"class1 = {ButtonIf(hts.EnabledClasses[0], LMFD.OSB20)}, "
-            + $"class2 = {ButtonIf(hts.EnabledClasses[1], LMFD.OSB19)}, "
-            + $"class3 = {ButtonIf(hts.EnabledClasses[2], LMFD.OSB18)}, "
-            + $"class4 = {ButtonIf(hts.EnabledClasses[3], LMFD.OSB17)}, "
-            + $"class5 = {ButtonIf(hts.EnabledClasses[4], LMFD.OSB16)}, "
-            + $"class6 = {ButtonIf(hts.EnabledClasses[5], LMFD.OSB06)}, "
-            + $"class7 = {ButtonIf(hts.EnabledClasses[6], LMFD.OSB07)}, "
-            + $"class8 = {ButtonIf(hts.EnabledClasses[7], LMFD.OSB08)}, "
-            + $"class9 = {ButtonIf(hts.EnabledClasses[8], LMFD.OSB09)}, "
-            + $"class10 = {ButtonIf(hts.EnabledClasses[9], LMFD.OSB10)}, "
-            + $"class11 = {ButtonIf(hts.EnabledClasses[10], LMFD.OSB01)}, "
-            + $"manual = {ButtonIf(!hts.ManualTableEnabled, LMFD.OSB02)}, "
-            + "}";
-        Cmd(BuildHTSMFD(s));
+        LuaValue.Table data = new([
+            ("firstPageId", LMFD.OSB14.Id),
+            ("secondPageId", LMFD.OSB13.Id),
+            ("thirdPageId", LMFD.OSB12.Id),
+            ("leftMFDDeviceID", LMFD.Id),
+            ("rightMFDDeviceID", RMFD.Id),
+            ("threatButtonId", LMFD.OSB04.Id),
+            ("allButtonId", LMFD.OSB05.Id),
+            ("delay", BaseDelay * LMFD.OSB20.DelayFactor),
+            ("activation", LMFD.OSB20.Activation),
+            ("class1", ButtonIf(hts.EnabledClasses[0], LMFD.OSB20)),
+            ("class2", ButtonIf(hts.EnabledClasses[1], LMFD.OSB19)),
+            ("class3", ButtonIf(hts.EnabledClasses[2], LMFD.OSB18)),
+            ("class4", ButtonIf(hts.EnabledClasses[3], LMFD.OSB17)),
+            ("class5", ButtonIf(hts.EnabledClasses[4], LMFD.OSB16)),
+            ("class6", ButtonIf(hts.EnabledClasses[5], LMFD.OSB06)),
+            ("class7", ButtonIf(hts.EnabledClasses[6], LMFD.OSB07)),
+            ("class8", ButtonIf(hts.EnabledClasses[7], LMFD.OSB08)),
+            ("class9", ButtonIf(hts.EnabledClasses[8], LMFD.OSB09)),
+            ("class10", ButtonIf(hts.EnabledClasses[9], LMFD.OSB10)),
+            ("class11", ButtonIf(hts.EnabledClasses[10], LMFD.OSB01)),
+            ("manual", ButtonIf(!hts.ManualTableEnabled, LMFD.OSB02)),
+        ]);
+        Cmd(Call("BuildHTSMFD", data));
     }
 
     /// <summary>
-    /// Returns the button's ID if <paramref name="press"/> is true, or the Lua literal
-    /// <c>false</c>.
+    /// Returns the button's ID if <paramref name="press"/> is true, or <c>false</c>.
     /// </summary>
-    private static string ButtonIf(bool press, Command button)
+    private static LuaValue ButtonIf(bool press, Command button)
     {
-        return press ? Lua.Number(button.Id) : Lua.Bool(false);
+        return press ? button.Id : false;
     }
 
     private void BuildHTSManualTable(HTSSystem hts)
     {
-        var cmds = new List<ICommand>();
+        var cmds = new List<Statement>();
         cmds.Add(UFC.ENTR);
 
         for (var i = 0; i < 8; i++)
@@ -91,7 +89,7 @@ public partial class F16Uploader
 
     private void BuildHARM(HARMSystem harm)
     {
-        var cmds = new List<ICommand>();
+        var cmds = new List<Statement>();
         cmds.Add(UFC.D0);
 
         foreach (var table in harm.Tables)
@@ -120,7 +118,7 @@ public partial class F16Uploader
         Cmd(UFC.LIST);
         Cmd(UFC.D0);
         Cmd(Wait());
-        IfNot(HARMEnabled(), SelectHARM());
+        If(!HARMEnabled(), SelectHARM());
         Cmd(Wait());
         If(HARMEnabled(), cmds.ToArray());
         Cmd(UFC.RTN);
@@ -128,33 +126,26 @@ public partial class F16Uploader
 
     private Condition HARMEnabled()
     {
-        return new Condition("HARMEnabled()");
+        return new Condition("HARMEnabled");
     }
 
     private Condition HTSEnabled()
     {
-        return new Condition("HTSEnabled()");
+        return new Condition("HTSEnabled");
     }
 
-    private CustomCommand SelectHARM()
+    private Statement SelectHARM()
     {
-        var data =
-            "{"
-            + $"firstPageId = {LMFD.OSB14.Id}, "
-            + $"secondPageId = {LMFD.OSB13.Id}, "
-            + $"thirdPageId = {LMFD.OSB12.Id}, "
-            + $"leftMFDDeviceID = {LMFD.Id}, "
-            + $"rightMFDDeviceID = {RMFD.Id}, "
-            + $"weaponStep = {LMFD.OSB06.Id}, "
-            + $"delay = {Lua.Number(BaseDelay * LMFD.OSB06.DelayFactor)}, "
-            + $"activation = {Lua.Number(LMFD.OSB06.Activation)}"
-            + "}";
-
-        return new CustomCommand("SelectHARM(" + data + ")");
-    }
-
-    private CustomCommand BuildHTSMFD(string data)
-    {
-        return new CustomCommand("BuildHTSMFD(" + data + ")");
+        LuaValue.Table data = new([
+            ("firstPageId", LMFD.OSB14.Id),
+            ("secondPageId", LMFD.OSB13.Id),
+            ("thirdPageId", LMFD.OSB12.Id),
+            ("leftMFDDeviceID", LMFD.Id),
+            ("rightMFDDeviceID", RMFD.Id),
+            ("weaponStep", LMFD.OSB06.Id),
+            ("delay", BaseDelay * LMFD.OSB06.DelayFactor),
+            ("activation", LMFD.OSB06.Activation),
+        ]);
+        return Call("SelectHARM", data);
     }
 }

@@ -12,16 +12,8 @@ public partial class F15EUploader : Base.Uploader
             return;
         }
 
-        StartIf(InFrontCockpit());
-        {
-            BuildRadios(UFC_PILOT, config.Radios);
-        }
-        EndIf();
-        StartIf(InRearCockpit());
-        {
-            BuildRadios(UFC_WSO, config.Radios);
-        }
-        EndIf();
+        If(InFrontCockpit(), () => BuildRadios(UFC_PILOT, config.Radios));
+        If(InRearCockpit(), () => BuildRadios(UFC_WSO, config.Radios));
     }
 
     private void BuildRadios(UFCDevice ufc, RadioSystem radios)
@@ -78,7 +70,7 @@ public partial class F15EUploader : Base.Uploader
         Cmd(radioButton);
         if (!isRadio1)
         {
-            IfNot(AMSelected(ufc), ufc.PB09);
+            If(!AMSelected(ufc), ufc.PB09);
         }
 
         if (radio.Presets != null && radio.Presets.Count > 0)
@@ -159,16 +151,16 @@ public partial class F15EUploader : Base.Uploader
 
     private Condition AMSelected(Device ufc)
     {
-        return new Condition($"AMSelected('{ufc.Name}')");
+        return new Condition("AMSelected", ufc.Name);
     }
 
     private Condition IsRadioPresetOrFreqSelected(Device ufc, string radio, string mode)
     {
-        return new Condition($"IsRadioPresetOrFreqSelected('{ufc.Name}','{radio}','{mode}')");
+        return new Condition("IsRadioPresetOrFreqSelected", ufc.Name, radio, mode);
     }
 
     private Condition IsRadioGuardEnabledDisabled(Device ufc, string radio, string mode)
     {
-        return new Condition($"IsRadioGuardEnabledDisabled('{ufc.Name}','{radio}','{mode}')");
+        return new Condition("IsRadioGuardEnabledDisabled", ufc.Name, radio, mode);
     }
 }

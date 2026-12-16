@@ -180,12 +180,10 @@ DTC_ExecCommand(17, 3015, 55.00, 1, 0)
 DTC_ExecCommand(17, 3005, 0, 1, 0)
 DTC_Wait()
 if DTC_F16C_CheckCondition_VIP_TO_TGT_NotSelected() then
-DTC_ExecCommand(17, 3033, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3033, 220, 1, 0)
 end
 if DTC_F16C_CheckCondition_VIP_TO_TGT_NotHighlighted() then
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-else
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3005, 0, 1, 0)
@@ -209,8 +207,7 @@ DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3033, 220, 1, 0)
 if DTC_F16C_CheckCondition_VIP_TO_PUP_NotHighlighted() then
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-else
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3005, 0, 1, 0)
@@ -239,12 +236,10 @@ DTC_ExecCommand(17, 3015, 55.00, 1, 0)
 DTC_ExecCommand(17, 3011, 0, 1, 0)
 DTC_Wait()
 if DTC_F16C_CheckCondition_TGT_TO_VRP_NotSelected() then
-DTC_ExecCommand(17, 3033, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3033, 220, 1, 0)
 end
 if DTC_F16C_CheckCondition_TGT_TO_VRP_NotHighlighted() then
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-else
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3006, 0, 1, 0)
@@ -268,8 +263,7 @@ DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3033, 220, 1, 0)
 if DTC_F16C_CheckCondition_TGT_TO_PUP_NotHighlighted() then
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-else
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3006, 0, 1, 0)
@@ -299,8 +293,7 @@ DTC_ExecCommand(17, 3032, 220, -1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
 DTC_ExecCommand(17, 3012, 0, 1, 0)
 if not DTC_F16C_CheckCondition_RadioBoth() then
-DTC_ExecCommand(17, 3033, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3033, 220, 1, 0)
 end
 DTC_ExecCommand(17, 3005, 0, 1, 0)
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
@@ -497,9 +490,8 @@ DTC_ExecCommand(17, 3004, 0, 1, 0)
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 if DTC_F16C_CheckCondition_SniperPodLoaded() then
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-else
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
 end
 DTC_ExecCommand(17, 3003, 0, 1, 0)
 DTC_ExecCommand(17, 3008, 0, 1, 0)
@@ -510,8 +502,7 @@ DTC_ExecCommand(17, 3002, 0, 1, 0)
 DTC_ExecCommand(17, 3010, 0, 1, 0)
 DTC_Wait()
 if DTC_F16C_CheckCondition_BullseyeNotSelected() then
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-else
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3005, 0, 1, 0)
@@ -523,17 +514,14 @@ DTC_ExecCommand(17, 3009, 0, 1, 0)
 DTC_ExecCommand(17, 3005, 0, 1, 0)
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 if DTC_F16C_CheckCondition_TACANBandX() then
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-else
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 end
 if DTC_F16C_CheckCondition_TACANNotTR() then
-DTC_ExecCommand(17, 3033, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3033, 220, 1, 0)
 end
 if DTC_F16C_CheckCondition_TACANNotTR() then
-DTC_ExecCommand(17, 3033, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3033, 220, 1, 0)
 end
 DTC_ExecCommand(17, 3032, 220, -1, 0)
 DTC_ExecCommand(17, 3003, 0, 1, 0)
@@ -552,16 +540,13 @@ DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(16, 3030, -1, 0, 0)
-else
+    DTC_ExecCommand(16, 3030, -1, 0, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 DTC_ExecCommand(17, 3019, 220, 1, 0)
 DTC_ExecCommand(24, 3014, 55.00, 1, 0)
@@ -573,27 +558,27 @@ DTC_Wait()
 DTC_ExecCommand(24, 3001, 55.00, 1, 0)
 DTC_ExecCommand(24, 3007, 55.00, 1, 0)
 DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_FCRAzimuth('left','6') then
-break
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_FCRAzimuth("left", 6) then
+        break
+    end
+    DTC_ExecCommand(24, 3018, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
-DTC_ExecCommand(24, 3018, 55.00, 1, 0)
-DTC_Wait()
-coroutine.yield()
-end
 DTC_ExecCommand(24, 3019, 55.00, 1, 0)
 DTC_ExecCommand(24, 3019, 55.00, 1, 0)
 DTC_ExecCommand(24, 3019, 55.00, 1, 0)
 DTC_ExecCommand(24, 3019, 55.00, 1, 0)
 DTC_ExecCommand(24, 3019, 55.00, 1, 0)
 DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_FCRRange('left','20') then
-break
-end
-DTC_ExecCommand(24, 3020, 55.00, 1, 0)
-DTC_Wait()
-coroutine.yield()
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_FCRRange("left", 20) then
+        break
+    end
+    DTC_ExecCommand(24, 3020, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
 DTC_ExecCommand(24, 3013, 55.00, 1, 0)
 DTC_ExecCommand(24, 3013, 55.00, 1, 0)
@@ -616,16 +601,13 @@ DTC_ExecCommand(25, 3012, 55.00, 1, 0)
 DTC_ExecCommand(25, 3004, 55.00, 1, 0)
 DTC_ExecCommand(25, 3014, 55.00, 1, 0)
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(16, 3030, -1, 0, 0)
-else
+    DTC_ExecCommand(16, 3030, -1, 0, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 DTC_ExecCommand(16, 3030, -1, 1, 0)
 DTC_ExecCommand(24, 3014, 55.00, 1, 0)
@@ -655,16 +637,13 @@ DTC_ExecCommand(25, 3012, 55.00, 1, 0)
 DTC_ExecCommand(25, 3001, 55.00, 1, 0)
 DTC_ExecCommand(25, 3013, 55.00, 1, 0)
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(16, 3030, -1, 0, 0)
-else
+    DTC_ExecCommand(16, 3030, -1, 0, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 DTC_ExecCommand(16, 3030, -1, -1, 0)
 DTC_ExecCommand(24, 3014, 55.00, 1, 0)
@@ -676,31 +655,31 @@ DTC_Wait()
 DTC_ExecCommand(24, 3001, 55.00, 1, 0)
 DTC_ExecCommand(24, 3020, 55.00, 1, 0)
 DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_CRMMode('left','RWS') then
-break
-end
-DTC_ExecCommand(24, 3002, 55.00, 1, 0)
-DTC_Wait()
-coroutine.yield()
-end
-DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_FCRBars('left','4') then
-break
-end
-DTC_ExecCommand(24, 3017, 55.00, 1, 0)
-DTC_Wait()
-coroutine.yield()
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_CRMMode("left", "RWS") then
+        break
+    end
+    DTC_ExecCommand(24, 3002, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
 DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_FCRAzimuth('left','6') then
-break
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_FCRBars("left", 4) then
+        break
+    end
+    DTC_ExecCommand(24, 3017, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
-DTC_ExecCommand(24, 3018, 55.00, 1, 0)
 DTC_Wait()
-coroutine.yield()
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_FCRAzimuth("left", 6) then
+        break
+    end
+    DTC_ExecCommand(24, 3018, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
 DTC_ExecCommand(24, 3019, 55.00, 1, 0)
 DTC_ExecCommand(24, 3019, 55.00, 1, 0)
@@ -708,13 +687,13 @@ DTC_ExecCommand(24, 3019, 55.00, 1, 0)
 DTC_ExecCommand(24, 3019, 55.00, 1, 0)
 DTC_ExecCommand(24, 3019, 55.00, 1, 0)
 DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_FCRRange('left','40') then
-break
-end
-DTC_ExecCommand(24, 3020, 55.00, 1, 0)
-DTC_Wait()
-coroutine.yield()
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_FCRRange("left", 40) then
+        break
+    end
+    DTC_ExecCommand(24, 3020, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
 DTC_ExecCommand(24, 3013, 55.00, 1, 0)
 DTC_ExecCommand(24, 3013, 55.00, 1, 0)
@@ -732,27 +711,27 @@ DTC_Wait()
 DTC_ExecCommand(25, 3001, 55.00, 1, 0)
 DTC_ExecCommand(25, 3008, 55.00, 1, 0)
 DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_FCRAzimuth('right','6') then
-break
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_FCRAzimuth("right", 6) then
+        break
+    end
+    DTC_ExecCommand(25, 3018, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
-DTC_ExecCommand(25, 3018, 55.00, 1, 0)
-DTC_Wait()
-coroutine.yield()
-end
 DTC_ExecCommand(25, 3019, 55.00, 1, 0)
 DTC_ExecCommand(25, 3019, 55.00, 1, 0)
 DTC_ExecCommand(25, 3019, 55.00, 1, 0)
 DTC_ExecCommand(25, 3019, 55.00, 1, 0)
 DTC_ExecCommand(25, 3019, 55.00, 1, 0)
 DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_FCRRange('right','40') then
-break
-end
-DTC_ExecCommand(25, 3020, 55.00, 1, 0)
-DTC_Wait()
-coroutine.yield()
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_FCRRange("right", 40) then
+        break
+    end
+    DTC_ExecCommand(25, 3020, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
 DTC_ExecCommand(25, 3013, 55.00, 1, 0)
 DTC_ExecCommand(25, 3013, 55.00, 1, 0)
@@ -762,16 +741,13 @@ DTC_ExecCommand(25, 3012, 55.00, 1, 0)
 DTC_ExecCommand(25, 3001, 55.00, 1, 0)
 DTC_ExecCommand(25, 3014, 55.00, 1, 0)
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(16, 3030, -1, 0, 0)
-else
+    DTC_ExecCommand(16, 3030, -1, 0, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 DTC_ExecCommand(24, 3014, 55.00, 1, 0)
 DTC_ExecCommand(24, 3013, 55.00, 1, 0)
@@ -784,36 +760,35 @@ DTC_ExecCommand(17, 3019, 220, 1, 0)
 DTC_ExecCommand(24, 3001, 55.00, 1, 0)
 DTC_ExecCommand(24, 3020, 55.00, 1, 0)
 DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_CRMMode('left','TWS') then
-break
-end
-DTC_ExecCommand(24, 3002, 55.00, 1, 0)
-DTC_Wait()
-coroutine.yield()
-end
-DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_FCRBars('left','2') then
-break
-end
-DTC_ExecCommand(24, 3017, 55.00, 1, 0)
-DTC_Wait()
-coroutine.yield()
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_CRMMode("left", "TWS") then
+        break
+    end
+    DTC_ExecCommand(24, 3002, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
 DTC_Wait()
-for i = 1, 10, 1 do
-if DTC_F16C_CheckCondition_FCRAzimuth('left','3') then
-break
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_FCRBars("left", 2) then
+        break
+    end
+    DTC_ExecCommand(24, 3017, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
-DTC_ExecCommand(24, 3018, 55.00, 1, 0)
 DTC_Wait()
-coroutine.yield()
+for i = 1, 10 do
+    if DTC_F16C_CheckCondition_FCRAzimuth("left", 3) then
+        break
+    end
+    DTC_ExecCommand(24, 3018, 55.00, 1, 0)
+    DTC_Wait()
+    coroutine.yield()
 end
 DTC_Wait()
-if not DTC_F16C_CheckCondition_FCRRangeAuto('left') then
-DTC_ExecCommand(24, 3002, 55.00, 1, 0)
-else
+if not DTC_F16C_CheckCondition_FCRRangeAuto("left") then
+    DTC_ExecCommand(24, 3002, 55.00, 1, 0)
 end
 DTC_ExecCommand(24, 3013, 55.00, 1, 0)
 DTC_ExecCommand(24, 3013, 55.00, 1, 0)
@@ -834,28 +809,22 @@ DTC_ExecCommand(25, 3012, 55.00, 1, 0)
 DTC_ExecCommand(25, 3012, 55.00, 1, 0)
 DTC_ExecCommand(25, 3016, 55.00, 1, 0)
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(16, 3030, -1, 0, 0)
-else
+    DTC_ExecCommand(16, 3030, -1, 0, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(16, 3030, -1, 0, 0)
-else
+    DTC_ExecCommand(16, 3030, -1, 0, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 DTC_ExecCommand(17, 3032, 220, -1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
@@ -864,104 +833,98 @@ DTC_ExecCommand(17, 3015, 55.00, 1, 0)
 DTC_ExecCommand(17, 3002, 0, 1, 0)
 DTC_Wait()
 if not DTC_F16C_CheckCondition_HARMEnabled() then
-DTC_F16C_ExecCmd_SelectHARM({firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, weaponStep = 3006, delay = 55.00, activation = 1})
-else
+    DTC_F16C_ExecCmd_SelectHARM({ firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, weaponStep = 3006, delay = 55.00, activation = 1 })
 end
 DTC_Wait()
 if DTC_F16C_CheckCondition_HARMEnabled() then
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3004, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3005, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3006, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3007, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3030, 220, 1, 0)
-DTC_ExecCommand(17, 3030, 220, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3004, 0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3004, 0, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3035, 220, -1, 0)
-DTC_ExecCommand(17, 3030, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3004, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3005, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3006, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3007, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3030, 220, 1, 0)
+    DTC_ExecCommand(17, 3030, 220, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3004, 0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3004, 0, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3035, 220, -1, 0)
+    DTC_ExecCommand(17, 3030, 220, 1, 0)
 end
 DTC_ExecCommand(17, 3032, 220, -1, 0)
 DTC_ExecCommand(17, 3015, 55.00, 1, 0)
 DTC_ExecCommand(17, 3002, 0, 1, 0)
 DTC_Wait()
 if DTC_F16C_CheckCondition_HTSEnabled() then
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3008, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3009, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-DTC_ExecCommand(17, 3010, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-DTC_ExecCommand(17, 3002, 0, 1, 0)
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-else
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3008, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3009, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
+    DTC_ExecCommand(17, 3010, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+    DTC_ExecCommand(17, 3002, 0, 1, 0)
+    DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 end
 DTC_ExecCommand(17, 3032, 220, -1, 0)
-DTC_F16C_ExecCmd_BuildHTSMFD({firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, threatButtonId = 3004, allButtonId = 3005, delay = 55.00, activation = 1, class1 = 3020, class2 = false, class3 = 3018, class4 = false, class5 = 3016, class6 = false, class7 = 3007, class8 = false, class9 = 3009, class10 = false, class11 = 3001, manual = false, })
+DTC_F16C_ExecCmd_BuildHTSMFD({ firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, threatButtonId = 3004, allButtonId = 3005, delay = 55.00, activation = 1, class1 = 3020, class2 = false, class3 = 3018, class4 = false, class5 = 3016, class6 = false, class7 = 3007, class8 = false, class9 = 3009, class10 = false, class11 = 3001, manual = false })
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(16, 3030, -1, 0, 0)
-else
+    DTC_ExecCommand(16, 3030, -1, 0, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 if not DTC_F16C_CheckCondition_NAVMode() then
-DTC_ExecCommand(17, 3018, 220, 1, 0)
-else
+    DTC_ExecCommand(17, 3018, 220, 1, 0)
 end
 DTC_ExecCommand(17, 3032, 220, -1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
@@ -974,25 +937,24 @@ DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3003, 0, 1, 0)
 DTC_ExecCommand(17, 3004, 0, 1, 0)
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-for i = 1, 30, 1 do
-if DTC_F16C_CheckCondition_FirstCallSignLetter('V') then
-break
-end
-DTC_ExecCommand(17, 3030, 220, 1, 0)
-coroutine.yield()
-end
-DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-for i = 1, 30, 1 do
-if DTC_F16C_CheckCondition_SecondCallSignLetter('P') then
-break
-end
-DTC_ExecCommand(17, 3030, 220, 1, 0)
-coroutine.yield()
+for i = 1, 30 do
+    if DTC_F16C_CheckCondition_FirstCallSignLetter("V") then
+        break
+    end
+    DTC_ExecCommand(17, 3030, 220, 1, 0)
+    coroutine.yield()
 end
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-if DTC_F16C_CheckCondition_FlightLead('NO') then
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-else
+for i = 1, 30 do
+    if DTC_F16C_CheckCondition_SecondCallSignLetter("P") then
+        break
+    end
+    DTC_ExecCommand(17, 3030, 220, 1, 0)
+    coroutine.yield()
+end
+DTC_ExecCommand(17, 3016, 110.0, 1, 0)
+if DTC_F16C_CheckCondition_FlightLead("NO") then
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3033, 220, 1, 0)
 DTC_ExecCommand(17, 3034, 220, 1, 0)
@@ -1005,9 +967,8 @@ DTC_ExecCommand(17, 3003, 0, 1, 0)
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 DTC_ExecCommand(17, 3034, 220, 1, 0)
 DTC_ExecCommand(17, 3034, 220, 1, 0)
-if DTC_F16C_CheckCondition_TDOA('1','') then
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-else
+if DTC_F16C_CheckCondition_TDOA(1, "") then
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3035, 220, -1, 0)
@@ -1017,9 +978,8 @@ DTC_ExecCommand(17, 3004, 0, 1, 0)
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 DTC_ExecCommand(17, 3034, 220, 1, 0)
 DTC_ExecCommand(17, 3034, 220, 1, 0)
-if DTC_F16C_CheckCondition_TDOA('2','T') then
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-else
+if DTC_F16C_CheckCondition_TDOA(2, "T") then
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3035, 220, -1, 0)
@@ -1029,9 +989,8 @@ DTC_ExecCommand(17, 3003, 0, 1, 0)
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 DTC_ExecCommand(17, 3034, 220, 1, 0)
 DTC_ExecCommand(17, 3034, 220, 1, 0)
-if DTC_F16C_CheckCondition_TDOA('5','') then
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-else
+if DTC_F16C_CheckCondition_TDOA(5, "") then
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3035, 220, -1, 0)
@@ -1041,12 +1000,11 @@ DTC_ExecCommand(17, 3004, 0, 1, 0)
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
 DTC_ExecCommand(17, 3034, 220, 1, 0)
 DTC_ExecCommand(17, 3034, 220, 1, 0)
-if DTC_F16C_CheckCondition_TDOA('6','T') then
-DTC_ExecCommand(17, 3003, 0, 1, 0)
-else
+if DTC_F16C_CheckCondition_TDOA(6, "T") then
+    DTC_ExecCommand(17, 3003, 0, 1, 0)
 end
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
 DTC_ExecCommand(17, 3032, 220, -1, 0)
-DTC_F16C_ExecCmd_EnableXMIT({firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, xmitButtonId = 3006, delay = 55.00, activation = 1, expected = 'TNDL'})
+DTC_F16C_ExecCmd_EnableXMIT({ firstPageId = 3014, secondPageId = 3013, thirdPageId = 3012, leftMFDDeviceID = 24, rightMFDDeviceID = 25, xmitButtonId = 3006, delay = 55.00, activation = 1, expected = "TNDL" })

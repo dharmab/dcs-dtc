@@ -20,14 +20,14 @@ public partial class AV8BUploader
     /// Returns the UFC key for a character, or null for a character without a key, such as a
     /// space.
     /// </summary>
-    private ICommand? UfcKey(char c)
+    private Command? UfcKey(char c)
     {
         return UFC.BTN.Find(c);
     }
 
     private void UploadPoints(WaypointSystem<Waypoint> wptList, bool fullSync)
     {
-        Cmd(new CustomCommand($"SetLeftMfd()"));
+        Cmd(Call("SetLeftMfd"));
 
         Cmd(MPCD.L2);
 

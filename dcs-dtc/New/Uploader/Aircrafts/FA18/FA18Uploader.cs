@@ -91,11 +91,11 @@ public partial class FA18Uploader : Base.Uploader
 
     private Condition RightMFDSUPT()
     {
-        return new Condition($"RightMFDSUPT()");
+        return new Condition("RightMFDSUPT");
     }
 
     private Condition LeftMFDTAC()
     {
-        return new Condition($"LeftMFDTAC()");
+        return new Condition("LeftMFDTAC");
     }
 }

@@ -30,7 +30,7 @@ public partial class C130Uploader
     /// Returns the CNI key for a character, or null for a character without a key, such as a
     /// space.
     /// </summary>
-    private ICommand? CniKey(char c)
+    private Command? CniKey(char c)
     {
         if (c == '.')
         {

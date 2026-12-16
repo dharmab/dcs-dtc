@@ -257,31 +257,31 @@ public partial class F16Uploader
 
     private Condition IsVIPtoTGTNotSelected()
     {
-        return new Condition("VIP_TO_TGT_NotSelected()");
+        return new Condition("VIP_TO_TGT_NotSelected");
     }
 
     private Condition IsVIPtoTGTNotHighlighted()
     {
-        return new Condition("VIP_TO_TGT_NotHighlighted()");
+        return new Condition("VIP_TO_TGT_NotHighlighted");
     }
 
     private Condition IsVIPtoPUPNotHighlighted()
     {
-        return new Condition("VIP_TO_PUP_NotHighlighted()");
+        return new Condition("VIP_TO_PUP_NotHighlighted");
     }
 
     private Condition IsTGTtoVRPNotSelected()
     {
-        return new Condition("TGT_TO_VRP_NotSelected()");
+        return new Condition("TGT_TO_VRP_NotSelected");
     }
 
     private Condition IsTGTtoVRPNotHighlighted()
     {
-        return new Condition("TGT_TO_VRP_NotHighlighted()");
+        return new Condition("TGT_TO_VRP_NotHighlighted");
     }
 
     private Condition IsTGTtoPUPNotHighlighted()
     {
-        return new Condition("TGT_TO_PUP_NotHighlighted()");
+        return new Condition("TGT_TO_PUP_NotHighlighted");
     }
 }

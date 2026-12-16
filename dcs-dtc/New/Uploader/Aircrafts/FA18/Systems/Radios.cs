@@ -41,7 +41,7 @@ public partial class FA18Uploader
                 if (digits == null)
                     continue;
 
-                Loop(30, InRadioChannel(radioId, Lua.Number(preset.Number)), radioIncCmd);
+                Loop(30, InRadioChannel(radioId, preset.Number), radioIncCmd);
                 Cmd(Wait());
                 Cmd(Wait());
                 Cmd(Wait());
@@ -97,13 +97,13 @@ public partial class FA18Uploader
         return a + b;
     }
 
-    private Condition InRadioChannel(int radio, string channel)
+    private Condition InRadioChannel(int radio, LuaValue channel)
     {
-        return new Condition($"InRadioChannel({Lua.Number(radio)}, '{channel}')");
+        return new Condition("InRadioChannel", radio, channel);
     }
 
     private Condition RadioGuardDisabled()
     {
-        return new Condition($"RadioGuardDisabled()");
+        return new Condition("RadioGuardDisabled");
     }
 }

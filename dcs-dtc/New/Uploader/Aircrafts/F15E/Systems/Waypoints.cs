@@ -17,16 +17,8 @@ public partial class F15EUploader : Base.Uploader
             return;
         }
 
-        StartIf(InFrontCockpit());
-        {
-            BuildRoutes(UFC_PILOT, routeA, routeB, routeC);
-        }
-        EndIf();
-        StartIf(InRearCockpit());
-        {
-            BuildRoutes(UFC_WSO, routeA, routeB, routeC);
-        }
-        EndIf();
+        If(InFrontCockpit(), () => BuildRoutes(UFC_PILOT, routeA, routeB, routeC));
+        If(InRearCockpit(), () => BuildRoutes(UFC_WSO, routeA, routeB, routeC));
     }
 
     /// <summary>
@@ -220,7 +212,7 @@ public partial class F15EUploader : Base.Uploader
             Cmd(ufc.PB01);
             Cmd(Wait(500));
 
-            StartIf(UFCScratchPadDifferent(ufc, ufcString));
+            If(UFCScratchPadDifferent(ufc, ufcString), () =>
             {
                 Cmd(ufc.CLR);
                 Cmd(ufc.CLR);
@@ -241,9 +233,8 @@ public partial class F15EUploader : Base.Uploader
                 }
                 Cmd(ufc.PB01);
                 Cmd(Wait(500));
-            }
-            EndIf();
-            StartIf(UFCScratchPadDifferent(ufc, ufcString));
+            });
+            If(UFCScratchPadDifferent(ufc, ufcString), () =>
             {
                 Cmd(Digits(ufc.D, wpt.Identifier.WaypointNumber));
                 Cmd(ufc.SHF);
@@ -260,8 +251,7 @@ public partial class F15EUploader : Base.Uploader
                     Cmd(ufc.D9);
                 }
                 Cmd(ufc.PB01);
-            }
-            EndIf();
+            });
 
             if (wpt.Target && !wpt.Offset)
             {
@@ -336,6 +326,6 @@ public partial class F15EUploader : Base.Uploader
 
     private Condition UFCScratchPadDifferent(Device ufc, string str)
     {
-        return new Condition($"UFCScratchPadDifferent('{ufc.Name}', '{str}')");
+        return new Condition("UFCScratchPadDifferent", ufc.Name, str);
     }
 }

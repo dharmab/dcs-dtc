@@ -67,7 +67,7 @@ public partial class FA18Uploader
         if (hideMapHSI)
         {
             Cmd(RMFD.OSB03); //Mode
-            IfElse(MapBoxed(), new[] { RMFD.OSB03 }, new[] { RMFD.OSB01 });
+            IfElse(MapBoxed(), [RMFD.OSB03], [RMFD.OSB01]);
         }
 
         Cmd(RMFD.OSB10); //Data
@@ -232,7 +232,7 @@ public partial class FA18Uploader
     {
         for (var i = 0; i < 60; i++)
         {
-            var cmds = new List<ICommand>();
+            var cmds = new List<Statement>();
             cmds.Add(UFC.OPT5);
             cmds.AddRange(Digits(UFC.D, i));
             cmds.Add(UFC.ENT);
@@ -243,49 +243,54 @@ public partial class FA18Uploader
 
     private Condition MapBoxed()
     {
-        return new Condition($"MapBoxed()");
+        return new Condition("MapBoxed");
     }
 
     private Condition SequencesDeselected()
     {
-        return new Condition($"SequencesDeselected()");
+        return new Condition("SequencesDeselected");
     }
 
     private Condition IsBankLimitOnNav()
     {
-        return new Condition($"IsBankLimitOnNav()");
+        return new Condition("IsBankLimitOnNav");
     }
 
     private Condition IsPreciseNotSelected()
     {
-        return new Condition($"IsPreciseNotSelected()");
+        return new Condition("IsPreciseNotSelected");
     }
 
     private Condition IsLatLongNotDecimal()
     {
-        return new Condition($"IsLatLongNotDecimal()");
+        return new Condition("IsLatLongNotDecimal");
     }
 
     private Condition IsNotBullseye()
     {
-        return new Condition($"NotBullseye()");
+        return new Condition("NotBullseye");
     }
 
     private Condition IsSequenceSelected(int sequence)
     {
-        return new Condition($"SequenceSelected('{Lua.Number(sequence)}')");
+        return new Condition("SequenceSelected", sequence);
     }
 
     private Condition IsInSequence(int wpt)
     {
-        return new Condition($"InSequence('{Lua.Number(wpt)}')");
+        return new Condition("InSequence", wpt);
     }
 
-    private CustomCommand GoToWaypoint(int sequence)
+    private Statement GoToWaypoint(int sequence)
     {
-        var delay = Lua.Number(BaseDelay * 2);
-        return new CustomCommand(
-            $"GoToWaypoint({Lua.Number(sequence)}, '{this.RMFD.Id}', '{this.RMFD.OSB12.Id}', '{this.RMFD.OSB13.Id}', {delay}, {Lua.Number(this.RMFD.OSB12.Activation)})"
+        return Call(
+            "GoToWaypoint",
+            sequence,
+            this.RMFD.Id,
+            this.RMFD.OSB12.Id,
+            this.RMFD.OSB13.Id,
+            BaseDelay * 2,
+            this.RMFD.OSB12.Activation
         );
     }
 }

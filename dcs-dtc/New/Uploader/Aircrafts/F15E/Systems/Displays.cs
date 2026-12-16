@@ -20,14 +20,13 @@ public partial class F15EUploader : Base.Uploader
 
         Cmd(Wait(1000));
 
-        IfElse(InFrontCockpit(), null, new[] { GoToRearCockpit() });
+        If(!InFrontCockpit(), GoToRearCockpit());
 
-        StartIf(InFrontCockpit());
+        If(InFrontCockpit(), () =>
         {
             Cmd(GoToFrontCockpit());
             ConfigureFrontDisplays(displays);
-        }
-        EndIf();
+        });
 
         if (upload.DisplayUploadMode == DisplayUploadMode.PilotAndWSO)
         {
@@ -36,12 +35,11 @@ public partial class F15EUploader : Base.Uploader
 
         Cmd(Wait(1000));
 
-        StartIf(InRearCockpit());
+        If(InRearCockpit(), () =>
         {
             Cmd(GoToRearCockpit());
             ConfigureRearDisplays(displays);
-        }
-        EndIf();
+        });
     }
 
     private void ConfigureFrontDisplays(DisplaySystem displays)
@@ -89,7 +87,7 @@ public partial class F15EUploader : Base.Uploader
     {
         NavigateToMainMenu(display);
 
-        StartIf(NoDisplaysProgrammed(display));
+        If(NoDisplaysProgrammed(display), () =>
         {
             Cmd(display.PB06);
 
@@ -129,8 +127,7 @@ public partial class F15EUploader : Base.Uploader
             Cmd(display.PB06);
 
             SelectDisplay(display, config.FirstDisplay, false);
-        }
-        EndIf();
+        });
     }
 
     private void NavigateToDisplayMode(MPDDevice device, DisplayMode displayMode)
@@ -237,16 +234,16 @@ public partial class F15EUploader : Base.Uploader
 
     private Condition NoDisplaysProgrammed(Device display)
     {
-        return new Condition($"NoDisplaysProgrammed('{display.Name}')");
+        return new Condition("NoDisplaysProgrammed", display.Name);
     }
 
-    private CustomCommand GoToFrontCockpit()
+    private Statement GoToFrontCockpit()
     {
-        return new CustomCommand("GoToFrontCockpit()");
+        return Call("GoToFrontCockpit");
     }
 
-    private CustomCommand GoToRearCockpit()
+    private Statement GoToRearCockpit()
     {
-        return new CustomCommand("GoToRearCockpit()");
+        return Call("GoToRearCockpit");
     }
 }
