@@ -1,5 +1,8 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
+local RADIOS = DTC_Devices.OH58D.Radios
+local LINE_ADDRESS = DTC_Devices.OH58D.LineAddress
+
 ---Turn a radio's channel type knob to manual, or to preset `autoChan`. Returns a number or a
 ---table of the net knob steps, which the upload script does not read.
 ---@param chanId integer Radio number
@@ -16,12 +19,12 @@ function DTC_OH58D_ExecCmd_setType(chanId, needManual, autoChan)
         end
 
         if value == "C" then
-            DTC_ExecCommand(42, 3069, 150, -1)
+            DTC_ExecCommand(RADIOS.Id, RADIOS.ChanSelectSwitchFWD, 150, -1)
             return -2
         end
 
         for _ = 1, tonumber(value) or 0 do
-            DTC_ExecCommand(42, 3069, 150, -1)
+            DTC_ExecCommand(RADIOS.Id, RADIOS.ChanSelectSwitchFWD, 150, -1)
         end
         return -tonumber(value)
     end
@@ -29,12 +32,12 @@ function DTC_OH58D_ExecCmd_setType(chanId, needManual, autoChan)
     local plus = 0
 
     if value == "C" then
-        DTC_ExecCommand(42, 3069, 150, 1)
+        DTC_ExecCommand(RADIOS.Id, RADIOS.ChanSelectSwitchFWD, 150, 1)
         value = "M"
     end
 
     if value == "M" then
-        DTC_ExecCommand(42, 3069, 150, 1)
+        DTC_ExecCommand(RADIOS.Id, RADIOS.ChanSelectSwitchFWD, 150, 1)
         value = "1"
     end
 
@@ -46,11 +49,11 @@ function DTC_OH58D_ExecCmd_setType(chanId, needManual, autoChan)
 
     if plus > 0 then
         for _ = 1, plus do
-            DTC_ExecCommand(42, 3069, 150, 1)
+            DTC_ExecCommand(RADIOS.Id, RADIOS.ChanSelectSwitchFWD, 150, 1)
         end
     elseif plus < 0 then
         for _ = 1, -plus do
-            DTC_ExecCommand(42, 3069, 150, -1)
+            DTC_ExecCommand(RADIOS.Id, RADIOS.ChanSelectSwitchFWD, 150, -1)
         end
     end
     return { plus }
@@ -63,7 +66,7 @@ function DTC_OH58D_ExecCmd_ToCommsPage()
     local table = DTC_GetDisplay(3)
     local value = table["L2.2.L2_TEXT.2"] or ""
     if string.sub(value, 1, 3) ~= "UHF" then
-        DTC_ExecCommand(11, 3011, 150, 1)
+        DTC_ExecCommand(LINE_ADDRESS.Id, LINE_ADDRESS.B4, 150, 1)
     end
     return string.sub(value, 1, 3)
 end
@@ -88,18 +91,18 @@ function DTC_OH58D_ExecCmd_ToWpPage(attempt)
     local pageLine2 = table["R2.2.R2_TEXT.2"] or ""
 
     if DTC_trim(pageLine1) ~= "NAV" or DTC_trim(pageLine2) ~= "SETUP" then
-        DTC_ExecCommand(11, 3009, 150, 1) --B2
+        DTC_ExecCommand(LINE_ADDRESS.Id, LINE_ADDRESS.B2, 150, 1)
         DTC_Wait(100)
         return DTC_OH58D_ExecCmd_ToWpPage(attempt + 1)
     end
 
-    DTC_ExecCommand(11, 3014, 150, 1) --R2
-    DTC_ExecCommand(11, 3004, 150, 1) --L4
+    DTC_ExecCommand(LINE_ADDRESS.Id, LINE_ADDRESS.R2, 150, 1)
+    DTC_ExecCommand(LINE_ADDRESS.Id, LINE_ADDRESS.L4, 150, 1)
 
     table = DTC_GetDisplay(3)
     local coordFormat = table["CT2.1"] or ""
     if DTC_trim(coordFormat) == "UTM" then
-        DTC_ExecCommand(11, 3016, 150, 1)
+        DTC_ExecCommand(LINE_ADDRESS.Id, LINE_ADDRESS.R4, 150, 1)
     end
 
     return true

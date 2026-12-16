@@ -1,2 +1,98 @@
 {
+  // The Ka-50 uploader presses no commands. DTC_KA50_ExecCmd_* in KA50Functions.lua press
+  // these.
+  "PVI": {
+    "Id": 20,
+    "D0": {
+      "Id": 3001,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "D1": {
+      "Id": 3002,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "D2": {
+      "Id": 3003,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "D3": {
+      "Id": 3004,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "D4": {
+      "Id": 3005,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "D5": {
+      "Id": 3006,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "D6": {
+      "Id": 3007,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "D7": {
+      "Id": 3008,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "D8": {
+      "Id": 3009,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "D9": {
+      "Id": 3010,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "WPT": {
+      "Id": 3011,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "ENTER": {
+      "Id": 3018,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    "CANCEL": {
+      "Id": 3019,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    },
+    // The mode selector. 0.2 is data entry and 0.3 is operate.
+    "MODE_ENTER": {
+      "Id": 3026,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 0.2
+    },
+    "MODE_OPER": {
+      "Id": 3026,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 0.3
+    }
+  }
 }

@@ -18,35 +18,17 @@ DTC_F14BU_LSKCodes = {
     LSK4 = nil,
 }
 
-local F14_DEVICE_ID = 81
+local CDNU = DTC_Devices.F14BU.CDNU
 local F14_DISPLAY_ID = 28
 local F14_PRESS_TIME = 150
 local F14_DEFAULT_DELAY = 150
 local F14_MAX_PAGE_ATTEMPTS = 50
 
-local F14_COMMANDS = {
-    UP = 3045,
-    DOWN = 3046,
-    RIGHT = 3048,
-    FPLN = 3056,
-    LSK1 = 3060,
-    LSK2 = 3061,
-    LSK3 = 3062,
-    LSK4 = 3063,
-}
-
 ---Press a CDU key.
----@param command integer|string Command ID, or a key name in F14_COMMANDS, such as "UP"
+---@param command integer Command ID, such as CDNU.Up
 ---@param postDelay? number Milliseconds to wait after the key. Defaults to F14_DEFAULT_DELAY.
----@return boolean pressed False if `command` is not a key name
 local function exec(command, postDelay)
-    local cmd = type(command) == "number" and command or F14_COMMANDS[command]
-    if cmd == nil then
-        return false
-    end
-
-    DTC_ExecCommand(F14_DEVICE_ID, cmd, F14_PRESS_TIME, 1, postDelay or F14_DEFAULT_DELAY)
-    return true
+    DTC_ExecCommand(CDNU.Id, command, F14_PRESS_TIME, 1, postDelay or F14_DEFAULT_DELAY)
 end
 
 ---@return DTCDisplay
@@ -74,14 +56,12 @@ local function strToCmd(str)
         local cmd = nil
         local digit = tonumber(char)
 
-        if digit ~= nil then
-            cmd = 3001 + digit
-        elseif char >= "A" and char <= "Z" then
-            cmd = 3011 + string.byte(char) - string.byte("A")
+        if digit ~= nil or (char >= "A" and char <= "Z") then
+            cmd = CDNU["Btn" .. char]
         elseif char == "." then
-            cmd = 3049
+            cmd = CDNU.Period
         elseif char == "/" then
-            cmd = 3051
+            cmd = CDNU.Slash
         end
 
         if cmd ~= nil then
@@ -129,13 +109,12 @@ function DTC_F14BU_ExecCmd_FindLSKCodes()
         and DTC_F14BU_LSKCodes.LSK4 ~= nil
 end
 
----Return the name of the line select key, such as "LSK1", whose display element is `code`.
+---Return the command ID of the line select key whose display element is `code`.
 ---@param code string?
----@return string?
+---@return integer?
 local function codeToCommand(code)
-    for lsk = 1, 4 do
-        local command = "LSK" .. lsk
-        if code == DTC_F14BU_LSKCodes[command] then
+    for lsk, command in ipairs({ CDNU.LSK1, CDNU.LSK2, CDNU.LSK3, CDNU.LSK4 }) do
+        if code == DTC_F14BU_LSKCodes["LSK" .. lsk] then
             return command
         end
     end
@@ -184,21 +163,21 @@ local function enterName(name)
     end
 
     strToCmd(name)
-    exec("LSK1")
+    exec(CDNU.LSK1)
 end
 
 ---@param elevation number
 local function enterElevation(elevation)
-    exec("RIGHT")
+    exec(CDNU.Right)
     strToCmd(elevation)
-    exec("LSK4")
+    exec(CDNU.LSK4)
 end
 
 ---Show page 1 of the waypoint edit pages if page 2 is open.
 ---@param display DTCDisplay
 local function openFirstEditPage(display)
     if displayContains(display, DTC_F14BU_LSKCodes.LSK15, "2/2") then
-        exec("RIGHT")
+        exec(CDNU.Right)
     end
 end
 
@@ -237,12 +216,12 @@ function DTC_F14BU_ExecCmd_EndFlightPlan(seq, name, mgrs, elevation)
         exec(endOfFlightPlanCommand, 250) -- insert at End of Flight Plan
     end
 
-    exec("FPLN", 250)
+    exec(CDNU.Fpln, 250)
 
     local lsk1Code = DTC_F14BU_LSKCodes.LSK1
 
     if lsk1Code ~= nil then
-        exec("UP", 250)
+        exec(CDNU.Up, 250)
 
         for _ = 1, F14_MAX_PAGE_ATTEMPTS do
             local beforeDisplay = parseDisplay()
@@ -250,10 +229,10 @@ function DTC_F14BU_ExecCmd_EndFlightPlan(seq, name, mgrs, elevation)
 
             local lsk4Code = DTC_F14BU_LSKCodes.LSK4
             if displayContains(beforeDisplay, lsk4Code, "EXPAND") then
-                exec("LSK4") -- COMPACT
+                exec(CDNU.LSK4) -- COMPACT
             end
 
-            exec("UP", 250)
+            exec(CDNU.Up, 250)
 
             local afterDisplay = parseDisplay()
             local afterValue = afterDisplay[lsk1Code]
@@ -278,12 +257,12 @@ function DTC_F14BU_ExecCmd_EndFlightPlan(seq, name, mgrs, elevation)
             openFirstEditPage(editDisplay)
 
             strToCmd(mgrs)
-            exec("LSK1") -- insert coordinates
+            exec(CDNU.LSK1) -- insert coordinates
             enterName(name)
 
             exec(command) -- open WP EDIT 1/2
             enterElevation(elevation)
-            exec("FPLN", 250)
+            exec(CDNU.Fpln, 250)
             return true
         end
 
@@ -305,15 +284,15 @@ function DTC_F14BU_ExecCmd_EndFlightPlan(seq, name, mgrs, elevation)
             enterName(name)
 
             strToCmd(seq)
-            exec("LSK3")
+            exec(CDNU.LSK3)
 
             enterElevation(elevation)
-            exec("FPLN", 250)
+            exec(CDNU.Fpln, 250)
             return true
         end
 
         if attempt < F14_MAX_PAGE_ATTEMPTS then
-            exec("DOWN")
+            exec(CDNU.Down)
         end
     end
 

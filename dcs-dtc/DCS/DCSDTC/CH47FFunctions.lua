@@ -1,5 +1,7 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
+local ARC186 = DTC_Devices.CH47F.ARC186
+
 ---@return DTCDisplay
 local function getCDU()
     return DTC_ParseDisplay(1)
@@ -80,7 +82,7 @@ end
 ---Turn the V3 radio knobs to a frequency.
 ---@param needed string Frequency in MHz, such as "251.250"
 function DTC_CH47F_ExecCmd_SetV3(needed)
-    DTC_ExecCommand(51, 3009, -1, 0.1, 500) -- If there was a preset before, the CDU shows incorrect information — you need to move it for it to refresh
+    DTC_ExecCommand(ARC186.Id, ARC186.FREQ_KNOB1, -1, 0.1, 500) -- If there was a preset before, the CDU shows incorrect information — you need to move it for it to refresh
     local table = getCDU()
 
     local str1 = table["V3_freq"] or ""
@@ -95,7 +97,7 @@ function DTC_CH47F_ExecCmd_SetV3(needed)
     assert(freqNeed, "DTC_CH47F_ExecCmd_SetV3 could not read the frequency " .. needed)
 
     ------------------------------
-    local cmd = 3009
+    local knobs = { ARC186.FREQ_KNOB1, ARC186.FREQ_KNOB2, ARC186.FREQ_KNOB3, ARC186.FREQ_KNOB4 }
     for i = 1, 4 do
         local min, max
         if i == 1 then
@@ -124,9 +126,8 @@ function DTC_CH47F_ExecCmd_SetV3(needed)
         --  DTC_Log(tostring(i).. "=[" .. tostring(toTurn) .. "] esama="..freqCurr[i]..", reikia="..freqNeed[i])
 
         for _ = 1, math.abs(toTurn) do
-            DTC_ExecCommand(51, cmd, -1, mkey, wait)
+            DTC_ExecCommand(ARC186.Id, knobs[i], -1, mkey, wait)
         end
-        cmd = cmd + 2
     end
 end
 

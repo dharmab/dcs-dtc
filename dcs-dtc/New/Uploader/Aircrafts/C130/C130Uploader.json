@@ -43,6 +43,13 @@
       "PostDelayFactor": 0,
       "Activation": 1
     },
+    // Only DTC_C130_ExecCmd_SetCNIPage1 presses PrevPage.
+    "PrevPage": {
+      "Id": 3027,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 1
+    },
     "LSK_L1": {
       "Id": 3001,
       "DelayFactor": 1,
