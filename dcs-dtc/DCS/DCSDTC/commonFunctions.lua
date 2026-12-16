@@ -1,19 +1,34 @@
+---The text of a cockpit display, read with list_indication. Each key is the name of a display
+---element, and each value is the element's text. DTC_GetDisplay joins the names of nested
+---elements with dots, such as "HUD_Indication_bias.2.HUD_Window8_MasterMode.1".
+---@alias DTCDisplay table<string, string>
+
+---Write a line to Saved Games\DCS\Logs\DCSDTC.log.
+---@param str string
 function DTC_Log(str)
     DTC_logFile:write(str .. "\n")
     DTC_logFile:flush()
 end
 
+---Write an INFO line to dcs.log.
+---@param str string
 function DTC_DCSLogInfo(str)
     log.write("DCS-DTC", log.INFO, str)
 end
 
+---Write an ERROR line to dcs.log.
+---@param str string
 function DTC_DCSLogError(str)
     log.write("DCS-DTC", log.ERROR, str)
 end
 
-function DTC_ParseDisplay(indicator_id) -- Thanks to [FSF]Ian code
+---Return the first line of text of each element of a cockpit display. A nested element's key is
+---its own name, without the names of the elements that contain it.
+---@param indicatorId integer
+---@return DTCDisplay
+function DTC_ParseDisplay(indicatorId) -- Thanks to [FSF]Ian code
     local t = {}
-    local li = list_indication(indicator_id)
+    local li = list_indication(indicatorId)
     local m = li:gmatch("-----------------------------------------\n([^\n]+)\n([^\n]*)\n")
     while true do
         local name, value = m()
@@ -25,23 +40,30 @@ function DTC_ParseDisplay(indicator_id) -- Thanks to [FSF]Ian code
     return t
 end
 
+---Split text into lines. Text after the last newline is dropped.
+---@param s string
+---@return string[]
 function DTC_LinesToList(s)
     local i = 1
     local list = {}
-    s:gsub("(.-)\n", function(s)
-        list[i] = s
+    s:gsub("(.-)\n", function(line)
+        list[i] = line
         i = i + 1
     end)
     return list
 end
 
+---Return a table without nested tables. Each nested value's key is the keys of the tables that
+---contain it, joined with dots.
+---@param table table
+---@return table<string, any>
 function DTC_FlattenTable(table)
     local flattened = {}
     for key, value in pairs(table) do
         if type(value) == "table" then
-            local nested_flattened = DTC_FlattenTable(value)
-            for nested_key, nested_value in pairs(nested_flattened) do
-                flattened[key .. "." .. nested_key] = nested_value
+            local nestedFlattened = DTC_FlattenTable(value)
+            for nestedKey, nestedValue in pairs(nestedFlattened) do
+                flattened[key .. "." .. nestedKey] = nestedValue
             end
         else
             flattened[key] = value
@@ -50,10 +72,18 @@ function DTC_FlattenTable(table)
     return flattened
 end
 
+---Remove whitespace from the start and end of a string.
+---@param str string
+---@return string
 function DTC_TrimString(str)
-    return str:gsub("^%s*(.-)%s*$", "%1")
+    -- The parentheses return only the string, not the number of replacements.
+    return (str:gsub("^%s*(.-)%s*$", "%1"))
 end
 
+---Split a string at any of the characters in `delimiter`. Empty parts are dropped.
+---@param str string
+---@param delimiter string Characters for a Lua pattern set, such as ","
+---@return string[]
 function DTC_SplitString(str, delimiter)
     local result = {}
     for token in string.gmatch(str, "[^" .. delimiter .. "]+") do
@@ -62,6 +92,10 @@ function DTC_SplitString(str, delimiter)
     return result
 end
 
+---Return all elements of a cockpit display, including nested elements. Returns an empty table if
+---the display has no text.
+---@param id integer Indicator ID
+---@return DTCDisplay
 function DTC_GetDisplay(id)
     local SEP = "-----------------------------------------"
     local s = list_indication(id)
@@ -69,8 +103,8 @@ function DTC_GetDisplay(id)
     if not s then
         return {}
     end
-    local cur_table = {}
-    local tables = { cur_table }
+    local curTable = {}
+    local tables = { curTable }
     local strlist = DTC_LinesToList(s)
     if #strlist == 0 then
         return {}
@@ -85,21 +119,21 @@ function DTC_GetDisplay(id)
             local name = DTC_TrimString(strlist[i])
             i = i + 1
             local value = {}
-            cur_table[name] = value
+            curTable[name] = value
             while i <= #strlist and strlist[i] ~= SEP and strlist[i] ~= "}" and strlist[i] ~= "children are {" do
                 value[#value + 1] = DTC_TrimString(strlist[i])
                 i = i + 1
             end
             if strlist[i] == "children are {" then
-                new_table = {}
-                tables[#tables + 1] = new_table
-                value[#value + 1] = new_table
-                cur_table = new_table
+                local newTable = {}
+                tables[#tables + 1] = newTable
+                value[#value + 1] = newTable
+                curTable = newTable
                 i = i + 1
             end
         elseif strlist[i] == "}" then
             tables[#tables] = nil
-            cur_table = tables[#tables]
+            curTable = tables[#tables]
             i = i + 1
         else
             err = true
@@ -110,9 +144,12 @@ function DTC_GetDisplay(id)
     if err then
         DTC_DCSLogError(s)
     end
-    return DTC_FlattenTable(cur_table)
+    return DTC_FlattenTable(curTable)
 end
 
+---Return the DTC name of the player's aircraft, such as "F16C". Returns the DCS name for an
+---aircraft that DTC does not support, and "Unknown" if there is no player aircraft.
+---@return string
 function DTC_GetPlayerAircraftType()
     local data = LoGetSelfData()
     if data then
@@ -155,6 +192,12 @@ function DTC_GetPlayerAircraftType()
     return "Unknown"
 end
 
+---Return a value as Lua source, for debugging.
+---@param val any
+---@param name? string|number Written as `name = ` before the value
+---@param skipnewlines? boolean
+---@param depth? integer Number of spaces to indent
+---@return string
 function DTC_SerializeDisplay(val, name, skipnewlines, depth)
     skipnewlines = skipnewlines or false
     depth = depth or 0
@@ -186,16 +229,26 @@ function DTC_SerializeDisplay(val, name, skipnewlines, depth)
     return tmp
 end
 
+---Write a display to DCSDTC.log, for debugging.
+---@param display DTCDisplay
 function DTC_DebugDisplay(display)
     local tbl = DTC_SerializeDisplay(display)
     DTC_Log(tbl)
 end
 
+---Write a display to Saved Games\DCS\Logs\DTC_<log>.log, for debugging.
+---@param display DTCDisplay
+---@param log string
 function DTC_DebugDisplay2(display, log)
     local tbl = DTC_SerializeDisplay(display)
     DTC_Log2(tbl, log)
 end
 
+---Write the text of every cockpit display from `startId` to `endId` to
+---Saved Games\DCS\Logs\DTC_<logName>.log, to find the indicator ID of a display.
+---@param startId? integer Defaults to 1
+---@param endId? integer Defaults to 6000
+---@param logName? string Defaults to "indication_dump"
 function DumpAllIndicationsToFile(startId, endId, logName)
     startId = startId or 1
     endId = endId or 6000
@@ -223,16 +276,25 @@ function DumpAllIndicationsToFile(startId, endId, logName)
     f:close()
 end
 
+---Replace Saved Games\DCS\Logs\DTC_<log>.log with `str`, for debugging. Writes the type name
+---instead of a value that is not a string.
+---@param str any
+---@param log string
 function DTC_Log2(str, log)
     if type(str) ~= "string" then
         str = type(str)
     end
-    local f = io.open(lfs.writedir() .. [[Logs\DTC_]] .. log .. ".log", "w")
+    local path = lfs.writedir() .. [[Logs\DTC_]] .. log .. ".log"
+    local f = assert(io.open(path, "w"), "DTC_Log2 could not open " .. path)
     f:write(str .. "\n")
     f:flush()
     f:close()
 end
 
+---Remove a UTF-8 byte order mark, control characters, and leading and trailing whitespace.
+---Returns an empty string for a value that is not a string.
+---@param s any
+---@return string
 function DTC_trim(s)
     if type(s) ~= "string" then
         return ""

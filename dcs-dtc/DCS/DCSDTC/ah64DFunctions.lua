@@ -10,22 +10,34 @@ dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 ]]
 --
 
+---The pilot's or the CPG's right MPD.
+---@alias AH64DDisplay "MFD_PLT_RIGHT"|"MFD_CPG_RIGHT"
+
+---@param display AH64DDisplay
+---@return DTCDisplay
 function DTC_AH64D_GetDisplay(display)
     if display == "MFD_PLT_RIGHT" then
         return DTC_AH64D_GetPilotRightMPD()
     elseif display == "MFD_CPG_RIGHT" then
         return DTC_AH64D_GetCPGRightMPD()
     end
+    error("DTC_AH64D_GetDisplay has no display named " .. tostring(display))
 end
 
+---@return DTCDisplay
 function DTC_AH64D_GetCPGRightMPD()
     return DTC_ParseDisplay(13)
 end
 
+---@return DTCDisplay
 function DTC_AH64D_GetPilotRightMPD()
     return DTC_ParseDisplay(9)
 end
 
+---Return the free text of a point, or an empty string if the MPD shows the point's ID instead.
+---@param str string
+---@param id string Point ID, such as "W01"
+---@return string
 function DTC_AH64D_CleanFree(str, id)
     if str == id then
         return ""
@@ -33,17 +45,28 @@ function DTC_AH64D_CleanFree(str, id)
     return str
 end
 
+---Return the altitude in feet from the MPD text, such as "1200 FT".
+---@param str string
+---@return number?
 function DTC_AH64D_CleanAlt(str)
     str = str:gsub("%s+", "")
     str = str:gsub("FT", "")
     return tonumber(str)
 end
 
+---Remove whitespace from a coordinate.
+---@param str string
+---@return string
 function DTC_AH64D_CleanCoord(str)
     str = str:gsub("%s+", "")
     return str
 end
 
+---Return true if the display has `label` and its text is `value`.
+---@param display AH64DDisplay
+---@param label string
+---@param value string
+---@return boolean
 function DTC_AH64D_CheckCondition_LabelEqual(display, label, value)
     local tbl = DTC_AH64D_GetDisplay(display)
     if tbl[label] == nil then
@@ -55,18 +78,42 @@ function DTC_AH64D_CheckCondition_LabelEqual(display, label, value)
     return false
 end
 
-local DTC_AH64D_Points
-local DTC_AH64D_PointsToDelete
+---A point that DTC_AH64D_ExecCmd_StoreCurrentCoords read from the MPD point pages.
+---@class AH64DPoint
+---@field id string Point ID, such as "W01"
+---@field sequence number?
+---@field type string Point type: W, H, C or T
+---@field ident string
+---@field free string
+---@field coord string
+---@field alt number?
 
+---A point that the upload deletes.
+---@class AH64DPointToDelete
+---@field type string
+---@field sequence integer
+
+-- The AH-64D upload script calls DTC_AH64D_ExecCmd_StoreCurrentCoords, which sets both lists,
+-- before the functions that read them.
+---@type AH64DPoint[]
+local points
+---@type AH64DPointToDelete[]
+local pointsToDelete
+
+---@param type string
+---@param sequence integer
 function DTC_AH64D_ExecCmd_QueuePointToDelete(type, sequence)
-    table.insert(DTC_AH64D_PointsToDelete, {
+    table.insert(pointsToDelete, {
         type = type,
         sequence = sequence,
     })
 end
 
+---@param type string
+---@param sequence integer
+---@return boolean
 function DTC_AH64D_CheckCondition_IsPointQueuedToDelete(type, sequence)
-    for k, v in pairs(DTC_AH64D_PointsToDelete) do
+    for _, v in pairs(pointsToDelete) do
         if v.type == type and v.sequence == sequence then
             return true
         end
@@ -74,8 +121,13 @@ function DTC_AH64D_CheckCondition_IsPointQueuedToDelete(type, sequence)
     return false
 end
 
+---Return true if the aircraft has a point of `type` with number `sequence`. Waypoints (W) and
+---hazards (H) share their numbers.
+---@param type string
+---@param sequence integer
+---@return boolean
 function DTC_AH64D_CheckCondition_SequenceInUse(type, sequence)
-    for k, v in pairs(DTC_AH64D_Points) do
+    for _, v in pairs(points) do
         if
             v.sequence == sequence
             and (((v.type == "W" or v.type == "H") and (type == "W" or type == "H")) or (v.type == type))
@@ -86,8 +138,16 @@ function DTC_AH64D_CheckCondition_SequenceInUse(type, sequence)
     return false
 end
 
+---Return true if the aircraft has a point with all of these values.
+---@param type string
+---@param sequence integer
+---@param ident string
+---@param free string
+---@param coord string
+---@param alt number
+---@return boolean
 function DTC_AH64D_CheckCondition_IsPointEqual(type, sequence, ident, free, coord, alt)
-    for k, v in pairs(DTC_AH64D_Points) do
+    for _, v in pairs(points) do
         if
             v.type == type
             and v.sequence == sequence
@@ -102,17 +162,35 @@ function DTC_AH64D_CheckCondition_IsPointEqual(type, sequence, ident, free, coor
     return false
 end
 
-function DTC_AH64D_ExecCmd_StoreCurrentCoords(display, data)
-    DTC_AH64D_Points = {}
-    DTC_AH64D_PointsToDelete = {}
+---The device and commands of the MPD buttons that an AH-64D function presses.
+---@class AH64DButtonData
+---@field deviceID integer
+---@field delay number
+---@field action number
 
-    DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(DTC_AH64D_Points, display, data)
+---@class AH64DStoreCurrentCoordsData: AH64DButtonData
+---@field next integer Command of the button that shows the next points
+---@field T1 integer Command of the button for the first point type to read
+---@field T2 integer Command of the button for the second point type to read
+
+---Read every point from the MPD point pages, and clear the list of points to delete.
+---@param display AH64DDisplay
+---@param data AH64DStoreCurrentCoordsData
+function DTC_AH64D_ExecCmd_StoreCurrentCoords(display, data)
+    points = {}
+    pointsToDelete = {}
+
+    DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(points, display, data)
     DTC_ExecCommand(data.deviceID, data.T1, data.delay, data.action)
-    DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(DTC_AH64D_Points, display, data)
+    DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(points, display, data)
     DTC_ExecCommand(data.deviceID, data.T2, data.delay, data.action)
-    DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(DTC_AH64D_Points, display, data)
+    DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(points, display, data)
 end
 
+---Add the points of the current point type to `coords`, and page through them, up to 10 pages.
+---@param coords AH64DPoint[]
+---@param display AH64DDisplay
+---@param data AH64DStoreCurrentCoordsData
 function DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(coords, display, data)
     local tempId
     local firstWptCurr
@@ -120,7 +198,7 @@ function DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(coords, display, data)
 
     local tbl = DTC_AH64D_GetDisplay(display)
 
-    for i = 1, 10, 1 do
+    for _ = 1, 10, 1 do
         firstWptCurr = tbl["PB24_21"] or ""
         tempId = firstWptCurr
         if tempId ~= "" then
@@ -210,7 +288,7 @@ function DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(coords, display, data)
         end
 
         local exists = false
-        for k, v in pairs(coords) do
+        for _, v in pairs(coords) do
             if v.id == firstWptNext then
                 exists = true
                 break
@@ -223,6 +301,8 @@ function DTC_AH64D_ExecCmd_StoreCurrentCoords_Priv(coords, display, data)
     end
 end
 
+---@param display AH64DDisplay
+---@return boolean
 function DTC_AH64D_CheckCondition_RouteEmpty(display)
     local tbl = DTC_AH64D_GetDisplay(display)
     local r5 = tbl["PB11_45"] or ""
@@ -233,12 +313,23 @@ function DTC_AH64D_CheckCondition_RouteEmpty(display)
     return r5 == "END" and r4 == "" and r3 == "" and r2 == ""
 end
 
+---@param display AH64DDisplay
+---@return boolean
 function DTC_AH64D_CheckCondition_CannotDeletePoint(display)
     local tbl = DTC_AH64D_GetDisplay(display)
     local str = tbl["PB21_45"] or ""
     return str ~= "NO"
 end
 
+---@class AH64DClickEndData: AH64DButtonData
+---@field R2 integer
+---@field R3 integer
+---@field R4 integer
+---@field R5 integer
+
+---Press the right MPD button next to END.
+---@param display AH64DDisplay
+---@param data AH64DClickEndData
 function DTC_AH64D_ExecCmd_ClickEnd(display, data)
     local tbl = DTC_AH64D_GetDisplay(display)
     local r5 = tbl["PB11_47"] or ""
@@ -260,6 +351,7 @@ function DTC_AH64D_ExecCmd_ClickEnd(display, data)
     DTC_ExecCommand(data.deviceID, button, data.delay, data.action)
 end
 
+---@param params DTCFrameParams
 function DTC_AH64D_AfterNextFrame(params)
     local mainPanel = GetDevice(0)
     local pilotDefog = mainPanel:get_argument_value(356)

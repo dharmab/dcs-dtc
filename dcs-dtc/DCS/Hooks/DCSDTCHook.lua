@@ -9,8 +9,9 @@ local lfs = require("lfs")
 --local socket = require("socket")
 
 local logFile = io.open(lfs.writedir() .. [[Logs\DCSDTCHook.log]], "w")
----@type DTCHook?
-local hook = nil
+-- loadHookLogic sets the hook before DCS calls the callbacks that read it.
+---@type DTCHook
+local hook
 local inMission = false
 
 local function loadHookLogic()

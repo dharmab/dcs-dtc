@@ -1,10 +1,16 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
-function DTC_OH58D_ExecCmd_setType(chanId, need_man, autoChan)
+---Turn a radio's channel type knob to manual, or to preset `autoChan`. Returns a number or a
+---table of the net knob steps, which the upload script does not read.
+---@param chanId integer Radio number
+---@param needManual 0|1 1 for manual
+---@param autoChan integer Preset number
+---@return integer|integer[]
+function DTC_OH58D_ExecCmd_setType(chanId, needManual, autoChan)
     local table = DTC_GetDisplay(8)
     local value = table["CHNL" .. chanId .. ".1"] or ""
 
-    if need_man == 1 then
+    if needManual == 1 then
         if value == "M" then
             return -1
         end
@@ -14,7 +20,7 @@ function DTC_OH58D_ExecCmd_setType(chanId, need_man, autoChan)
             return -2
         end
 
-        for i = 1, tonumber(value) or 0 do
+        for _ = 1, tonumber(value) or 0 do
             DTC_ExecCommand(42, 3069, 150, -1)
         end
         return -tonumber(value)
@@ -39,17 +45,20 @@ function DTC_OH58D_ExecCmd_setType(chanId, need_man, autoChan)
     plus = autoChan - (tonumber(value) or 0)
 
     if plus > 0 then
-        for i = 1, plus do
+        for _ = 1, plus do
             DTC_ExecCommand(42, 3069, 150, 1)
         end
     elseif plus < 0 then
-        for i = 1, -plus do
+        for _ = 1, -plus do
             DTC_ExecCommand(42, 3069, 150, -1)
         end
     end
     return { plus }
 end
 
+---Open the communications page if the display does not show UHF. Returns the first three
+---characters of the display's L2 label.
+---@return string
 function DTC_OH58D_ExecCmd_ToCommsPage()
     local table = DTC_GetDisplay(3)
     local value = table["L2.2.L2_TEXT.2"] or ""
@@ -59,6 +68,9 @@ function DTC_OH58D_ExecCmd_ToCommsPage()
     return string.sub(value, 1, 3)
 end
 
+---Open the new waypoint page, in up to 10 attempts. Returns true if the page is open.
+---@param attempt? integer Defaults to 1
+---@return boolean
 function DTC_OH58D_ExecCmd_ToWpPage(attempt)
     attempt = attempt or 1
     if attempt > 10 then
@@ -93,6 +105,7 @@ function DTC_OH58D_ExecCmd_ToWpPage(attempt)
     return true
 end
 
+---@param params DTCFrameParams
 function DTC_OH58D_AfterNextFrame(params)
     local mainPanel = GetDevice(0)
     local iffBtn = mainPanel:get_argument_value(209)

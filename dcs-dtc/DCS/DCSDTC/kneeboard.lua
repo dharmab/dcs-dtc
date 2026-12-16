@@ -3,12 +3,12 @@ local DialogLoader = require("DialogLoader")
 local lfs = require("lfs")
 local Input = require("Input")
 
-local TextBoxMode_Info = 1
-local TextBoxMode_Notes = 2
+local TEXTBOX_MODE_INFO = 1
+local TEXTBOX_MODE_NOTES = 2
 
-local Theme_Light = 1
-local Theme_Dark = 2
-local Theme_Auto = 3
+local THEME_LIGHT = 1
+local THEME_DARK = 2
+local THEME_AUTO = 3
 
 ---@class DTCKneeboard
 ---@field dialog Window?
@@ -28,13 +28,15 @@ local DTCKneeboard = {
     notesText = "",
     presetName = "",
 
-    textboxMode = TextBoxMode_Info,
-    theme = Theme_Light,
+    textboxMode = TEXTBOX_MODE_INFO,
+    theme = THEME_LIGHT,
 
     keyboardLocked = false,
     callback = nil,
 }
 
+---Create the dialog, hidden.
+---@param eventCallback DTCHook
 function DTCKneeboard:init(eventCallback)
     self.callback = eventCallback
 
@@ -50,6 +52,7 @@ function DTCKneeboard:init(eventCallback)
     self:initDialog(eventCallback)
 end
 
+---@param eventCallback DTCHook
 function DTCKneeboard:initDialog(eventCallback)
     local screenWidth, screenHeight = dxgui.GetScreenSize()
     local x = screenWidth - self.width - 50
@@ -90,7 +93,7 @@ function DTCKneeboard:initDialog(eventCallback)
     self.dialog.textbox:addFocusCallback(function()
         self:textboxFocused()
     end)
-    self.dialog.textbox:addKeyDownCallback(function(txt, key)
+    self.dialog.textbox:addKeyDownCallback(function(_, key)
         self:textboxKeyPressed(key)
     end)
     self.dialog.textbox:addChangeCallback(function()
@@ -103,7 +106,7 @@ function DTCKneeboard:initDialog(eventCallback)
 end
 
 function DTCKneeboard:updateNotes()
-    if self.textboxMode == TextBoxMode_Notes then
+    if self.textboxMode == TEXTBOX_MODE_NOTES then
         local notes = self.dialog.textbox:getText()
         if notes ~= self.notesText then
             self.notesText = notes
@@ -117,7 +120,7 @@ function DTCKneeboard:unlockKeyboardInput()
         self.dialog.textbox:setFocused(false)
         DCS.unlockKeyboardInput(true)
         self.keyboardLocked = false
-        if self.textboxMode == TextBoxMode_Notes then
+        if self.textboxMode == TEXTBOX_MODE_NOTES then
             self:updateNotes()
         end
     end
@@ -132,7 +135,7 @@ function DTCKneeboard:lockKeyboardInput()
     local inputActions = Input.getEnvTable().Actions
 
     local removeCommandEvents = function(commandEvents)
-        for i, commandEvent in ipairs(commandEvents) do
+        for _, commandEvent in ipairs(commandEvents) do
             for j = #keyboardEvents, 1, -1 do
                 if keyboardEvents[j] == commandEvent then
                     table.remove(keyboardEvents, j)
@@ -159,6 +162,7 @@ function DTCKneeboard:textboxFocused()
     end
 end
 
+---@param key string
 function DTCKneeboard:textboxKeyPressed(key)
     if key == "escape" then
         self:unlockKeyboardInput()
@@ -167,7 +171,7 @@ end
 
 function DTCKneeboard:switchToInfo()
     self:unlockKeyboardInput()
-    self.textboxMode = TextBoxMode_Info
+    self.textboxMode = TEXTBOX_MODE_INFO
     self.dialog.textbox:setText("")
     self.dialog.textbox:setReadOnly(true)
     self:updateUITheme()
@@ -180,7 +184,7 @@ end
 
 function DTCKneeboard:switchToNotes()
     self:unlockKeyboardInput()
-    self.textboxMode = TextBoxMode_Notes
+    self.textboxMode = TEXTBOX_MODE_NOTES
     self.dialog.textbox:setText("")
     self.dialog.textbox:setReadOnly(false)
     self:updateUITheme()
@@ -193,36 +197,38 @@ end
 
 function DTCKneeboard:updateUITheme()
     local theme = self:getCurrentTheme()
-    if self.textboxMode == TextBoxMode_Info then
-        if theme == Theme_Light then
+    if self.textboxMode == TEXTBOX_MODE_INFO then
+        if theme == THEME_LIGHT then
             self.dialog.textbox:setSkin(self.infoLightSkin)
-        elseif theme == Theme_Dark then
+        elseif theme == THEME_DARK then
             self.dialog.textbox:setSkin(self.infoDarkSkin)
         end
-    elseif self.textboxMode == TextBoxMode_Notes then
-        if theme == Theme_Light then
+    elseif self.textboxMode == TEXTBOX_MODE_NOTES then
+        if theme == THEME_LIGHT then
             self.dialog.textbox:setSkin(self.notesLightSkin)
-        elseif theme == Theme_Dark then
+        elseif theme == THEME_DARK then
             self.dialog.textbox:setSkin(self.notesDarkSkin)
         end
     end
 end
 
+---Return the selected theme. For Auto, returns Dark from 20:00 to 08:00 mission time.
+---@return integer
 function DTCKneeboard:getCurrentTheme()
-    if self.theme ~= Theme_Auto then
+    if self.theme ~= THEME_AUTO then
         return self.theme
     else
         local time = Export.LoGetMissionStartTime() + Export.LoGetModelTime()
         if time > 72000 or time < 28800 then
-            return Theme_Dark
+            return THEME_DARK
         else
-            return Theme_Light
+            return THEME_LIGHT
         end
     end
 end
 
 function DTCKneeboard:switchToLight()
-    self.theme = Theme_Light
+    self.theme = THEME_LIGHT
     self.dialog.btnLight:setText("* Light")
     self.dialog.btnDark:setText("Dark")
     self.dialog.btnAuto:setText("Auto")
@@ -230,7 +236,7 @@ function DTCKneeboard:switchToLight()
 end
 
 function DTCKneeboard:switchToDark()
-    self.theme = Theme_Dark
+    self.theme = THEME_DARK
     self.dialog.btnLight:setText("Light")
     self.dialog.btnDark:setText("* Dark")
     self.dialog.btnAuto:setText("Auto")
@@ -238,23 +244,26 @@ function DTCKneeboard:switchToDark()
 end
 
 function DTCKneeboard:switchToAuto()
-    self.theme = Theme_Auto
+    self.theme = THEME_AUTO
     self.dialog.btnLight:setText("Light")
     self.dialog.btnDark:setText("Dark")
     self.dialog.btnAuto:setText("* Auto")
     self:updateUITheme()
 end
 
+---@param name string
 function DTCKneeboard:setPresetName(name)
     self.presetName = name
     self.dialog.lblPresetName:setText(name)
 end
 
+---@param text string
 function DTCKneeboard:setInfoText(text)
     self.infoText = text
     self:switchToInfo()
 end
 
+---@param text string
 function DTCKneeboard:setNotesText(text)
     self.notesText = text
 end
@@ -275,7 +284,7 @@ end
 
 function DTCKneeboard:show()
     if self.dialog == nil then
-        self:initDialog()
+        self:initDialog(self.callback)
     end
     self.dialog:setHasCursor(true)
     self.dialog:setSize(self.width, self.height)

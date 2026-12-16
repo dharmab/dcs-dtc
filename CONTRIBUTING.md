@@ -56,11 +56,27 @@ git diff tests/DTC.Tests
 
 ### Lua
 
-DCS runs the scripts on Lua 5.1. lua-language-server checks them against Lua 5.1 and the stubs in `lua-types/`. The stubs declare the DCS functions and modules that the scripts use, such as `GetDevice`, `list_indication`, and `dxgui`. DCS does not document most of these APIs. If a script uses a DCS function that is not in the stubs, add it to the stubs. Otherwise, lua-language-server reports it as undefined.
+DCS runs the scripts on Lua 5.1. lua-language-server checks them against Lua 5.1 and the stubs in `lua-types/`. The stubs declare the DCS functions and modules that the scripts use, such as `GetDevice`, `list_indication`, and `dxgui`. See [`lua-types/README.md`](lua-types/README.md).
 
-The stubs use [LuaLS annotations](https://luals.github.io/wiki/annotations/). Editors with a lua-language-server extension read `.luarc.json` and offer completion and type checking for the scripts.
+The scripts and stubs declare types with [LuaLS annotations](https://luals.github.io/wiki/annotations/). Annotate each function with `---@param` and `---@return`, and declare a `---@class` for a table that a function receives, such as the `data` tables of the F-16 `ExecCmd` functions. Editors with a lua-language-server extension read `.luarc.json` and offer completion and type checking for the scripts. `make lint-lua` fails on any diagnostic in the scripts and tests, including hints such as an unused local. To ignore a value, name it `_`.
 
-The tests are in `tests/lua`. `tests/lua/harness.lua` loads scripts into an environment with mock DCS and LuaSocket globals, and records the cockpit commands and network messages that the scripts send. `uploader_contract_test.lua` checks that each C# uploader snapshot is valid Lua 5.1 and calls only `DTC_*` functions that the scripts define. Run a test file directly with:
+`.luarc.json` sets naming rules with `nameStyle.config`, which uses the [EmmyLuaCodeStyle name style options](https://github.com/CppCXY/EmmyLuaCodeStyle/blob/master/docs/name_style_EN.md):
+
+| Name | Style |
+| --- | --- |
+| Global functions and variables | `DTC_` prefix, such as `DTC_F16C_ExecCmd_SelectHARM`, or PascalCase |
+| Local functions | camelCase |
+| Locals | camelCase, or UPPER_SNAKE_CASE for constants |
+| Parameters | camelCase |
+| Classes | PascalCase |
+
+The C# uploaders call `DTC_<aircraft>_ExecCmd_*` and `DTC_<aircraft>_CheckCondition_*` by name, so renaming one of these functions breaks the upload.
+
+`.luarc.json` doesn't enable lua-language-server's `codestyle-check` diagnostic. StyLua formats the scripts, and `codestyle-check` reports some of StyLua's output as errors, such as the indent of a continued line. With both enabled, `make format` would write code that `make lint-lua` rejects.
+
+`make lint-lua` also checks the C# uploader snapshots against the annotations, with the configuration in `tests/lua/snapshots.luarc.json`. It reports a call with an argument of the wrong type, a missing argument, or a table without a required field. If you change what a C# uploader passes to a Lua function, update the function's annotations.
+
+The tests are in `tests/lua`. `tests/lua/harness.lua` loads scripts into an environment with mock DCS and LuaSocket globals, and records the cockpit commands and network messages that the scripts send. The mock devices, sockets and files are classes that inherit the stub classes, so lua-language-server checks them against the stubs. `uploader_contract_test.lua` checks that each C# uploader snapshot is valid Lua 5.1 and calls only `DTC_*` functions that the scripts define. Run a test file directly with:
 
 ```sh
 luajit tests/lua/run.lua tests/lua/commonFunctions_test.lua

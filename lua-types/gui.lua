@@ -3,6 +3,9 @@
 -- DCSDTC/hook.lua run, and in the Export environment.
 -- https://wiki.hoggitworld.com/view/DCS_Control_API
 
+-- DCS defines these names, so they don't follow the naming rules in .luarc.json.
+---@diagnostic disable: name-style-check
+
 ---Writes to DCS's log, Saved Games\DCS\Logs\dcs.log.
 log = {
     ALERT = 1,

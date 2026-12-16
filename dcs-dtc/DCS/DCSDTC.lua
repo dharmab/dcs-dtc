@@ -7,7 +7,6 @@ package.cpath = package.cpath .. ";" .. lfs.currentdir() .. "/LuaSocket/?.dll"
 package.path = package.path .. ";" .. lfs.currentdir() .. "/Scripts/?.lua"
 
 local socket = require("socket")
-local JSON = loadfile("Scripts\\JSON.lua")()
 
 DTC_logFile = io.open(lfs.writedir() .. [[Logs\DCSDTC.log]], "w")
 
@@ -24,15 +23,30 @@ dofile(lfs.writedir() .. "Scripts/DCSDTC/F14BUFunctions.lua")
 dofile(lfs.writedir() .. "Scripts/DCSDTC/OH58DFunctions.lua")
 dofile(lfs.writedir() .. "Scripts/DCSDTC/KA50Functions.lua")
 
+---@type UDPSocket?
 local udpSpeaker = nil
+---@type TCPServer?
 local tcpServer = nil
 local tcpPort = 43001
 local udpPortDTCApp = 43000
 local udpPortHook = 43001
-local processingData = false
 ---@type thread?
 local currentCoroutine = nil
 
+---Commands from the cockpit that LuaExportAfterNextFrame sends to the DTC app each frame. Each
+---aircraft's AfterNextFrame function sets a command to "1" while the player holds the cockpit
+---control for it.
+---@class DTCFrameParams
+---@field uploadCommand "0"|"1"
+---@field showDTCCommand "0"|"1"
+---@field hideDTCCommand "0"|"1"
+---@field toggleDTCCommand "0"|"1"
+---@field pilot "0"|"1" "1" if the upload command came from the AH-64D pilot seat
+---@field cpg "0"|"1" "1" if the upload command came from the AH-64D CPG seat
+
+---Send a UDP datagram to 127.0.0.1. Logs an error to dcs.log if the send fails.
+---@param data string
+---@param port integer
 function DTC_Net_SendData(data, port)
     if udpSpeaker == nil then
         udpSpeaker = socket.udp()
@@ -47,6 +61,8 @@ function DTC_Net_SendData(data, port)
     end
 end
 
+---Return the script that the DTC app sent over TCP, or nil if no connection is waiting.
+---@return string?
 function DTC_Net_ReceiveData()
     if tcpServer == nil then
         local server, err = socket.bind("127.0.0.1", tcpPort, 1)
@@ -60,7 +76,7 @@ function DTC_Net_ReceiveData()
         DTC_DCSLogInfo("Opened connection")
     end
 
-    local client, err = tcpServer:accept()
+    local client = tcpServer:accept()
     if client == nil then
         return
     end
@@ -77,6 +93,7 @@ function DTC_Net_ReceiveData()
     return data
 end
 
+---Start a coroutine for the script that the DTC app sent, if there is one.
 function DTC_ProcessActions()
     local data = DTC_Net_ReceiveData()
     if data ~= nil then
@@ -91,6 +108,7 @@ function DTC_ProcessActions()
     end
 end
 
+---Resume the upload coroutine, and clear it when it ends or fails.
 function DTC_ProcessCoroutine()
     if currentCoroutine == nil then
         return
@@ -113,12 +131,15 @@ function DTC_ProcessCoroutine()
     end
 end
 
+---Yield the upload coroutine until the next frame. Does nothing outside the coroutine.
 function DTC_Yield()
     if currentCoroutine ~= nil then
         coroutine.yield()
     end
 end
 
+---Yield the upload coroutine until `miliseconds` have passed.
+---@param miliseconds? number Defaults to 200
 function DTC_Wait(miliseconds)
     miliseconds = miliseconds or 200
     local start = socket.gettime()
@@ -131,6 +152,13 @@ function DTC_Wait(miliseconds)
     end
 end
 
+---Set a cockpit control to `action`, then return it to 0 after `delay` milliseconds. Each upload
+---script presses buttons with this function.
+---@param device integer Device ID from the aircraft's devices.lua. -2 sends the command with LoSetCommand. -1 sends LoSetCommand(argument, nil) and ignores the delays.
+---@param argument integer Command ID
+---@param delay number Milliseconds before the control returns to 0. -1 leaves the control at `action`.
+---@param action number Value to set the control to
+---@param postDelay? number Milliseconds to wait after the command. Defaults to 0.
 function DTC_ExecCommand(device, argument, delay, action, postDelay)
     postDelay = postDelay or 0
 
@@ -204,14 +232,15 @@ function LuaExportAfterNextFrame()
     local coords = LoLoCoordinatesToGeoCoordinates(loX, loZ)
     local model = DTC_GetPlayerAircraftType()
 
-    local params = {}
-    params["uploadCommand"] = "0"
-    params["showDTCCommand"] = "0"
-    params["hideDTCCommand"] = "0"
-    params["toggleDTCCommand"] = "0"
-    params["toggleDTCCommand"] = "0"
-    params["pilot"] = "0"
-    params["cpg"] = "0"
+    ---@type DTCFrameParams
+    local params = {
+        uploadCommand = "0",
+        showDTCCommand = "0",
+        hideDTCCommand = "0",
+        toggleDTCCommand = "0",
+        pilot = "0",
+        cpg = "0",
+    }
 
     if model == "F16C" then
         DTC_F16C_AfterNextFrame(params)

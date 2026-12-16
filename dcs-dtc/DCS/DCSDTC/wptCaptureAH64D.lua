@@ -391,6 +391,8 @@ local DTCWptCaptureAH64D = {
     buttonSkin = nil,
 }
 
+---Create the dialog, hidden.
+---@param eventCallback DTCHook
 function DTCWptCaptureAH64D:init(eventCallback)
     local screenWidth, screenHeight = dxgui.GetScreenSize()
     local x = (screenWidth / 2) - 19

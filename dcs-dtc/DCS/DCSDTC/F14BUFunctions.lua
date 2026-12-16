@@ -1,5 +1,15 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
+---The display element names of the CDU line select keys on the current page, which
+---DTC_F14BU_ExecCmd_FindLSKCodes sets. LSK15 is the element that shows the page number.
+---@class F14BULSKCodes
+---@field LSK1 string?
+---@field LSK15 string?
+---@field LSK2 string?
+---@field LSK3 string?
+---@field LSK4 string?
+
+---@type F14BULSKCodes
 DTC_F14BU_LSKCodes = {
     LSK1 = nil,
     LSK15 = nil,
@@ -25,7 +35,11 @@ local F14_COMMANDS = {
     LSK4 = 3063,
 }
 
-local function F14_Exec(command, postDelay)
+---Press a CDU key.
+---@param command integer|string Command ID, or a key name in F14_COMMANDS, such as "UP"
+---@param postDelay? number Milliseconds to wait after the key. Defaults to F14_DEFAULT_DELAY.
+---@return boolean pressed False if `command` is not a key name
+local function exec(command, postDelay)
     local cmd = type(command) == "number" and command or F14_COMMANDS[command]
     if cmd == nil then
         return false
@@ -35,16 +49,24 @@ local function F14_Exec(command, postDelay)
     return true
 end
 
-local function F14_ParseDisplay()
+---@return DTCDisplay
+local function parseDisplay()
     return DTC_ParseDisplay(F14_DISPLAY_ID)
 end
 
-local function F14_DisplayContains(display, code, text)
+---Return true if the display element `code` contains `text`.
+---@param display DTCDisplay
+---@param code string?
+---@param text string
+---@return boolean
+local function displayContains(display, code, text)
     local value = code ~= nil and display[code] or nil
     return value ~= nil and string.find(value, text, 1, true) ~= nil
 end
 
-local function F14_strToCmd(str)
+---Type text on the CDU keyboard. Characters without a key are skipped.
+---@param str string|number|nil
+local function strToCmd(str)
     str = string.upper(tostring(str or ""))
 
     for i = 1, #str do
@@ -68,15 +90,18 @@ local function F14_strToCmd(str)
                 postDelay = 100
             end
 
-            F14_Exec(cmd, postDelay)
+            exec(cmd, postDelay)
         end
     end
 end
 
-DTC_F14BU_ExecCmd_strToCmd = F14_strToCmd
+DTC_F14BU_ExecCmd_strToCmd = strToCmd
 
+---Find the display elements of the line select keys on the current page. Returns true if it found
+---LSK1 to LSK4.
+---@return boolean
 function DTC_F14BU_ExecCmd_FindLSKCodes()
-    local display = F14_ParseDisplay()
+    local display = parseDisplay()
 
     DTC_F14BU_LSKCodes.LSK1 = nil
     DTC_F14BU_LSKCodes.LSK15 = nil
@@ -104,7 +129,10 @@ function DTC_F14BU_ExecCmd_FindLSKCodes()
         and DTC_F14BU_LSKCodes.LSK4 ~= nil
 end
 
-local function F14_CodeToCommand(code)
+---Return the name of the line select key, such as "LSK1", whose display element is `code`.
+---@param code string?
+---@return string?
+local function codeToCommand(code)
     for lsk = 1, 4 do
         local command = "LSK" .. lsk
         if code == DTC_F14BU_LSKCodes[command] then
@@ -115,7 +143,11 @@ local function F14_CodeToCommand(code)
     return nil
 end
 
-local function F14_FindWaypoint(display, seq)
+---Return the display element that shows waypoint `seq`.
+---@param display DTCDisplay
+---@param seq integer?
+---@return string?
+local function findWaypoint(display, seq)
     local seqText = tostring(seq)
 
     for code, value in pairs(display) do
@@ -131,7 +163,11 @@ local function F14_FindWaypoint(display, seq)
     return nil
 end
 
-local function F14_FindDisplayValue(display, expectedValue)
+---Return the display element whose text is `expectedValue`.
+---@param display DTCDisplay
+---@param expectedValue string
+---@return string?
+local function findDisplayValue(display, expectedValue)
     for code, value in pairs(display) do
         if value == expectedValue then
             return code
@@ -141,36 +177,47 @@ local function F14_FindDisplayValue(display, expectedValue)
     return nil
 end
 
-local function F14_EnterName(name)
+---@param name string?
+local function enterName(name)
     if name == nil or name == "" or name == "/" then
         return
     end
 
-    F14_strToCmd(name)
-    F14_Exec("LSK1")
+    strToCmd(name)
+    exec("LSK1")
 end
 
-local function F14_EnterElevation(elevation)
-    F14_Exec("RIGHT")
-    F14_strToCmd(elevation)
-    F14_Exec("LSK4")
+---@param elevation number
+local function enterElevation(elevation)
+    exec("RIGHT")
+    strToCmd(elevation)
+    exec("LSK4")
 end
 
-local function F14_OpenFirstEditPage(display)
-    if F14_DisplayContains(display, DTC_F14BU_LSKCodes.LSK15, "2/2") then
-        F14_Exec("RIGHT")
+---Show page 1 of the waypoint edit pages if page 2 is open.
+---@param display DTCDisplay
+local function openFirstEditPage(display)
+    if displayContains(display, DTC_F14BU_LSKCodes.LSK15, "2/2") then
+        exec("RIGHT")
     end
 end
 
 -- When no flight plan exists, DCS does not expose the normal End of Flight Plan
 -- entry on the FPLN page. Entering the first waypoint through DIR and issuing
 -- the additional UP commands below are a workaround for this DCS bug.
+---Enter waypoint `seq` in the flight plan, or add it at the end. Returns false if it could not
+---enter the waypoint.
+---@param seq integer?
+---@param name string
+---@param mgrs string MGRS coordinate, such as "37TGG17300887"
+---@param elevation number Feet
+---@return boolean
 function DTC_F14BU_ExecCmd_EndFlightPlan(seq, name, mgrs, elevation)
-    local initialDisplay = F14_ParseDisplay()
+    local initialDisplay = parseDisplay()
     local lsk2Code = DTC_F14BU_LSKCodes.LSK2
     local lsk3Code = DTC_F14BU_LSKCodes.LSK3
-    local noFlightPlan = F14_DisplayContains(initialDisplay, lsk2Code, "AUTO")
-        and F14_DisplayContains(initialDisplay, lsk3Code, "End of Flight Plan")
+    local noFlightPlan = displayContains(initialDisplay, lsk2Code, "AUTO")
+        and displayContains(initialDisplay, lsk3Code, "End of Flight Plan")
 
     if noFlightPlan then
         if seq == nil then
@@ -181,34 +228,34 @@ function DTC_F14BU_ExecCmd_EndFlightPlan(seq, name, mgrs, elevation)
             return false
         end
 
-        local endOfFlightPlanCommand = F14_CodeToCommand(lsk3Code)
+        local endOfFlightPlanCommand = codeToCommand(lsk3Code)
         if endOfFlightPlanCommand == nil then
             return false
         end
 
-        F14_strToCmd(mgrs)
-        F14_Exec(endOfFlightPlanCommand, 250) -- insert at End of Flight Plan
+        strToCmd(mgrs)
+        exec(endOfFlightPlanCommand, 250) -- insert at End of Flight Plan
     end
 
-    F14_Exec("FPLN", 250)
+    exec("FPLN", 250)
 
     local lsk1Code = DTC_F14BU_LSKCodes.LSK1
 
     if lsk1Code ~= nil then
-        F14_Exec("UP", 250)
+        exec("UP", 250)
 
         for _ = 1, F14_MAX_PAGE_ATTEMPTS do
-            local beforeDisplay = F14_ParseDisplay()
+            local beforeDisplay = parseDisplay()
             local beforeValue = beforeDisplay[lsk1Code]
 
             local lsk4Code = DTC_F14BU_LSKCodes.LSK4
-            if F14_DisplayContains(beforeDisplay, lsk4Code, "EXPAND") then
-                F14_Exec("LSK4") -- COMPACT
+            if displayContains(beforeDisplay, lsk4Code, "EXPAND") then
+                exec("LSK4") -- COMPACT
             end
 
-            F14_Exec("UP", 250)
+            exec("UP", 250)
 
-            local afterDisplay = F14_ParseDisplay()
+            local afterDisplay = parseDisplay()
             local afterValue = afterDisplay[lsk1Code]
             if beforeValue == afterValue then
                 break
@@ -217,62 +264,63 @@ function DTC_F14BU_ExecCmd_EndFlightPlan(seq, name, mgrs, elevation)
     end
 
     for attempt = 1, F14_MAX_PAGE_ATTEMPTS do
-        local display = F14_ParseDisplay()
-        local waypointKey = F14_FindWaypoint(display, seq)
+        local display = parseDisplay()
+        local waypointKey = findWaypoint(display, seq)
 
         if waypointKey ~= nil then
-            local command = F14_CodeToCommand(waypointKey)
+            local command = codeToCommand(waypointKey)
             if command == nil then
                 return false
             end
 
-            F14_Exec(command)
-            local editDisplay = F14_ParseDisplay()
-            F14_OpenFirstEditPage(editDisplay)
+            exec(command)
+            local editDisplay = parseDisplay()
+            openFirstEditPage(editDisplay)
 
-            F14_strToCmd(mgrs)
-            F14_Exec("LSK1") -- insert coordinates
-            F14_EnterName(name)
+            strToCmd(mgrs)
+            exec("LSK1") -- insert coordinates
+            enterName(name)
 
-            F14_Exec(command) -- open WP EDIT 1/2
-            F14_EnterElevation(elevation)
-            F14_Exec("FPLN", 250)
+            exec(command) -- open WP EDIT 1/2
+            enterElevation(elevation)
+            exec("FPLN", 250)
             return true
         end
 
-        local endOfFlightPlanKey = F14_FindDisplayValue(display, " *End of Flight Plan")
+        local endOfFlightPlanKey = findDisplayValue(display, " *End of Flight Plan")
 
         if endOfFlightPlanKey ~= nil then
-            F14_strToCmd(mgrs)
-            local command = F14_CodeToCommand(endOfFlightPlanKey)
+            strToCmd(mgrs)
+            local command = codeToCommand(endOfFlightPlanKey)
             if command == nil then
                 return false
             end
 
-            F14_Exec(command)
-            F14_Exec(command)
+            exec(command)
+            exec(command)
 
-            local editDisplay = F14_ParseDisplay()
-            F14_OpenFirstEditPage(editDisplay)
+            local editDisplay = parseDisplay()
+            openFirstEditPage(editDisplay)
 
-            F14_EnterName(name)
+            enterName(name)
 
-            F14_strToCmd(seq)
-            F14_Exec("LSK3")
+            strToCmd(seq)
+            exec("LSK3")
 
-            F14_EnterElevation(elevation)
-            F14_Exec("FPLN", 250)
+            enterElevation(elevation)
+            exec("FPLN", 250)
             return true
         end
 
         if attempt < F14_MAX_PAGE_ATTEMPTS then
-            F14_Exec("DOWN")
+            exec("DOWN")
         end
     end
 
     return false
 end
 
+---@param params DTCFrameParams
 function DTC_F14BU_AfterNextFrame(params)
     local mainPanel = GetDevice(0)
     local hsdTest = mainPanel:get_argument_value(1041)
