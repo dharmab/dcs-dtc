@@ -18,6 +18,21 @@ DTC has two parts:
 
 `dotnet tool restore` installs CSharpier at the version in `dotnet-tools.json`. On macOS, Homebrew installs the others: `brew install dotnet stylua lua-language-server luajit`. macOS 15 and later include jq.
 
+## Releases
+
+The Build workflow in `.github/workflows/build.yaml` builds the installer, `dtc-setup.msi`, on pushes to `main` and on pull requests. When you push a version tag, the workflow also creates a [GitHub release](https://docs.github.com/repositories/releasing-projects-on-github/about-releases) for the tag and uploads the installer as `dtc-setup-<tag>.msi`.
+
+Version tags have the format `<major>.<minor>.<patch>`, e.g. `11.2.0`, with an optional `-alpha.<n>` or `-beta.<n>` label, e.g. `11.2.0-beta.1`. A tag with a label creates a prerelease. To release, tag the commit on `main` and push the tag:
+
+```sh
+git tag 11.2.0-beta.1
+git push origin 11.2.0-beta.1
+```
+
+`installer/Set-Version.ps1` writes the tag into `dcs-dtc/DTC.csproj` and `installer/installer.vdproj` before the build. You don't need to change the version in either file before you tag. DTC shows the full version, such as `11.2.0-beta.1`. Windows Installer versions have no label, so Settings → Apps → Installed apps shows `11.2.0`. `installer/Set-SameVersionUpgrades.ps1` changes the built installer so that `11.2.0` replaces an installed `11.2.0-beta.1`. Without it, Windows would list both.
+
+The workflow creates the release with empty notes. To add notes, edit the release on GitHub after the workflow finishes.
+
 ## Checks
 
 The `Makefile` contains the commands that CI runs. Run `make help` to list the targets. If you don't have `make`, such as on Windows, run the commands from the `Makefile` directly.
