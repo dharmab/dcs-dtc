@@ -18,16 +18,8 @@ public partial class F15EUploader : Base.Uploader
             return;
         }
 
-        StartIf(InFrontCockpit());
-        {
-            BuildSmartWeapons(stations, FRMPD, UFC_PILOT);
-        }
-        EndIf();
-        StartIf(InRearCockpit());
-        {
-            BuildSmartWeapons(stations, RRMPCD, UFC_WSO);
-        }
-        EndIf();
+        If(InFrontCockpit(), () => BuildSmartWeapons(stations, FRMPD, UFC_PILOT));
+        If(InRearCockpit(), () => BuildSmartWeapons(stations, RRMPCD, UFC_WSO));
     }
 
     private void BuildSmartWeapons(
@@ -91,7 +83,7 @@ public partial class F15EUploader : Base.Uploader
             planeStation = "STA-WPN: " + planeStation;
 
             Loop(SmartStationSelected(display, planeStation), display.PB02, Wait(250));
-            StartIf(SmartStationSelected(display, planeStation));
+            If(SmartStationSelected(display, planeStation), () =>
             {
                 Cmd(display.PB05);
                 Cmd(display.PB05);
@@ -120,14 +112,13 @@ public partial class F15EUploader : Base.Uploader
 
                 Cmd(display.PB10);
                 Cmd(Wait(2000));
-            }
-            EndIf();
+            });
         }
         Cmd(display.PB14);
     }
 
     private Condition SmartStationSelected(Device display, string station)
     {
-        return new Condition($"SmartStationSelected('{display.Name}','{station}')");
+        return new Condition("SmartStationSelected", display.Name, station);
     }
 }

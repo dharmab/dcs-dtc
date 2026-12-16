@@ -21,72 +21,32 @@ public partial class F15EUploader : Base.Uploader
 
         if (misc.BullseyeToBeUpdated)
         {
-            StartIf(InFrontCockpit());
-            {
-                BuildBullseye(misc, UFC_PILOT);
-            }
-            EndIf();
-            StartIf(InRearCockpit());
-            {
-                BuildBullseye(misc, UFC_WSO);
-            }
-            EndIf();
+            If(InFrontCockpit(), () => BuildBullseye(misc, UFC_PILOT));
+            If(InRearCockpit(), () => BuildBullseye(misc, UFC_WSO));
         }
 
         if (misc.CARAALOWToBeUpdated)
         {
-            StartIf(InFrontCockpit());
-            {
-                BuildCARA(misc, UFC_PILOT);
-            }
-            EndIf();
-            StartIf(InRearCockpit());
-            {
-                BuildCARA(misc, UFC_WSO);
-            }
-            EndIf();
+            If(InFrontCockpit(), () => BuildCARA(misc, UFC_PILOT));
+            If(InRearCockpit(), () => BuildCARA(misc, UFC_WSO));
         }
 
         if (misc.TACANToBeUpdated)
         {
-            StartIf(InFrontCockpit());
-            {
-                BuildTACAN(misc, UFC_PILOT);
-            }
-            EndIf();
-            StartIf(InRearCockpit());
-            {
-                BuildTACAN(misc, UFC_WSO);
-            }
-            EndIf();
+            If(InFrontCockpit(), () => BuildTACAN(misc, UFC_PILOT));
+            If(InRearCockpit(), () => BuildTACAN(misc, UFC_WSO));
         }
 
         if (misc.ILSToBeUpdated)
         {
-            StartIf(InFrontCockpit());
-            {
-                BuildILS(misc, UFC_PILOT);
-            }
-            EndIf();
-            StartIf(InRearCockpit());
-            {
-                BuildILS(misc, UFC_WSO);
-            }
-            EndIf();
+            If(InFrontCockpit(), () => BuildILS(misc, UFC_PILOT));
+            If(InRearCockpit(), () => BuildILS(misc, UFC_WSO));
         }
 
         if (misc.LaserSettingsToBeUpdated)
         {
-            StartIf(InFrontCockpit());
-            {
-                BuildTGPCode(misc, UFC_PILOT, FLMPD);
-            }
-            EndIf();
-            StartIf(InRearCockpit());
-            {
-                BuildTGPCode(misc, UFC_WSO, RLMPD);
-            }
-            EndIf();
+            If(InFrontCockpit(), () => BuildTGPCode(misc, UFC_PILOT, FLMPD));
+            If(InRearCockpit(), () => BuildTGPCode(misc, UFC_WSO, RLMPD));
         }
     }
 
@@ -187,7 +147,7 @@ public partial class F15EUploader : Base.Uploader
         }
         else
         {
-            IfNot(IsTACANOff(ufc), ufc.PB10);
+            If(!IsTACANOff(ufc), ufc.PB10);
         }
 
         Cmd(ufc.MENU);
@@ -210,11 +170,11 @@ public partial class F15EUploader : Base.Uploader
 
     private Condition IsTACANBand(Device ufc, string band)
     {
-        return new Condition($"IsTACANBand('{ufc.Name}', '{band}')");
+        return new Condition("IsTACANBand", ufc.Name, band);
     }
 
     private Condition IsTACANOff(Device ufc)
     {
-        return new Condition($"IsTACANOff('{ufc.Name}')");
+        return new Condition("IsTACANOff", ufc.Name);
     }
 }

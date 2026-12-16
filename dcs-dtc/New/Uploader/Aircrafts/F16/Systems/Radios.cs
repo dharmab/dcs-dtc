@@ -32,7 +32,7 @@ public partial class F16Uploader
 
         if (radio.EnableGuard)
         {
-            IfNot(RadioBoth(), UFC.SEQ);
+            If(!RadioBoth(), UFC.SEQ);
         }
 
         if (radio.Mode == RadioMode.Preset && radio.SelectedPreset != null)
@@ -102,6 +102,6 @@ public partial class F16Uploader
 
     private Condition RadioBoth()
     {
-        return new Condition("RadioBoth()");
+        return new Condition("RadioBoth");
     }
 }

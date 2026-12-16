@@ -33,7 +33,7 @@ public partial class C130Uploader
         }
 
         Cmd(Wait(200));
-        Cmd(new CustomCommand($"SetCNIPage1()"));
+        Cmd(Call("SetCNIPage1"));
 
         if (radio.Mode == RadioMode.Frequency && !string.IsNullOrEmpty(radio.SelectedFrequency))
         {

@@ -110,45 +110,38 @@ public partial class F16Uploader
             if (config.Datalink.DatalinkMode == DatalinkMode.SMDL)
                 mode = "SMDL";
 
-            var s =
-                "{"
-                + $"firstPageId = {LMFD.OSB14.Id}, "
-                + $"secondPageId = {LMFD.OSB13.Id}, "
-                + $"thirdPageId = {LMFD.OSB12.Id}, "
-                + $"leftMFDDeviceID = {LMFD.Id}, "
-                + $"rightMFDDeviceID = {RMFD.Id}, "
-                + $"xmitButtonId = {LMFD.OSB06.Id}, "
-                + $"delay = {Lua.Number(BaseDelay * LMFD.OSB06.DelayFactor)}, "
-                + $"activation = {Lua.Number(LMFD.OSB06.Activation)}, "
-                + $"expected = '{mode}'"
-                + "}";
-
-            Cmd(EnableXMIT(s));
+            LuaValue.Table data = new([
+                ("firstPageId", LMFD.OSB14.Id),
+                ("secondPageId", LMFD.OSB13.Id),
+                ("thirdPageId", LMFD.OSB12.Id),
+                ("leftMFDDeviceID", LMFD.Id),
+                ("rightMFDDeviceID", RMFD.Id),
+                ("xmitButtonId", LMFD.OSB06.Id),
+                ("delay", BaseDelay * LMFD.OSB06.DelayFactor),
+                ("activation", LMFD.OSB06.Activation),
+                ("expected", mode),
+            ]);
+            Cmd(Call("EnableXMIT", data));
         }
     }
 
     private Condition FirstCallSignLetter(string letter)
     {
-        return new Condition("FirstCallSignLetter('" + letter + "')");
+        return new Condition("FirstCallSignLetter", letter);
     }
 
     private Condition SecondCallSignLetter(string letter)
     {
-        return new Condition("SecondCallSignLetter('" + letter + "')");
+        return new Condition("SecondCallSignLetter", letter);
     }
 
     private Condition FlightLead(string status)
     {
-        return new Condition("FlightLead('" + status + "')");
+        return new Condition("FlightLead", status);
     }
 
     private Condition TDOA(string position, string status)
     {
-        return new Condition("TDOA('" + position + "','" + status + "')");
-    }
-
-    private CustomCommand EnableXMIT(string data)
-    {
-        return new CustomCommand("EnableXMIT(" + data + ")");
+        return new Condition("TDOA", position, status);
     }
 }

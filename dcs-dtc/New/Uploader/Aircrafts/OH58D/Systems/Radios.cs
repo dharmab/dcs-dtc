@@ -32,7 +32,7 @@ public partial class OH58DUploader
         //==============================
         //======= MODE FREQ
         //==============================
-        Cmd(new CustomCommand($"ToCommsPage()"));
+        Cmd(Call("ToCommsPage"));
         for (int i = 1; i <= 4; i++)
         {
             if (i == 1) //UHF
@@ -130,18 +130,21 @@ public partial class OH58DUploader
                 && !string.IsNullOrEmpty(mode.SelectedFrequency)
             )
             {
-                Cmd(new CustomCommand("setType(" + Lua.Number(id) + ",1,0)"));
+                Cmd(Call("setType", id, 1, 0));
                 Cmd(Radios.ChanSelectSwitchLEFT);
                 TypeText(mode.SelectedFrequency.Replace(".", ""), KeyboardKey);
                 Cmd(Keyboard.Enter);
             }
-            else if (!string.IsNullOrEmpty(mode.SelectedPreset))
+            else if (
+                int.TryParse(
+                    mode.SelectedPreset,
+                    NumberStyles.Integer,
+                    CultureInfo.InvariantCulture,
+                    out var preset
+                )
+            )
             {
-                Cmd(
-                    new CustomCommand(
-                        "setType(" + Lua.Number(id) + ",0," + mode.SelectedPreset + ")"
-                    )
-                );
+                Cmd(Call("setType", id, 0, preset));
             }
         }
     }

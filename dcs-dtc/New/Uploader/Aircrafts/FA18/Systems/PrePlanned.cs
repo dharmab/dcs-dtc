@@ -65,7 +65,7 @@ public partial class FA18Uploader
                     if (!pp.Enabled || !pp.CanBeEnabled())
                         continue;
 
-                    ICommand cmd;
+                    Statement cmd;
                     if (idx == 1)
                         cmd = LMFD.OSB06;
                     else if (idx == 2)
@@ -130,7 +130,7 @@ public partial class FA18Uploader
             if (stp.UseCoordinate && !stp.CanBeEnabled())
                 continue;
 
-            ICommand cmdStptNumber;
+            Statement cmdStptNumber;
             if (stpProgNumber == 1)
                 cmdStptNumber = UFC.OPT1;
             else if (stpProgNumber == 2)
@@ -232,37 +232,37 @@ public partial class FA18Uploader
 
     private Condition IsStationSelected(int station)
     {
-        return new Condition($"StationSelected('{station}')");
+        return new Condition("StationSelected", Lua.Number(station));
     }
 
     private Condition IsTargetOfOpportunity()
     {
-        return new Condition($"IsTargetOfOpportunity()");
+        return new Condition("IsTargetOfOpportunity");
     }
 
     private Condition IsInPPStation(int station)
     {
-        return new Condition($"InPPStation('{station}')");
+        return new Condition("InPPStation", Lua.Number(station));
     }
 
     private Condition IsPPNotSelected(int pp)
     {
-        return new Condition($"IsPPNotSelected('{pp}')");
+        return new Condition("IsPPNotSelected", Lua.Number(pp));
     }
 
-    private CustomCommand SelectStore(string store)
+    private Statement SelectStore(string store)
     {
-        var device = LMFD.Id;
-        var b1 = LMFD.OSB06.Id;
-        var b2 = LMFD.OSB07.Id;
-        var b3 = LMFD.OSB08.Id;
-        var b4 = LMFD.OSB09.Id;
-        var b5 = LMFD.OSB10.Id;
-        var delay = Lua.Number(BaseDelay * LMFD.OSB06.DelayFactor);
-        var act = Lua.Number(LMFD.OSB06.Activation);
-
-        return new CustomCommand(
-            $"SelectStore('{store}', {device}, {b1}, {b2}, {b3}, {b4}, {b5}, {delay}, {act})"
+        return Call(
+            "SelectStore",
+            store,
+            LMFD.Id,
+            LMFD.OSB06.Id,
+            LMFD.OSB07.Id,
+            LMFD.OSB08.Id,
+            LMFD.OSB09.Id,
+            LMFD.OSB10.Id,
+            BaseDelay * LMFD.OSB06.DelayFactor,
+            LMFD.OSB06.Activation
         );
     }
 }

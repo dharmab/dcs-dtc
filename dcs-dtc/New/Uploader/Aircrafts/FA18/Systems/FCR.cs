@@ -57,41 +57,41 @@ public partial class FA18Uploader
 
     private Condition FCRAging(int aging)
     {
-        return new Condition($"FCRAging('{Lua.Number(aging)}')");
+        return new Condition("FCRAging", Lua.Number(aging));
     }
 
     private Condition FCRPRF(string v)
     {
-        return new Condition($"FCRPRF('{v}')");
+        return new Condition("FCRPRF", v);
     }
 
     private Condition FCRAzimuth(int azimuth)
     {
-        return new Condition($"FCRAzimuth('{Lua.Number(azimuth)}')");
+        return new Condition("FCRAzimuth", Lua.Number(azimuth));
     }
 
     private Condition FCRBars(int bars)
     {
-        return new Condition($"FCRBars('{Lua.Number(bars)}')");
+        return new Condition("FCRBars", Lua.Number(bars));
     }
 
     private Condition FCRRange(int range)
     {
-        return new Condition($"FCRRange('{Lua.Number(range)}')");
+        return new Condition("FCRRange", Lua.Number(range));
     }
 
     private Condition FCRBRABoxed(bool enableBRA)
     {
-        return new Condition($"FCRBRABoxed({Lua.Bool(enableBRA)})");
+        return new Condition("FCRBRABoxed", enableBRA);
     }
 
     private Condition FCRRWRBoxed(bool enableRWR)
     {
-        return new Condition($"FCRRWRBoxed({Lua.Bool(enableRWR)})");
+        return new Condition("FCRRWRBoxed", enableRWR);
     }
 
     private Condition FCRDeclutter(string declutterMode)
     {
-        return new Condition($"FCRDeclutter('{declutterMode}')");
+        return new Condition("FCRDeclutter", declutterMode);
     }
 }

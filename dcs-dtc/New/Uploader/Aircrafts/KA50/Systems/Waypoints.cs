@@ -13,7 +13,7 @@ public partial class KA50Uploader
             return;
         }
 
-        var entries = new List<string>();
+        var entries = new List<Statement>();
         foreach (
             var wpt in config
                 .Waypoints.Waypoints.Where(wpt =>
@@ -36,9 +36,7 @@ public partial class KA50Uploader
             lat = lat.TrimStart('-');
             lon = lon.TrimStart('-');
 
-            entries.Add(
-                $"EnterWaypoint({Lua.Number(wpt.Sequence)}, \"{lat}\", {Lua.Number(latNeg)}, \"{lon}\", {Lua.Number(lonNeg)})"
-            );
+            entries.Add(Call("EnterWaypoint", wpt.Sequence, lat, latNeg, lon, lonNeg));
         }
 
         if (entries.Count == 0)
@@ -46,11 +44,8 @@ public partial class KA50Uploader
             return;
         }
 
-        Cmd(new CustomCommand("BeginWaypointUpload()"));
-        foreach (var entry in entries)
-        {
-            Cmd(new CustomCommand(entry));
-        }
-        Cmd(new CustomCommand("EndWaypointUpload()"));
+        Cmd(Call("BeginWaypointUpload"));
+        Cmd(entries.ToArray());
+        Cmd(Call("EndWaypointUpload"));
     }
 }

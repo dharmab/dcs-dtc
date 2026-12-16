@@ -10,14 +10,11 @@ namespace DTC.Tests;
 internal static class Snapshot
 {
     /// <summary>
-    /// Compares a Lua script line by line. Leading and trailing whitespace and blank lines are
-    /// ignored, because the uploaders indent the script with the indentation of their source code
-    /// and Lua ignores it.
+    /// Compares a Lua script to the snapshot <c>name.lua</c>, including its indentation.
     /// </summary>
     public static void MatchLua(string actual, string name, [CallerFilePath] string callerPath = "")
     {
-        var lines = SplitLines(actual).Select(line => line.Trim()).Where(line => line.Length > 0);
-        Match(string.Join("\n", lines) + "\n", name + ".lua", callerPath);
+        Match(string.Join("\n", SplitLines(actual)), name + ".lua", callerPath);
     }
 
     public static void MatchText(

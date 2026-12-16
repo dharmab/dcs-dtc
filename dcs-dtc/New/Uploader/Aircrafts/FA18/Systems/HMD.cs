@@ -14,7 +14,7 @@ public partial class FA18Uploader
         }
 
         Loop(RightMFDSUPT(), RMFD.OSB18);
-        StartIf(HMDOn());
+        If(HMDOn(), () =>
         {
             Cmd(RMFD.OSB03);
 
@@ -63,31 +63,34 @@ public partial class FA18Uploader
 
             Loop(RightMFDSUPT(), RMFD.OSB18);
             Cmd(RMFD.OSB15); //FCS
-        }
-        EndIf();
+        });
     }
 
     private Condition HMDOn()
     {
-        return new Condition($"HMDOn()");
+        return new Condition("HMDOn");
     }
 
     private Condition HMDMode(string mode)
     {
-        return new Condition($"HMDMode('{mode}')");
+        return new Condition("HMDMode", mode);
     }
 
-    private CustomCommand BoxHMDSetting(string setting, string expected, Command btn)
+    private Statement BoxHMDSetting(string setting, string expected, Command btn)
     {
-        var device = RMFD.Id;
-        var down = RMFD.OSB04.Id;
-        var right = RMFD.OSB07.Id;
-        var delay = Lua.Number(BaseDelay * RMFD.OSB04.DelayFactor);
-        var post = Lua.Number(BaseDelay * RMFD.OSB04.PostDelayFactor);
-        var act = Lua.Number(RMFD.OSB04.Activation);
-
-        return new CustomCommand(
-            $"BoxHMDSetting('{setting}', '{expected}', {device}, {down}, {right}, {delay}, {act}, {post}, {btn.Id})"
+        var down = RMFD.OSB04;
+        var right = RMFD.OSB07;
+        return Call(
+            "BoxHMDSetting",
+            setting,
+            expected,
+            RMFD.Id,
+            down.Id,
+            right.Id,
+            BaseDelay * down.DelayFactor,
+            down.Activation,
+            BaseDelay * down.PostDelayFactor,
+            btn.Id
         );
     }
 }

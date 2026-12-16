@@ -56,10 +56,10 @@ public partial class FA18Uploader
     {
         SetLeftMFDTac();
 
-        StartIf(FLIRAvailable());
+        If(FLIRAvailable(), () =>
         {
             Cmd(LMFD.OSB06);
-            StartIf(FLIROn());
+            If(FLIROn(), () =>
             {
                 Cmd(LMFD.OSB14);
                 Cmd(UFC.OPT1);
@@ -70,10 +70,8 @@ public partial class FA18Uploader
                 Cmd(Digits(UFC.D, misc.LSTCode));
                 Cmd(UFC.ENT);
                 Cmd(LMFD.OSB14);
-            }
-            EndIf();
-        }
-        EndIf();
+            });
+        });
     }
 
     private void BuildRadarWarn(MiscSystem misc)
@@ -133,22 +131,27 @@ public partial class FA18Uploader
 
     private Condition FLIRAvailable()
     {
-        return new Condition($"FLIRAvailable()");
+        return new Condition("FLIRAvailable");
     }
 
     private Condition FLIROn()
     {
-        return new Condition($"FLIROn()");
+        return new Condition("FLIROn");
     }
 
-    private CustomCommand SetBingo(int bingo)
+    private Statement SetBingo(int bingo)
     {
         var inc = IFEI.UP;
         var dec = IFEI.DOWN;
-        var delay = Lua.Number(BaseDelay * inc.DelayFactor);
-        var postDelay = Lua.Number(BaseDelay * inc.PostDelayFactor);
-        return new CustomCommand(
-            $"SetBingo({Lua.Number(bingo)}, {IFEI.Id}, {inc.Id}, {dec.Id}, {delay}, {Lua.Number(inc.Activation)}, {postDelay})"
+        return Call(
+            "SetBingo",
+            bingo,
+            IFEI.Id,
+            inc.Id,
+            dec.Id,
+            BaseDelay * inc.DelayFactor,
+            inc.Activation,
+            BaseDelay * inc.PostDelayFactor
         );
     }
 }

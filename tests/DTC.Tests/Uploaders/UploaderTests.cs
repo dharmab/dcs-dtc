@@ -103,7 +103,7 @@ public class UploaderTests
         var script = UploadScript.Generate(cfg);
 
         Assert.NotNull(script);
-        Assert.Contains("setType(3,0,1)", script);
+        Assert.Contains("setType(3, 0, 1)", script);
         Assert.DoesNotContain("setType(2,", script);
     }
 
@@ -264,6 +264,6 @@ public class UploaderTests
 
         var script = UploadScript.Generate(cfg);
 
-        Snapshot.MatchLua(script ?? "-- no script", "new-" + aircraft);
+        Snapshot.MatchLua(script ?? "-- no script\n", "new-" + aircraft);
     }
 }

@@ -20,19 +20,19 @@ public partial class AH64DUploader
         ToggleButton(display, tsd.ShowCentered, "PB9_21_b", display.R3);
 
         Cmd(display.B4);
-        IfNot(
-            LabelEqual(display, "PB23_15", GetMapType(tsd.MapType)),
+        If(
+            !LabelEqual(display, "PB23_15", GetMapType(tsd.MapType)),
             display.L2,
             GetMapTypeButton(display, tsd.MapType)
         );
-        IfNot(
-            LabelEqual(display, "PB11_7", GetMapOrientation(tsd.MapOrientation)),
+        If(
+            !LabelEqual(display, "PB11_7", GetMapOrientation(tsd.MapOrientation)),
             display.R5,
             GetMapOrientationButton(display, tsd.MapOrientation)
         );
         ToggleButton(display, tsd.MapShowGrid, "PB5_23_b", display.T5);
-        IfNot(
-            LabelEqual(display, "PB21_31", GetMapColorBand(tsd.MapElevationColorBand)),
+        If(
+            !LabelEqual(display, "PB21_31", GetMapColorBand(tsd.MapElevationColorBand)),
             display.L4,
             GetMapColorBandButton(display, tsd.MapElevationColorBand)
         );
@@ -186,7 +186,7 @@ public partial class AH64DUploader
     {
         if (condition)
         {
-            IfNot(LabelEqual(display, label, ""), command);
+            If(!LabelEqual(display, label, ""), command);
         }
         else
         {
@@ -196,6 +196,6 @@ public partial class AH64DUploader
 
     private Condition LabelEqual(MFDDevice display, string label, string value)
     {
-        return new Condition($"LabelEqual('{display.Name}', '{label}', '{value}')");
+        return new Condition("LabelEqual", display.Name, label, value);
     }
 }

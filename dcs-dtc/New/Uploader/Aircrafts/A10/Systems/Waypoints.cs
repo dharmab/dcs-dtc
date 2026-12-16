@@ -18,7 +18,7 @@ public partial class A10Uploader
     /// <summary>
     /// Returns the CDU key for a character, or null for a character without a key.
     /// </summary>
-    private ICommand? CduKey(char c)
+    private Command? CduKey(char c)
     {
         return c switch
         {
@@ -35,7 +35,7 @@ public partial class A10Uploader
         Cmd(SYS.BTN_WP);
         Cmd(SYS.CDU_LSK_L3);
 
-        Cmd(new CustomCommand($"SetInputFormat()"));
+        Cmd(Call("SetInputFormat"));
 
         var maxW = 0;
         foreach (var wpt in wptList.Waypoints)
@@ -48,7 +48,7 @@ public partial class A10Uploader
 
         if (maxW > 0)
         {
-            Cmd(new CustomCommand($"SetReqWptQty({Lua.Number(maxW)})"));
+            Cmd(Call("SetReqWptQty", maxW));
         }
 
         foreach (var wpt in wptList.Waypoints)

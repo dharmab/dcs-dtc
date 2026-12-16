@@ -52,7 +52,7 @@ public partial class CH47FUploader
             && !string.IsNullOrEmpty(radio.SelectedFrequency)
         )
         {
-            Cmd(new CustomCommand($"SetV3(\"" + radio.SelectedFrequency + "\")"));
+            Cmd(Call("SetV3", radio.SelectedFrequency));
         }
 
         var inPage = 1;
