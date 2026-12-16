@@ -12,6 +12,31 @@
       "DelayFactor": -1,
       "PostDelayFactor": 0,
       "Activation": 0.2
+    },
+    // Only DTC_CH47F_ExecCmd_SetV3 turns the frequency knobs, from left to right.
+    "FREQ_KNOB1": {
+      "Id": 3009,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 0.1
+    },
+    "FREQ_KNOB2": {
+      "Id": 3011,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 0.1
+    },
+    "FREQ_KNOB3": {
+      "Id": 3013,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 0.1
+    },
+    "FREQ_KNOB4": {
+      "Id": 3015,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 0.25
     }
   },
   "CDU": {

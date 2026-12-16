@@ -11,6 +11,8 @@ local socket = require("socket")
 DTC_logFile = io.open(lfs.writedir() .. [[Logs\DCSDTC.log]], "w")
 
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
+-- The aircraft scripts read device and command IDs from DTC_Devices.
+dofile(lfs.writedir() .. "Scripts/DCSDTC/devices.lua")
 dofile(lfs.writedir() .. "Scripts/DCSDTC/f16Functions.lua")
 dofile(lfs.writedir() .. "Scripts/DCSDTC/f18Functions.lua")
 dofile(lfs.writedir() .. "Scripts/DCSDTC/f15EFunctions.lua")

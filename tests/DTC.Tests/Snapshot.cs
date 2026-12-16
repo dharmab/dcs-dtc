@@ -3,7 +3,8 @@ using System.Runtime.CompilerServices;
 namespace DTC.Tests;
 
 /// <summary>
-/// Compares output to a file in the Snapshots folder next to the calling test.
+/// Compares output to a file in the Snapshots folder next to the calling test, or to another
+/// file in the repository.
 /// Set the UPDATE_SNAPSHOTS environment variable to 1 to write the output to the file instead.
 /// Review the diff of the snapshot files before you commit them.
 /// </summary>
@@ -26,15 +27,38 @@ internal static class Snapshot
         Match(string.Join("\n", SplitLines(actual)), fileName, callerPath);
     }
 
+    /// <summary>
+    /// Compares text to a file in the repository, such as a generated script that the app
+    /// installs. <paramref name="relativePath"/> is relative to the repository root and uses
+    /// forward slashes.
+    /// </summary>
+    public static void MatchRepositoryFile(string actual, string relativePath)
+    {
+        var path = Path.Combine(RepositoryRoot(), relativePath);
+        MatchPath(string.Join("\n", SplitLines(actual)), path);
+    }
+
+    /// <summary>
+    /// Returns the repository root. This file is in tests/DTC.Tests, and the compiler sets
+    /// <paramref name="thisPath"/> to its path.
+    /// </summary>
+    private static string RepositoryRoot([CallerFilePath] string thisPath = "")
+    {
+        return Path.GetFullPath(Path.Combine(Path.GetDirectoryName(thisPath)!, "..", ".."));
+    }
+
     private static void Match(string actual, string fileName, string callerPath)
     {
         var dir = Path.Combine(Path.GetDirectoryName(callerPath)!, "Snapshots");
-        var path = Path.Combine(dir, fileName);
+        MatchPath(actual, Path.Combine(dir, fileName));
+    }
 
+    private static void MatchPath(string actual, string path)
+    {
         var update = Environment.GetEnvironmentVariable("UPDATE_SNAPSHOTS") == "1";
         if (update)
         {
-            Directory.CreateDirectory(dir);
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             File.WriteAllText(path, actual);
             return;
         }

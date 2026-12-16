@@ -72,6 +72,10 @@ The scripts and stubs declare types with [LuaLS annotations](https://luals.githu
 
 The C# uploaders call `DTC_<aircraft>_ExecCmd_*` and `DTC_<aircraft>_CheckCondition_*` by name, so renaming one of these functions breaks the upload.
 
+Each aircraft's `dcs-dtc/New/Uploader/Aircrafts/*/*Uploader.json` lists the DCS device and command IDs of its cockpit controls. A source generator in `DTCCodeGenerator` creates a C# class for each device. `dcs-dtc/DCS/DCSDTC/devices.lua` contains the same IDs in the global table `DTC_Devices`, which `DCSDTC.lua` loads before the aircraft scripts. Use these IDs in the scripts instead of numbers, such as `DTC_ExecCommand(DTC_Devices.C130.CNI.Id, DTC_Devices.C130.CNI.LSK_L1, 150, 1, 100)`. lua-language-server reports a device or command that isn't in the file. To press a control that isn't in the JSON file, add it there, even if no C# uploader presses it.
+
+`tests/DTC.Tests/Uploaders/DevicesLuaTests.cs` writes `devices.lua`. After you change a JSON file, run `UPDATE_SNAPSHOTS=1 make test-cs` to write it again. Otherwise, the C# tests fail.
+
 `.luarc.json` doesn't enable lua-language-server's `codestyle-check` diagnostic. StyLua formats the scripts, and `codestyle-check` reports some of StyLua's output as errors, such as the indent of a continued line. With both enabled, `make format` would write code that `make lint-lua` rejects.
 
 `make lint-lua` also checks the C# uploader snapshots against the annotations, with the configuration in `tests/lua/snapshots.luarc.json`. It reports a call with an argument of the wrong type, a missing argument, or a table without a required field. If you change what a C# uploader passes to a Lua function, update the function's annotations.

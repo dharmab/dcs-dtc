@@ -12,6 +12,44 @@
       "DelayFactor": -1,
       "PostDelayFactor": 2,
       "Activation": 0.2
+    },
+    // Only DTC_A10_ExecCmd_SetFreq turns the frequency knobs, from left to right, and only
+    // DTC_A10_ExecCmd_SetPreset turns the channel knob.
+    "FREQ_KNOB1": {
+      "Id": 3045,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 1
+    },
+    "FREQ_KNOB2": {
+      "Id": 3046,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 1
+    },
+    "FREQ_KNOB3": {
+      "Id": 3047,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 1
+    },
+    "FREQ_KNOB4": {
+      "Id": 3048,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 1
+    },
+    "FREQ_KNOB5": {
+      "Id": 3049,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 1
+    },
+    "CHANNEL_KNOB": {
+      "Id": 3027,
+      "DelayFactor": -1,
+      "PostDelayFactor": 0,
+      "Activation": 1
     }
   },
 

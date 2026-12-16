@@ -1,5 +1,7 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
+local CNI = DTC_Devices.C130.CNI
+
 ---Return the first line of `txt` that ends with `suffix`, without trailing whitespace, or nil if
 ---no line does.
 ---@param txt string
@@ -30,8 +32,8 @@ local function findIndicatorByLineSuffix(deviceid, txttofind)
     return ""
 end
 
----Read the CNI page number from the line that ends with "/10", and press command 3027 once for
----each page after page 1.
+---Read the CNI page number from the line that ends with "/10", and press PREV PAGE once for each
+---page after page 1.
 ---@return true
 function DTC_C130_ExecCmd_SetCNIPage1()
     local str1 = findIndicatorByLineSuffix(8, "/10")
@@ -45,7 +47,7 @@ function DTC_C130_ExecCmd_SetCNIPage1()
     end
 
     for _ = 2, curPsl do
-        DTC_ExecCommand(25, 3027, 150, 1, 100)
+        DTC_ExecCommand(CNI.Id, CNI.PrevPage, 150, 1, 100)
     end
 
     return true
@@ -57,16 +59,16 @@ function DTC_C130_ExecCmd_PreWaypointSafety()
     DTC_C130_ExecCmd_SetCNIPage1()
 
     -- Hold CLR for 5 seconds to clear any pending scratchpad input.
-    DTC_ExecCommand(25, 3029, -1, 1, 0)
+    DTC_ExecCommand(CNI.Id, CNI.CLR, -1, 1, 0)
     DTC_Wait(5000)
-    DTC_ExecCommand(25, 3029, -1, -1, 0)
+    DTC_ExecCommand(CNI.Id, CNI.CLR, -1, -1, 0)
 
     -- Requested cleanup sequence before waypoint entry.
-    DTC_ExecCommand(25, 3019, 150, 1, 100) -- LEGS
-    DTC_ExecCommand(25, 3012, 150, 1, 100) -- LSK R6
-    DTC_ExecCommand(25, 3028, 150, 1, 100) -- DEL
-    DTC_ExecCommand(25, 3001, 150, 1, 100) -- LSK L1
-    DTC_ExecCommand(25, 3029, 150, 1, 100) -- CLR
+    DTC_ExecCommand(CNI.Id, CNI.Legs, 150, 1, 100)
+    DTC_ExecCommand(CNI.Id, CNI.LSK_R6, 150, 1, 100)
+    DTC_ExecCommand(CNI.Id, CNI.DEL, 150, 1, 100)
+    DTC_ExecCommand(CNI.Id, CNI.LSK_L1, 150, 1, 100)
+    DTC_ExecCommand(CNI.Id, CNI.CLR, 150, 1, 100)
 
     return true
 end

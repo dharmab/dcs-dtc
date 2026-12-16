@@ -1,5 +1,7 @@
 dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 
+local MPCD = DTC_Devices.AV8B.MPCD
+
 ---@return DTCDisplay
 function DTC_AV8B_GetLeftmMFD()
     return DTC_ParseDisplay(3)
@@ -17,10 +19,10 @@ local function setLeftMfdOnce()
 
     local str2 = table["PB02"] or "" -- jeie e tai langas su FEHSD
     if DTC_trim(str2) == "E" then
-        DTC_ExecCommand(26, 3201, 150, 1, 100)
+        DTC_ExecCommand(MPCD.Id, MPCD.L2, 150, 1, 100)
         return false
     else
-        DTC_ExecCommand(26, 3217, 150, 1, 150)
+        DTC_ExecCommand(MPCD.Id, MPCD.L18, 150, 1, 150)
     end
     return false
 end
