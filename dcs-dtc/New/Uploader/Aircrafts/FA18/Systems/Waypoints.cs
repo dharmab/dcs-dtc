@@ -273,12 +273,12 @@ public partial class FA18Uploader
 
     private Condition IsSequenceSelected(int sequence)
     {
-        return new Condition("SequenceSelected", Lua.Number(sequence));
+        return new Condition("SequenceSelected", sequence);
     }
 
     private Condition IsInSequence(int wpt)
     {
-        return new Condition("InSequence", Lua.Number(wpt));
+        return new Condition("InSequence", wpt);
     }
 
     private Statement GoToWaypoint(int sequence)

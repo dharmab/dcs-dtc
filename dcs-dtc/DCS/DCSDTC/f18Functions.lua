@@ -178,10 +178,11 @@ end
 
 -- # FCR #
 
+---@param aging number
 function DTC_FA18C_CheckCondition_FCRAging(aging)
     local table = DTC_GetDisplay(3)
     local str = table["TargetAging_Main.2._1__id:7.1"] or ""
-    if str == aging then
+    if str == tostring(aging) then
         return true
     end
     return false
@@ -202,30 +203,33 @@ function DTC_FA18C_CheckCondition_FCRPRF(prf)
     return false
 end
 
+---@param az number
 function DTC_FA18C_CheckCondition_FCRAzimuth(az)
     local table = DTC_GetDisplay(3)
     local str = table["RWS_PB.2.AzimuthScan_Main.2.140°_1__id:31.1"] or ""
     str = str:gsub("°", "")
-    if str == az then
+    if str == tostring(az) then
         return true
     end
     return false
 end
 
+---@param bars number
 function DTC_FA18C_CheckCondition_FCRBars(bars)
     local table = DTC_GetDisplay(3)
     local str = table["ElevBarScan_Main.2.1B_1__id:3.1"] or ""
     str = str:gsub("B", "")
-    if str == bars then
+    if str == tostring(bars) then
         return true
     end
     return false
 end
 
+---@param range number
 function DTC_FA18C_CheckCondition_FCRRange(range)
     local table = DTC_GetDisplay(3)
     local str = table["RadarRange_VS_scaleMax.1"] or ""
-    if str == range then
+    if str == tostring(range) then
         return true
     end
     return false
@@ -394,10 +398,11 @@ function DTC_FA18C_CheckCondition_IsTargetOfOpportunity()
     return false
 end
 
+---@param station number
 function DTC_FA18C_CheckCondition_InPPStation(station)
     local table = DTC_GetDisplay(2)
     local str = table["Station_JDAM.2.CurrStation_JDAM.1"] or ""
-    if str == station then
+    if str == tostring(station) then
         return true
     end
     return false
@@ -537,23 +542,25 @@ function DTC_FA18C_CheckCondition_NotBullseye()
     return false
 end
 
+---@param seq number
 function DTC_FA18C_CheckCondition_SequenceSelected(seq)
     local table = DTC_GetDisplay(3)
     local str = table["_1__id:20.4"] or ""
     local box = table["_1_box__id:21.1"]
 
-    if str == seq and box == "" then
+    if str == tostring(seq) and box == "" then
         return true
     end
     return false
 end
 
+---@param i number
 function DTC_FA18C_CheckCondition_InSequence(i)
     local table = DTC_FA18C_GetRightDDI()
     local str = table["WYPT_SequenceData"]
     local noSpaces = str:gsub("%s+", "")
     for token in string.gmatch(noSpaces, "[^-]+") do
-        if token == i then
+        if token == tostring(i) then
             return true
         end
     end

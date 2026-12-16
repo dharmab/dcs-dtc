@@ -86,11 +86,11 @@ public partial class F16Uploader
                     Cmd(UFC.UP);
                     if (tdoa == true)
                     {
-                        If(TDOA(Lua.Number(i + 1), ""), UFC.D1);
+                        If(TDOA(i + 1, ""), UFC.D1);
                     }
                     else
                     {
-                        If(TDOA(Lua.Number(i + 1), "T"), UFC.D1);
+                        If(TDOA(i + 1, "T"), UFC.D1);
                     }
 
                     Cmd(UFC.DOWN);
@@ -140,7 +140,7 @@ public partial class F16Uploader
         return new Condition("FlightLead", status);
     }
 
-    private Condition TDOA(string position, string status)
+    private Condition TDOA(int position, string status)
     {
         return new Condition("TDOA", position, status);
     }

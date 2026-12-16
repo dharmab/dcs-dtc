@@ -57,7 +57,7 @@ public partial class FA18Uploader
 
     private Condition FCRAging(int aging)
     {
-        return new Condition("FCRAging", Lua.Number(aging));
+        return new Condition("FCRAging", aging);
     }
 
     private Condition FCRPRF(string v)
@@ -67,17 +67,17 @@ public partial class FA18Uploader
 
     private Condition FCRAzimuth(int azimuth)
     {
-        return new Condition("FCRAzimuth", Lua.Number(azimuth));
+        return new Condition("FCRAzimuth", azimuth);
     }
 
     private Condition FCRBars(int bars)
     {
-        return new Condition("FCRBars", Lua.Number(bars));
+        return new Condition("FCRBars", bars);
     }
 
     private Condition FCRRange(int range)
     {
-        return new Condition("FCRRange", Lua.Number(range));
+        return new Condition("FCRRange", range);
     }
 
     private Condition FCRBRABoxed(bool enableBRA)

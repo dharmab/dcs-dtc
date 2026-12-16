@@ -232,7 +232,7 @@ public partial class FA18Uploader
 
     private Condition IsStationSelected(int station)
     {
-        return new Condition("StationSelected", Lua.Number(station));
+        return new Condition("StationSelected", station);
     }
 
     private Condition IsTargetOfOpportunity()
@@ -242,12 +242,12 @@ public partial class FA18Uploader
 
     private Condition IsInPPStation(int station)
     {
-        return new Condition("InPPStation", Lua.Number(station));
+        return new Condition("InPPStation", station);
     }
 
     private Condition IsPPNotSelected(int pp)
     {
-        return new Condition("IsPPNotSelected", Lua.Number(pp));
+        return new Condition("IsPPNotSelected", pp);
     }
 
     private Statement SelectStore(string store)

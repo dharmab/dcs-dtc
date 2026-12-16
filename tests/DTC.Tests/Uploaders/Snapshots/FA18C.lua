@@ -220,7 +220,7 @@ DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_FA18C_ExecCmd_GoToWaypoint(1, 36, 3022, 3023, 440, 1)
 DTC_ExecCommand(36, 3017, 220, 1, 220)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_SequenceSelected("1") then
+    if DTC_FA18C_CheckCondition_SequenceSelected(1) then
         break
     end
     DTC_ExecCommand(36, 3025, 220, 1, 220)
@@ -228,410 +228,410 @@ for i = 1, 10 do
     coroutine.yield()
 end
 DTC_ExecCommand(36, 3011, 220, 1, 220)
-if DTC_FA18C_CheckCondition_InSequence("0") then
+if DTC_FA18C_CheckCondition_InSequence(0) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("1") then
+if DTC_FA18C_CheckCondition_InSequence(1) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("2") then
+if DTC_FA18C_CheckCondition_InSequence(2) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("3") then
+if DTC_FA18C_CheckCondition_InSequence(3) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("4") then
+if DTC_FA18C_CheckCondition_InSequence(4) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("5") then
+if DTC_FA18C_CheckCondition_InSequence(5) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("6") then
+if DTC_FA18C_CheckCondition_InSequence(6) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("7") then
+if DTC_FA18C_CheckCondition_InSequence(7) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("8") then
+if DTC_FA18C_CheckCondition_InSequence(8) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("9") then
+if DTC_FA18C_CheckCondition_InSequence(9) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("10") then
+if DTC_FA18C_CheckCondition_InSequence(10) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("11") then
+if DTC_FA18C_CheckCondition_InSequence(11) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("12") then
+if DTC_FA18C_CheckCondition_InSequence(12) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("13") then
+if DTC_FA18C_CheckCondition_InSequence(13) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("14") then
+if DTC_FA18C_CheckCondition_InSequence(14) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("15") then
+if DTC_FA18C_CheckCondition_InSequence(15) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("16") then
+if DTC_FA18C_CheckCondition_InSequence(16) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("17") then
+if DTC_FA18C_CheckCondition_InSequence(17) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("18") then
+if DTC_FA18C_CheckCondition_InSequence(18) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("19") then
+if DTC_FA18C_CheckCondition_InSequence(19) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("20") then
+if DTC_FA18C_CheckCondition_InSequence(20) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("21") then
+if DTC_FA18C_CheckCondition_InSequence(21) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("22") then
+if DTC_FA18C_CheckCondition_InSequence(22) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("23") then
+if DTC_FA18C_CheckCondition_InSequence(23) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("24") then
+if DTC_FA18C_CheckCondition_InSequence(24) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("25") then
+if DTC_FA18C_CheckCondition_InSequence(25) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("26") then
+if DTC_FA18C_CheckCondition_InSequence(26) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("27") then
+if DTC_FA18C_CheckCondition_InSequence(27) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("28") then
+if DTC_FA18C_CheckCondition_InSequence(28) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("29") then
+if DTC_FA18C_CheckCondition_InSequence(29) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("30") then
+if DTC_FA18C_CheckCondition_InSequence(30) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("31") then
+if DTC_FA18C_CheckCondition_InSequence(31) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("32") then
+if DTC_FA18C_CheckCondition_InSequence(32) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("33") then
+if DTC_FA18C_CheckCondition_InSequence(33) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("34") then
+if DTC_FA18C_CheckCondition_InSequence(34) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("35") then
+if DTC_FA18C_CheckCondition_InSequence(35) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("36") then
+if DTC_FA18C_CheckCondition_InSequence(36) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("37") then
+if DTC_FA18C_CheckCondition_InSequence(37) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("38") then
+if DTC_FA18C_CheckCondition_InSequence(38) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("39") then
+if DTC_FA18C_CheckCondition_InSequence(39) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("40") then
+if DTC_FA18C_CheckCondition_InSequence(40) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("41") then
+if DTC_FA18C_CheckCondition_InSequence(41) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("42") then
+if DTC_FA18C_CheckCondition_InSequence(42) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("43") then
+if DTC_FA18C_CheckCondition_InSequence(43) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("44") then
+if DTC_FA18C_CheckCondition_InSequence(44) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("45") then
+if DTC_FA18C_CheckCondition_InSequence(45) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("46") then
+if DTC_FA18C_CheckCondition_InSequence(46) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("47") then
+if DTC_FA18C_CheckCondition_InSequence(47) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("48") then
+if DTC_FA18C_CheckCondition_InSequence(48) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("49") then
+if DTC_FA18C_CheckCondition_InSequence(49) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("50") then
+if DTC_FA18C_CheckCondition_InSequence(50) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("51") then
+if DTC_FA18C_CheckCondition_InSequence(51) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("52") then
+if DTC_FA18C_CheckCondition_InSequence(52) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("53") then
+if DTC_FA18C_CheckCondition_InSequence(53) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("54") then
+if DTC_FA18C_CheckCondition_InSequence(54) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("55") then
+if DTC_FA18C_CheckCondition_InSequence(55) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("56") then
+if DTC_FA18C_CheckCondition_InSequence(56) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("57") then
+if DTC_FA18C_CheckCondition_InSequence(57) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("58") then
+if DTC_FA18C_CheckCondition_InSequence(58) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("59") then
+if DTC_FA18C_CheckCondition_InSequence(59) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
@@ -659,7 +659,7 @@ DTC_ExecCommand(25, 3023, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_SequenceSelected("2") then
+    if DTC_FA18C_CheckCondition_SequenceSelected(2) then
         break
     end
     DTC_ExecCommand(36, 3025, 220, 1, 220)
@@ -667,410 +667,410 @@ for i = 1, 10 do
     coroutine.yield()
 end
 DTC_ExecCommand(36, 3011, 220, 1, 220)
-if DTC_FA18C_CheckCondition_InSequence("0") then
+if DTC_FA18C_CheckCondition_InSequence(0) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("1") then
+if DTC_FA18C_CheckCondition_InSequence(1) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("2") then
+if DTC_FA18C_CheckCondition_InSequence(2) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("3") then
+if DTC_FA18C_CheckCondition_InSequence(3) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("4") then
+if DTC_FA18C_CheckCondition_InSequence(4) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("5") then
+if DTC_FA18C_CheckCondition_InSequence(5) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("6") then
+if DTC_FA18C_CheckCondition_InSequence(6) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("7") then
+if DTC_FA18C_CheckCondition_InSequence(7) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("8") then
+if DTC_FA18C_CheckCondition_InSequence(8) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("9") then
+if DTC_FA18C_CheckCondition_InSequence(9) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("10") then
+if DTC_FA18C_CheckCondition_InSequence(10) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("11") then
+if DTC_FA18C_CheckCondition_InSequence(11) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("12") then
+if DTC_FA18C_CheckCondition_InSequence(12) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("13") then
+if DTC_FA18C_CheckCondition_InSequence(13) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("14") then
+if DTC_FA18C_CheckCondition_InSequence(14) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("15") then
+if DTC_FA18C_CheckCondition_InSequence(15) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("16") then
+if DTC_FA18C_CheckCondition_InSequence(16) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("17") then
+if DTC_FA18C_CheckCondition_InSequence(17) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("18") then
+if DTC_FA18C_CheckCondition_InSequence(18) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("19") then
+if DTC_FA18C_CheckCondition_InSequence(19) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("20") then
+if DTC_FA18C_CheckCondition_InSequence(20) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("21") then
+if DTC_FA18C_CheckCondition_InSequence(21) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("22") then
+if DTC_FA18C_CheckCondition_InSequence(22) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("23") then
+if DTC_FA18C_CheckCondition_InSequence(23) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("24") then
+if DTC_FA18C_CheckCondition_InSequence(24) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("25") then
+if DTC_FA18C_CheckCondition_InSequence(25) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("26") then
+if DTC_FA18C_CheckCondition_InSequence(26) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("27") then
+if DTC_FA18C_CheckCondition_InSequence(27) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("28") then
+if DTC_FA18C_CheckCondition_InSequence(28) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("29") then
+if DTC_FA18C_CheckCondition_InSequence(29) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("30") then
+if DTC_FA18C_CheckCondition_InSequence(30) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("31") then
+if DTC_FA18C_CheckCondition_InSequence(31) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("32") then
+if DTC_FA18C_CheckCondition_InSequence(32) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("33") then
+if DTC_FA18C_CheckCondition_InSequence(33) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("34") then
+if DTC_FA18C_CheckCondition_InSequence(34) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("35") then
+if DTC_FA18C_CheckCondition_InSequence(35) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("36") then
+if DTC_FA18C_CheckCondition_InSequence(36) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("37") then
+if DTC_FA18C_CheckCondition_InSequence(37) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("38") then
+if DTC_FA18C_CheckCondition_InSequence(38) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("39") then
+if DTC_FA18C_CheckCondition_InSequence(39) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("40") then
+if DTC_FA18C_CheckCondition_InSequence(40) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("41") then
+if DTC_FA18C_CheckCondition_InSequence(41) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("42") then
+if DTC_FA18C_CheckCondition_InSequence(42) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("43") then
+if DTC_FA18C_CheckCondition_InSequence(43) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("44") then
+if DTC_FA18C_CheckCondition_InSequence(44) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("45") then
+if DTC_FA18C_CheckCondition_InSequence(45) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("46") then
+if DTC_FA18C_CheckCondition_InSequence(46) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("47") then
+if DTC_FA18C_CheckCondition_InSequence(47) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("48") then
+if DTC_FA18C_CheckCondition_InSequence(48) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("49") then
+if DTC_FA18C_CheckCondition_InSequence(49) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("50") then
+if DTC_FA18C_CheckCondition_InSequence(50) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("51") then
+if DTC_FA18C_CheckCondition_InSequence(51) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("52") then
+if DTC_FA18C_CheckCondition_InSequence(52) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("53") then
+if DTC_FA18C_CheckCondition_InSequence(53) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("54") then
+if DTC_FA18C_CheckCondition_InSequence(54) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("55") then
+if DTC_FA18C_CheckCondition_InSequence(55) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("56") then
+if DTC_FA18C_CheckCondition_InSequence(56) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("57") then
+if DTC_FA18C_CheckCondition_InSequence(57) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("58") then
+if DTC_FA18C_CheckCondition_InSequence(58) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("59") then
+if DTC_FA18C_CheckCondition_InSequence(59) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
@@ -1093,7 +1093,7 @@ DTC_ExecCommand(25, 3023, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_SequenceSelected("3") then
+    if DTC_FA18C_CheckCondition_SequenceSelected(3) then
         break
     end
     DTC_ExecCommand(36, 3025, 220, 1, 220)
@@ -1101,410 +1101,410 @@ for i = 1, 10 do
     coroutine.yield()
 end
 DTC_ExecCommand(36, 3011, 220, 1, 220)
-if DTC_FA18C_CheckCondition_InSequence("0") then
+if DTC_FA18C_CheckCondition_InSequence(0) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("1") then
+if DTC_FA18C_CheckCondition_InSequence(1) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("2") then
+if DTC_FA18C_CheckCondition_InSequence(2) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("3") then
+if DTC_FA18C_CheckCondition_InSequence(3) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("4") then
+if DTC_FA18C_CheckCondition_InSequence(4) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("5") then
+if DTC_FA18C_CheckCondition_InSequence(5) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("6") then
+if DTC_FA18C_CheckCondition_InSequence(6) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("7") then
+if DTC_FA18C_CheckCondition_InSequence(7) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("8") then
+if DTC_FA18C_CheckCondition_InSequence(8) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("9") then
+if DTC_FA18C_CheckCondition_InSequence(9) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("10") then
+if DTC_FA18C_CheckCondition_InSequence(10) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("11") then
+if DTC_FA18C_CheckCondition_InSequence(11) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("12") then
+if DTC_FA18C_CheckCondition_InSequence(12) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("13") then
+if DTC_FA18C_CheckCondition_InSequence(13) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("14") then
+if DTC_FA18C_CheckCondition_InSequence(14) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("15") then
+if DTC_FA18C_CheckCondition_InSequence(15) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("16") then
+if DTC_FA18C_CheckCondition_InSequence(16) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("17") then
+if DTC_FA18C_CheckCondition_InSequence(17) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("18") then
+if DTC_FA18C_CheckCondition_InSequence(18) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("19") then
+if DTC_FA18C_CheckCondition_InSequence(19) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("20") then
+if DTC_FA18C_CheckCondition_InSequence(20) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("21") then
+if DTC_FA18C_CheckCondition_InSequence(21) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("22") then
+if DTC_FA18C_CheckCondition_InSequence(22) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("23") then
+if DTC_FA18C_CheckCondition_InSequence(23) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("24") then
+if DTC_FA18C_CheckCondition_InSequence(24) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("25") then
+if DTC_FA18C_CheckCondition_InSequence(25) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("26") then
+if DTC_FA18C_CheckCondition_InSequence(26) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("27") then
+if DTC_FA18C_CheckCondition_InSequence(27) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("28") then
+if DTC_FA18C_CheckCondition_InSequence(28) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("29") then
+if DTC_FA18C_CheckCondition_InSequence(29) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("30") then
+if DTC_FA18C_CheckCondition_InSequence(30) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("31") then
+if DTC_FA18C_CheckCondition_InSequence(31) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("32") then
+if DTC_FA18C_CheckCondition_InSequence(32) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("33") then
+if DTC_FA18C_CheckCondition_InSequence(33) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("34") then
+if DTC_FA18C_CheckCondition_InSequence(34) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("35") then
+if DTC_FA18C_CheckCondition_InSequence(35) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("36") then
+if DTC_FA18C_CheckCondition_InSequence(36) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("37") then
+if DTC_FA18C_CheckCondition_InSequence(37) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("38") then
+if DTC_FA18C_CheckCondition_InSequence(38) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("39") then
+if DTC_FA18C_CheckCondition_InSequence(39) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("40") then
+if DTC_FA18C_CheckCondition_InSequence(40) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("41") then
+if DTC_FA18C_CheckCondition_InSequence(41) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("42") then
+if DTC_FA18C_CheckCondition_InSequence(42) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("43") then
+if DTC_FA18C_CheckCondition_InSequence(43) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("44") then
+if DTC_FA18C_CheckCondition_InSequence(44) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("45") then
+if DTC_FA18C_CheckCondition_InSequence(45) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("46") then
+if DTC_FA18C_CheckCondition_InSequence(46) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("47") then
+if DTC_FA18C_CheckCondition_InSequence(47) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("48") then
+if DTC_FA18C_CheckCondition_InSequence(48) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("49") then
+if DTC_FA18C_CheckCondition_InSequence(49) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("50") then
+if DTC_FA18C_CheckCondition_InSequence(50) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3018, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("51") then
+if DTC_FA18C_CheckCondition_InSequence(51) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3019, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("52") then
+if DTC_FA18C_CheckCondition_InSequence(52) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3020, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("53") then
+if DTC_FA18C_CheckCondition_InSequence(53) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3021, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("54") then
+if DTC_FA18C_CheckCondition_InSequence(54) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3022, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("55") then
+if DTC_FA18C_CheckCondition_InSequence(55) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("56") then
+if DTC_FA18C_CheckCondition_InSequence(56) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3024, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("57") then
+if DTC_FA18C_CheckCondition_InSequence(57) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3025, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("58") then
+if DTC_FA18C_CheckCondition_InSequence(58) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3026, 55.00, 1, 0)
     DTC_ExecCommand(25, 3029, 110.0, 1, 0)
     DTC_Wait()
 end
-if DTC_FA18C_CheckCondition_InSequence("59") then
+if DTC_FA18C_CheckCondition_InSequence(59) then
     DTC_ExecCommand(25, 3014, 220, 1, 440)
     DTC_ExecCommand(25, 3023, 55.00, 1, 0)
     DTC_ExecCommand(25, 3027, 55.00, 1, 0)
@@ -1580,7 +1580,7 @@ if DTC_FA18C_CheckCondition_RadioGuardDisabled() then
 end
 DTC_ExecCommand(25, 3008, 440, 1, 0)
 for i = 1, 30 do
-    if DTC_FA18C_CheckCondition_InRadioChannel(1, "1") then
+    if DTC_FA18C_CheckCondition_InRadioChannel(1, 1) then
         break
     end
     DTC_ExecCommand(25, 3033, -1, 1, 0)
@@ -1598,7 +1598,7 @@ DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
 for i = 1, 30 do
-    if DTC_FA18C_CheckCondition_InRadioChannel(1, "2") then
+    if DTC_FA18C_CheckCondition_InRadioChannel(1, 2) then
         break
     end
     DTC_ExecCommand(25, 3033, -1, 1, 0)
@@ -1662,21 +1662,21 @@ if DTC_FA18C_CheckCondition_FCRBRABoxed(false) then
 end
 DTC_ExecCommand(36, 3026, 220, 1, 220)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRRange("80") then
+    if DTC_FA18C_CheckCondition_FCRRange(80) then
         break
     end
     DTC_ExecCommand(36, 3021, 220, 1, 220)
     coroutine.yield()
 end
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRBars("4") then
+    if DTC_FA18C_CheckCondition_FCRBars(4) then
         break
     end
     DTC_ExecCommand(36, 3016, 220, 1, 220)
     coroutine.yield()
 end
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRAzimuth("60") then
+    if DTC_FA18C_CheckCondition_FCRAzimuth(60) then
         break
     end
     DTC_ExecCommand(36, 3029, 220, 1, 220)
@@ -1691,7 +1691,7 @@ for i = 1, 10 do
 end
 DTC_ExecCommand(36, 3026, 220, 1, 220)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRAging("16") then
+    if DTC_FA18C_CheckCondition_FCRAging(16) then
         break
     end
     DTC_ExecCommand(36, 3020, 220, 1, 220)
@@ -1702,21 +1702,21 @@ DTC_ExecCommand(36, 3023, 220, 1, 220)
 DTC_Wait(3000)
 DTC_ExecCommand(13, 3009, 220, 1, 220)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRRange("20") then
+    if DTC_FA18C_CheckCondition_FCRRange(20) then
         break
     end
     DTC_ExecCommand(36, 3021, 220, 1, 220)
     coroutine.yield()
 end
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRBars("1") then
+    if DTC_FA18C_CheckCondition_FCRBars(1) then
         break
     end
     DTC_ExecCommand(36, 3016, 220, 1, 220)
     coroutine.yield()
 end
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRAzimuth("20") then
+    if DTC_FA18C_CheckCondition_FCRAzimuth(20) then
         break
     end
     DTC_ExecCommand(36, 3029, 220, 1, 220)
@@ -1731,7 +1731,7 @@ for i = 1, 10 do
 end
 DTC_ExecCommand(36, 3026, 220, 1, 220)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRAging("2") then
+    if DTC_FA18C_CheckCondition_FCRAging(2) then
         break
     end
     DTC_ExecCommand(36, 3020, 220, 1, 220)
@@ -1742,21 +1742,21 @@ DTC_ExecCommand(36, 3023, 220, 1, 220)
 DTC_Wait(3000)
 DTC_ExecCommand(13, 3012, 220, 1, 220)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRRange("40") then
+    if DTC_FA18C_CheckCondition_FCRRange(40) then
         break
     end
     DTC_ExecCommand(36, 3021, 220, 1, 220)
     coroutine.yield()
 end
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRBars("4") then
+    if DTC_FA18C_CheckCondition_FCRBars(4) then
         break
     end
     DTC_ExecCommand(36, 3016, 220, 1, 220)
     coroutine.yield()
 end
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRAzimuth("80") then
+    if DTC_FA18C_CheckCondition_FCRAzimuth(80) then
         break
     end
     DTC_ExecCommand(36, 3029, 220, 1, 220)
@@ -1771,7 +1771,7 @@ for i = 1, 10 do
 end
 DTC_ExecCommand(36, 3026, 220, 1, 220)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_FCRAging("8") then
+    if DTC_FA18C_CheckCondition_FCRAging(8) then
         break
     end
     DTC_ExecCommand(36, 3020, 220, 1, 220)
@@ -1797,13 +1797,13 @@ if DTC_FA18C_CheckCondition_IsTargetOfOpportunity() then
 end
 DTC_ExecCommand(35, 3024, 220, 1, 220)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_InPPStation("2") then
+    if DTC_FA18C_CheckCondition_InPPStation(2) then
         break
     end
     DTC_ExecCommand(35, 3023, 220, 1, 220)
     coroutine.yield()
 end
-if DTC_FA18C_CheckCondition_IsPPNotSelected("1") then
+if DTC_FA18C_CheckCondition_IsPPNotSelected(1) then
     DTC_ExecCommand(35, 3016, 220, 1, 220)
 end
 DTC_ExecCommand(35, 3024, 220, 1, 220)
@@ -1856,7 +1856,7 @@ DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
-if DTC_FA18C_CheckCondition_IsPPNotSelected("3") then
+if DTC_FA18C_CheckCondition_IsPPNotSelected(3) then
     DTC_ExecCommand(35, 3018, 220, 1, 220)
 end
 DTC_ExecCommand(35, 3024, 220, 1, 220)
@@ -1908,13 +1908,13 @@ DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_InPPStation("8") then
+    if DTC_FA18C_CheckCondition_InPPStation(8) then
         break
     end
     DTC_ExecCommand(35, 3023, 220, 1, 220)
     coroutine.yield()
 end
-if DTC_FA18C_CheckCondition_IsPPNotSelected("6") then
+if DTC_FA18C_CheckCondition_IsPPNotSelected(6) then
     DTC_ExecCommand(35, 3021, 220, 1, 220)
 end
 DTC_ExecCommand(35, 3024, 220, 1, 220)
@@ -1978,7 +1978,7 @@ end
 DTC_ExecCommand(35, 3015, 220, 1, 220)
 DTC_FA18C_ExecCmd_SelectStore("SLMR", 35, 3016, 3017, 3018, 3019, 3020, 220, 1)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_StationSelected("3") then
+    if DTC_FA18C_CheckCondition_StationSelected(3) then
         break
     end
     DTC_ExecCommand(35, 3023, 220, 1, 220)
@@ -2060,13 +2060,13 @@ if DTC_FA18C_CheckCondition_IsTargetOfOpportunity() then
 end
 DTC_ExecCommand(35, 3024, 220, 1, 220)
 for i = 1, 10 do
-    if DTC_FA18C_CheckCondition_InPPStation("3") then
+    if DTC_FA18C_CheckCondition_InPPStation(3) then
         break
     end
     DTC_ExecCommand(35, 3023, 220, 1, 220)
     coroutine.yield()
 end
-if DTC_FA18C_CheckCondition_IsPPNotSelected("1") then
+if DTC_FA18C_CheckCondition_IsPPNotSelected(1) then
     DTC_ExecCommand(35, 3016, 220, 1, 220)
 end
 DTC_ExecCommand(35, 3024, 220, 1, 220)

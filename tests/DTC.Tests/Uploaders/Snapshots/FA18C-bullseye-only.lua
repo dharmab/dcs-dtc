@@ -38,7 +38,7 @@ end
 DTC_ExecCommand(36, 3025, 220, 1, 220)
 DTC_ExecCommand(25, 3009, 440, 1, 0)
 for i = 1, 30 do
-    if DTC_FA18C_CheckCondition_InRadioChannel(2, "3") then
+    if DTC_FA18C_CheckCondition_InRadioChannel(2, 3) then
         break
     end
     DTC_ExecCommand(25, 3034, -1, 1, 0)

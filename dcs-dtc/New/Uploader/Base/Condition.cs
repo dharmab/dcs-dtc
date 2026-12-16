@@ -7,11 +7,6 @@ namespace DTC.New.Uploader.Base;
 /// which reads the cockpit and returns true or false. <c>!condition</c> returns the negated
 /// condition.
 /// </summary>
-/// <remarks>
-/// Many condition functions compare an argument to display text with <c>==</c>, which is false
-/// for a number and a string in Lua. Pass a number as text to those functions, such as
-/// <c>Lua.Number(bars)</c>. See https://www.lua.org/manual/5.1/manual.html#2.5.2
-/// </remarks>
 public sealed record Condition(string Function, ImmutableArray<LuaValue> Arguments, bool Negated)
 {
     public Condition(string function, params LuaValue[] arguments)
