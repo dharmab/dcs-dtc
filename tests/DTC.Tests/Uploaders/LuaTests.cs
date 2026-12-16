@@ -70,6 +70,8 @@ public class LuaTests
 
         var lua = Lua.Render(new Script("F16C", 50, [.. statements]));
 
+        // Git may check out this file with CRLF line endings on Windows, which the raw string
+        // literal keeps. Lua.Render writes LF.
         Assert.Equal(
             """
             DTC_ExecCommand(17, 3001, 50, 1, 100)
@@ -89,7 +91,7 @@ public class LuaTests
             end
             DTC_ExecCommand(17, 3002, -1, 1, 0)
 
-            """,
+            """.ReplaceLineEndings("\n"),
             lua
         );
     }
