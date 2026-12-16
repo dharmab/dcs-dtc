@@ -1,4 +1,4 @@
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_RightMFDSUPT() then
         break
     end
@@ -37,7 +37,7 @@ DTC_ExecCommand(36, 3017, 220, 1, 220)
 if DTC_FA18C_CheckCondition_IsPreciseNotSelected() then
     DTC_ExecCommand(36, 3029, 220, 1, 220)
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_SequencesDeselected() then
         break
     end
@@ -219,7 +219,7 @@ DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_FA18C_ExecCmd_GoToWaypoint(1, 36, 3022, 3023, 440, 1)
 DTC_ExecCommand(36, 3017, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_SequenceSelected(1) then
         break
     end
@@ -658,7 +658,7 @@ DTC_Wait()
 DTC_ExecCommand(25, 3023, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_SequenceSelected(2) then
         break
     end
@@ -1092,7 +1092,7 @@ DTC_Wait()
 DTC_ExecCommand(25, 3023, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_SequenceSelected(3) then
         break
     end
@@ -1522,7 +1522,7 @@ DTC_ExecCommand(25, 3020, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
 DTC_ExecCommand(25, 3028, 220, 1, 0)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_RightMFDSUPT() then
         break
     end
@@ -1530,7 +1530,7 @@ for i = 1, 10 do
     coroutine.yield()
 end
 DTC_ExecCommand(36, 3025, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_LeftMFDTAC() then
         break
     end
@@ -1547,7 +1547,7 @@ if DTC_FA18C_CheckCondition_DispenserOn() then
         DTC_ExecCommand(35, 3018, 220, 1, 220)
         DTC_Wait(1000)
     end
-    for i = 1, 10 do
+    for _ = 1, 10 do
         if DTC_FA18C_CheckCondition_InDispenserMode("MAN ") then
             break
         end
@@ -1579,7 +1579,7 @@ if DTC_FA18C_CheckCondition_RadioGuardDisabled() then
     DTC_ExecCommand(25, 3010, 220, 1, 440)
 end
 DTC_ExecCommand(25, 3008, 440, 1, 0)
-for i = 1, 30 do
+for _ = 1, 30 do
     if DTC_FA18C_CheckCondition_InRadioChannel(1, 1) then
         break
     end
@@ -1597,7 +1597,7 @@ DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
-for i = 1, 30 do
+for _ = 1, 30 do
     if DTC_FA18C_CheckCondition_InRadioChannel(1, 2) then
         break
     end
@@ -1616,7 +1616,7 @@ DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
 DTC_ExecCommand(25, 3008, 440, 1, 0)
-for i = 1, 30 do
+for _ = 1, 30 do
     if DTC_FA18C_CheckCondition_InRadioChannel(1, "2") then
         break
     end
@@ -1627,7 +1627,7 @@ DTC_Wait()
 DTC_Wait()
 DTC_Wait()
 DTC_ExecCommand(25, 3009, 440, 1, 0)
-for i = 1, 30 do
+for _ = 1, 30 do
     if DTC_FA18C_CheckCondition_InRadioChannel(2, "M") then
         break
     end
@@ -1647,7 +1647,7 @@ DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
 DTC_ExecCommand(13, 3011, 220, 1, 220)
 DTC_ExecCommand(36, 3026, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRDeclutter("Normal") then
         break
     end
@@ -1661,28 +1661,28 @@ if DTC_FA18C_CheckCondition_FCRBRABoxed(false) then
     DTC_ExecCommand(36, 3029, 220, 1, 220)
 end
 DTC_ExecCommand(36, 3026, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRRange(80) then
         break
     end
     DTC_ExecCommand(36, 3021, 220, 1, 220)
     coroutine.yield()
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRBars(4) then
         break
     end
     DTC_ExecCommand(36, 3016, 220, 1, 220)
     coroutine.yield()
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRAzimuth(60) then
         break
     end
     DTC_ExecCommand(36, 3029, 220, 1, 220)
     coroutine.yield()
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRPRF("High") then
         break
     end
@@ -1690,7 +1690,7 @@ for i = 1, 10 do
     coroutine.yield()
 end
 DTC_ExecCommand(36, 3026, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRAging(16) then
         break
     end
@@ -1701,28 +1701,28 @@ DTC_ExecCommand(36, 3026, 220, 1, 220)
 DTC_ExecCommand(36, 3023, 220, 1, 220)
 DTC_Wait(3000)
 DTC_ExecCommand(13, 3009, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRRange(20) then
         break
     end
     DTC_ExecCommand(36, 3021, 220, 1, 220)
     coroutine.yield()
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRBars(1) then
         break
     end
     DTC_ExecCommand(36, 3016, 220, 1, 220)
     coroutine.yield()
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRAzimuth(20) then
         break
     end
     DTC_ExecCommand(36, 3029, 220, 1, 220)
     coroutine.yield()
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRPRF("Medium") then
         break
     end
@@ -1730,7 +1730,7 @@ for i = 1, 10 do
     coroutine.yield()
 end
 DTC_ExecCommand(36, 3026, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRAging(2) then
         break
     end
@@ -1741,28 +1741,28 @@ DTC_ExecCommand(36, 3026, 220, 1, 220)
 DTC_ExecCommand(36, 3023, 220, 1, 220)
 DTC_Wait(3000)
 DTC_ExecCommand(13, 3012, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRRange(40) then
         break
     end
     DTC_ExecCommand(36, 3021, 220, 1, 220)
     coroutine.yield()
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRBars(4) then
         break
     end
     DTC_ExecCommand(36, 3016, 220, 1, 220)
     coroutine.yield()
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRAzimuth(80) then
         break
     end
     DTC_ExecCommand(36, 3029, 220, 1, 220)
     coroutine.yield()
 end
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRPRF("Interleaved") then
         break
     end
@@ -1770,7 +1770,7 @@ for i = 1, 10 do
     coroutine.yield()
 end
 DTC_ExecCommand(36, 3026, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_FCRAging(8) then
         break
     end
@@ -1781,7 +1781,7 @@ DTC_ExecCommand(36, 3026, 220, 1, 220)
 DTC_ExecCommand(36, 3023, 220, 1, 220)
 DTC_Wait(3000)
 DTC_ExecCommand(23, 3001, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_LeftMFDTAC() then
         break
     end
@@ -1796,7 +1796,7 @@ if DTC_FA18C_CheckCondition_IsTargetOfOpportunity() then
     DTC_ExecCommand(35, 3015, 220, 1, 220)
 end
 DTC_ExecCommand(35, 3024, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_InPPStation(2) then
         break
     end
@@ -1907,7 +1907,7 @@ DTC_ExecCommand(25, 3012, 220, 1, 440)
 DTC_ExecCommand(25, 3018, 55.00, 1, 0)
 DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_InPPStation(8) then
         break
     end
@@ -1968,7 +1968,7 @@ DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
 DTC_ExecCommand(35, 3024, 220, 1, 220)
 DTC_ExecCommand(35, 3029, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_LeftMFDTAC() then
         break
     end
@@ -1977,7 +1977,7 @@ for i = 1, 10 do
 end
 DTC_ExecCommand(35, 3015, 220, 1, 220)
 DTC_FA18C_ExecCmd_SelectStore("SLMR", 35, 3016, 3017, 3018, 3019, 3020, 220, 1)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_StationSelected(3) then
         break
     end
@@ -2059,7 +2059,7 @@ if DTC_FA18C_CheckCondition_IsTargetOfOpportunity() then
     DTC_ExecCommand(35, 3015, 220, 1, 220)
 end
 DTC_ExecCommand(35, 3024, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_InPPStation(3) then
         break
     end
@@ -2120,7 +2120,7 @@ DTC_ExecCommand(25, 3029, 110.0, 1, 0)
 DTC_Wait()
 DTC_ExecCommand(35, 3024, 220, 1, 220)
 DTC_ExecCommand(35, 3029, 220, 1, 220)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_RightMFDSUPT() then
         break
     end
@@ -2129,7 +2129,7 @@ for i = 1, 10 do
 end
 if DTC_FA18C_CheckCondition_HMDOn() then
     DTC_ExecCommand(36, 3013, 220, 1, 220)
-    for i = 1, 10 do
+    for _ = 1, 10 do
         if DTC_FA18C_CheckCondition_HMDMode("REJ 1") then
             break
         end
@@ -2175,7 +2175,7 @@ if DTC_FA18C_CheckCondition_HMDOn() then
     DTC_FA18C_ExecCmd_BoxHMDSetting("OTHERS", "2", 36, 3014, 3017, 220, 1, 220, 3011)
     DTC_FA18C_ExecCmd_BoxHMDSetting("MIDS INFO", "ON", 36, 3014, 3017, 220, 1, 220, 3013)
     DTC_ExecCommand(36, 3029, 220, 1, 220)
-    for i = 1, 10 do
+    for _ = 1, 10 do
         if DTC_FA18C_CheckCondition_RightMFDSUPT() then
             break
         end
@@ -2366,7 +2366,7 @@ DTC_ExecCommand(30, 3002, 11.00, 0.015, 0)
 DTC_ExecCommand(30, 3002, 11.00, 0.015, 0)
 DTC_ExecCommand(30, 3002, 11.00, 0.015, 0)
 DTC_ExecCommand(30, 3002, 11.00, 0.015, 0)
-for i = 1, 10 do
+for _ = 1, 10 do
     if DTC_FA18C_CheckCondition_LeftMFDTAC() then
         break
     end

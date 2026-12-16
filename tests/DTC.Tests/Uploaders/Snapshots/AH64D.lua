@@ -1415,8 +1415,7 @@ else
     DTC_ExecCommand(29, 3043, 100, 1, 0)
     DTC_ExecCommand(29, 3006, 100, 1, 0)
 end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 52) then
-else
+if not DTC_AH64D_CheckCondition_SequenceInUse("C", 52) then
     DTC_ExecCommand(43, 3023, 100, 1, 0)
     DTC_ExecCommand(43, 3020, 100, 1, 0)
     DTC_ExecCommand(43, 3024, 100, 1, 0)
@@ -1502,98 +1501,6 @@ else
     DTC_ExecCommand(29, 3034, 100, 1, 0)
     DTC_ExecCommand(29, 3043, 100, 1, 0)
     DTC_ExecCommand(29, 3006, 100, 1, 0)
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 54) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 55) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 56) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 57) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 58) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 59) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 60) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 61) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 62) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 63) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 64) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 65) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 66) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 67) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 68) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 69) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 70) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 71) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 72) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 73) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 74) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 75) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 76) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 77) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 78) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 79) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 80) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 81) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 82) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 83) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 84) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 85) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 86) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 87) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 88) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 89) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 90) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 91) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 92) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 93) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 94) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 95) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 96) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 97) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 98) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("C", 99) then
 end
 if DTC_AH64D_CheckCondition_IsPointQueuedToDelete("C", 52) then
     DTC_ExecCommand(43, 3024, 100, 1, 0)
@@ -2209,102 +2116,6 @@ else
     DTC_ExecCommand(29, 3001, 100, 1, 0)
     DTC_ExecCommand(29, 3038, 100, 1, 0)
     DTC_ExecCommand(29, 3006, 100, 1, 0)
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 3) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 4) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 5) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 6) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 7) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 8) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 9) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 10) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 11) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 12) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 13) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 14) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 15) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 16) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 17) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 18) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 19) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 20) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 21) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 22) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 23) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 24) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 25) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 26) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 27) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 28) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 29) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 30) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 31) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 32) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 33) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 34) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 35) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 36) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 37) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 38) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 39) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 40) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 41) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 42) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 43) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 44) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 45) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 46) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 47) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 48) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 49) then
-end
-if DTC_AH64D_CheckCondition_SequenceInUse("T", 50) then
 end
 if DTC_AH64D_CheckCondition_IsPointQueuedToDelete("T", 3) then
     DTC_ExecCommand(43, 3024, 100, 1, 0)

@@ -78,7 +78,7 @@ public class LuaTests
             if not DTC_F16C_CheckCondition_Ready("left", 2) then
                 DTC_Wait()
             else
-                for i = 1, 5 do
+                for _ = 1, 5 do
                     if DTC_F16C_CheckCondition_Done() then
                         break
                     end
@@ -90,6 +90,32 @@ public class LuaTests
                 DTC_Wait(300)
             end
             DTC_ExecCommand(17, 3002, -1, 1, 0)
+
+            """.ReplaceLineEndings("\n"),
+            lua
+        );
+    }
+
+    [Fact]
+    public void ScriptLeavesOutEmptyBlocks()
+    {
+        Statement[] statements =
+        [
+            new Statement.If(new Condition("Ready"), [], []),
+            new Statement.If(new Condition("Ready"), [], [new Statement.Wait(100)]),
+            new Statement.If(!new Condition("Done"), [], [new Statement.Wait(200)]),
+        ];
+
+        var lua = Lua.Render(new Script("F16C", 50, [.. statements]));
+
+        Assert.Equal(
+            """
+            if not DTC_F16C_CheckCondition_Ready() then
+                DTC_Wait(100)
+            end
+            if DTC_F16C_CheckCondition_Done() then
+                DTC_Wait(200)
+            end
 
             """.ReplaceLineEndings("\n"),
             lua

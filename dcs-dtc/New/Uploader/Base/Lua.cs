@@ -124,9 +124,24 @@ public static partial class Lua
                 );
                 break;
             case Statement.If ifStatement:
+                // Empty blocks are lua-language-server hints, which make lint-lua fail. A
+                // condition only reads the cockpit, so an if without statements is left out.
+                var thenIsEmpty = ifStatement.Then.IsEmpty;
+                var elseIsEmpty = ifStatement.Else.IsEmpty;
+                if (thenIsEmpty && elseIsEmpty)
+                {
+                    break;
+                }
+                if (thenIsEmpty)
+                {
+                    Line($"if {Condition(script, !ifStatement.Condition)} then");
+                    WriteBlock(lua, script, ifStatement.Else, depth + 1);
+                    Line("end");
+                    break;
+                }
                 Line($"if {Condition(script, ifStatement.Condition)} then");
                 WriteBlock(lua, script, ifStatement.Then, depth + 1);
-                if (!ifStatement.Else.IsEmpty)
+                if (!elseIsEmpty)
                 {
                     Line("else");
                     WriteBlock(lua, script, ifStatement.Else, depth + 1);
@@ -134,7 +149,7 @@ public static partial class Lua
                 Line("end");
                 break;
             case Statement.Loop loop:
-                Line($"for i = 1, {Number(loop.MaxIterations)} do");
+                Line($"for _ = 1, {Number(loop.MaxIterations)} do");
                 Line($"{Indent}if {Condition(script, loop.Until)} then");
                 Line($"{Indent}{Indent}break");
                 Line($"{Indent}end");

@@ -32,7 +32,7 @@ DTC_ExecCommand(17, 3035, 220, -1, 0)
 DTC_ExecCommand(17, 3005, 0, 1, 0)
 DTC_ExecCommand(17, 3006, 0, 1, 0)
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-for i = 1, 30 do
+for _ = 1, 30 do
     if DTC_F16C_CheckCondition_FirstCallSignLetter("A") then
         break
     end
@@ -40,7 +40,7 @@ for i = 1, 30 do
     coroutine.yield()
 end
 DTC_ExecCommand(17, 3016, 110.0, 1, 0)
-for i = 1, 30 do
+for _ = 1, 30 do
     if DTC_F16C_CheckCondition_SecondCallSignLetter("B") then
         break
     end

@@ -635,7 +635,7 @@ if DTC_F15E_CheckCondition_InFrontCockpit() then
     DTC_ExecCommand(36, 3071, 70, 1, 0)
     DTC_ExecCommand(36, 3074, 70, 1, 0)
     DTC_ExecCommand(36, 3074, 70, 1, 0)
-    for i = 1, 10 do
+    for _ = 1, 10 do
         if DTC_F15E_CheckCondition_SmartStationSelected("FRMPD", "STA-WPN: 2-1") then
             break
         end
@@ -685,7 +685,7 @@ if DTC_F15E_CheckCondition_InFrontCockpit() then
         DTC_ExecCommand(36, 3070, 70, 1, 0)
         DTC_Wait(2000)
     end
-    for i = 1, 10 do
+    for _ = 1, 10 do
         if DTC_F15E_CheckCondition_SmartStationSelected("FRMPD", "STA-WPN: R1-2") then
             break
         end
@@ -754,7 +754,7 @@ if DTC_F15E_CheckCondition_InRearCockpit() then
     DTC_ExecCommand(40, 3071, 70, 1, 0)
     DTC_ExecCommand(40, 3074, 70, 1, 0)
     DTC_ExecCommand(40, 3074, 70, 1, 0)
-    for i = 1, 10 do
+    for _ = 1, 10 do
         if DTC_F15E_CheckCondition_SmartStationSelected("RRMPCD", "STA-WPN: 2-1") then
             break
         end
@@ -804,7 +804,7 @@ if DTC_F15E_CheckCondition_InRearCockpit() then
         DTC_ExecCommand(40, 3070, 70, 1, 0)
         DTC_Wait(2000)
     end
-    for i = 1, 10 do
+    for _ = 1, 10 do
         if DTC_F15E_CheckCondition_SmartStationSelected("RRMPCD", "STA-WPN: R1-2") then
             break
         end
