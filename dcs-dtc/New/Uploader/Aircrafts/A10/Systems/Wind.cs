@@ -30,14 +30,11 @@ public partial class A10Uploader
         {
             Cmd(Call("ClearWind"));
 
-            ForEachWindLevel(
-                levels,
-                (level, line) =>
-                {
-                    TypeText(TwoDigits(level.GetCDUAltitude()!.Value), CduKey);
-                    Cmd(line.Left);
-                }
-            );
+            ForEachWindLevel(levels, (level, line) =>
+            {
+                TypeText(TwoDigits(level.GetCDUAltitude()!.Value), CduKey);
+                Cmd(line.Left);
+            });
 
             Cmd(Call("OpenWindEditPage"));
             If(OnCDUPage("WNDEDIT"), () =>

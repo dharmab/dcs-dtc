@@ -117,18 +117,11 @@ public class WindPage : AircraftSystemPage
     private void AddAltitudeField(WindLevel level, int top)
     {
         DTCNumericTextBox? field = null;
-        field = AddField(
-            0,
-            top,
-            0,
-            WindLevel.MaxAltitude,
-            level.Altitude,
-            v =>
-            {
-                level.Altitude = v is int feet ? WindLevel.RoundAltitude(feet) : null;
-                field!.Value = level.Altitude;
-            }
-        );
+        field = AddField(0, top, 0, WindLevel.MaxAltitude, level.Altitude, v =>
+        {
+            level.Altitude = v is int feet ? WindLevel.RoundAltitude(feet) : null;
+            field!.Value = level.Altitude;
+        });
     }
 
     private DTCNumericTextBox AddField(
