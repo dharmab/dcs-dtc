@@ -18,6 +18,20 @@ DTC has two parts:
 
 `dotnet tool restore` installs CSharpier at the version in `dotnet-tools.json`. On macOS, Homebrew installs the others: `brew install dotnet stylua lua-language-server luajit`. macOS 15 and later include jq.
 
+## Debug Builds
+
+To test a change in DCS without the installer, build a Debug DTC:
+
+```sh
+make build-debug
+```
+
+The build is in `artifacts/debug`. Copy the folder to a Windows computer with DCS and run `DTC.exe`. The folder includes the .NET runtime. When it starts, DTC copies the Lua scripts from the folder to `Saved Games\DCS\Scripts`, as the installed DTC does, and asks you to restart DCS if a script changed. The Debug build replaces the installed DTC's scripts, and uses the same settings and presets in `Documents\DCS-DTC`.
+
+`make build-debug` also runs on macOS and Linux. On Windows, `dotnet run --project dcs-dtc/DTC.csproj` builds and starts DTC in one step.
+
+The Build workflow uploads the same build as the `dtc-debug` artifact on every run, including pull requests. To test a pull request without building, download the artifact from the workflow run's summary page.
+
 ## Releases
 
 The Build workflow in `.github/workflows/build.yaml` builds the installer, `dtc-setup.msi`, on pushes to `main` and on pull requests. When you push a version tag, the workflow also creates a [GitHub release](https://docs.github.com/repositories/releasing-projects-on-github/about-releases) for the tag and uploads the installer as `dtc-setup-<tag>.msi`.
