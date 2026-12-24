@@ -294,6 +294,102 @@ function DTC_A10_ExecCmd_SetInputFormat()
     return true
 end
 
+---Press a CDU key and wait for the CDU to change.
+---@param key integer Command ID, such as SYS.CDU_LSK_R3
+local function pressCDU(key)
+    DTC_ExecCommand(SYS.Id, key, 150, 1, 300)
+end
+
+---Return whether the CDU shows a page.
+---@param page string The title at the top left of the page, such as "WNDEDIT"
+---@return boolean
+function DTC_A10_CheckCondition_OnCDUPage(page)
+    return getCDU()["PageName" .. page] ~= nil
+end
+
+---Press a CDU key that opens a page. Logs an error if the page doesn't open.
+---@param key integer Command ID, such as SYS.CDU_LSK_R3
+---@param page string The page's title, such as "WNDEDIT"
+---@return boolean opened
+local function openCDUPage(key, page)
+    pressCDU(key)
+    if DTC_A10_CheckCondition_OnCDUPage(page) then
+        return true
+    end
+    DTC_Log("A-10C: the " .. page .. " page of the CDU did not open")
+    return false
+end
+
+---Return whether the CDU shows page 1 or 2 of a CDU page that has two.
+---@param number integer
+---@return boolean
+function DTC_A10_CheckCondition_OnCDUPageNumber(number)
+    return tonumber(getCDU()["PAGE_NUM"]) == number
+end
+
+---Show page 1 or 2 of a CDU page that has two.
+---@param number integer
+function DTC_A10_ExecCmd_SetCDUPageNumber(number)
+    local current = tonumber(getCDU()["PAGE_NUM"])
+    if current and current ~= number then
+        pressCDU(current < number and SYS.CDU_PG_DN or SYS.CDU_PG_UP)
+    end
+end
+
+---Open the LASTE WIND page of the CDU. The SYS key only works while the AAP page select dial is in
+---OTHER. If a page doesn't open, presses no more keys.
+function DTC_A10_ExecCmd_OpenWindPage()
+    if not openCDUPage(SYS.BTN_SYS, "SYS") then
+        return
+    end
+    DTC_A10_ExecCmd_SetCDUPageNumber(1)
+    if openCDUPage(SYS.CDU_LSK_R3, "LASTE") then
+        openCDUPage(SYS.CDU_LSK_R9, "WIND")
+    end
+end
+
+---Clear all wind data on the WIND page. LSK R7 is CLR, then CONFIRM.
+function DTC_A10_ExecCmd_ClearWind()
+    if getCDU()["WINDCLRMODE1"] then
+        pressCDU(SYS.CDU_LSK_R7)
+    end
+    if getCDU()["WINDCLRMODE2"] then
+        pressCDU(SYS.CDU_LSK_R7)
+    end
+end
+
+---Open the WNDEDIT page from the WIND page.
+function DTC_A10_ExecCmd_OpenWindEditPage()
+    openCDUPage(SYS.CDU_LSK_R5, "WNDEDIT")
+end
+
+---Return from the WNDEDIT page to the WIND page. Only page 1 of WNDEDIT has the WIND key.
+function DTC_A10_ExecCmd_CloseWindEditPage()
+    DTC_A10_ExecCmd_SetCDUPageNumber(1)
+    if DTC_A10_CheckCondition_OnCDUPageNumber(1) then
+        openCDUPage(SYS.CDU_LSK_R3, "WIND")
+    end
+end
+
+---Set the model mode on the WIND page, which selects the data for ballistic calculations.
+---@param mode "NONE"|"WIND"|"TEMP"|"BOTH"
+function DTC_A10_ExecCmd_SetWindMode(mode)
+    if not DTC_A10_CheckCondition_OnCDUPage("WIND") then
+        return
+    end
+    -- LSK R3 cycles through the modes. DCS only lists the element of the current mode.
+    local element = ({ NONE = "WINDMODE1", WIND = "WINDMODE2", TEMP = "WINDMODE3", BOTH = "WINDMODE4" })[mode]
+    for _ = 1, 3 do
+        if getCDU()[element] then
+            return
+        end
+        pressCDU(SYS.CDU_LSK_R3)
+    end
+    if not getCDU()[element] then
+        DTC_Log("A-10C: the wind model mode did not change to " .. mode)
+    end
+end
+
 ---@param params DTCFrameParams
 function DTC_A10_AfterNextFrame(params)
     local mainPanel = GetDevice(0)

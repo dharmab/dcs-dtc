@@ -35,6 +35,7 @@ namespace DTC.New.UI.Aircrafts.A10.Systems
             chkWaypoints = new CheckBox();
             chkRadios = new CheckBox();
             chkMFDs = new CheckBox();
+            chkWind = new CheckBox();
             toolTip1 = new ToolTip(components);
             SuspendLayout();
             // 
@@ -77,6 +78,19 @@ namespace DTC.New.UI.Aircrafts.A10.Systems
             chkMFDs.Text = "MFDs";
             chkMFDs.UseVisualStyleBackColor = true;
             // 
+            // chkWind
+            // 
+            chkWind.Checked = true;
+            chkWind.CheckState = CheckState.Checked;
+            chkWind.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point);
+            chkWind.Location = new Point(15, 114);
+            chkWind.Margin = new Padding(4);
+            chkWind.Name = "chkWind";
+            chkWind.Size = new Size(154, 25);
+            chkWind.TabIndex = 3;
+            chkWind.Text = "LASTE Wind";
+            chkWind.UseVisualStyleBackColor = true;
+            // 
             // toolTip1
             // 
             toolTip1.AutomaticDelay = 100;
@@ -93,6 +107,7 @@ namespace DTC.New.UI.Aircrafts.A10.Systems
             Controls.Add(chkWaypoints);
             Controls.Add(chkRadios);
             Controls.Add(chkMFDs);
+            Controls.Add(chkWind);
             Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point);
             Margin = new Padding(4);
             Name = "UploadPage";
@@ -104,6 +119,7 @@ namespace DTC.New.UI.Aircrafts.A10.Systems
         private CheckBox chkWaypoints;
         private CheckBox chkRadios;
         private CheckBox chkMFDs;
+        private CheckBox chkWind;
         private ToolTip toolTip1;
     }
 }

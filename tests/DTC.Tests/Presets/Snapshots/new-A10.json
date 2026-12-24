@@ -2,7 +2,8 @@
   "Upload": {
     "Waypoints": false,
     "Radios": false,
-    "MFDs": false
+    "MFDs": false,
+    "Wind": false
   },
   "Waypoints": {
     "Waypoints": []
@@ -44,6 +45,10 @@
       "OSB15": 2,
       "SelectedOSB": 15
     }
+  },
+  "Wind": {
+    "Mode": 3,
+    "Levels": []
   },
   "Aircraft": "A10",
   "Version": 2,
