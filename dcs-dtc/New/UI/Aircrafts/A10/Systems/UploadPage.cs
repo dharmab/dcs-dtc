@@ -24,6 +24,13 @@ public partial class UploadPage : AircraftSystemPage
             upload.Radios = chkRadios.Checked;
             this.SavePreset();
         };
+
+        chkMFDs.Checked = upload.MFDs;
+        chkMFDs.CheckedChanged += (s, e) =>
+        {
+            upload.MFDs = chkMFDs.Checked;
+            this.SavePreset();
+        };
     }
 
     public override string GetPageTitle()

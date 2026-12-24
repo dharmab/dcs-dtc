@@ -1,0 +1,25 @@
+{
+  "Aircraft": "A10",
+  "Upload": {
+    "Waypoints": false,
+    "Radios": false,
+    "MFDs": true
+  },
+  "MFD": {
+    "Left": {
+      "OSB12": 0,
+      "OSB13": 3,
+      "OSB14": 4,
+      "OSB15": 1,
+      "SelectedOSB": 14
+    },
+    "Right": {
+      "OSB12": 9,
+      "OSB13": 5,
+      "OSB14": 6,
+      "OSB15": 2,
+      "SelectedOSB": 15
+    }
+  },
+  "Version": 2
+}

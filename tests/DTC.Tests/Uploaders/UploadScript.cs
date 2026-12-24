@@ -38,6 +38,19 @@ internal static class UploadScript
     /// </param>
     public static string? Generate(Configuration cfg, bool pilot = true)
     {
+        return Run(cfg, pilot).Script;
+    }
+
+    /// <summary>
+    /// Returns the message that the uploader shows in the cockpit, or null if it shows none.
+    /// </summary>
+    public static string? GenerateMessage(Configuration cfg)
+    {
+        return Run(cfg, pilot: true).Message;
+    }
+
+    private static CapturingSender Run(Configuration cfg, bool pilot)
+    {
         var storage = TestEnvironment.Storage;
         var settings = TestEnvironment.Settings;
         var sender = new CapturingSender();
@@ -79,7 +92,7 @@ internal static class UploadScript
             default:
                 throw new ArgumentException($"No uploader for {cfg.GetType().Name}");
         }
-        return sender.Script;
+        return sender;
     }
 
     /// <summary>
@@ -88,10 +101,16 @@ internal static class UploadScript
     private sealed class CapturingSender : IScriptSender
     {
         public string? Script { get; private set; }
+        public string? Message { get; private set; }
 
         public void Send(string script)
         {
             Script = script;
+        }
+
+        public void ShowMessage(string message)
+        {
+            Message = message;
         }
     }
 }

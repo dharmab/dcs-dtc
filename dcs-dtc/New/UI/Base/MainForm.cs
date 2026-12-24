@@ -21,6 +21,7 @@ public partial class MainForm : Form
 
     private PresetNamedPipeImport presetNamedPipeImport;
     private CommandLineProcessor commandLineProcessor;
+    private readonly CockpitUploadHelper uploadHelper;
 
     public MainForm(AppServices services)
     {
@@ -33,6 +34,7 @@ public partial class MainForm : Form
         SetTopMost(_services.Settings.AlwaysOnTop);
 
         _services.CockpitInfo.DataReceived += DataReceiver_DataReceived;
+        uploadHelper = new(_services.CockpitInfo, CockpitUploadRequested);
         _services.CockpitInfo.Start(_services.Settings.UDPReceivePort);
 
         // InitializeComponent created controls, which install the UI thread's context.
@@ -129,6 +131,24 @@ public partial class MainForm : Form
         {
             hideDTCPressed = false;
         }
+    }
+
+    /// <summary>
+    /// Shows a message in the cockpit if the player holds the upload control while no preset is
+    /// open. An open <see cref="AircraftPage"/> handles the upload itself. The receiver calls this
+    /// on a socket thread.
+    /// </summary>
+    private void CockpitUploadRequested(bool pilot, bool cpg)
+    {
+        BeginInvoke(() =>
+        {
+            if (!_pages.Any(p => p is AircraftPage))
+            {
+                _services.Sender.ShowMessage(
+                    "No preset open. In DTC, select a preset and click Edit."
+                );
+            }
+        });
     }
 
     private void ShowHideDTC(bool show)

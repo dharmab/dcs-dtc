@@ -1,4 +1,4 @@
-A10: Upload Settings (Upload), Waypoints (Waypoints), Capture Settings (WaypointsCapture), Radios (Radios)
+A10: Upload Settings (Upload), Waypoints (Waypoints), Capture Settings (WaypointsCapture), Radios (Radios), MFDs (MFD)
 AH64D: Upload Settings (Upload), Capture Settings (WaypointsCapture), Waypoints (Waypoints), Control Measures (ControlMeasures), Targets (Targets), Routes (Routes), TSD (TSD), Laser Codes (LaserCodes), Radios (Radios)
 AV8B: Upload Settings (Upload), Waypoints (Waypoints), Capture Settings (WaypointsCapture)
 C130: Upload Settings (Upload), Waypoints (Waypoints), Route (Route), Radios (Radios), Capture Settings (WaypointsCapture)

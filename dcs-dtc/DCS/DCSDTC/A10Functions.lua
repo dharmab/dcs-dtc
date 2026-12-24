@@ -3,10 +3,23 @@ dofile(lfs.writedir() .. "Scripts/DCSDTC/commonFunctions.lua")
 local ARC210 = DTC_Devices.A10.ARC210
 local UFC = DTC_Devices.A10.UFC
 local SYS = DTC_Devices.A10.SYS
+local LMFCD = DTC_Devices.A10.LMFCD
+local RMFCD = DTC_Devices.A10.RMFCD
 
+-- The Display Program page opens after an OSB from 12 to 15 is held for more than 1 second.
+local LONG_PRESS_MS = 1300
+
+---Return the CDU itself. Indicator 2, the right MFCD, repeats it only while the MFCD shows its CDU
+---page.
 ---@return DTCDisplay
 local function getCDU()
-    return DTC_ParseDisplay(2)
+    return DTC_ParseDisplay(3)
+end
+
+---@param side "LEFT"|"RIGHT"
+---@return DTCDisplay
+local function getMFCD(side)
+    return DTC_ParseDisplay(side == "LEFT" and 1 or 2)
 end
 
 ---@return DTCDisplay
@@ -57,6 +70,99 @@ local function parseFreq(needed)
         sk5 = 0
     end
     return { sk1, sk2, sk3, sk4, sk5 }
+end
+
+---Press an MFCD button and wait for the MFCD to change.
+---@param side "LEFT"|"RIGHT"
+---@param osb integer Command ID, such as LMFCD.OSB13
+---@param duration? integer Milliseconds to hold the button. Defaults to 150.
+local function pressMFCD(side, osb, duration)
+    local mfcd = side == "LEFT" and LMFCD or RMFCD
+    DTC_ExecCommand(mfcd.Id, osb, duration or 150, 1, 300)
+end
+
+---Return whether an MFCD shows its Display Program page, which assigns pages to OSB 12 to 15.
+---@param side "LEFT"|"RIGHT"
+---@return boolean
+function DTC_A10_CheckCondition_InDisplayProgram(side)
+    return getMFCD(side)["txt_DPP"] ~= nil
+end
+
+---Open the Display Program page of an MFCD. Holds OSB 15, then 14, 13 and 12, until the page
+---opens. Logs an error if it doesn't open, such as when the MFCD is off.
+---@param side "LEFT"|"RIGHT"
+function DTC_A10_ExecCmd_OpenDisplayProgram(side)
+    for _, osb in ipairs({ LMFCD.OSB15, LMFCD.OSB14, LMFCD.OSB13, LMFCD.OSB12 }) do
+        if DTC_A10_CheckCondition_InDisplayProgram(side) then
+            return
+        end
+        pressMFCD(side, osb, LONG_PRESS_MS)
+    end
+    if not DTC_A10_CheckCondition_InDisplayProgram(side) then
+        DTC_Log("A-10C: the Display Program page of the " .. side .. " MFCD did not open")
+    end
+end
+
+---The OSB of each page on the Display Program page, by the page's label. An empty label is CLR.
+---@type table<string, integer>
+local PAGE_OSBS = {
+    [""] = LMFCD.OSB10,
+    COMM = LMFCD.OSB06,
+    STAT = LMFCD.OSB07,
+    LOAD = LMFCD.OSB08,
+    MAV = LMFCD.OSB09,
+    CDU = LMFCD.OSB16,
+    MSG = LMFCD.OSB17,
+    DSMS = LMFCD.OSB18,
+    TGP = LMFCD.OSB19,
+    TAD = LMFCD.OSB20,
+}
+
+---The label that OSB 13 of the left MFCD had before OpenCommPage assigned COMM to it, or nil if
+---OpenCommPage didn't change it.
+---@type string?
+local replacedLabel = nil
+
+---Show the COMM page on the left MFCD, for the radio upload. If no OSB has the page, assigns it
+---to OSB 13 until RestoreCommPageOSB runs.
+function DTC_A10_ExecCmd_OpenCommPage()
+    replacedLabel = nil
+    local display = getMFCD("LEFT")
+    -- The display names count the OSBs from 0, so OSB 12 is label_11.
+    local osbs = { label_11 = LMFCD.OSB12, label_12 = LMFCD.OSB13, label_13 = LMFCD.OSB14, label_14 = LMFCD.OSB15 }
+    for label, osb in pairs(osbs) do
+        if DTC_trim(display[label]) == "COMM" then
+            pressMFCD("LEFT", osb)
+            return
+        end
+    end
+
+    -- DCS leaves out the label of a blank OSB, so only an empty display means that the MFCD can't
+    -- be read. OSB 13 has COMM at the start of a mission.
+    if next(display) ~= nil then
+        DTC_A10_ExecCmd_OpenDisplayProgram("LEFT")
+        if DTC_A10_CheckCondition_InDisplayProgram("LEFT") then
+            replacedLabel = DTC_trim(display["label_12"])
+            pressMFCD("LEFT", PAGE_OSBS.COMM)
+            pressMFCD("LEFT", LMFCD.OSB13)
+        end
+    end
+    pressMFCD("LEFT", LMFCD.OSB13)
+end
+
+---Assign the page that OpenCommPage replaced to OSB 13 of the left MFCD again, and show it.
+function DTC_A10_ExecCmd_RestoreCommPageOSB()
+    local page = replacedLabel and PAGE_OSBS[replacedLabel]
+    replacedLabel = nil
+    if not page then
+        return
+    end
+    DTC_A10_ExecCmd_OpenDisplayProgram("LEFT")
+    if DTC_A10_CheckCondition_InDisplayProgram("LEFT") then
+        pressMFCD("LEFT", page)
+        pressMFCD("LEFT", LMFCD.OSB13)
+        pressMFCD("LEFT", LMFCD.OSB13)
+    end
 end
 
 ---Toggle a Com 1 preset between AM and FM if the HUD shows the other mode.

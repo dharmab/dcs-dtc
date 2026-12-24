@@ -164,6 +164,184 @@
       "Activation": 1
     }
   },
+  "LMFCD": {
+    "Id": 2,
+    "Type": "MFCD",
+    "OSB06": {
+      "Id": 3006,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB07": {
+      "Id": 3007,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB08": {
+      "Id": 3008,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB09": {
+      "Id": 3009,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB10": {
+      "Id": 3010,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB12": {
+      "Id": 3012,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB13": {
+      "Id": 3013,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB14": {
+      "Id": 3014,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB15": {
+      "Id": 3015,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB16": {
+      "Id": 3016,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB17": {
+      "Id": 3017,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB18": {
+      "Id": 3018,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB19": {
+      "Id": 3019,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB20": {
+      "Id": 3020,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    }
+  },
+
+  "RMFCD": {
+    "Id": 3,
+    "Type": "MFCD",
+    "OSB06": {
+      "Id": 3006,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB07": {
+      "Id": 3007,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB08": {
+      "Id": 3008,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB09": {
+      "Id": 3009,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB10": {
+      "Id": 3010,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB12": {
+      "Id": 3012,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB13": {
+      "Id": 3013,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB14": {
+      "Id": 3014,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB15": {
+      "Id": 3015,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB16": {
+      "Id": 3016,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB17": {
+      "Id": 3017,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB18": {
+      "Id": 3018,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB19": {
+      "Id": 3019,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    },
+    "OSB20": {
+      "Id": 3020,
+      "DelayFactor": 1,
+      "PostDelayFactor": 1,
+      "Activation": 1
+    }
+  },
+
   "SYS": {
     "Id": -2,
 

@@ -49,6 +49,44 @@ DTC_Devices.A10.UFC = {
     ALT_ALRT = 3010,
 }
 
+---@class DTCDevices.A10.LMFCD
+DTC_Devices.A10.LMFCD = {
+    Id = 2,
+    OSB06 = 3006,
+    OSB07 = 3007,
+    OSB08 = 3008,
+    OSB09 = 3009,
+    OSB10 = 3010,
+    OSB12 = 3012,
+    OSB13 = 3013,
+    OSB14 = 3014,
+    OSB15 = 3015,
+    OSB16 = 3016,
+    OSB17 = 3017,
+    OSB18 = 3018,
+    OSB19 = 3019,
+    OSB20 = 3020,
+}
+
+---@class DTCDevices.A10.RMFCD
+DTC_Devices.A10.RMFCD = {
+    Id = 3,
+    OSB06 = 3006,
+    OSB07 = 3007,
+    OSB08 = 3008,
+    OSB09 = 3009,
+    OSB10 = 3010,
+    OSB12 = 3012,
+    OSB13 = 3013,
+    OSB14 = 3014,
+    OSB15 = 3015,
+    OSB16 = 3016,
+    OSB17 = 3017,
+    OSB18 = 3018,
+    OSB19 = 3019,
+    OSB20 = 3020,
+}
+
 ---@class DTCDevices.A10.SYS
 DTC_Devices.A10.SYS = {
     Id = -2,
