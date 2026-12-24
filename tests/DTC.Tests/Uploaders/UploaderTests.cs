@@ -24,6 +24,7 @@ public class UploaderTests
         { "A10", true },
         { "A10-mfds", true },
         { "A10-preset-mode", true },
+        { "A10-wind", true },
         { "AH64D", true },
         { "AH64D", false },
         { "AH64D-delete-all", true },

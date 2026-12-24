@@ -412,6 +412,19 @@
       "PostDelayFactor": 0.5,
       "Activation": 1
     },
+    // Only the DTC_A10_ExecCmd functions press PG UP and PG DN.
+    "CDU_PG_UP": {
+      "Id": 1289,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 1
+    },
+    "CDU_PG_DN": {
+      "Id": 1290,
+      "DelayFactor": 1,
+      "PostDelayFactor": 0,
+      "Activation": 1
+    },
     "BTN_WP": {
       "Id": 1238,
       "DelayFactor": 1,

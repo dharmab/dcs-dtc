@@ -1,0 +1,22 @@
+{
+  "Aircraft": "A10",
+  "Upload": {
+    "Waypoints": false,
+    "Radios": false,
+    "MFDs": false,
+    "Wind": true
+  },
+  "Wind": {
+    "Mode": 1,
+    "Levels": [
+      { "Altitude": 26000, "Direction": 300, "Speed": 45, "Temperature": -37 },
+      { "Altitude": 0, "Direction": 360, "Speed": 5, "Temperature": 15 },
+      { "Altitude": 1500, "Direction": 85, "Speed": 9, "Temperature": 0 },
+      { "Altitude": 7000, "Direction": 120, "Speed": 12 },
+      { "Altitude": 16499, "Speed": 20, "Temperature": -5 },
+      { "Direction": 200, "Speed": 20, "Temperature": 1 },
+      {}
+    ]
+  },
+  "Version": 2
+}

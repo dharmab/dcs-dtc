@@ -23,6 +23,9 @@ public class A10Configuration : Configuration
     [System("MFDs")]
     public MFDSystem? MFD { get; set; } = new();
 
+    [System("LASTE Wind")]
+    public WindSystem? Wind { get; set; } = new();
+
     protected override Type GetConfigurationType()
     {
         return typeof(A10Configuration);

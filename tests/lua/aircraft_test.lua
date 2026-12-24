@@ -299,3 +299,198 @@ h.test("A-10C reads the new waypoint number from the CDU, not the right MFCD", f
     -- One press for each of 3 and 4.
     h.eq(arguments(mocks.actions), "1234 1234")
 end)
+
+---Simulate the A-10C CDU's SYS, LASTE, WIND and WNDEDIT pages.
+---@param mocks Mocks
+---@param env table
+---@param options { deadKeys: table<integer, boolean>?, func: integer? }
+---@return table state
+local function simulateCDU(mocks, env, options)
+    local dead = options.deadKeys or {}
+    -- The level is from before the upload.
+    local state = {
+        page = "WP",
+        number = 2,
+        scratchpad = "",
+        mode = 1,
+        clear = 1,
+        -- The UFC's function mode: 0 for off, 1 for the next button only, and 2 for locked.
+        func = options.func or 0,
+        levels = { { altitude = "33" } },
+    }
+    local modes = { "NONE", "WIND", "TEMP", "BOTH" }
+
+    local function refresh()
+        local lines = { SEP, "PageName" .. state.page, state.page, SEP, "PAGE_NUM", tostring(state.number) }
+        if state.page == "WIND" then
+            for _, line in ipairs({ SEP, "WINDMODE" .. state.mode, modes[state.mode] }) do
+                lines[#lines + 1] = line
+            end
+            for _, line in ipairs({ SEP, "WINDCLRMODE" .. state.clear, state.clear == 1 and "CLR" or "CONFIRM" }) do
+                lines[#lines + 1] = line
+            end
+        end
+        lines[#lines + 1] = ""
+        mocks.indications[3] = table.concat(lines, "\n")
+        mocks.indications[5] = state.func > 0 and table.concat({ SEP, "Scratch_PAD_Mode", "F", "" }, "\n") or ""
+    end
+
+    local function open(page)
+        state.page = page
+        state.number = 1
+    end
+
+    ---The level at a line select key, from 1 (line 3) to 4 (line 9).
+    local function levelIndex(line)
+        return state.number == 1 and line - 1 or line + 3
+    end
+
+    local function pressLeft(line)
+        local i = levelIndex(line)
+        if state.page == "WIND" then
+            h.eq(#state.scratchpad, 2)
+            state.levels[i] = { altitude = state.scratchpad }
+        elseif state.page == "WNDEDIT" then
+            h.eq(#state.scratchpad, 5)
+            state.levels[i].wind = state.scratchpad
+        end
+        state.scratchpad = ""
+    end
+
+    local function pressRight(line)
+        if state.page == "SYS" and state.number == 1 and line == 1 then
+            open("LASTE")
+        elseif state.page == "LASTE" and line == 4 then
+            open("WIND")
+        elseif state.page == "WIND" and line == 1 then
+            state.mode = state.mode % 4 + 1
+        elseif state.page == "WIND" and line == 2 then
+            open("WNDEDIT")
+        elseif state.page == "WIND" and line == 3 then
+            if state.clear == 2 then
+                state.levels = {}
+            end
+            state.clear = 3 - state.clear
+        elseif state.page == "WNDEDIT" and state.number == 1 and line == 1 then
+            open("WIND")
+        elseif state.page == "WNDEDIT" then
+            local level = state.levels[levelIndex(line)]
+            if state.scratchpad == "" then
+                level.temperature = "-" .. level.temperature
+            else
+                level.temperature = state.scratchpad
+            end
+            state.scratchpad = ""
+        end
+    end
+
+    env.GetDevice = function(id)
+        local device = mocks.GetDevice(id)
+        function device:performClickableAction(button, value)
+            if id ~= 8 or value ~= 1 or dead[button] then
+                return
+            end
+            if button == 3013 then
+                state.func = (state.func + 1) % 3
+            elseif button == 3001 and state.func == 0 then
+                state.scratchpad = state.scratchpad .. "1"
+            elseif button == 3001 then
+                -- The SYS page opens on page 2, as if the pilot left it there.
+                state.page = "SYS"
+                state.number = 2
+                if state.func == 1 then
+                    state.func = 0
+                end
+            end
+            refresh()
+        end
+        return device
+    end
+    env.LoSetCommand = function(key, value)
+        if value ~= 1 or dead[key] then
+            return
+        end
+        if key == 1289 then
+            state.number = 1
+        elseif key == 1290 then
+            state.number = 2
+        elseif key == 1285 then
+            state.scratchpad = ""
+        elseif key >= 1242 and key <= 1251 then
+            state.scratchpad = state.scratchpad .. (key - 1241) % 10
+        elseif key >= 1228 and key <= 1231 then
+            pressLeft(key - 1227)
+        elseif key >= 1232 and key <= 1235 then
+            pressRight(key - 1231)
+        end
+        refresh()
+    end
+    refresh()
+    return state
+end
+
+---Run the A-10C wind upload that the C# uploader generates.
+---@param env table
+local function runWindUpload(env)
+    local file = assert(io.open(h.scriptsDir .. "/../../tests/DTC.Tests/Uploaders/Snapshots/A10-wind.lua"))
+    local script = file:read("*a")
+    file:close()
+    setfenv(assert(loadstring(script)), env)()
+end
+
+---@param state table
+---@return string
+local function describeLevels(state)
+    local lines = {}
+    for i, level in ipairs(state.levels) do
+        lines[i] = level.altitude .. " " .. (level.wind or "-") .. " " .. (level.temperature or "-")
+    end
+    return table.concat(lines, ", ")
+end
+
+h.test("A-10C wind upload replaces the wind data on both CDU pages", function()
+    local env, mocks = h.load("DCSDTC.lua")
+    local state = simulateCDU(mocks, env, {})
+
+    runWindUpload(env)
+
+    h.eq(describeLevels(state), "00 00005 15, 02 08509 00, 07 12012 -, 16 - -05, 26 30045 -37")
+    h.eq(state.mode, 2)
+    h.eq(state.page, "WIND")
+end)
+
+h.test("A-10C wind upload opens the SYS page if function mode is already on", function()
+    for func = 1, 2 do
+        local env, mocks = h.load("DCSDTC.lua")
+        local state = simulateCDU(mocks, env, { func = func })
+
+        runWindUpload(env)
+
+        h.eq(state.page, "WIND")
+        h.eq(state.mode, 2)
+        -- Function mode stays on only if the pilot locked it.
+        h.eq(state.func, func == 2 and 2 or 0)
+    end
+end)
+
+h.test("A-10C wind upload changes no wind data if a CDU page doesn't open", function()
+    -- FUNC and SYS on the UFC, then the LASTE and WIND keys.
+    for _, key in ipairs({ 3013, 3001, 1232, 1235 }) do
+        local env, mocks = h.load("DCSDTC.lua")
+        local state = simulateCDU(mocks, env, { deadKeys = { [key] = true } })
+
+        runWindUpload(env)
+
+        h.eq(describeLevels(state), "33 - -")
+        h.eq(state.mode, 1)
+    end
+end)
+
+h.test("A-10C wind upload keeps the levels of page 1 if page 2 doesn't open", function()
+    local env, mocks = h.load("DCSDTC.lua")
+    local state = simulateCDU(mocks, env, { deadKeys = { [1290] = true } })
+
+    runWindUpload(env)
+
+    h.eq(describeLevels(state), "00 00005 15, 02 08509 00, 07 12012 -")
+end)

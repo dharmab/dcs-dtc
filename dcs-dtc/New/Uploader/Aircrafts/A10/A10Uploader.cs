@@ -29,6 +29,7 @@ public partial class A10Uploader : Base.Uploader
     public void Execute(bool pilot)
     {
         BuildWaypoints(pilot);
+        BuildWind();
         BuildRadios();
         // Last, because the radio upload shows the COMM page on the left MFCD.
         BuildMFDs();

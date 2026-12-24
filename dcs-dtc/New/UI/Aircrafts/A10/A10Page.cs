@@ -38,6 +38,8 @@ public class A10Page : AircraftPage
             cfg.Radios = new();
         if (cfg.MFD == null)
             cfg.MFD = new();
+        if (cfg.Wind == null)
+            cfg.Wind = new();
 
         return new AircraftSystemPage[]
         {
@@ -55,6 +57,7 @@ public class A10Page : AircraftPage
             ),
             new RadiosPage(this),
             new MFDPage(this),
+            new WindPage(this),
         };
     }
 

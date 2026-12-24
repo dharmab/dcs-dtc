@@ -31,6 +31,13 @@ public partial class UploadPage : AircraftSystemPage
             upload.MFDs = chkMFDs.Checked;
             this.SavePreset();
         };
+
+        chkWind.Checked = upload.Wind;
+        chkWind.CheckedChanged += (s, e) =>
+        {
+            upload.Wind = chkWind.Checked;
+            this.SavePreset();
+        };
     }
 
     public override string GetPageTitle()
