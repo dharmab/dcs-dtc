@@ -20,12 +20,14 @@ internal class KA50Capture : WaypointCapture<Waypoint, WaypointSystem>
     public void CaptureReceived(WaypointCaptureData data)
     {
         var configBefore = (KA50Configuration)cfg.Clone();
+        // A Jet only capture changes a copy, so the preset keeps its points.
+        var configAfter = data.jetOnly ? (KA50Configuration)cfg.Clone() : cfg;
 
-        CaptureSteerpoints(data, cfg);
+        CaptureSteerpoints(data, configAfter);
 
         if (data.upload)
         {
-            UploadCapture(configBefore, cfg);
+            UploadCapture(configBefore, configAfter);
         }
     }
 

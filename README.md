@@ -6,5 +6,6 @@ This is a fork of [DCS-DTC](https://github.com/the-paid-actor/dcs-dtc), a Window
 - Added hundreds of tests and automated quality checks
 - Many internal improvements to robustness of how data is handled and passed to DCS
 - On the F-16C MFDs page, selecting a page that is already mapped on the same MFD swaps the two pages
+- The F10 map waypoint capture has a **Send to Jet** button, which uploads the points without adding them to the DTC preset
 
 I plan to use this as a base to add new features to DCS-DTC. (Mostly to scratch my own itches.)

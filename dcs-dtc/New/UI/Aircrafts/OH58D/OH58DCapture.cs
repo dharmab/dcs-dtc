@@ -20,12 +20,14 @@ internal class OH58DCapture : WaypointCapture<Waypoint, WaypointSystem>
     public void CaptureReceived(WaypointCaptureData data)
     {
         var configBefore = (OH58DConfiguration)cfg.Clone();
+        // A Jet only capture changes a copy, so the preset keeps its points.
+        var configAfter = data.jetOnly ? (OH58DConfiguration)cfg.Clone() : cfg;
 
-        CaptureSteerpoints(data, cfg);
+        CaptureSteerpoints(data, configAfter);
 
         if (data.upload)
         {
-            UploadCapture(configBefore, cfg);
+            UploadCapture(configBefore, configAfter);
         }
     }
 

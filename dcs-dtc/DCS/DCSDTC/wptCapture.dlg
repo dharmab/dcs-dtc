@@ -6,7 +6,7 @@ dialog = {
                 ["x"] = 0,
                 ["y"] = 0,
                 ["w"] = 450,
-                ["h"] = 350
+                ["h"] = 380
             }
         },
         ["draggable"] = false,
@@ -443,6 +443,25 @@ dialog = {
                 },
                 ["visible"] = true,
                 ["text"] = "Send to DTC + Jet",
+            },
+            ["skin"] = {
+                ["params"] = {
+                    ["name"] = "buttonSkinAwacs"
+                }
+            },
+        },
+
+        ["sendToJetOnlyButton"] = {
+            ["type"] = "Button",
+            ["params"] = {
+                ["bounds"] = {
+                    ["x"] = 162,
+                    ["y"] = 334,
+                    ["w"] = 162,
+                    ["h"] = 30
+                },
+                ["visible"] = true,
+                ["text"] = "Send to Jet",
             },
             ["skin"] = {
                 ["params"] = {

@@ -395,9 +395,10 @@ function DTCHook:receiveData()
 end
 
 ---Send the captured coordinates to the DTC app as JSON.
----@param upload boolean True to upload them to the aircraft after the app adds them
-function DTCHook:sendToDTC(upload)
-    local str = '{"upload":"' .. tostring(upload) .. '","data":['
+---@param upload boolean True to upload them to the aircraft
+---@param jetOnly boolean True to upload them without adding them to the preset
+function DTCHook:sendToDTC(upload, jetOnly)
+    local str = '{"upload":"' .. tostring(upload) .. '","jetOnly":"' .. tostring(jetOnly) .. '","data":['
     for _, v in pairs(self.coordList) do
         local json = "{"
             .. '"latitude":"'
@@ -608,11 +609,15 @@ function DTCHook:removeButton()
 end
 
 function DTCHook:sendToDTCButton()
-    self:sendToDTC(false)
+    self:sendToDTC(false, false)
 end
 
 function DTCHook:sendToJetButton()
-    self:sendToDTC(true)
+    self:sendToDTC(true, false)
+end
+
+function DTCHook:sendToJetOnlyButton()
+    self:sendToDTC(true, true)
 end
 
 function DTCHook:addPPButton()

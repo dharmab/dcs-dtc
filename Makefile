@@ -42,8 +42,8 @@ test-cs: ## Run the C# tests
 	dotnet test --project tests/DTC.Tests/DTC.Tests.csproj
 else
 # The test project targets net11.0-windows, so its runtimeconfig requires the
-# Windows Desktop runtime, which only exists on Windows. No test loads Windows
-# Forms, so the tests run without it. This recipe builds without the win-x64
+# Windows Desktop runtime, which only exists on Windows. A test that loads
+# Windows Forms fails without it. This recipe builds without the win-x64
 # runtime identifier, removes Windows Desktop from the runtimeconfig, and skips
 # tests with the Requires=WindowsForms trait.
 # jq is included in macOS 15 and later.

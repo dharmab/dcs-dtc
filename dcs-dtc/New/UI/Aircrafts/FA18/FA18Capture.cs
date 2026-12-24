@@ -26,13 +26,15 @@ internal class FA18Capture : WaypointCapture<Waypoint, WaypointSystem>
         }
 
         var configBefore = (FA18Configuration)cfg.Clone();
+        // A Jet only capture changes a copy, so the preset keeps its points.
+        var configAfter = data.jetOnly ? (FA18Configuration)cfg.Clone() : cfg;
 
-        CapturePP(data.data, cfg, configBefore);
-        CaptureSteerpoints(data, cfg);
+        CapturePP(data.data, configAfter, configBefore);
+        CaptureSteerpoints(data, configAfter);
 
         if (data.upload)
         {
-            UploadCapture(configBefore, cfg);
+            UploadCapture(configBefore, configAfter);
         }
     }
 

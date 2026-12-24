@@ -26,13 +26,15 @@ internal class F15ECapture : WaypointCapture<Waypoint, WaypointSystem>
         }
 
         var configBefore = (F15EConfiguration)cfg.Clone();
+        // A Jet only capture changes a copy, so the preset keeps its points.
+        var configAfter = data.jetOnly ? (F15EConfiguration)cfg.Clone() : cfg;
 
-        CaptureSmartWeapons(data.data, cfg, configBefore);
-        CaptureSteerpoints(data, cfg);
+        CaptureSmartWeapons(data.data, configAfter, configBefore);
+        CaptureSteerpoints(data, configAfter);
 
         if (data.upload)
         {
-            UploadCapture(configBefore, cfg);
+            UploadCapture(configBefore, configAfter);
         }
     }
 
