@@ -65,6 +65,16 @@ jobs:
         run: |
           dotnet publish -c Release -p:PublishProfile=FolderProfile dcs-dtc\DTC.csproj
 
+      # The same build as make build-debug, so that a change can be tested without the installer.
+      - name: Build Debug
+        run: dotnet publish -c Debug --self-contained -o artifacts/debug dcs-dtc\DTC.csproj
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dtc-debug
+          path: artifacts/debug
+          if-no-files-found: error
+
       # devenv.com waits for the build and prints its output. devenv.exe returns at once.
       - name: Build the Installer
         shell: pwsh

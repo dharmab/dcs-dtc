@@ -2,7 +2,7 @@ LUA ?= luajit
 
 .DEFAULT_GOAL := help
 
-.PHONY: help format check test format-cs check-format-cs lint-cs test-cs format-lua check-format-lua lint-lua test-lua
+.PHONY: help format check test format-cs check-format-cs lint-cs test-cs format-lua check-format-lua lint-lua test-lua build-debug
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -12,6 +12,15 @@ format: format-cs format-lua ## Format all files
 check: check-format-cs check-format-lua lint-cs lint-lua test-cs test-lua ## Run all checks
 
 test: test-cs test-lua ## Run all tests
+
+# Builds DTC.exe and the DCS scripts into a folder that runs on Windows without
+# the installer. When it starts, DTC copies the scripts to Saved Games, as the
+# installed DTC does. The build is self-contained, so the Windows computer
+# doesn't need the .NET runtime. It also builds on macOS and Linux.
+# CI uploads the same build as the dtc-debug artifact.
+DEBUG_DIR := artifacts/debug
+build-debug: ## Build a Debug DTC.exe to artifacts/debug
+	dotnet publish dcs-dtc/DTC.csproj -c Debug --self-contained -o $(DEBUG_DIR)
 
 format-cs: ## Format C#
 	dotnet tool restore
