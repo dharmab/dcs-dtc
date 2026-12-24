@@ -30,7 +30,7 @@ public partial class A10Uploader : Base.Uploader
     {
         BuildWaypoints(pilot);
         BuildWind();
-        // After the waypoints and wind, because their CDU keys don't work on the POSINFO page.
+        // After the waypoints, because the CDU's WP key doesn't work on the POSINFO page.
         BuildCDU();
         BuildRadios();
         // Last, because the radio upload shows the COMM page on the left MFCD.

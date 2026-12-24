@@ -303,7 +303,7 @@ end)
 ---Simulate the A-10C CDU's SYS, LASTE, WIND and WNDEDIT pages.
 ---@param mocks Mocks
 ---@param env table
----@param options { deadKeys: table<integer, boolean>? }
+---@param options { deadKeys: table<integer, boolean>?, func: integer? }
 ---@return table state
 local function simulateCDU(mocks, env, options)
     local dead = options.deadKeys or {}
@@ -314,6 +314,8 @@ local function simulateCDU(mocks, env, options)
         scratchpad = "",
         mode = 1,
         clear = 1,
+        -- The UFC's function mode: 0 for off, 1 for the next button only, and 2 for locked.
+        func = options.func or 0,
         levels = { { altitude = "33" } },
     }
     local modes = { "NONE", "WIND", "TEMP", "BOTH" }
@@ -330,6 +332,7 @@ local function simulateCDU(mocks, env, options)
         end
         lines[#lines + 1] = ""
         mocks.indications[3] = table.concat(lines, "\n")
+        mocks.indications[5] = state.func > 0 and table.concat({ SEP, "Scratch_PAD_Mode", "F", "" }, "\n") or ""
     end
 
     local function open(page)
@@ -381,15 +384,33 @@ local function simulateCDU(mocks, env, options)
         end
     end
 
+    env.GetDevice = function(id)
+        local device = mocks.GetDevice(id)
+        function device:performClickableAction(button, value)
+            if id ~= 8 or value ~= 1 or dead[button] then
+                return
+            end
+            if button == 3013 then
+                state.func = (state.func + 1) % 3
+            elseif button == 3001 and state.func == 0 then
+                state.scratchpad = state.scratchpad .. "1"
+            elseif button == 3001 then
+                -- The SYS page opens on page 2, as if the pilot left it there.
+                state.page = "SYS"
+                state.number = 2
+                if state.func == 1 then
+                    state.func = 0
+                end
+            end
+            refresh()
+        end
+        return device
+    end
     env.LoSetCommand = function(key, value)
         if value ~= 1 or dead[key] then
             return
         end
-        if key == 1236 then
-            -- The SYS page opens on page 2, as if the pilot left it there.
-            state.page = "SYS"
-            state.number = 2
-        elseif key == 1289 then
+        if key == 1289 then
             state.number = 1
         elseif key == 1290 then
             state.number = 2
@@ -438,9 +459,23 @@ h.test("A-10C wind upload replaces the wind data on both CDU pages", function()
     h.eq(state.page, "WIND")
 end)
 
+h.test("A-10C wind upload opens the SYS page if function mode is already on", function()
+    for func = 1, 2 do
+        local env, mocks = h.load("DCSDTC.lua")
+        local state = simulateCDU(mocks, env, { func = func })
+
+        runWindUpload(env)
+
+        h.eq(state.page, "WIND")
+        h.eq(state.mode, 2)
+        -- Function mode stays on only if the pilot locked it.
+        h.eq(state.func, func == 2 and 2 or 0)
+    end
+end)
+
 h.test("A-10C wind upload changes no wind data if a CDU page doesn't open", function()
-    -- SYS, as when the AAP page select dial isn't in OTHER, then the LASTE and WIND keys.
-    for _, key in ipairs({ 1236, 1232, 1235 }) do
+    -- FUNC and SYS on the UFC, then the LASTE and WIND keys.
+    for _, key in ipairs({ 3013, 3001, 1232, 1235 }) do
         local env, mocks = h.load("DCSDTC.lua")
         local state = simulateCDU(mocks, env, { deadKeys = { [key] = true } })
 
