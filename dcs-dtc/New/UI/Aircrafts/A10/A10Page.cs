@@ -36,6 +36,8 @@ public class A10Page : AircraftPage
             cfg.Waypoints = new();
         if (cfg.Radios == null)
             cfg.Radios = new();
+        if (cfg.MFD == null)
+            cfg.MFD = new();
 
         return new AircraftSystemPage[]
         {
@@ -52,6 +54,7 @@ public class A10Page : AircraftPage
                 "Waypoints"
             ),
             new RadiosPage(this),
+            new MFDPage(this),
         };
     }
 

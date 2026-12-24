@@ -20,6 +20,7 @@ partial class MainForm
             components.Dispose();
         }
         _services.CockpitInfo.DataReceived -= DataReceiver_DataReceived;
+        uploadHelper.Dispose();
         _services.CockpitInfo.Stop();
         _services.WaypointCapture.Stop();
         presetNamedPipeImport.Stop();

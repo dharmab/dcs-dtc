@@ -34,6 +34,7 @@ namespace DTC.New.UI.Aircrafts.A10.Systems
             components = new System.ComponentModel.Container();
             chkWaypoints = new CheckBox();
             chkRadios = new CheckBox();
+            chkMFDs = new CheckBox();
             toolTip1 = new ToolTip(components);
             SuspendLayout();
             // 
@@ -63,6 +64,19 @@ namespace DTC.New.UI.Aircrafts.A10.Systems
             chkRadios.Text = "Radios";
             chkRadios.UseVisualStyleBackColor = true;
             // 
+            // chkMFDs
+            // 
+            chkMFDs.Checked = true;
+            chkMFDs.CheckState = CheckState.Checked;
+            chkMFDs.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Regular, GraphicsUnit.Point);
+            chkMFDs.Location = new Point(15, 81);
+            chkMFDs.Margin = new Padding(4);
+            chkMFDs.Name = "chkMFDs";
+            chkMFDs.Size = new Size(154, 25);
+            chkMFDs.TabIndex = 2;
+            chkMFDs.Text = "MFDs";
+            chkMFDs.UseVisualStyleBackColor = true;
+            // 
             // toolTip1
             // 
             toolTip1.AutomaticDelay = 100;
@@ -78,6 +92,7 @@ namespace DTC.New.UI.Aircrafts.A10.Systems
             BackColor = Color.PaleGoldenrod;
             Controls.Add(chkWaypoints);
             Controls.Add(chkRadios);
+            Controls.Add(chkMFDs);
             Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point);
             Margin = new Padding(4);
             Name = "UploadPage";
@@ -88,6 +103,7 @@ namespace DTC.New.UI.Aircrafts.A10.Systems
         #endregion
         private CheckBox chkWaypoints;
         private CheckBox chkRadios;
+        private CheckBox chkMFDs;
         private ToolTip toolTip1;
     }
 }

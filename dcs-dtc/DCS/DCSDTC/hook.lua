@@ -383,12 +383,15 @@ function DTCHook:receiveData()
             local kbpresetname = "preset_name:"
             local kbinfoprefix = "kneeboard_info:"
             local kbnotesprefix = "kneeboard_notes:"
+            local messageprefix = "show_message:"
             if string.sub(data, 1, string.len(kbpresetname)) == kbpresetname then
                 self.kneeboardDialog:setPresetName(string.sub(data, string.len(kbpresetname) + 1))
             elseif string.sub(data, 1, string.len(kbinfoprefix)) == kbinfoprefix then
                 self.kneeboardDialog:setInfoText(string.sub(data, string.len(kbinfoprefix) + 1))
             elseif string.sub(data, 1, string.len(kbnotesprefix)) == kbnotesprefix then
                 self.kneeboardDialog:setNotesText(string.sub(data, string.len(kbnotesprefix) + 1))
+            elseif string.sub(data, 1, string.len(messageprefix)) == messageprefix then
+                self.uploadInProgressDialog:showMessage(string.sub(data, string.len(messageprefix) + 1))
             end
         end
     end
@@ -759,6 +762,7 @@ function DTCHook:onSimulationFrame()
             self:updateCurrentCoord()
         end
         self:receiveData()
+        self.uploadInProgressDialog:update()
     end
 end
 

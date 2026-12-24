@@ -1,7 +1,8 @@
 {
   "Upload": {
     "Waypoints": false,
-    "Radios": false
+    "Radios": false,
+    "MFDs": false
   },
   "Waypoints": {
     "Waypoints": []
@@ -26,6 +27,22 @@
       "SelectedPreset": null,
       "EnableGuard": false,
       "Mode": 0
+    }
+  },
+  "MFD": {
+    "Left": {
+      "OSB12": 3,
+      "OSB13": 8,
+      "OSB14": 4,
+      "OSB15": 1,
+      "SelectedOSB": 15
+    },
+    "Right": {
+      "OSB12": 5,
+      "OSB13": 6,
+      "OSB14": 7,
+      "OSB15": 2,
+      "SelectedOSB": 15
     }
   },
   "Aircraft": "A10",

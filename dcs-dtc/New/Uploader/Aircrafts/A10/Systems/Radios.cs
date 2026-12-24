@@ -119,7 +119,7 @@ public partial class A10Uploader
 
         Cmd(Call("NumMode"));
 
-        Cmd(SYS.LEFT_MFCD_B3); // COMMS
+        Cmd(Call("OpenCommPage"));
         Cmd(SYS.LEFT_MFCD_L2); // ARC210 PRESETS
 
         Cmd(UFC.CLR);
@@ -190,5 +190,7 @@ public partial class A10Uploader
             Cmd(ARC210.PRESET);
             Cmd(Call("SetPreset", preset));
         }
+
+        Cmd(Call("RestoreCommPageOSB"));
     }
 }

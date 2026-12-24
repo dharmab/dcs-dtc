@@ -8,6 +8,7 @@ using DTC.New.Presets.V2.Aircrafts.FA18.Systems;
 using DTC.New.Presets.V2.Aircrafts.OH58D;
 using DTC.New.Presets.V2.Base;
 using DTC.New.Presets.V2.Base.Systems;
+using DTC.New.Uploader.Base;
 
 namespace DTC.Tests.Uploaders;
 
@@ -21,6 +22,7 @@ public class UploaderTests
     public static readonly TheoryData<string, bool> Presets = new()
     {
         { "A10", true },
+        { "A10-mfds", true },
         { "A10-preset-mode", true },
         { "AH64D", true },
         { "AH64D", false },
@@ -265,5 +267,21 @@ public class UploaderTests
         var script = UploadScript.Generate(cfg);
 
         Snapshot.MatchLua(script ?? "-- no script\n", "new-" + aircraft);
+    }
+
+    // A new preset has nothing ticked in its upload settings.
+    [Theory]
+    [MemberData(nameof(Aircraft))]
+    public void UploadWithNothingToSendShowsAMessage(string aircraft)
+    {
+        var cfg = Fixtures.NewAircraft(aircraft).NewConfiguration();
+
+        Assert.Equal(Uploader.NothingToUploadMessage, UploadScript.GenerateMessage(cfg));
+    }
+
+    [Fact]
+    public void UploadWithAScriptShowsNoMessage()
+    {
+        Assert.Null(UploadScript.GenerateMessage(Fixtures.LoadPreset("A10-mfds")));
     }
 }

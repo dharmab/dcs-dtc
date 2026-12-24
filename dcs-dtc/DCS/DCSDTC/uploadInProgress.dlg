@@ -42,7 +42,7 @@ dialog = {
                 ["bounds"] = {
                     ["x"] = 15,
                     ["y"] = 10,
-                    ["w"] = 300,
+                    ["w"] = 780,
                     ["h"] = 80
                 },
                 ["text"] = "DTC UPLOAD IN PROGRESS"

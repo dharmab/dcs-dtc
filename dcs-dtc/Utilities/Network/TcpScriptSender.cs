@@ -22,4 +22,10 @@ public class TcpScriptSender : IScriptSender
         sw.WriteLine(script);
         sw.Flush();
     }
+
+    public void ShowMessage(string message)
+    {
+        // hook.lua receives messages on this port.
+        new UDPSocket().Send("show_message:" + message, "127.0.0.1", 43001);
+    }
 }

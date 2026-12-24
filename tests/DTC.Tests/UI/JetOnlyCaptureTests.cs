@@ -78,5 +78,7 @@ public class JetOnlyCaptureTests
         {
             Script = script;
         }
+
+        public void ShowMessage(string message) { }
     }
 }

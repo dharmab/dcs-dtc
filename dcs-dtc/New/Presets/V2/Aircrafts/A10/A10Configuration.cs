@@ -20,6 +20,9 @@ public class A10Configuration : Configuration
     [System("Radios")]
     public RadioSystem? Radios { get; set; } = new();
 
+    [System("MFDs")]
+    public MFDSystem? MFD { get; set; } = new();
+
     protected override Type GetConfigurationType()
     {
         return typeof(A10Configuration);

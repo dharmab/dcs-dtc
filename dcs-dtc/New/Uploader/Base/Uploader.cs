@@ -8,6 +8,9 @@ namespace DTC.New.Uploader.Base;
 
 public abstract partial class Uploader
 {
+    public const string NothingToUploadMessage =
+        "Nothing to upload. In DTC, open Upload Settings and tick what to send.";
+
     private readonly string aircraftModel;
     private readonly decimal baseDelay;
     private readonly IScriptSender sender;
@@ -249,12 +252,15 @@ public abstract partial class Uploader
     }
 
     /// <summary>
-    /// Sends the script to DCS, unless it has no statements.
+    /// Sends the script to DCS. If it has no statements, shows a message in the cockpit instead.
     /// </summary>
     public void Send()
     {
         if (!HasCommands)
+        {
+            sender.ShowMessage(NothingToUploadMessage);
             return;
+        }
         var script = new Script(this.aircraftModel, this.baseDelay, [.. this.statements]);
         sender.Send(Lua.Render(script));
     }

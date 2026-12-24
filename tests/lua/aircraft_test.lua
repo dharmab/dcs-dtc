@@ -167,3 +167,135 @@ h.test("F-16 requests an upload when the WX button is pressed", function()
     h.eq(params.uploadCommand, "1")
     h.eq(params.showDTCCommand, "1")
 end)
+
+---The text of an A-10C MFCD, with the page labels of OSB 12 to 15. DCS leaves out the label of a
+---blank OSB.
+---@param labels string[] The labels of OSB 12, 13, 14 and 15
+---@param displayProgram? boolean Whether the MFCD shows its Display Program page
+---@return string
+local function mfcdText(labels, displayProgram)
+    local lines = displayProgram and { SEP, "txt_DPP", "DISPLAY", "PROGRAM" } or {}
+    for i, label in ipairs(labels) do
+        if label ~= "" then
+            lines[#lines + 1] = SEP
+            lines[#lines + 1] = "label_" .. (i + 10)
+            lines[#lines + 1] = label
+        end
+    end
+    return table.concat(lines, "\n") .. "\n"
+end
+
+---Simulate the left A-10C MFCD: holding a page OSB opens the Display Program page, a page and
+---then a page OSB assigns the page, and a page OSB alone shows its page.
+---@param mocks Mocks
+---@param labels string[] The labels of OSB 12, 13, 14 and 15. Assigning a page changes them.
+---@return { shown: string?, device: table } state `shown` is the page that the MFCD shows
+local function simulateLeftMFCD(mocks, labels)
+    local pages = { [3006] = "COMM", [3009] = "MAV", [3010] = "", [3018] = "DSMS", [3020] = "TAD" }
+    local state = { device = {} }
+    local open = false
+    local selected
+    local pressedAt = 0
+    local function refresh()
+        mocks.indications[1] = mfcdText(labels, open)
+    end
+    refresh()
+
+    local device = state.device
+    function device:performClickableAction(argument, value)
+        h.eq(self, device)
+        if value == 1 then
+            pressedAt = mocks.time
+            return
+        end
+        local i = argument - 3011
+        if i < 1 or i > 4 then
+            selected = pages[argument]
+        elseif mocks.time - pressedAt > 1 then
+            open = true
+        elseif open and selected then
+            for j = 1, 4 do
+                if labels[j] == selected then
+                    labels[j] = ""
+                end
+            end
+            labels[i] = selected
+            selected = nil
+        else
+            open = false
+            state.shown = labels[i]
+        end
+        refresh()
+    end
+    return state
+end
+
+h.test("A-10C opens COMM on the OSB that has it", function()
+    local env, mocks = h.load("DCSDTC.lua")
+    mocks.indications[1] = mfcdText({ "MAV", "TGP", "COMM", "TAD" })
+
+    env.DTC_A10_ExecCmd_OpenCommPage()
+    env.DTC_A10_ExecCmd_RestoreCommPageOSB()
+
+    h.eq(arguments(mocks.actions), "3014")
+    h.eq(mocks.actions[1].device, 2)
+end)
+
+h.test("A-10C presses OSB 13 for COMM when the MFCD can't be read", function()
+    local env, mocks = h.load("DCSDTC.lua")
+
+    env.DTC_A10_ExecCmd_OpenCommPage()
+
+    h.eq(arguments(mocks.actions), "3013")
+end)
+
+h.test("A-10C assigns COMM for the radio upload and restores the page", function()
+    for _, page in ipairs({ "DSMS", "" }) do
+        local env, mocks = h.load("DCSDTC.lua")
+        local labels = { "MAV", page, "", "TAD" }
+        local state = simulateLeftMFCD(mocks, labels)
+        env.GetDevice = function(id)
+            h.eq(id, 2)
+            return state.device
+        end
+
+        env.DTC_A10_ExecCmd_OpenCommPage()
+        h.eq(state.shown, "COMM")
+        h.eq(table.concat(labels, ","), "MAV,COMM,,TAD")
+
+        env.DTC_A10_ExecCmd_RestoreCommPageOSB()
+        h.eq(state.shown, page)
+        h.eq(table.concat(labels, ","), "MAV," .. page .. ",,TAD")
+    end
+end)
+
+h.test("A-10C logs when the Display Program page doesn't open", function()
+    local env, mocks = h.load("DCSDTC.lua")
+
+    env.DTC_A10_ExecCmd_OpenDisplayProgram("RIGHT")
+
+    h.eq(arguments(mocks.actions), "3015 3014 3013 3012")
+    h.eq(mocks.actions[1].device, 3)
+    h.eq(env.DTC_A10_CheckCondition_InDisplayProgram("RIGHT"), false)
+end)
+
+h.test("A-10C does not press OSBs when the Display Program page is open", function()
+    local env, mocks = h.load("DCSDTC.lua")
+    mocks.indications[2] = mfcdText({ "MSG", "CDU", "STAT", "TGP" }, true)
+
+    env.DTC_A10_ExecCmd_OpenDisplayProgram("RIGHT")
+
+    h.eq(#mocks.actions, 0)
+    h.eq(env.DTC_A10_CheckCondition_InDisplayProgram("RIGHT"), true)
+end)
+
+h.test("A-10C reads the new waypoint number from the CDU, not the right MFCD", function()
+    local env, mocks = h.load("DCSDTC.lua")
+    mocks.indications[2] = mfcdText({ "MSG", "MAV", "STAT", "TGP" })
+    mocks.indications[3] = table.concat({ SEP, "NEW_WAYPT_NUM", "?3", "" }, "\n")
+
+    env.DTC_A10_ExecCmd_SetReqWptQty(4)
+
+    -- One press for each of 3 and 4.
+    h.eq(arguments(mocks.actions), "1234 1234")
+end)
