@@ -1,0 +1,14 @@
+{
+  "Aircraft": "A10",
+  "Upload": {
+    "Waypoints": false,
+    "Radios": false,
+    "MFDs": false,
+    "Wind": false,
+    "CDU": true
+  },
+  "CDU": {
+    "Speed": 2
+  },
+  "Version": 2
+}
