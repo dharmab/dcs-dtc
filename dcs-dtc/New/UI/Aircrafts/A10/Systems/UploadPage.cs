@@ -38,6 +38,13 @@ public partial class UploadPage : AircraftSystemPage
             upload.Wind = chkWind.Checked;
             this.SavePreset();
         };
+
+        chkCDU.Checked = upload.CDU;
+        chkCDU.CheckedChanged += (s, e) =>
+        {
+            upload.CDU = chkCDU.Checked;
+            this.SavePreset();
+        };
     }
 
     public override string GetPageTitle()

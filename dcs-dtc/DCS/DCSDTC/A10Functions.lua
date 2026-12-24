@@ -390,6 +390,74 @@ function DTC_A10_ExecCmd_SetWindMode(mode)
     end
 end
 
+---Press a UFC button and wait for the cockpit to change.
+---@param button integer Command ID, such as UFC.FUNC
+local function pressUFC(button)
+    DTC_ExecCommand(UFC.Id, button, 150, 1, 300)
+end
+
+---Press FUNC and a UFC button, which selects the CDU function printed below the button. It overrides
+---the AAP page select dial until the pilot turns the dial.
+---@param button integer Command ID, such as UFC.HACK for POS
+local function pressUFCFunction(button)
+    -- The HUD shows F in function mode. Another press of FUNC would lock the mode or end it.
+    if DTC_trim(getHUD()["Scratch_PAD_Mode"] or "") ~= "F" then
+        pressUFC(UFC.FUNC)
+    end
+    pressUFC(button)
+end
+
+---Show the CDU page that the AAP page select dial selects, or the WP menu if the dial is in OTHER.
+local function showCDUPageOfDial()
+    local dial = GetDevice(0):get_argument_value(475)
+    -- The buttons are WP, POS, STEER and WAYPT, for OTHER, POSITION, STEER and WAYPT.
+    local buttons = { UFC.Btn3, UFC.HACK, UFC.Btn0, UFC.SPACE }
+    local button = buttons[math.floor(dial * 10 + 0.5) + 1] or UFC.Btn3
+    if button ~= UFC.HACK then
+        pressUFCFunction(button)
+    end
+end
+
+---Return the speed that the CDU's POSINFO page shows.
+---@return "IAS"|"TAS"|"GS"|nil
+local function getCDUSpeed()
+    local cdu = getCDU()
+    -- DCS only lists the element of the current speed.
+    if cdu["PPOSSpeedMode"] then
+        return "IAS"
+    elseif cdu["PPOSSpeedMode1"] then
+        return "TAS"
+    end
+    -- GS has one element for each state of the EGI. The text of element 2 is asterisks.
+    for i = 2, 5 do
+        if cdu["PPOSSpeedMode" .. i] then
+            return "GS"
+        end
+    end
+    return nil
+end
+
+---Set the speed on the POSINFO page of the CDU, which the STRINFO page also shows. Then show the
+---page that the AAP page select dial selects, because the CDU's function keys don't work on POSINFO.
+---@param speed "IAS"|"TAS"|"GS"
+function DTC_A10_ExecCmd_SetCDUSpeed(speed)
+    pressUFCFunction(UFC.HACK)
+    if not DTC_A10_CheckCondition_OnCDUPage("POSINFO") then
+        DTC_Log("A-10C: the POSINFO page of the CDU did not open")
+        return
+    end
+    -- LSK R3 cycles through the three speeds.
+    for _ = 1, 2 do
+        if getCDUSpeed() ~= speed then
+            pressCDU(SYS.CDU_LSK_R3)
+        end
+    end
+    if getCDUSpeed() ~= speed then
+        DTC_Log("A-10C: the CDU speed did not change to " .. speed)
+    end
+    showCDUPageOfDial()
+end
+
 ---@param params DTCFrameParams
 function DTC_A10_AfterNextFrame(params)
     local mainPanel = GetDevice(0)

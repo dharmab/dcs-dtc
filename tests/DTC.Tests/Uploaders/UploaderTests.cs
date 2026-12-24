@@ -22,6 +22,7 @@ public class UploaderTests
     public static readonly TheoryData<string, bool> Presets = new()
     {
         { "A10", true },
+        { "A10-cdu", true },
         { "A10-mfds", true },
         { "A10-preset-mode", true },
         { "A10-wind", true },

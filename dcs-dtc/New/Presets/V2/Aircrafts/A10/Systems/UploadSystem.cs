@@ -6,4 +6,5 @@ public class UploadSystem
     public bool Radios { get; set; }
     public bool MFDs { get; set; }
     public bool Wind { get; set; }
+    public bool CDU { get; set; }
 }

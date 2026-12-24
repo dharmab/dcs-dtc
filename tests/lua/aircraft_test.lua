@@ -459,3 +459,113 @@ h.test("A-10C wind upload keeps the levels of page 1 if page 2 doesn't open", fu
 
     h.eq(describeLevels(state), "00 00005 15, 02 08509 00, 07 12012 -")
 end)
+
+---Simulate the UFC's function mode and the speed on the CDU's POSINFO page.
+---@param mocks Mocks
+---@param env table
+---@param options { speed: integer?, func: integer?, dial: number?, noEGI: boolean?, deadPOS: boolean? }
+---@return table state
+local function simulateCDUSpeed(mocks, env, options)
+    -- func is 0 for off, 1 for the next button only, and 2 for locked.
+    local state = { page = "WP", speed = options.speed or 0, func = options.func or 0, presses = 0, hack = false }
+    mocks.arguments[0] = { [475] = options.dial or 0 }
+    local pages = { [3003] = "WP", [3010] = "STRINFO", [3011] = "WPINFO", [3012] = "POSINFO" }
+
+    local function refresh()
+        local lines = { SEP, "PageName" .. state.page, state.page }
+        if state.page == "POSINFO" then
+            local names = { "PPOSSpeedMode", "PPOSSpeedMode1", options.noEGI and "PPOSSpeedMode2" or "PPOSSpeedMode3" }
+            local texts = { "IAS", "TAS", options.noEGI and "*******" or "GS" }
+            for _, line in ipairs({ SEP, names[state.speed + 1], texts[state.speed + 1] }) do
+                lines[#lines + 1] = line
+            end
+        end
+        lines[#lines + 1] = ""
+        mocks.indications[3] = table.concat(lines, "\n")
+        mocks.indications[5] = state.func > 0 and table.concat({ SEP, "Scratch_PAD_Mode", "F", "" }, "\n") or ""
+    end
+
+    env.GetDevice = function(id)
+        local device = mocks.GetDevice(id)
+        function device:performClickableAction(button, value)
+            if id ~= 8 or value ~= 1 then
+                return
+            end
+            if button == 3013 then
+                state.func = (state.func + 1) % 3
+            elseif state.func == 0 then
+                state.hack = state.hack or button == 3012
+            else
+                if not (options.deadPOS and button == 3012) then
+                    state.page = pages[button]
+                end
+                if state.func == 1 then
+                    state.func = 0
+                end
+            end
+            refresh()
+        end
+        return device
+    end
+    env.LoSetCommand = function(key, value)
+        if key == 1232 and value == 1 then
+            state.presses = state.presses + 1
+            state.speed = (state.speed + 1) % 3
+            refresh()
+        end
+    end
+    refresh()
+    return state
+end
+
+h.test("A-10C sets the CDU speed from any speed", function()
+    for _, noEGI in ipairs({ false, true }) do
+        for start = 0, 2 do
+            for target, name in ipairs({ "IAS", "TAS", "GS" }) do
+                local env, mocks = h.load("DCSDTC.lua")
+                local state = simulateCDUSpeed(mocks, env, { speed = start, noEGI = noEGI })
+
+                env.DTC_A10_ExecCmd_SetCDUSpeed(name)
+
+                h.eq(state.speed, target - 1)
+                h.eq(state.presses, (target - 1 - start) % 3)
+                h.eq(state.page, "WP")
+            end
+        end
+    end
+end)
+
+h.test("A-10C sets the CDU speed if function mode is already on", function()
+    for func = 0, 2 do
+        local env, mocks = h.load("DCSDTC.lua")
+        local state = simulateCDUSpeed(mocks, env, { func = func })
+
+        env.DTC_A10_ExecCmd_SetCDUSpeed("GS")
+
+        h.eq(state.speed, 2)
+        h.eq(state.hack, false)
+        -- Function mode stays on only if the pilot locked it.
+        h.eq(state.func, func == 2 and 2 or 0)
+    end
+end)
+
+h.test("A-10C shows the page of the AAP dial after it sets the CDU speed", function()
+    for i, page in ipairs({ "WP", "POSINFO", "STRINFO", "WPINFO" }) do
+        local env, mocks = h.load("DCSDTC.lua")
+        local state = simulateCDUSpeed(mocks, env, { dial = (i - 1) / 10 })
+
+        env.DTC_A10_ExecCmd_SetCDUSpeed("TAS")
+
+        h.eq(state.speed, 1)
+        h.eq(state.page, page)
+    end
+end)
+
+h.test("A-10C presses no line select key if the POSINFO page doesn't open", function()
+    local env, mocks = h.load("DCSDTC.lua")
+    local state = simulateCDUSpeed(mocks, env, { deadPOS = true })
+
+    env.DTC_A10_ExecCmd_SetCDUSpeed("GS")
+
+    h.eq(state.presses, 0)
+end)

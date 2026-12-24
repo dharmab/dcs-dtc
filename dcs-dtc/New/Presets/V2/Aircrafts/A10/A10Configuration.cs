@@ -26,6 +26,9 @@ public class A10Configuration : Configuration
     [System("LASTE Wind")]
     public WindSystem? Wind { get; set; } = new();
 
+    [System("CDU")]
+    public CDUSystem? CDU { get; set; } = new();
+
     protected override Type GetConfigurationType()
     {
         return typeof(A10Configuration);

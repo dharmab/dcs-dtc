@@ -3,7 +3,8 @@
     "Waypoints": false,
     "Radios": false,
     "MFDs": false,
-    "Wind": false
+    "Wind": false,
+    "CDU": false
   },
   "Waypoints": {
     "Waypoints": []
@@ -49,6 +50,9 @@
   "Wind": {
     "Mode": 3,
     "Levels": []
+  },
+  "CDU": {
+    "Speed": 0
   },
   "Aircraft": "A10",
   "Version": 2,
