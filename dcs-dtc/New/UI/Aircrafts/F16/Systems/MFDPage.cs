@@ -34,29 +34,19 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
 
             private void PopulatePageDropDown(DTCDropDown cboPage, int pageNumber)
             {
-                var page = (
-                    pageNumber == 1
-                        ? this.mfd.Page1
-                        : (pageNumber == 2 ? this.mfd.Page2 : this.mfd.Page3)
-                );
+                var page = this.mfd.GetPage(pageNumber);
 
                 cboPage.Items.Clear();
                 foreach (Page p in Enum.GetValues(typeof(Page)))
                 {
-                    if (p != Page.BLANK)
-                    {
-                        if (pageNumber == 1 && (p == this.mfd.Page2 || p == this.mfd.Page3))
-                            continue;
-                        if (pageNumber == 2 && (p == this.mfd.Page1 || p == this.mfd.Page3))
-                            continue;
-                        if (pageNumber == 3 && (p == this.mfd.Page1 || p == this.mfd.Page2))
-                            continue;
-                    }
-
                     cboPage.Items.Add(p);
                 }
 
-                if (!cboPage.Items.Contains(page))
+                // A saved preset can have an unknown page, or the same page twice.
+                if (
+                    !cboPage.Items.Contains(page)
+                    || this.mfd.FindDuplicate(pageNumber, page) != null
+                )
                 {
                     cboPage.SelectedItem = Page.BLANK;
                     this.mfd.SetPage(pageNumber, Page.BLANK);
@@ -84,7 +74,7 @@ namespace DTC.New.UI.Aircrafts.F16.Systems
                     return;
                 }
 
-                this.mfd.SetPage(pageNumber, selectedPage);
+                this.mfd.SetOrSwapPage(pageNumber, selectedPage);
                 this.CheckFCRVisibility();
                 this.CheckSelectedPageAvailability();
 

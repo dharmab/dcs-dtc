@@ -90,6 +90,41 @@ public class MFDConfiguration
             return Page3;
         }
     }
+
+    /// <summary>
+    /// Finds another page number of this MFD that has the same page. Returns null if there is
+    /// none, or if the page is BLANK, which can appear more than once.
+    /// </summary>
+    public int? FindDuplicate(int number, Page value)
+    {
+        if (value == Page.BLANK)
+        {
+            return null;
+        }
+
+        for (var other = 1; other <= 3; other++)
+        {
+            if (other != number && GetPage(other) == value)
+            {
+                return other;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Sets a page. If another page number of this MFD already has it, the two pages swap.
+    /// </summary>
+    public void SetOrSwapPage(int number, Page value)
+    {
+        if (FindDuplicate(number, value) is int other)
+        {
+            SetPage(other, GetPage(number));
+        }
+
+        SetPage(number, value);
+    }
 }
 
 public enum Mode
