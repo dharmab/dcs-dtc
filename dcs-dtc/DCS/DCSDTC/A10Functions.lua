@@ -300,11 +300,39 @@ local function pressCDU(key)
     DTC_ExecCommand(SYS.Id, key, 150, 1, 300)
 end
 
+---Press a UFC button and wait for the cockpit to change.
+---@param button integer Command ID, such as UFC.FUNC
+local function pressUFC(button)
+    DTC_ExecCommand(UFC.Id, button, 150, 1, 300)
+end
+
+---Press FUNC and a UFC button, which selects the CDU function printed below the button. It overrides
+---the AAP page select dial until the pilot turns the dial.
+---@param button integer Command ID, such as UFC.Btn1 for SYS
+local function pressUFCFunction(button)
+    -- The HUD shows F in function mode. Another press of FUNC would lock the mode or end it.
+    if DTC_trim(getHUD()["Scratch_PAD_Mode"] or "") ~= "F" then
+        pressUFC(UFC.FUNC)
+    end
+    pressUFC(button)
+end
+
 ---Return whether the CDU shows a page.
 ---@param page string The title at the top left of the page, such as "WNDEDIT"
 ---@return boolean
 function DTC_A10_CheckCondition_OnCDUPage(page)
     return getCDU()["PageName" .. page] ~= nil
+end
+
+---Return whether the CDU shows a page that a key should have opened. Logs an error if it doesn't.
+---@param page string The page's title, such as "WNDEDIT"
+---@return boolean opened
+local function checkCDUPageOpened(page)
+    if DTC_A10_CheckCondition_OnCDUPage(page) then
+        return true
+    end
+    DTC_Log("A-10C: the " .. page .. " page of the CDU did not open")
+    return false
 end
 
 ---Press a CDU key that opens a page. Logs an error if the page doesn't open.
@@ -313,11 +341,7 @@ end
 ---@return boolean opened
 local function openCDUPage(key, page)
     pressCDU(key)
-    if DTC_A10_CheckCondition_OnCDUPage(page) then
-        return true
-    end
-    DTC_Log("A-10C: the " .. page .. " page of the CDU did not open")
-    return false
+    return checkCDUPageOpened(page)
 end
 
 ---Return whether the CDU shows page 1 or 2 of a CDU page that has two.
@@ -336,10 +360,12 @@ function DTC_A10_ExecCmd_SetCDUPageNumber(number)
     end
 end
 
----Open the LASTE WIND page of the CDU. The SYS key only works while the AAP page select dial is in
----OTHER. If a page doesn't open, presses no more keys.
+---Open the LASTE WIND page of the CDU. If a page doesn't open, presses no more keys.
 function DTC_A10_ExecCmd_OpenWindPage()
-    if not openCDUPage(SYS.BTN_SYS, "SYS") then
+    -- SYS on the UFC works at any position of the AAP page select dial. The CDU's SYS key only works
+    -- while the dial is in OTHER.
+    pressUFCFunction(UFC.Btn1)
+    if not checkCDUPageOpened("SYS") then
         return
     end
     DTC_A10_ExecCmd_SetCDUPageNumber(1)

@@ -101,7 +101,6 @@ DTC_Devices.A10.SYS = {
     LEFT_MFCD_L3 = 659,
     LEFT_MFCD_L4 = 658,
     LEFT_MFCD_L5 = 657,
-    BTN_SYS = 1236,
     CDU_PG_UP = 1289,
     CDU_PG_DN = 1290,
     BTN_WP = 1238,

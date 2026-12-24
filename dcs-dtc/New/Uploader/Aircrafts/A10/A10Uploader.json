@@ -412,13 +412,7 @@
       "PostDelayFactor": 0.5,
       "Activation": 1
     },
-    // Only the DTC_A10_ExecCmd functions press SYS, PG UP and PG DN.
-    "BTN_SYS": {
-      "Id": 1236,
-      "DelayFactor": 1,
-      "PostDelayFactor": 0,
-      "Activation": 1
-    },
+    // Only the DTC_A10_ExecCmd functions press PG UP and PG DN.
     "CDU_PG_UP": {
       "Id": 1289,
       "DelayFactor": 1,
