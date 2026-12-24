@@ -3,6 +3,11 @@
 public class WaypointCaptureData
 {
     public bool upload;
+
+    /// <summary>
+    /// True to upload the points without adding them to the preset. The script also sets upload.
+    /// </summary>
+    public bool jetOnly;
     public bool resetAllPP;
     public bool resetAllSmart;
     public WaypointCaptureWptData[] data = [];

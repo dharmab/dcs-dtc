@@ -10,12 +10,13 @@ public class JsonTests
     {
         // DTCHook:sendToDTC in hook.lua writes booleans as strings and leaves a trailing comma.
         var json = """
-            {"upload":"true","data":[{"latitude":"N 41°36.123’","longitude":"E 041°36.123’","elevation":"100","target":"false","pp":"true","ppStation":2,"ppNumber":3},]}
+            {"upload":"true","jetOnly":"true","data":[{"latitude":"N 41°36.123’","longitude":"E 041°36.123’","elevation":"100","target":"false","pp":"true","ppStation":2,"ppNumber":3},]}
             """;
 
         var data = Json.Deserialize<WaypointCaptureData>(json)!;
 
         Assert.True(data.upload);
+        Assert.True(data.jetOnly);
         var wpt = Assert.Single(data.data);
         Assert.Equal("N 41°36.123’", wpt.latitude);
         Assert.Equal("100", wpt.elevation);

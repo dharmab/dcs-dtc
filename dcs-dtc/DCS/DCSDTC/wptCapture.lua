@@ -7,7 +7,7 @@ local lfs = require("lfs")
 ---@field lastWpt DTCCoord?
 local DTCWptCapture = {
     width = 450,
-    height = 350,
+    height = 380,
     reloadPending = false,
     dialog = nil,
     visible = false,
@@ -87,6 +87,9 @@ function DTCWptCapture:init(eventCallback)
     self.dialog.sendToJetButton:addMouseUpCallback(function()
         eventCallback:sendToJetButton()
     end)
+    self.dialog.sendToJetOnlyButton:addMouseUpCallback(function()
+        eventCallback:sendToJetOnlyButton()
+    end)
     self.dialog.resetAllSmart:addMouseUpCallback(function()
         eventCallback:resetAllSmart()
     end)
@@ -162,7 +165,9 @@ function DTCWptCapture:show(eventCallback)
     self:updateOffsetButtonStates()
 
     self.dialog.addButtonApache:setVisible(isApache)
-    self.dialog.sendToJetButton:setVisible(inPlane and isApache == false and isCH47F == false and isC130 == false)
+    local canUpload = inPlane and isApache == false and isCH47F == false and isC130 == false
+    self.dialog.sendToJetButton:setVisible(canUpload)
+    self.dialog.sendToJetOnlyButton:setVisible(canUpload)
 
     if isViper then
         self.dialog.clearButton:setPosition(228, 20)

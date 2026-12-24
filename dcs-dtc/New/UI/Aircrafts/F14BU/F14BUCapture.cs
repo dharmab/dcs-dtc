@@ -20,12 +20,14 @@ internal class F14BUCapture : WaypointCapture<Waypoint, WaypointSystem>
     public void CaptureReceived(WaypointCaptureData data)
     {
         var configBefore = (F14BUConfiguration)cfg.Clone();
+        // A Jet only capture changes a copy, so the preset keeps its points.
+        var configAfter = data.jetOnly ? (F14BUConfiguration)cfg.Clone() : cfg;
 
-        CaptureSteerpoints(data, cfg);
+        CaptureSteerpoints(data, configAfter);
 
         if (data.upload)
         {
-            UploadCapture(configBefore, cfg);
+            UploadCapture(configBefore, configAfter);
         }
     }
 
